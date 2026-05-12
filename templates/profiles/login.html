@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Task Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-white min-h-screen flex items-center justify-center">
+
+    <div class="w-full max-w-md p-8 bg-gray-900 rounded-2xl shadow-xl">
+        <h1 class="text-3xl font-bold text-center mb-2">Task Manager</h1>
+        <p class="text-gray-400 text-center mb-8">Sign in to continue</p>
+
+        <form id="loginForm">
+            <div class="mb-6">
+                <label class="block text-sm mb-2">Username</label>
+                <input type="text" id="username" name="username" 
+                       class="w-full px-4 py-3 bg-gray-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                       required>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm mb-2">Password</label>
+                <input type="password" id="password" name="password" 
+                       class="w-full px-4 py-3 bg-gray-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                       required>
+            </div>
+
+            <div class="flex items-center justify-between mb-8">
+                <label class="flex items-center">
+                    <input type="checkbox" id="remember" class="w-4 h-4 accent-blue-600">
+                    <span class="ml-2 text-sm">Remember me</span>
+                </label>
+                <a href="#" class="text-blue-500 text-sm hover:underline">Forgot password?</a>
+            </div>
+
+            <button type="submit"
+                    class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition">
+                Sign In
+            </button>
+        </form>
+
+        <p class="text-center text-gray-500 text-sm mt-6">
+            Don't have an account? 
+            <a href="{% url 'register_page' %}" class="text-blue-500 hover:underline">Register</a>
+        </p>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch("{% url 'login_api' %}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    window.location.href = '/';   // Homepage
+                } else {
+                    alert(data.message || 'Login failed');
+                }
+            } catch (err) {
+                alert('Something went wrong. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
