@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Task Manager{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        .nav-link {
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            color: rgb(59 130 246);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="h-16 flex items-center justify-between">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-tasks text-blue-500 text-2xl"></i>
+                    <span class="text-2xl font-bold tracking-tight">Task Manager</span>
+                </div>
+
+                <!-- Menu -->
+                <div class="flex items-center gap-8">
+                    {% if user.is_authenticated %}
+                        
+                        <a href="{% url 'home' %}" class="nav-link flex items-center gap-2">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        
+                        <a href="{% url 'profile_page' %}" class="nav-link flex items-center gap-2">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+
+                        {% if user.is_superuser or user.profile.role == 'manager' %}
+                        <a href="#" class="nav-link flex items-center gap-2 text-yellow-400">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Manage Users</span>
+                        </a>
+                        {% endif %}
+
+                    {% endif %}
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-4">
+                    {% if user.is_authenticated %}
+                        <div class="flex items-center gap-3">
+                            {% if user.profile.photo %}
+                                <img src="{{ user.profile.photo.url }}" 
+                                     class="w-8 h-8 rounded-full object-cover border border-gray-700">
+                            {% else %}
+                                <div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <div>
+                                <p class="text-sm font-medium">{{ user.get_full_name|default:user.username }}</p>
+                                <p class="text-xs text-gray-500">
+                                    {% if user.is_superuser %}
+                                        Super Admin
+                                    {% elif user.profile.role == 'manager' %}
+                                        Manager
+                                    {% else %}
+                                        Member
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'logout' %}" 
+                           class="px-4 py-2 text-sm bg-red-600 hover:bg-red-700 rounded-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login_page' %}" 
+                           class="px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition">
+                            Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        {% block content %}
+        <!-- Child templates will fill this block -->
+        {% endblock %}
+    </main>
+
+    <!-- Optional Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-6 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Task Manager. All rights reserved.</p>
+    </footer>
+
+    {% block extra_js %}
+    <!-- Extra JavaScript from child pages -->
+    {% endblock %}
+
+</body>
+</html>
