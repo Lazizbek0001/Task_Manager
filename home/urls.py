@@ -1,7 +1,9 @@
 from django.urls import path, include
 
-from home.views import home_page
-
+from . import views
 urlpatterns = [
-    path('', home_page, name='home'),
+    path("", views.home, name="home"),
+    path("dashboard/", views.dashboard, name="dashboard"),
+    path("login/", views.login_page, name="login_page"),
+    path("logout/", views.logout_page, name="logout"),
 ]

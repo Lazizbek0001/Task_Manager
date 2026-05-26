@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-8">
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-chart-line text-sky-300"></i>
+                    Dashboard preview
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Good to see you,
+                    <span class="gradient-text">
+                        {% if user.is_authenticated %}
+                            {{ user.username }}
+                        {% else %}
+                            guest
+                        {% endif %}
+                    </span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    This is the landing dashboard layout. Later we will connect real task counts,
+                    organization data, branches, users, assignments and statuses.
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+                <a href="{% url 'home' %}" class="btn-soft">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'admin:index' %}" class="btn-liquid">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Admin
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass liquid-card stat-card p-6">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <i class="fa-solid fa-list-check text-sky-300 text-xl"></i>
+                </div>
+                <span class="badge">Preview</span>
+            </div>
+
+            <div class="mt-7">
+                <p class="text-4xl font-black">128</p>
+                <p class="text-slate-400 mt-1">Total tasks</p>
+            </div>
+        </div>
+
+        <div class="glass liquid-card stat-card p-6">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <i class="fa-solid fa-spinner text-violet-300 text-xl"></i>
+                </div>
+                <span class="badge">Live soon</span>
+            </div>
+
+            <div class="mt-7">
+                <p class="text-4xl font-black">42</p>
+                <p class="text-slate-400 mt-1">In progress</p>
+            </div>
+        </div>
+
+        <div class="glass liquid-card stat-card p-6">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <i class="fa-solid fa-building text-cyan-300 text-xl"></i>
+                </div>
+                <span class="badge">Scope</span>
+            </div>
+
+            <div class="mt-7">
+                <p class="text-4xl font-black">12</p>
+                <p class="text-slate-400 mt-1">Organizations</p>
+            </div>
+        </div>
+
+        <div class="glass liquid-card stat-card p-6">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <i class="fa-solid fa-users text-emerald-300 text-xl"></i>
+                </div>
+                <span class="badge">Users</span>
+            </div>
+
+            <div class="mt-7">
+                <p class="text-4xl font-black">350</p>
+                <p class="text-slate-400 mt-1">Profiles</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 glass liquid-card p-6">
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-black">Recent task preview</h2>
+                    <p class="text-slate-400 text-sm mt-1">
+                        Static design for now. We will connect real tasks later.
+                    </p>
+                </div>
+
+                <span class="badge">
+                    <i class="fa-solid fa-eye"></i>
+                    Demo
+                </span>
+            </div>
+
+            <div class="space-y-3">
+                <div class="glass rounded-3xl p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="font-bold">Prepare monthly branch report</p>
+                        <p class="text-sm text-slate-400 mt-1">Assigned members accepted and started work.</p>
+                    </div>
+                    <span class="badge">In progress</span>
+                </div>
+
+                <div class="glass rounded-3xl p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="font-bold">Review organization profile list</p>
+                        <p class="text-sm text-slate-400 mt-1">Waiting for task leader finish action.</p>
+                    </div>
+                    <span class="badge">Review</span>
+                </div>
+
+                <div class="glass rounded-3xl p-4 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="font-bold">Create branch task workflow</p>
+                        <p class="text-sm text-slate-400 mt-1">New task created by admin.</p>
+                    </div>
+                    <span class="badge">New</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass liquid-card p-6">
+            <h2 class="text-2xl font-black">Access levels</h2>
+            <p class="text-slate-400 text-sm mt-1">
+                The planned permission structure.
+            </p>
+
+            <div class="mt-6 space-y-3">
+                <div class="glass rounded-3xl p-4">
+                    <p class="font-bold">
+                        <i class="fa-solid fa-crown text-yellow-300 mr-2"></i>
+                        Superuser
+                    </p>
+                    <p class="text-sm text-slate-400 mt-1">Controls everything.</p>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="font-bold">
+                        <i class="fa-solid fa-building text-sky-300 mr-2"></i>
+                        Organization admin
+                    </p>
+                    <p class="text-sm text-slate-400 mt-1">Controls one organization.</p>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="font-bold">
+                        <i class="fa-solid fa-code-branch text-violet-300 mr-2"></i>
+                        Branch admin
+                    </p>
+                    <p class="text-sm text-slate-400 mt-1">Controls one branch.</p>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="font-bold">
+                        <i class="fa-solid fa-user-check text-emerald-300 mr-2"></i>
+                        Task leader
+                    </p>
+                    <p class="text-sm text-slate-400 mt-1">Finishes the task.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

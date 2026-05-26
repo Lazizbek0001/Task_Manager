@@ -1,28 +1,146 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-950 text-white">
-    <div class="min-h-screen flex items-center justify-center">
-        <div class="text-center">
-            <h1 class="text-5xl font-bold mb-4">Welcome to Task Manager</h1>
-            <p class="text-xl text-gray-400 mb-8">Manage your tasks efficiently</p>
-            
-            <!-- templates/home.html -->
+{% extends "base.html" %}
+
+{% block title %}Home | Task Manager{% endblock %}
+
+{% block content %}
+<section class="grid lg:grid-cols-2 gap-10 items-center min-h-[72vh]">
+    <div class="space-y-8">
+        <div class="badge">
+            <i class="fa-solid fa-sparkles text-sky-300"></i>
+            Liquid glass task management
+        </div>
+
+        <div class="space-y-5">
+            <h1 class="text-5xl sm:text-7xl font-black tracking-tight leading-[0.95]">
+                Control tasks across
+                <span class="gradient-text">organizations</span>
+                and branches.
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
+                A modern task manager for superusers, organization admins, branch admins,
+                task leaders and assigned members.
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
             {% if user.is_authenticated %}
-                <a href="{% url 'logout' %}" class="px-6 py-3 bg-red-600 hover:bg-red-700 rounded-lg">
-                    Logout
+                <a href="{% url 'dashboard' %}" class="btn-liquid">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Open Dashboard
                 </a>
             {% else %}
-                <a href="{% url 'login_page' %}" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg">
-                    Login
+                <a href="{% url 'login_page' %}" class="btn-liquid">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    Get Started
                 </a>
             {% endif %}
+
+            <a href="#features" class="btn-soft">
+                <i class="fa-solid fa-layer-group"></i>
+                View Features
+            </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-xl">
+            <div class="glass liquid-card p-4">
+                <div class="text-2xl font-black">5</div>
+                <div class="text-xs text-slate-400 mt-1">User levels</div>
+            </div>
+
+            <div class="glass liquid-card p-4">
+                <div class="text-2xl font-black">∞</div>
+                <div class="text-xs text-slate-400 mt-1">Organizations</div>
+            </div>
+
+            <div class="glass liquid-card p-4">
+                <div class="text-2xl font-black">24/7</div>
+                <div class="text-xs text-slate-400 mt-1">Task tracking</div>
+            </div>
         </div>
     </div>
-</body>
-</html>
+
+    <div class="relative">
+        <div class="glass-strong liquid-card p-5 sm:p-7">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <p class="text-sm text-slate-400">Preview</p>
+                    <h2 class="text-2xl font-black">Workflow Board</h2>
+                </div>
+
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center">
+                    <i class="fa-solid fa-list-check text-cyan-300 text-xl"></i>
+                </div>
+            </div>
+
+            <div class="grid gap-4">
+                <div class="glass rounded-3xl p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-bold">Prepare branch report</p>
+                            <p class="text-sm text-slate-400 mt-1">Leader can finish the task</p>
+                        </div>
+                        <span class="badge">Review</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-bold">Assign members</p>
+                            <p class="text-sm text-slate-400 mt-1">Members can accept and start</p>
+                        </div>
+                        <span class="badge">Progress</span>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-bold">Organization control</p>
+                            <p class="text-sm text-slate-400 mt-1">Admins manage their own scope</p>
+                        </div>
+                        <span class="badge">Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="py-12">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass liquid-card p-6">
+            <i class="fa-solid fa-crown text-yellow-300 text-2xl"></i>
+            <h3 class="font-black text-xl mt-5">Superuser</h3>
+            <p class="text-slate-400 text-sm mt-2">
+                Full system-level control over organizations, branches and users.
+            </p>
+        </div>
+
+        <div class="glass liquid-card p-6">
+            <i class="fa-solid fa-building text-sky-300 text-2xl"></i>
+            <h3 class="font-black text-xl mt-5">Organizations</h3>
+            <p class="text-slate-400 text-sm mt-2">
+                Each organization can have its own admins, branches and task flow.
+            </p>
+        </div>
+
+        <div class="glass liquid-card p-6">
+            <i class="fa-solid fa-code-branch text-violet-300 text-2xl"></i>
+            <h3 class="font-black text-xl mt-5">Branches</h3>
+            <p class="text-slate-400 text-sm mt-2">
+                Branch admins control only their own users and branch tasks.
+            </p>
+        </div>
+
+        <div class="glass liquid-card p-6">
+            <i class="fa-solid fa-user-check text-emerald-300 text-2xl"></i>
+            <h3 class="font-black text-xl mt-5">Task Leaders</h3>
+            <p class="text-slate-400 text-sm mt-2">
+                Assigned users can start work, but only leaders finish tasks.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

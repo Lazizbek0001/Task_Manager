@@ -1,117 +1,400 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}Task Manager{% endblock %}</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+
     <style>
-        .nav-link {
-            transition: all 0.3s;
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.075);
+            --glass-bg-strong: rgba(255, 255, 255, 0.13);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text-soft: rgba(226, 232, 240, 0.78);
+            --shadow-soft: 0 24px 90px rgba(0, 0, 0, 0.38);
         }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #f8fafc;
+            background:
+                radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.30), transparent 28%),
+                radial-gradient(circle at 84% 8%, rgba(168, 85, 247, 0.28), transparent 30%),
+                radial-gradient(circle at 52% 88%, rgba(45, 212, 191, 0.16), transparent 34%),
+                linear-gradient(135deg, #020617 0%, #0f172a 48%, #020617 100%);
+            overflow-x: hidden;
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.055;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at center, black, transparent 78%);
+        }
+
+        .liquid-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(20px);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+
+        .orb-one {
+            width: 280px;
+            height: 280px;
+            left: -90px;
+            top: 130px;
+            background: rgba(56, 189, 248, 0.32);
+        }
+
+        .orb-two {
+            width: 380px;
+            height: 380px;
+            right: -150px;
+            top: 70px;
+            background: rgba(168, 85, 247, 0.28);
+            animation-delay: 1.3s;
+        }
+
+        .orb-three {
+            width: 310px;
+            height: 310px;
+            left: 42%;
+            bottom: -165px;
+            background: rgba(45, 212, 191, 0.22);
+            animation-delay: 2.2s;
+        }
+
+        @keyframes floatOrb {
+            from {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            to {
+                transform: translate3d(30px, -24px, 0) scale(1.07);
+            }
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+        }
+
+        .glass-strong {
+            background: var(--glass-bg-strong);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(34px) saturate(210%);
+            -webkit-backdrop-filter: blur(34px) saturate(210%);
+        }
+
+        .liquid-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 32px;
+        }
+
+        .liquid-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.22),
+                    transparent 32%,
+                    rgba(255, 255, 255, 0.08)
+                );
+            pointer-events: none;
+        }
+
+        .liquid-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.72rem 1rem;
+            border-radius: 9999px;
+            color: var(--text-soft);
+            transition: 180ms ease;
+        }
+
         .nav-link:hover {
-            color: rgb(59 130 246);
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.105);
             transform: translateY(-1px);
         }
+
+        .btn-liquid {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            border-radius: 9999px;
+            padding: 0.78rem 1.15rem;
+            font-weight: 800;
+            color: white;
+            transition: 200ms ease;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background:
+                linear-gradient(135deg, rgba(56, 189, 248, 0.96), rgba(168, 85, 247, 0.86));
+            box-shadow: 0 18px 46px rgba(56, 189, 248, 0.24);
+        }
+
+        .btn-liquid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 56px rgba(56, 189, 248, 0.34);
+        }
+
+        .btn-soft {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            border-radius: 9999px;
+            padding: 0.78rem 1.15rem;
+            font-weight: 800;
+            color: white;
+            transition: 200ms ease;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.085);
+        }
+
+        .btn-soft:hover {
+            background: rgba(255, 255, 255, 0.13);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background:
+                linear-gradient(135deg, rgba(248, 113, 113, 0.96), rgba(244, 63, 94, 0.86));
+            box-shadow: 0 18px 46px rgba(244, 63, 94, 0.24);
+        }
+
+        .input-liquid {
+            width: 100%;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.085);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            padding: 0.95rem 1rem;
+            outline: none;
+            transition: 180ms ease;
+        }
+
+        .input-liquid:focus {
+            border-color: rgba(56, 189, 248, 0.72);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .input-liquid::placeholder {
+            color: rgba(203, 213, 225, 0.55);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.72rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.085);
+            color: rgba(241, 245, 249, 0.9);
+        }
+
+        .gradient-text {
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-image: linear-gradient(90deg, #7dd3fc, #c4b5fd, #99f6e4);
+        }
+
+        .stat-card {
+            min-height: 150px;
+        }
+
+        @media (max-width: 900px) {
+            .desktop-nav {
+                display: none;
+            }
+        }
     </style>
+
+    {% block extra_css %}{% endblock %}
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen">
 
-    <!-- Navbar -->
-    <nav class="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="h-16 flex items-center justify-between">
-                
-                <!-- Logo -->
-                <div class="flex items-center gap-3">
-                    <i class="fa-solid fa-tasks text-blue-500 text-2xl"></i>
-                    <span class="text-2xl font-bold tracking-tight">Task Manager</span>
-                </div>
+<body>
+    <div class="noise"></div>
+    <div class="liquid-orb orb-one"></div>
+    <div class="liquid-orb orb-two"></div>
+    <div class="liquid-orb orb-three"></div>
 
-                <!-- Menu -->
-                <div class="flex items-center gap-8">
-                    {% if user.is_authenticated %}
-                        
-                        <a href="{% url 'home' %}" class="nav-link flex items-center gap-2">
-                            <i class="fa-solid fa-house"></i>
-                            <span>Dashboard</span>
-                        </a>
-                        
-                        <a href="{% url 'profile_page' %}" class="nav-link flex items-center gap-2">
-                            <i class="fa-solid fa-user"></i>
-                            <span>Profile</span>
-                        </a>
-
-                        {% if user.is_superuser or user.profile.role == 'manager' %}
-                        <a href="#" class="nav-link flex items-center gap-2 text-yellow-400">
-                            <i class="fa-solid fa-users"></i>
-                            <span>Manage Users</span>
-                        </a>
-                        {% endif %}
-
-                    {% endif %}
-                </div>
-
-                <!-- Right Side -->
-                <div class="flex items-center gap-4">
-                    {% if user.is_authenticated %}
-                        <div class="flex items-center gap-3">
-                            {% if user.profile.photo %}
-                                <img src="{{ user.profile.photo.url }}" 
-                                     class="w-8 h-8 rounded-full object-cover border border-gray-700">
-                            {% else %}
-                                <div class="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center">
-                                    <i class="fa-solid fa-user"></i>
-                                </div>
-                            {% endif %}
-                            
-                            <div>
-                                <p class="text-sm font-medium">{{ user.get_full_name|default:user.username }}</p>
-                                <p class="text-xs text-gray-500">
-                                    {% if user.is_superuser %}
-                                        Super Admin
-                                    {% elif user.profile.role == 'manager' %}
-                                        Manager
-                                    {% else %}
-                                        Member
-                                    {% endif %}
-                                </p>
-                            </div>
+    <div class="page-shell min-h-screen flex flex-col">
+        <header class="sticky top-0 z-50 px-4 pt-4">
+            <nav class="glass-strong max-w-7xl mx-auto rounded-[30px] px-4 sm:px-5 py-3">
+                <div class="flex items-center justify-between gap-4">
+                    <a href="{% url 'home' %}" class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shadow-xl">
+                            <i class="fa-solid fa-layer-group text-sky-300 text-xl"></i>
                         </div>
 
-                        <a href="{% url 'logout' %}" 
-                           class="px-4 py-2 text-sm bg-red-600 hover:bg-red-700 rounded-lg transition flex items-center gap-2">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            <span>Logout</span>
+                        <div>
+                            <div class="text-lg sm:text-xl font-black tracking-tight">
+                                Task Manager
+                            </div>
+                            <div class="text-xs text-slate-400 -mt-0.5">
+                                Liquid organization workflow
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="desktop-nav flex items-center gap-2">
+                        <a href="{% url 'home' %}" class="nav-link">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
                         </a>
-                    {% else %}
-                        <a href="{% url 'login_page' %}" 
-                           class="px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition">
-                            Login
+
+                        <a href="{% url 'dashboard' %}" class="nav-link">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Dashboard</span>
                         </a>
-                    {% endif %}
+
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'admin:index' %}" class="nav-link">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Admin</span>
+                            </a>
+                        {% endif %}
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        {% if user.is_authenticated %}
+                            <div class="hidden sm:flex items-center gap-3 glass rounded-full pl-2 pr-4 py-2">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/15">
+                                    <i class="fa-solid fa-user text-slate-300"></i>
+                                </div>
+
+                                <div class="leading-tight">
+                                    <div class="text-sm font-bold">
+                                        {{ user.username }}
+                                    </div>
+                                    <div class="text-xs text-slate-400">
+                                        {% if user.is_superuser %}
+                                            Superuser
+                                        {% else %}
+                                            User
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="{% url 'logout' %}" class="btn-liquid btn-danger text-sm">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span class="hidden sm:inline">Logout</span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login_page' %}" class="btn-liquid text-sm">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                                <span>Login</span>
+                            </a>
+                        {% endif %}
+                    </div>
                 </div>
+
+                <div class="mt-3 grid grid-cols-2 gap-2 sm:hidden">
+                    <a href="{% url 'home' %}" class="nav-link justify-center">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+
+                    <a href="{% url 'dashboard' %}" class="nav-link justify-center">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+            </nav>
+        </header>
+
+        {% if messages %}
+            <section class="max-w-7xl mx-auto w-full px-4 mt-5">
+                <div class="space-y-3">
+                    {% for message in messages %}
+                        <div class="glass rounded-3xl px-5 py-4 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center">
+                                {% if message.tags == "success" %}
+                                    <i class="fa-solid fa-check text-emerald-300"></i>
+                                {% elif message.tags == "error" %}
+                                    <i class="fa-solid fa-triangle-exclamation text-red-300"></i>
+                                {% else %}
+                                    <i class="fa-solid fa-circle-info text-sky-300"></i>
+                                {% endif %}
+                            </div>
+
+                            <p class="text-sm text-slate-200">{{ message }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <main class="max-w-7xl mx-auto w-full px-4 py-8 flex-1">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="max-w-7xl mx-auto w-full px-4 pb-6">
+            <div class="glass rounded-[30px] px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
+                <p>&copy; 2026 Task Manager. All rights reserved.</p>
+
+                <p class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle text-[6px] text-emerald-300"></i>
+                    Organization-ready task platform
+                </p>
             </div>
-        </div>
-    </nav>
+        </footer>
+    </div>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-8">
-        {% block content %}
-        <!-- Child templates will fill this block -->
-        {% endblock %}
-    </main>
-
-    <!-- Optional Footer -->
-    <footer class="bg-gray-900 border-t border-gray-800 py-6 text-center text-gray-500 text-sm">
-        <p>&copy; 2026 Task Manager. All rights reserved.</p>
-    </footer>
-
-    {% block extra_js %}
-    <!-- Extra JavaScript from child pages -->
-    {% endblock %}
-
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

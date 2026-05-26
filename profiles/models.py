@@ -2,9 +2,13 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+from organizations.models import Branch, Organization
+
 ROLE_CHOICES = (
-    ('manager', 'Manager'),
-    ('member', 'Member'),
+    ("organization_admin", "Organization Admin"),
+    ("branch_admin", "Branch Admin"),
+    ("manager", "Manager"),
+    ("member", "Member"),
 )
 
 class Profile(models.Model):
@@ -24,6 +28,22 @@ class Profile(models.Model):
     phone = models.CharField(max_length=20, blank=True)
     birth_date = models.DateField(null=True, blank=True)
     pin = models.BigIntegerField(blank=True, null=True, unique=True)
+
+    organization = models.ForeignKey(
+        Organization,
+            on_delete=models.SET_NULL,
+            related_name="profiles",
+            null=True,
+            blank=True,
+        )
+
+    branch = models.ForeignKey(
+        Branch,
+        on_delete=models.SET_NULL,
+        related_name="profiles",
+        null=True,
+        blank=True,
+    )
     
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='member')
     
