@@ -5,3 +5,7 @@ home/__pycache__/
 profiles/__pycache__/
 home/migrations/__pycache__/
 profiles/migrations/__pycache__/
+organizations/__pycache__/
+organizations/migrations/__pycache__/
+taskapp/__pycache__/
+taskapp/migrations/__pycache__/
