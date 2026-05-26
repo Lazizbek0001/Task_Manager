@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+
+{% block title %}Profiles | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-users text-sky-300"></i>
+                    Profile directory
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    User
+                    <span class="gradient-text">Profiles</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    View users, roles, organizations and branches. Data is loaded through JSON with pagination.
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+                <a href="{% url 'dashboard' %}" class="btn-soft">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'admin:index' %}" class="btn-liquid">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-5">
+        <div class="grid lg:grid-cols-4 gap-4">
+            <div class="lg:col-span-2">
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Search
+                </label>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        class="input-liquid pl-11"
+                        placeholder="Search username, full name, phone, PIN..."
+                    >
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Role
+                </label>
+                <select id="roleFilter" class="input-liquid">
+                    <option value="">All roles</option>
+                    <option value="organization_admin">Organization Admin</option>
+                    <option value="branch_admin">Branch Admin</option>
+                    <option value="manager">Manager</option>
+                    <option value="member">Member</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Per page
+                </label>
+                <select id="perPageSelect" class="input-liquid">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass liquid-card overflow-hidden">
+        <div class="p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <h2 class="text-2xl font-black">Profiles list</h2>
+                <p id="tableInfo" class="text-sm text-slate-400 mt-1">
+                    Loading profiles...
+                </p>
+            </div>
+
+            <button onclick="loadProfiles(currentPage)" class="btn-soft">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+                <thead>
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
+                        <th class="px-5 py-4">User</th>
+                        <th class="px-5 py-4">Role</th>
+                        <th class="px-5 py-4">Organization</th>
+                        <th class="px-5 py-4">Branch</th>
+                        <th class="px-5 py-4">Phone</th>
+                        <th class="px-5 py-4">PIN</th>
+                        <th class="px-5 py-4">Created</th>
+                    </tr>
+                </thead>
+
+                <tbody id="profilesTableBody" class="divide-y divide-white/10">
+                    <tr>
+                        <td colspan="7" class="px-5 py-10 text-center text-slate-400">
+                            Loading...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div id="paginationInfo" class="text-sm text-slate-400">
+                Loading pagination...
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Prev
+                </button>
+
+                <div id="pageNumbers" class="flex items-center gap-2"></div>
+
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchTimer = null;
+
+    const profilesUrl = "{% url 'profile_list_json' %}";
+
+    const tableBody = document.getElementById("profilesTableBody");
+    const tableInfo = document.getElementById("tableInfo");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageNumbers = document.getElementById("pageNumbers");
+
+    const searchInput = document.getElementById("searchInput");
+    const roleFilter = document.getElementById("roleFilter");
+    const perPageSelect = document.getElementById("perPageSelect");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function getRoleBadgeClass(role) {
+        if (role === "organization_admin") return "text-sky-200 bg-sky-400/10";
+        if (role === "branch_admin") return "text-violet-200 bg-violet-400/10";
+        if (role === "manager") return "text-emerald-200 bg-emerald-400/10";
+        return "text-slate-200 bg-white/10";
+    }
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function buildUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", perPageSelect.value);
+
+        if (searchInput.value.trim()) {
+            params.set("search", searchInput.value.trim());
+        }
+
+        if (roleFilter.value) {
+            params.set("role", roleFilter.value);
+        }
+
+        return `${profilesUrl}?${params.toString()}`;
+    }
+
+    async function loadProfiles(page = 1) {
+        currentPage = page;
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7" class="px-5 py-10 text-center text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                    Loading profiles...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const response = await fetch(buildUrl(page), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load profiles");
+            }
+
+            const data = await response.json();
+
+            renderProfiles(data.profiles);
+            renderPagination(data.pagination);
+
+        } catch (error) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="px-5 py-10 text-center text-red-300">
+                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                        Could not load profiles.
+                    </td>
+                </tr>
+            `;
+
+            tableInfo.textContent = "Error loading data.";
+            paginationInfo.textContent = "";
+        }
+    }
+
+    function renderProfiles(profiles) {
+        if (!profiles.length) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="px-5 py-10 text-center text-slate-400">
+                        No profiles found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tableBody.innerHTML = profiles.map(profile => {
+            const roleClass = getRoleBadgeClass(profile.role);
+
+            const avatar = profile.photo
+                ? `<img src="${escapeHtml(profile.photo)}" class="w-11 h-11 rounded-2xl object-cover border border-white/15" alt="Profile">`
+                : `<div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center">
+                        <i class="fa-solid fa-user text-slate-300"></i>
+                   </div>`;
+
+            return `
+                <tr class="hover:bg-white/[0.045] transition">
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            ${avatar}
+                            <div>
+                                <div class="font-bold text-slate-100">
+                                    ${escapeHtml(profile.full_name)}
+                                </div>
+                                <div class="text-sm text-slate-400">
+                                    @${escapeHtml(profile.username)}
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <span class="badge ${roleClass}">
+                            ${escapeHtml(profile.role_display)}
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(profile.organization)}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(profile.branch)}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(profile.phone)}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(profile.pin)}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-400">
+                        ${escapeHtml(profile.created)}
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function renderPagination(pagination) {
+        currentPage = pagination.current_page;
+        totalPages = pagination.total_pages;
+
+        tableInfo.textContent = `${pagination.total_items} profiles found`;
+        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        prevBtn.disabled = !pagination.has_previous;
+        nextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers();
+    }
+
+    function renderPageNumbers() {
+        pageNumbers.innerHTML = "";
+
+        const maxButtons = 5;
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === currentPage
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loadProfiles(page);
+
+            pageNumbers.appendChild(button);
+        }
+    }
+
+    function goPrevious() {
+        if (currentPage > 1) {
+            loadProfiles(currentPage - 1);
+        }
+    }
+
+    function goNext() {
+        if (currentPage < totalPages) {
+            loadProfiles(currentPage + 1);
+        }
+    }
+
+    searchInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(function () {
+            loadProfiles(1);
+        }, 350);
+    });
+
+    roleFilter.addEventListener("change", function () {
+        loadProfiles(1);
+    });
+
+    perPageSelect.addEventListener("change", function () {
+        loadProfiles(1);
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadProfiles(1);
+    });
+</script>
+{% endblock %}

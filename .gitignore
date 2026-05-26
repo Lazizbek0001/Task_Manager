@@ -9,3 +9,5 @@ organizations/__pycache__/
 organizations/migrations/__pycache__/
 taskapp/__pycache__/
 taskapp/migrations/__pycache__/
+api/__pycache__/
+api/migrations/__pycache__/

@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+
+{% block title %}Add Profile | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-user-plus text-sky-300"></i>
+                    Create profile
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Add new
+                    <span class="gradient-text">Profile</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Create a user account and connect it to organization, branch and role.
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+                <a href="{% url 'profile_list' %}" class="btn-soft">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Profiles
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="grid lg:grid-cols-3 gap-6">
+        {% csrf_token %}
+
+        <div class="lg:col-span-2 glass liquid-card p-6 space-y-6">
+            <div>
+                <h2 class="text-2xl font-black">Account information</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Login credentials for the new user.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Username <span class="text-red-300">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        name="username"
+                        class="input-liquid"
+                        placeholder="example: ali.valiyev"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Password <span class="text-red-300">*</span>
+                    </label>
+                    <input
+                        type="password"
+                        name="password"
+                        class="input-liquid"
+                        placeholder="Enter password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10">
+                <h2 class="text-2xl font-black">Personal information</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Basic profile details.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Name
+                    </label>
+                    <input
+                        type="text"
+                        name="name"
+                        class="input-liquid"
+                        placeholder="Name"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Middle name
+                    </label>
+                    <input
+                        type="text"
+                        name="middle_name"
+                        class="input-liquid"
+                        placeholder="Middle name"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Surname
+                    </label>
+                    <input
+                        type="text"
+                        name="surname"
+                        class="input-liquid"
+                        placeholder="Surname"
+                    >
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Phone
+                    </label>
+                    <input
+                        type="text"
+                        name="phone"
+                        class="input-liquid"
+                        placeholder="+998..."
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Birth date
+                    </label>
+                    <input
+                        type="date"
+                        name="birth_date"
+                        class="input-liquid"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        PIN
+                    </label>
+                    <input
+                        type="number"
+                        name="pin"
+                        class="input-liquid"
+                        placeholder="Unique PIN"
+                    >
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Photo
+                </label>
+                <input
+                    type="file"
+                    name="photo"
+                    accept="image/*"
+                    class="input-liquid"
+                >
+            </div>
+        </div>
+
+        <div class="glass liquid-card p-6 space-y-6">
+            <div>
+                <h2 class="text-2xl font-black">Access</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Select organization, branch and user role.
+                </p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Role <span class="text-red-300">*</span>
+                </label>
+
+                <select name="role" class="input-liquid" required>
+                    {% for value, label in role_choices %}
+                        <option value="{{ value }}">
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Organization
+                </label>
+
+                <select id="organizationSelect" name="organization" class="input-liquid">
+                    <option value="">Select organization</option>
+                    {% for organization in organizations %}
+                        <option value="{{ organization.id }}">
+                            {{ organization.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Branch
+                </label>
+
+                <select id="branchSelect" name="branch" class="input-liquid" disabled>
+                    <option value="">Select organization first</option>
+                </select>
+            </div>
+
+            <div class="glass rounded-3xl p-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-400/10 border border-sky-300/20 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-circle-info text-sky-300"></i>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">Role meaning</p>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Organization admins control one organization. Branch admins control one branch.
+                            Managers and members work inside assigned task flow.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl p-4">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-violet-400/10 border border-violet-300/20 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-code-branch text-violet-300"></i>
+                    </div>
+
+                    <div>
+                        <p class="font-bold">Dynamic branches</p>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Branch list loads automatically after selecting an organization.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 space-y-3">
+                <button type="submit" class="btn-liquid w-full">
+                    <i class="fa-solid fa-check"></i>
+                    Create Profile
+                </button>
+
+                <a href="{% url 'profile_list' %}" class="btn-soft w-full">
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const organizationSelect = document.getElementById("organizationSelect");
+    const branchSelect = document.getElementById("branchSelect");
+
+    const branchesJsonUrl = "{% url 'branches_json' %}";
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function setBranchLoading() {
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+    }
+
+    function setBranchEmpty(message = "No branches found") {
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
+    }
+
+    function setBranchOptions(branches) {
+        if (!branches.length) {
+            setBranchEmpty();
+            return;
+        }
+
+        branchSelect.disabled = false;
+        branchSelect.innerHTML = `<option value="">Select branch</option>`;
+
+        branches.forEach(branch => {
+            const option = document.createElement("option");
+            option.value = branch.id;
+            option.textContent = branch.name;
+            branchSelect.appendChild(option);
+        });
+    }
+
+    async function loadBranches() {
+        const organizationId = organizationSelect.value;
+
+        if (!organizationId) {
+            setBranchEmpty("Select organization first");
+            return;
+        }
+
+        setBranchLoading();
+
+        try {
+            const url = `${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`;
+
+            const response = await fetch(url, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load branches");
+            }
+
+            const data = await response.json();
+            setBranchOptions(data.branches || []);
+
+        } catch (error) {
+            setBranchEmpty("Could not load branches");
+        }
+    }
+
+    organizationSelect.addEventListener("change", loadBranches);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadBranches();
+    });
+</script>
+{% endblock %}

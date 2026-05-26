@@ -4,6 +4,6 @@ from .models import Task, TaskAssignment, TaskAttachment, TaskComment
 
 admin.site.register(Task)
 admin.site.register(TaskAssignment)
-admin.site.register(TaskAssignment)
+admin.site.register(TaskAttachment)
 admin.site.register(TaskComment)
 
