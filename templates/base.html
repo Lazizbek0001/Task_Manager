@@ -156,12 +156,19 @@
             border-radius: 9999px;
             color: var(--text-soft);
             transition: 180ms ease;
+            white-space: nowrap;
         }
 
         .nav-link:hover {
             color: #ffffff;
             background: rgba(255, 255, 255, 0.105);
             transform: translateY(-1px);
+        }
+
+        .nav-link-active {
+            color: #ffffff;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(125, 211, 252, 0.22);
         }
 
         .btn-liquid {
@@ -231,6 +238,11 @@
             color: rgba(203, 213, 225, 0.55);
         }
 
+        .input-liquid option {
+            color: #0f172a;
+            background: #ffffff;
+        }
+
         .badge {
             display: inline-flex;
             align-items: center;
@@ -255,6 +267,17 @@
             min-height: 150px;
         }
 
+        @media (max-width: 1180px) {
+            .desktop-nav span {
+                display: none;
+            }
+
+            .desktop-nav .nav-link {
+                padding-left: 0.82rem;
+                padding-right: 0.82rem;
+            }
+        }
+
         @media (max-width: 900px) {
             .desktop-nav {
                 display: none;
@@ -275,12 +298,12 @@
         <header class="sticky top-0 z-50 px-4 pt-4">
             <nav class="glass-strong max-w-7xl mx-auto rounded-[30px] px-4 sm:px-5 py-3">
                 <div class="flex items-center justify-between gap-4">
-                    <a href="{% url 'home' %}" class="flex items-center gap-3">
+                    <a href="{% url 'home' %}" class="flex items-center gap-3 shrink-0">
                         <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shadow-xl">
                             <i class="fa-solid fa-layer-group text-sky-300 text-xl"></i>
                         </div>
 
-                        <div>
+                        <div class="hidden sm:block">
                             <div class="text-lg sm:text-xl font-black tracking-tight">
                                 Task Manager
                             </div>
@@ -290,7 +313,7 @@
                         </div>
                     </a>
 
-                    <div class="desktop-nav flex items-center gap-2">
+                    <div class="desktop-nav flex items-center gap-2 overflow-x-auto">
                         <a href="{% url 'home' %}" class="nav-link">
                             <i class="fa-solid fa-house"></i>
                             <span>Home</span>
@@ -302,6 +325,26 @@
                         </a>
 
                         {% if user.is_authenticated %}
+                            <a href="{% url 'task_list' %}" class="nav-link">
+                                <i class="fa-solid fa-list-check"></i>
+                                <span>Tasks</span>
+                            </a>
+
+                            <a href="{% url 'profile_list' %}" class="nav-link">
+                                <i class="fa-solid fa-users"></i>
+                                <span>Profiles</span>
+                            </a>
+
+                            <a href="{% url 'organization_list' %}" class="nav-link">
+                                <i class="fa-solid fa-building"></i>
+                                <span>Organizations</span>
+                            </a>
+
+                            <a href="{% url 'branch_list' %}" class="nav-link">
+                                <i class="fa-solid fa-code-branch"></i>
+                                <span>Branches</span>
+                            </a>
+
                             <a href="{% url 'admin:index' %}" class="nav-link">
                                 <i class="fa-solid fa-shield-halved"></i>
                                 <span>Admin</span>
@@ -309,20 +352,34 @@
                         {% endif %}
                     </div>
 
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3 shrink-0">
                         {% if user.is_authenticated %}
-                            <div class="hidden sm:flex items-center gap-3 glass rounded-full pl-2 pr-4 py-2">
-                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/15">
-                                    <i class="fa-solid fa-user text-slate-300"></i>
+                            <div class="hidden lg:flex items-center gap-3 glass rounded-full pl-2 pr-4 py-2">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/15 overflow-hidden">
+                                    {% if user.profile.photo %}
+                                        <img
+                                            src="{{ user.profile.photo.url }}"
+                                            alt="Profile"
+                                            class="w-10 h-10 object-cover"
+                                        >
+                                    {% else %}
+                                        <i class="fa-solid fa-user text-slate-300"></i>
+                                    {% endif %}
                                 </div>
 
                                 <div class="leading-tight">
-                                    <div class="text-sm font-bold">
-                                        {{ user.username }}
+                                    <div class="text-sm font-bold max-w-[140px] truncate">
+                                        {% if user.profile.full_name %}
+                                            {{ user.profile.full_name }}
+                                        {% else %}
+                                            {{ user.username }}
+                                        {% endif %}
                                     </div>
                                     <div class="text-xs text-slate-400">
                                         {% if user.is_superuser %}
                                             Superuser
+                                        {% elif user.profile %}
+                                            {{ user.profile.get_role_display }}
                                         {% else %}
                                             User
                                         {% endif %}
@@ -343,7 +400,7 @@
                     </div>
                 </div>
 
-                <div class="mt-3 grid grid-cols-2 gap-2 sm:hidden">
+                <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 md:hidden">
                     <a href="{% url 'home' %}" class="nav-link justify-center">
                         <i class="fa-solid fa-house"></i>
                         <span>Home</span>
@@ -353,6 +410,28 @@
                         <i class="fa-solid fa-chart-line"></i>
                         <span>Dashboard</span>
                     </a>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'task_list' %}" class="nav-link justify-center">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>Tasks</span>
+                        </a>
+
+                        <a href="{% url 'profile_list' %}" class="nav-link justify-center">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Profiles</span>
+                        </a>
+
+                        <a href="{% url 'organization_list' %}" class="nav-link justify-center">
+                            <i class="fa-solid fa-building"></i>
+                            <span>Orgs</span>
+                        </a>
+
+                        <a href="{% url 'branch_list' %}" class="nav-link justify-center">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span>Branches</span>
+                        </a>
+                    {% endif %}
                 </div>
             </nav>
         </header>
@@ -362,11 +441,13 @@
                 <div class="space-y-3">
                     {% for message in messages %}
                         <div class="glass rounded-3xl px-5 py-4 flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center">
+                            <div class="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
                                 {% if message.tags == "success" %}
                                     <i class="fa-solid fa-check text-emerald-300"></i>
                                 {% elif message.tags == "error" %}
                                     <i class="fa-solid fa-triangle-exclamation text-red-300"></i>
+                                {% elif message.tags == "warning" %}
+                                    <i class="fa-solid fa-triangle-exclamation text-yellow-300"></i>
                                 {% else %}
                                     <i class="fa-solid fa-circle-info text-sky-300"></i>
                                 {% endif %}

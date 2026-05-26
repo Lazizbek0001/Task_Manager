@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('home.urls')),
     path('profile/', include('profiles.urls')),
     path("api/", include("api.urls")),
+    path("task/", include("taskapp.urls")),
 ]
 
 if settings.DEBUG:

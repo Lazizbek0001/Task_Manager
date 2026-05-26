@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+{% block title %}Assign Task | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-user-plus text-sky-300"></i>
+                    Assign users
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Assign
+                    <span class="gradient-text">Task</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    {{ task.title }}
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="badge">
+                        <i class="fa-solid fa-building"></i>
+                        {{ task.organization.name }}
+                    </span>
+
+                    <span class="badge">
+                        <i class="fa-solid fa-code-branch"></i>
+                        {% if task.branch %}
+                            {{ task.branch.name }}
+                        {% else %}
+                            All branches
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <a href="{% url 'task_list' %}" class="btn-soft">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Tasks
+            </a>
+        </div>
+    </div>
+
+    <form method="post" class="glass liquid-card p-6">
+        {% csrf_token %}
+
+        <div class="space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-black">Available profiles</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Profiles are loaded from JSON and filtered by this task organization and branch.
+                    </p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button type="button" onclick="loadProfiles(currentPage)" class="btn-soft">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                    <button type="submit" class="btn-liquid">
+                        <i class="fa-solid fa-check"></i>
+                        Save Assignments
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Search
+                    </label>
+
+                    <input
+                        id="profileSearch"
+                        type="text"
+                        class="input-liquid"
+                        placeholder="Search username, name, phone, PIN..."
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Per page
+                    </label>
+
+                    <select id="perPageSelect" class="input-liquid">
+                        <option value="10">10</option>
+                        <option value="20" selected>20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="profileGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+                <div class="glass rounded-3xl p-6 text-slate-400 md:col-span-2 xl:col-span-3">
+                    Loading profiles...
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div id="paginationInfo" class="text-sm text-slate-400">
+                    Loading pagination...
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" id="prevBtn" onclick="goPrevious()" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        Prev
+                    </button>
+
+                    <div id="pageNumbers" class="flex items-center gap-2"></div>
+
+                    <button type="button" id="nextBtn" onclick="goNext()" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
+                        Next
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                <button type="submit" class="btn-liquid">
+                    <i class="fa-solid fa-check"></i>
+                    Save Assignments
+                </button>
+
+                <a href="{% url 'task_list' %}" class="btn-soft">
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const profileListJsonUrl = "{% url 'profile_list_json' %}";
+
+    const taskOrganizationId = "{{ task.organization_id }}";
+    const taskBranchId = "{{ task.branch_id|default:'' }}";
+
+    const currentAssigneeIds = new Set([
+        {% for profile_id in current_assignee_ids %}
+            "{{ profile_id }}",
+        {% endfor %}
+    ]);
+
+    let selectedAssigneeIds = new Set(currentAssigneeIds);
+
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchTimer = null;
+
+    const profileGrid = document.getElementById("profileGrid");
+    const profileSearch = document.getElementById("profileSearch");
+    const perPageSelect = document.getElementById("perPageSelect");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageNumbers = document.getElementById("pageNumbers");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function buildProfileUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", perPageSelect.value);
+        params.set("organization_id", taskOrganizationId);
+
+        if (taskBranchId) {
+            params.set("branch_id", taskBranchId);
+        }
+
+        if (profileSearch.value.trim()) {
+            params.set("search", profileSearch.value.trim());
+        }
+
+        return `${profileListJsonUrl}?${params.toString()}`;
+    }
+
+    function syncHiddenInputs() {
+        document.querySelectorAll(".selected-assignee-hidden").forEach(input => {
+            input.remove();
+        });
+
+        selectedAssigneeIds.forEach(profileId => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "assignees";
+            input.value = profileId;
+            input.className = "selected-assignee-hidden";
+            document.querySelector("form").appendChild(input);
+        });
+    }
+
+    function toggleAssignee(checkbox) {
+        const profileId = String(checkbox.value);
+
+        if (checkbox.checked) {
+            selectedAssigneeIds.add(profileId);
+        } else {
+            selectedAssigneeIds.delete(profileId);
+        }
+
+        syncHiddenInputs();
+    }
+
+    async function loadProfiles(page = 1) {
+        currentPage = page;
+
+        profileGrid.innerHTML = `
+            <div class="glass rounded-3xl p-6 text-slate-400 md:col-span-2 xl:col-span-3">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading profiles...
+            </div>
+        `;
+
+        try {
+            const response = await fetch(buildProfileUrl(page), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load profiles");
+            }
+
+            const data = await response.json();
+
+            renderProfiles(data.profiles || []);
+            renderPagination(data.pagination);
+
+        } catch (error) {
+            profileGrid.innerHTML = `
+                <div class="glass rounded-3xl p-6 text-red-300 md:col-span-2 xl:col-span-3">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    Could not load profiles.
+                </div>
+            `;
+        }
+    }
+
+    function renderProfiles(profiles) {
+        if (!profiles.length) {
+            profileGrid.innerHTML = `
+                <div class="glass rounded-3xl p-6 text-slate-400 md:col-span-2 xl:col-span-3">
+                    No profiles found.
+                </div>
+            `;
+            return;
+        }
+
+        profileGrid.innerHTML = profiles.map(profile => {
+            const checked = selectedAssigneeIds.has(String(profile.id)) ? "checked" : "";
+
+            const avatar = profile.photo
+                ? `<img src="${escapeHtml(profile.photo)}" class="w-12 h-12 rounded-2xl object-cover" alt="">`
+                : `<i class="fa-solid fa-user text-slate-300"></i>`;
+
+            return `
+                <label class="glass rounded-3xl p-4 flex items-center gap-4 cursor-pointer hover:bg-white/[0.06] transition">
+                    <input
+                        type="checkbox"
+                        value="${escapeHtml(profile.id)}"
+                        class="w-5 h-5"
+                        ${checked}
+                        onchange="toggleAssignee(this)"
+                    >
+
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 overflow-hidden">
+                        ${avatar}
+                    </div>
+
+                    <div class="min-w-0">
+                        <p class="font-bold truncate">
+                            ${escapeHtml(profile.full_name)}
+                        </p>
+
+                        <p class="text-sm text-slate-400 truncate">
+                            @${escapeHtml(profile.username)}
+                        </p>
+
+                        <p class="text-xs text-slate-500 mt-1">
+                            ${escapeHtml(profile.role_display)}
+                        </p>
+                    </div>
+                </label>
+            `;
+        }).join("");
+
+        syncHiddenInputs();
+    }
+
+    function renderPagination(pagination) {
+        currentPage = pagination.current_page;
+        totalPages = pagination.total_pages;
+
+        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        prevBtn.disabled = !pagination.has_previous;
+        nextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers();
+        syncHiddenInputs();
+    }
+
+    function renderPageNumbers() {
+        pageNumbers.innerHTML = "";
+
+        const maxButtons = 5;
+
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === currentPage
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loadProfiles(page);
+
+            pageNumbers.appendChild(button);
+        }
+    }
+
+    function goPrevious() {
+        if (currentPage > 1) {
+            loadProfiles(currentPage - 1);
+        }
+    }
+
+    function goNext() {
+        if (currentPage < totalPages) {
+            loadProfiles(currentPage + 1);
+        }
+    }
+
+    profileSearch.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => loadProfiles(1), 350);
+    });
+
+    perPageSelect.addEventListener("change", function () {
+        loadProfiles(1);
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        syncHiddenInputs();
+        loadProfiles(1);
+    });
+</script>
+{% endblock %}

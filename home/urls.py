@@ -21,5 +21,4 @@ urlpatterns = [
     path("organizations/<int:pk>/edit/", organization_edit, name="organization_edit"),
     path("organizations/<int:pk>/delete/", organization_delete, name="organization_delete"),
 
-
 ]
