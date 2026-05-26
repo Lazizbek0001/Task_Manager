@@ -1,5 +1,5 @@
 # profiles/views.py
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
@@ -8,6 +8,11 @@ from organizations.models import Organization, Branch
 from django.contrib import messages
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import User
+from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
+from taskapp.models import Task, TaskAssignment, TaskAttachment, TaskComment
+from django.utils import timezone
 
 def profile_add(request):
     organizations = Organization.objects.filter(is_active=True).order_by("name")
@@ -88,4 +93,393 @@ def profile_add(request):
 def profile_list(request):
     return render(request, "profiles/profile_list.html")
 
+def get_request_profile(request):
+    if request.user.is_superuser:
+        return None
 
+    try:
+        return request.user.profile
+    except Profile.DoesNotExist:
+        return None
+
+
+def can_user_interact_with_task(task, profile):
+    assignment = TaskAssignment.objects.filter(
+        task=task,
+        profile=profile,
+    ).first()
+
+    if not assignment:
+        return False, "You are not assigned to this task."
+
+    if assignment.status not in ["accepted", "in_progress"]:
+        return False, "Accept or start this task before adding comments or attachments."
+
+    if task.status in ["review", "completed", "cancelled"]:
+        return False, "Comments and attachments are locked because this task is already in review, completed, or cancelled."
+
+    return True, ""
+
+
+@login_required
+def users_data(request):
+    profile = get_request_profile(request)
+
+    assigned_tasks_count = 0
+    leading_tasks_count = 0
+    active_assignments_count = 0
+
+    if profile:
+        assigned_tasks_count = TaskAssignment.objects.filter(profile=profile).count()
+        leading_tasks_count = Task.objects.filter(task_leader=profile).count()
+        active_assignments_count = TaskAssignment.objects.filter(
+            profile=profile,
+            status__in=["accepted", "in_progress"],
+        ).count()
+
+    return render(request, "users/users_data.html", {
+        "profile": profile,
+        "assigned_tasks_count": assigned_tasks_count,
+        "leading_tasks_count": leading_tasks_count,
+        "completed_assignments_count": active_assignments_count,
+    })
+
+
+@login_required
+def user_password_change(request):
+    if request.method == "POST":
+        form = PasswordChangeForm(request.user, request.POST)
+
+        if form.is_valid():
+            user = form.save()
+            update_session_auth_hash(request, user)
+
+            messages.success(request, "Password changed successfully.")
+            return redirect("users_data")
+
+        messages.error(request, "Please correct the password errors below.")
+    else:
+        form = PasswordChangeForm(request.user)
+
+    return render(request, "users/password_change.html", {
+        "form": form,
+    })
+
+
+@login_required
+def user_tasks(request):
+    profile = get_request_profile(request)
+
+    if not profile:
+        messages.error(request, "Your user does not have a profile.")
+        return redirect("dashboard")
+
+    assignments = (
+        TaskAssignment.objects
+        .filter(profile=profile)
+        .select_related(
+            "task",
+            "task__organization",
+            "task__branch",
+            "task__task_leader",
+            "task__created_by",
+        )
+        .order_by("-assigned_at")
+    )
+
+    leading_tasks = (
+        Task.objects
+        .filter(task_leader=profile)
+        .select_related("organization", "branch", "created_by")
+        .prefetch_related("assignments", "assignments__profile")
+        .order_by("-created")
+    )
+
+    return render(request, "users/user_tasks.html", {
+        "profile": profile,
+        "assignments": assignments,
+        "leading_tasks": leading_tasks,
+    })
+
+@login_required
+def user_task_detail(request, task_id):
+    profile = get_request_profile(request)
+
+    if not profile:
+        messages.error(request, "Your user does not have a profile.")
+        return redirect("user_tasks")
+
+    task = get_object_or_404(
+        Task.objects
+        .select_related(
+            "organization",
+            "branch",
+            "created_by",
+            "task_leader",
+            "completed_by",
+            "cancelled_by",
+        )
+        .prefetch_related(
+            "assignments",
+            "assignments__profile",
+            "assignments__profile__user",
+            "comments",
+            "comments__author",
+            "attachments",
+            "attachments__uploaded_by",
+        ),
+        id=task_id,
+    )
+
+    assignment = (
+        TaskAssignment.objects
+        .filter(task=task, profile=profile)
+        .first()
+    )
+
+    is_assigned = assignment is not None
+    is_leader = task.task_leader_id == profile.id
+
+    if not is_assigned and not is_leader:
+        messages.error(request, "You do not have access to this task.")
+        return redirect("user_tasks")
+
+    can_interact = False
+    interaction_lock_reason = ""
+
+    if not assignment:
+        interaction_lock_reason = "You are not assigned to this task."
+    elif assignment.status not in ["accepted", "in_progress"]:
+        interaction_lock_reason = "Accept or start this task before adding comments or attachments."
+    elif task.status in ["review", "completed", "cancelled"]:
+        interaction_lock_reason = "Comments and attachments are locked because this task is already in review, completed, or cancelled."
+    else:
+        can_interact = True
+
+    assignments = (
+        task.assignments
+        .select_related("profile", "profile__user")
+        .order_by("profile__surname", "profile__name", "profile__user__username")
+    )
+
+    comments = (
+        task.comments
+        .select_related("author", "author__user")
+        .order_by("-created")
+    )
+
+    attachments = (
+        task.attachments
+        .select_related("uploaded_by", "uploaded_by__user")
+        .order_by("-uploaded_at")
+    )
+
+    return render(request, "users/user_task_detail.html", {
+        "profile": profile,
+        "task": task,
+        "assignment": assignment,
+        "assignments": assignments,
+        "comments": comments,
+        "attachments": attachments,
+        "is_assigned": is_assigned,
+        "is_leader": is_leader,
+        "can_interact": can_interact,
+        "interaction_lock_reason": interaction_lock_reason,
+    })
+@login_required
+def user_task_accept(request, task_id):
+    if request.method != "POST":
+        messages.error(request, "Invalid request.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        messages.error(request, "Your user does not have a profile.")
+        return redirect("user_tasks")
+
+    assignment = get_object_or_404(
+        TaskAssignment,
+        task_id=task_id,
+        profile=profile,
+    )
+
+    if assignment.task.status in ["review", "completed", "cancelled"]:
+        messages.error(request, "You cannot accept this task because it is already locked.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    try:
+        assignment.accept()
+        messages.success(request, "Task accepted successfully.")
+    except Exception as error:
+        messages.error(request, str(error))
+
+    return redirect("user_task_detail", task_id=task_id)
+@login_required
+def user_task_start(request, task_id):
+    if request.method != "POST":
+        messages.error(request, "Invalid request.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        messages.error(request, "Your user does not have a profile.")
+        return redirect("user_tasks")
+
+    assignment = get_object_or_404(
+        TaskAssignment,
+        task_id=task_id,
+        profile=profile,
+    )
+
+    if assignment.task.status in ["review", "completed", "cancelled"]:
+        messages.error(request, "You cannot start this task because it is already locked.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    try:
+        assignment.start()
+        messages.success(request, "Task started successfully.")
+    except Exception as error:
+        messages.error(request, str(error))
+
+    return redirect("user_task_detail", task_id=task_id)
+
+@login_required
+def user_task_review(request, task_id):
+    if request.method != "POST":
+        messages.error(request, "Invalid request.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        messages.error(request, "Your user does not have a profile.")
+        return redirect("user_tasks")
+
+    task = get_object_or_404(Task, id=task_id)
+
+    if task.task_leader_id != profile.id:
+        messages.error(request, "Only task leader can move this task to review.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    if task.status == "cancelled":
+        messages.error(request, "Cancelled task cannot be moved to review.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    if task.status == "completed":
+        messages.error(request, "Completed task cannot be moved to review.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    if task.status == "review":
+        messages.error(request, "Task is already in review.")
+        return redirect("user_task_detail", task_id=task_id)
+
+    task.status = "review"
+    task.save(update_fields=["status", "updated"])
+
+    messages.success(request, "Task moved to review successfully.")
+    return redirect("user_task_detail", task_id=task_id)
+
+@login_required
+def user_task_add_comment(request, task_id):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid request.",
+        }, status=400)
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        return JsonResponse({
+            "success": False,
+            "message": "Your user does not have a profile.",
+        }, status=403)
+
+    task = get_object_or_404(Task, id=task_id)
+
+    allowed, error_message = can_user_interact_with_task(task, profile)
+
+    if not allowed:
+        return JsonResponse({
+            "success": False,
+            "message": error_message,
+        }, status=403)
+
+    body = request.POST.get("body", "").strip()
+
+    if not body:
+        return JsonResponse({
+            "success": False,
+            "message": "Comment cannot be empty.",
+        }, status=400)
+
+    comment = TaskComment.objects.create(
+        task=task,
+        author=profile,
+        body=body,
+    )
+
+    return JsonResponse({
+        "success": True,
+        "message": "Comment added successfully.",
+        "comment": {
+            "id": comment.id,
+            "author": profile.full_name,
+            "body": comment.body,
+            "created": comment.created.strftime("%Y-%m-%d %H:%M"),
+        }
+    })
+
+@login_required
+def user_task_add_attachment(request, task_id):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid request.",
+        }, status=400)
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        return JsonResponse({
+            "success": False,
+            "message": "Your user does not have a profile.",
+        }, status=403)
+
+    task = get_object_or_404(Task, id=task_id)
+
+    allowed, error_message = can_user_interact_with_task(task, profile)
+
+    if not allowed:
+        return JsonResponse({
+            "success": False,
+            "message": error_message,
+        }, status=403)
+
+    file = request.FILES.get("file")
+
+    if not file:
+        return JsonResponse({
+            "success": False,
+            "message": "Please select a file.",
+        }, status=400)
+
+    attachment = TaskAttachment.objects.create(
+        task=task,
+        uploaded_by=profile,
+        file=file,
+    )
+
+    return JsonResponse({
+        "success": True,
+        "message": "Attachment uploaded successfully.",
+        "attachment": {
+            "id": attachment.id,
+            "name": attachment.file.name,
+            "url": attachment.file.url,
+            "uploaded_by": profile.full_name,
+            "uploaded_at": attachment.uploaded_at.strftime("%Y-%m-%d %H:%M"),
+        }
+    })

@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}My Tasks | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-clipboard-check text-sky-300"></i>
+                    User tasks
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    My
+                    <span class="gradient-text">Tasks</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Open a task to see details, assignees, comments, attachments and available actions.
+                </p>
+            </div>
+
+            <a href="{% url 'users_data' %}" class="btn-soft">
+                <i class="fa-solid fa-id-card"></i>
+                My Profile
+            </a>
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-6">
+        <h2 class="text-2xl font-black">Assigned to me</h2>
+        <p class="text-sm text-slate-400 mt-1">
+            Tasks assigned directly to your profile.
+        </p>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-4">
+            {% for assignment in assignments %}
+                <a href="{% url 'user_task_detail' assignment.task.id %}" class="glass rounded-3xl p-5 hover:bg-white/[0.06] transition block">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="badge">
+                            Assignment: {{ assignment.get_status_display }}
+                        </span>
+
+                        <span class="badge">
+                            Task: {{ assignment.task.get_status_display }}
+                        </span>
+
+                        <span class="badge">
+                            {{ assignment.task.get_priority_display }}
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl font-black">
+                        {{ assignment.task.title }}
+                    </h3>
+
+                    <p class="text-slate-400 text-sm mt-2 line-clamp-2">
+                        {{ assignment.task.description|default:"No description." }}
+                    </p>
+
+                    <div class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Organization</p>
+                            <p class="font-bold mt-1">{{ assignment.task.organization.name }}</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Branch</p>
+                            <p class="font-bold mt-1">
+                                {% if assignment.task.branch %}
+                                    {{ assignment.task.branch.name }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Leader</p>
+                            <p class="font-bold mt-1">
+                                {% if assignment.task.task_leader %}
+                                    {{ assignment.task.task_leader.full_name }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Due date</p>
+                            <p class="font-bold mt-1">{{ assignment.task.due_date|default:"-" }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex items-center justify-between">
+                        <span class="text-sm text-slate-400">
+                            Click to open details
+                        </span>
+
+                        <span class="btn-soft">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            Open
+                        </span>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="glass rounded-3xl p-8 text-center text-slate-400 lg:col-span-2">
+                    <i class="fa-solid fa-inbox text-4xl mb-4"></i>
+                    <p>No assigned tasks found.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-6">
+        <h2 class="text-2xl font-black">Tasks where I am leader</h2>
+        <p class="text-sm text-slate-400 mt-1">
+            Open the task detail page to move it to review.
+        </p>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-4">
+            {% for task in leading_tasks %}
+                <a href="{% url 'user_task_detail' task.id %}" class="glass rounded-3xl p-5 hover:bg-white/[0.06] transition block">
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="badge">
+                            {{ task.get_status_display }}
+                        </span>
+
+                        <span class="badge">
+                            {{ task.get_priority_display }}
+                        </span>
+
+                        <span class="badge">
+                            Assignees: {{ task.assignments.count }}
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl font-black">
+                        {{ task.title }}
+                    </h3>
+
+                    <p class="text-slate-400 text-sm mt-2 line-clamp-2">
+                        {{ task.description|default:"No description." }}
+                    </p>
+
+                    <div class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Organization</p>
+                            <p class="font-bold mt-1">{{ task.organization.name }}</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Branch</p>
+                            <p class="font-bold mt-1">
+                                {% if task.branch %}
+                                    {{ task.branch.name }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Start date</p>
+                            <p class="font-bold mt-1">{{ task.start_date|default:"-" }}</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Due date</p>
+                            <p class="font-bold mt-1">{{ task.due_date|default:"-" }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex items-center justify-between">
+                        <span class="text-sm text-slate-400">
+                            Click to open details
+                        </span>
+
+                        <span class="btn-soft">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            Open
+                        </span>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="glass rounded-3xl p-8 text-center text-slate-400 lg:col-span-2">
+                    <i class="fa-solid fa-user-check text-4xl mb-4"></i>
+                    <p>You are not leader of any task yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</section>
+{% endblock %}

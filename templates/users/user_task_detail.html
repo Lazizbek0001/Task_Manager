@@ -1,0 +1,640 @@
+{% extends "base.html" %}
+
+{% block title %}Task Detail | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+            <div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="badge">
+                        <i class="fa-solid fa-list-check text-sky-300"></i>
+                        Task: {{ task.get_status_display }}
+                    </span>
+
+                    <span class="badge">
+                        <i class="fa-solid fa-flag text-violet-300"></i>
+                        {{ task.get_priority_display }}
+                    </span>
+
+                    {% if assignment %}
+                        <span class="badge">
+                            <i class="fa-solid fa-user-clock text-cyan-300"></i>
+                            Assignment: {{ assignment.get_status_display }}
+                        </span>
+                    {% endif %}
+
+                    {% if is_leader %}
+                        <span class="badge text-yellow-200 bg-yellow-400/10">
+                            <i class="fa-solid fa-user-check"></i>
+                            You are leader
+                        </span>
+                    {% endif %}
+
+                    {% if can_interact %}
+                        <span class="badge text-emerald-200 bg-emerald-400/10">
+                            <i class="fa-solid fa-unlock"></i>
+                            Interaction open
+                        </span>
+                    {% else %}
+                        <span class="badge text-red-200 bg-red-400/10">
+                            <i class="fa-solid fa-lock"></i>
+                            Interaction locked
+                        </span>
+                    {% endif %}
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    {{ task.title }}
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-4xl">
+                    {{ task.description|default:"No description." }}
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                <a href="{% url 'user_tasks' %}" class="btn-soft">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </a>
+
+                {% if assignment %}
+                    {% if task.status != "completed" and task.status != "cancelled" and task.status != "review" %}
+                        {% if assignment.status == "assigned" %}
+                            <form method="post" action="{% url 'user_task_accept' task.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-liquid w-full">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    Accept Task
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        {% if assignment.status == "assigned" or assignment.status == "accepted" %}
+                            <form method="post" action="{% url 'user_task_start' task.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-soft w-full">
+                                    <i class="fa-solid fa-play"></i>
+                                    Start Task
+                                </button>
+                            </form>
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+
+                {% if is_leader %}
+                    {% if task.status != "completed" and task.status != "cancelled" %}
+                        {% if task.status != "review" %}
+                            <form method="post" action="{% url 'user_task_review' task.id %}" onsubmit="return confirm('Move this task to review?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-soft text-yellow-200 w-full">
+                                    <i class="fa-solid fa-eye"></i>
+                                    Move to Review
+                                </button>
+                            </form>
+                        {% else %}
+                            <span class="badge text-yellow-200 bg-yellow-400/10 justify-center">
+                                <i class="fa-solid fa-clock"></i>
+                                Waiting for superuser approval
+                            </span>
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+
+            <div class="glass liquid-card p-6">
+                <h2 class="text-2xl font-black">Task information</h2>
+
+                <div class="mt-5 grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Organization</p>
+                        <p class="font-bold mt-1">{{ task.organization.name }}</p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Branch</p>
+                        <p class="font-bold mt-1">
+                            {% if task.branch %}
+                                {{ task.branch.name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Created by</p>
+                        <p class="font-bold mt-1">
+                            {% if task.created_by %}
+                                {{ task.created_by.full_name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Task leader</p>
+                        <p class="font-bold mt-1">
+                            {% if task.task_leader %}
+                                {{ task.task_leader.full_name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Start date</p>
+                        <p class="font-bold mt-1">{{ task.start_date|default:"-" }}</p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Due date</p>
+                        <p class="font-bold mt-1">{{ task.due_date|default:"-" }}</p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Created</p>
+                        <p class="font-bold mt-1">{{ task.created|date:"Y-m-d H:i" }}</p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-slate-400">Updated</p>
+                        <p class="font-bold mt-1">{{ task.updated|date:"Y-m-d H:i" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6">
+                <h2 class="text-2xl font-black">Assignees</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Users assigned to this task and their current assignment status.
+                </p>
+
+                <div class="mt-5 space-y-3">
+                    {% for item in assignments %}
+                        <div class="glass rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+                                    {% if item.profile.photo %}
+                                        <img src="{{ item.profile.photo.url }}" class="w-full h-full object-cover" alt="">
+                                    {% else %}
+                                        <i class="fa-solid fa-user text-slate-300"></i>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <p class="font-bold">{{ item.profile.full_name }}</p>
+                                    <p class="text-sm text-slate-400">@{{ item.profile.user.username }}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge">
+                                    {{ item.get_status_display }}
+                                </span>
+
+                                {% if item.accepted_at %}
+                                    <span class="badge">
+                                        Accepted: {{ item.accepted_at|date:"Y-m-d H:i" }}
+                                    </span>
+                                {% endif %}
+
+                                {% if item.started_at %}
+                                    <span class="badge">
+                                        Started: {{ item.started_at|date:"Y-m-d H:i" }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="glass rounded-3xl p-6 text-slate-400">
+                            No assignees found.
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6">
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-black">Comments</h2>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Comments can be added only after accepting or starting the task, and only before review.
+                        </p>
+                    </div>
+                </div>
+
+                {% if can_interact %}
+                    <form
+                        id="commentForm"
+                        method="post"
+                        action="{% url 'user_task_add_comment' task.id %}"
+                        class="mt-5 space-y-3"
+                    >
+                        {% csrf_token %}
+
+                        <textarea
+                            id="commentBody"
+                            name="body"
+                            rows="4"
+                            class="input-liquid"
+                            placeholder="Write a comment..."
+                            required
+                        ></textarea>
+
+                        <button id="commentSubmitBtn" type="submit" class="btn-liquid">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Add Comment
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="mt-5 glass rounded-3xl p-4 text-yellow-200">
+                        <i class="fa-solid fa-lock mr-2"></i>
+                        {{ interaction_lock_reason }}
+                    </div>
+                {% endif %}
+
+                <div id="commentsList" class="mt-6 space-y-3">
+                    {% for comment in comments %}
+                        <div class="glass rounded-3xl p-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="font-bold">
+                                        {% if comment.author %}
+                                            {{ comment.author.full_name }}
+                                        {% else %}
+                                            Deleted user
+                                        {% endif %}
+                                    </p>
+                                    <p class="text-xs text-slate-400">
+                                        {{ comment.created|date:"Y-m-d H:i" }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-300 mt-3 whitespace-pre-line">
+                                {{ comment.body }}
+                            </p>
+                        </div>
+                    {% empty %}
+                        <div id="noCommentsBox" class="glass rounded-3xl p-6 text-slate-400">
+                            No comments yet.
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="space-y-6">
+
+            <div class="glass liquid-card p-6">
+                <h2 class="text-2xl font-black">My assignment</h2>
+
+                {% if assignment %}
+                    <div class="mt-5 space-y-3">
+                        <div class="glass rounded-3xl p-4">
+                            <p class="text-sm text-slate-400">Status</p>
+                            <p class="font-bold mt-1">{{ assignment.get_status_display }}</p>
+                        </div>
+
+                        <div class="glass rounded-3xl p-4">
+                            <p class="text-sm text-slate-400">Assigned at</p>
+                            <p class="font-bold mt-1">{{ assignment.assigned_at|date:"Y-m-d H:i" }}</p>
+                        </div>
+
+                        <div class="glass rounded-3xl p-4">
+                            <p class="text-sm text-slate-400">Accepted at</p>
+                            <p class="font-bold mt-1">
+                                {% if assignment.accepted_at %}
+                                    {{ assignment.accepted_at|date:"Y-m-d H:i" }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <div class="glass rounded-3xl p-4">
+                            <p class="text-sm text-slate-400">Started at</p>
+                            <p class="font-bold mt-1">
+                                {% if assignment.started_at %}
+                                    {{ assignment.started_at|date:"Y-m-d H:i" }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-slate-400 mt-4">
+                        You are not assigned to this task.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="glass liquid-card p-6">
+                <h2 class="text-2xl font-black">Attachments</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Attachments can be uploaded only after accepting or starting the task, and only before review.
+                </p>
+
+                {% if can_interact %}
+                    <form
+                        id="attachmentForm"
+                        method="post"
+                        enctype="multipart/form-data"
+                        action="{% url 'user_task_add_attachment' task.id %}"
+                        class="mt-5 space-y-3"
+                    >
+                        {% csrf_token %}
+
+                        <input
+                            id="attachmentFile"
+                            type="file"
+                            name="file"
+                            class="input-liquid"
+                            required
+                        >
+
+                        <button id="attachmentSubmitBtn" type="submit" class="btn-liquid w-full">
+                            <i class="fa-solid fa-upload"></i>
+                            Upload File
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="mt-5 glass rounded-3xl p-4 text-yellow-200">
+                        <i class="fa-solid fa-lock mr-2"></i>
+                        {{ interaction_lock_reason }}
+                    </div>
+                {% endif %}
+
+                <div id="attachmentsList" class="mt-6 space-y-3">
+                    {% for attachment in attachments %}
+                        <a
+                            href="{{ attachment.file.url }}"
+                            target="_blank"
+                            class="glass rounded-3xl p-4 flex items-center justify-between gap-3 hover:bg-white/[0.06] transition"
+                        >
+                            <div class="min-w-0">
+                                <p class="font-bold truncate">
+                                    {{ attachment.file.name }}
+                                </p>
+
+                                <p class="text-xs text-slate-400 mt-1">
+                                    Uploaded:
+                                    {{ attachment.uploaded_at|date:"Y-m-d H:i" }}
+                                </p>
+
+                                <p class="text-xs text-slate-400">
+                                    By:
+                                    {% if attachment.uploaded_by %}
+                                        {{ attachment.uploaded_by.full_name }}
+                                    {% else %}
+                                        Deleted user
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            <i class="fa-solid fa-download text-sky-300"></i>
+                        </a>
+                    {% empty %}
+                        <div id="noAttachmentsBox" class="glass rounded-3xl p-6 text-slate-400">
+                            No attachments yet.
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
+    }
+
+    const commentForm = document.getElementById("commentForm");
+    const commentBody = document.getElementById("commentBody");
+    const commentSubmitBtn = document.getElementById("commentSubmitBtn");
+    const commentsList = document.getElementById("commentsList");
+
+    if (commentForm) {
+        commentForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const body = commentBody.value.trim();
+
+            if (!body) {
+                showMiniMessage("Comment cannot be empty.", false);
+                return;
+            }
+
+            commentSubmitBtn.disabled = true;
+            commentSubmitBtn.innerHTML = `
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Sending...
+            `;
+
+            try {
+                const formData = new FormData(commentForm);
+
+                const response = await fetch(commentForm.action, {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": getCookie("csrftoken"),
+                        "X-Requested-With": "XMLHttpRequest"
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not add comment.");
+                }
+
+                const noCommentsBox = document.getElementById("noCommentsBox");
+
+                if (noCommentsBox) {
+                    noCommentsBox.remove();
+                }
+
+                const commentHtml = `
+                    <div class="glass rounded-3xl p-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold">
+                                    ${escapeHtml(data.comment.author)}
+                                </p>
+                                <p class="text-xs text-slate-400">
+                                    ${escapeHtml(data.comment.created)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 mt-3 whitespace-pre-line">
+                            ${escapeHtml(data.comment.body)}
+                        </p>
+                    </div>
+                `;
+
+                commentsList.insertAdjacentHTML("afterbegin", commentHtml);
+                commentBody.value = "";
+
+                showMiniMessage(data.message, true);
+
+            } catch (error) {
+                showMiniMessage(error.message, false);
+            } finally {
+                commentSubmitBtn.disabled = false;
+                commentSubmitBtn.innerHTML = `
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Add Comment
+                `;
+            }
+        });
+    }
+
+    const attachmentForm = document.getElementById("attachmentForm");
+    const attachmentFile = document.getElementById("attachmentFile");
+    const attachmentSubmitBtn = document.getElementById("attachmentSubmitBtn");
+    const attachmentsList = document.getElementById("attachmentsList");
+
+    if (attachmentForm) {
+        attachmentForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            if (!attachmentFile.files.length) {
+                showMiniMessage("Please select a file.", false);
+                return;
+            }
+
+            attachmentSubmitBtn.disabled = true;
+            attachmentSubmitBtn.innerHTML = `
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Uploading...
+            `;
+
+            try {
+                const formData = new FormData(attachmentForm);
+
+                const response = await fetch(attachmentForm.action, {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": getCookie("csrftoken"),
+                        "X-Requested-With": "XMLHttpRequest"
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not upload attachment.");
+                }
+
+                const noAttachmentsBox = document.getElementById("noAttachmentsBox");
+
+                if (noAttachmentsBox) {
+                    noAttachmentsBox.remove();
+                }
+
+                const attachmentHtml = `
+                    <a
+                        href="${escapeHtml(data.attachment.url)}"
+                        target="_blank"
+                        class="glass rounded-3xl p-4 flex items-center justify-between gap-3 hover:bg-white/[0.06] transition"
+                    >
+                        <div class="min-w-0">
+                            <p class="font-bold truncate">
+                                ${escapeHtml(data.attachment.name)}
+                            </p>
+
+                            <p class="text-xs text-slate-400 mt-1">
+                                Uploaded:
+                                ${escapeHtml(data.attachment.uploaded_at)}
+                            </p>
+
+                            <p class="text-xs text-slate-400">
+                                By:
+                                ${escapeHtml(data.attachment.uploaded_by)}
+                            </p>
+                        </div>
+
+                        <i class="fa-solid fa-download text-sky-300"></i>
+                    </a>
+                `;
+
+                attachmentsList.insertAdjacentHTML("afterbegin", attachmentHtml);
+                attachmentFile.value = "";
+
+                showMiniMessage(data.message, true);
+
+            } catch (error) {
+                showMiniMessage(error.message, false);
+            } finally {
+                attachmentSubmitBtn.disabled = false;
+                attachmentSubmitBtn.innerHTML = `
+                    <i class="fa-solid fa-upload"></i>
+                    Upload File
+                `;
+            }
+        });
+    }
+</script>
+{% endblock %}
