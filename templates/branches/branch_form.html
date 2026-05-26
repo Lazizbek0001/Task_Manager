@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-code-branch text-violet-300"></i>
+                    Branch form
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    {{ page_title }}
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Fill in branch details and connect it to an organization.
+                </p>
+            </div>
+
+            <a href="{% url 'branch_list' %}" class="btn-soft">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back
+            </a>
+        </div>
+    </div>
+
+    <form method="post" class="glass liquid-card p-6 max-w-3xl">
+        {% csrf_token %}
+
+        <div class="space-y-5">
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Organization <span class="text-red-300">*</span>
+                </label>
+
+                <select name="organization" class="input-liquid" required>
+                    <option value="">Select organization</option>
+
+                    {% for organization in organizations %}
+                        <option
+                            value="{{ organization.id }}"
+                            {% if branch and branch.organization_id == organization.id %}selected{% endif %}
+                        >
+                            {{ organization.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Branch name <span class="text-red-300">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="input-liquid"
+                    placeholder="Enter branch name"
+                    value="{% if branch %}{{ branch.name }}{% endif %}"
+                    required
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Address
+                </label>
+
+                <input
+                    type="text"
+                    name="address"
+                    class="input-liquid"
+                    placeholder="Branch address"
+                    value="{% if branch %}{{ branch.address }}{% endif %}"
+                >
+            </div>
+
+            <label class="glass rounded-3xl p-4 flex items-center justify-between gap-4 cursor-pointer">
+                <div>
+                    <p class="font-bold">Active branch</p>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Inactive branches can be hidden from profile creation forms.
+                    </p>
+                </div>
+
+                <input
+                    type="checkbox"
+                    name="is_active"
+                    class="w-5 h-5"
+                    {% if not branch or branch.is_active %}checked{% endif %}
+                >
+            </label>
+
+            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                <button type="submit" class="btn-liquid">
+                    <i class="fa-solid fa-check"></i>
+                    {{ submit_text }}
+                </button>
+
+                <a href="{% url 'branch_list' %}" class="btn-soft">
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+
+</section>
+{% endblock %}

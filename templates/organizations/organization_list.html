@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Organizations | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-building text-sky-300"></i>
+                    Organization control
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Organizations
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Create, edit and manage organizations for your task manager system.
+                </p>
+            </div>
+
+            <a href="{% url 'organization_create' %}" class="btn-liquid">
+                <i class="fa-solid fa-plus"></i>
+                Add Organization
+            </a>
+        </div>
+    </div>
+
+    <div class="glass liquid-card overflow-hidden">
+        <div class="p-5 border-b border-white/10">
+            <h2 class="text-2xl font-black">Organization list</h2>
+            <p class="text-sm text-slate-400 mt-1">
+                Total: {{ organizations.count }}
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[800px]">
+                <thead>
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
+                        <th class="px-5 py-4">Name</th>
+                        <th class="px-5 py-4">Description</th>
+                        <th class="px-5 py-4">Status</th>
+                        <th class="px-5 py-4">Created</th>
+                        <th class="px-5 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-white/10">
+                    {% for organization in organizations %}
+                        <tr class="hover:bg-white/[0.045] transition">
+                            <td class="px-5 py-4">
+                                <div class="font-bold text-slate-100">
+                                    {{ organization.name }}
+                                </div>
+                            </td>
+
+                            <td class="px-5 py-4 text-slate-300">
+                                {{ organization.description|default:"-" }}
+                            </td>
+
+                            <td class="px-5 py-4">
+                                {% if organization.is_active %}
+                                    <span class="badge text-emerald-200 bg-emerald-400/10">
+                                        Active
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-red-200 bg-red-400/10">
+                                        Inactive
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="px-5 py-4 text-slate-400">
+                                {{ organization.created|date:"Y-m-d H:i" }}
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="{% url 'organization_edit' organization.id %}" class="btn-soft">
+                                        <i class="fa-solid fa-pen"></i>
+                                        Edit
+                                    </a>
+
+                                    <form method="post" action="{% url 'organization_delete' organization.id %}" onsubmit="return confirm('Delete this organization?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-soft text-red-200">
+                                            <i class="fa-solid fa-trash"></i>
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="px-5 py-10 text-center text-slate-400">
+                                No organizations found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}Branches | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-code-branch text-violet-300"></i>
+                    Branch control
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Branches
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Filter branches by organization or view all branches ordered by organization.
+                </p>
+            </div>
+
+            <a href="{% url 'branch_create' %}" class="btn-liquid">
+                <i class="fa-solid fa-plus"></i>
+                Add Branch
+            </a>
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-5">
+        <div class="grid md:grid-cols-3 gap-4 items-end">
+            <div class="md:col-span-2">
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Organization filter
+                </label>
+
+                <select id="organizationFilter" class="input-liquid">
+                    <option value="">All organizations</option>
+                    {% for organization in organizations %}
+                        <option value="{{ organization.id }}">
+                            {{ organization.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="button" onclick="loadBranches()" class="btn-soft">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="glass liquid-card overflow-hidden">
+        <div class="p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <h2 class="text-2xl font-black">Branch list</h2>
+                <p id="branchInfo" class="text-sm text-slate-400 mt-1">
+                    Loading branches...
+                </p>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[900px]">
+                <thead>
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
+                        <th class="px-5 py-4">Branch</th>
+                        <th class="px-5 py-4">Organization</th>
+                        <th class="px-5 py-4">Address</th>
+                        <th class="px-5 py-4">Status</th>
+                        <th class="px-5 py-4">Created</th>
+                        <th class="px-5 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="branchTableBody" class="divide-y divide-white/10">
+                    <tr>
+                        <td colspan="6" class="px-5 py-10 text-center text-slate-400">
+                            Loading branches...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const branchesJsonUrl = "{% url 'branches_json' %}";
+    const organizationFilter = document.getElementById("organizationFilter");
+    const branchTableBody = document.getElementById("branchTableBody");
+    const branchInfo = document.getElementById("branchInfo");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function buildBranchesUrl() {
+        const organizationId = organizationFilter.value;
+        const params = new URLSearchParams();
+
+        if (organizationId) {
+            params.set("organization_id", organizationId);
+        }
+
+        const queryString = params.toString();
+
+        if (queryString) {
+            return `${branchesJsonUrl}?${queryString}`;
+        }
+
+        return branchesJsonUrl;
+    }
+
+    async function loadBranches() {
+        branchTableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="px-5 py-10 text-center text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                    Loading branches...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const response = await fetch(buildBranchesUrl(), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load branches");
+            }
+
+            const data = await response.json();
+            renderBranches(data.branches || []);
+        } catch (error) {
+            branchInfo.textContent = "Error loading branches.";
+
+            branchTableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="px-5 py-10 text-center text-red-300">
+                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                        Could not load branches.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    function renderBranches(branches) {
+        branchInfo.textContent = `${branches.length} branches found`;
+
+        if (!branches.length) {
+            branchTableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="px-5 py-10 text-center text-slate-400">
+                        No branches found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        branchTableBody.innerHTML = branches.map(branch => {
+            const statusBadge = branch.is_active
+                ? `<span class="badge text-emerald-200 bg-emerald-400/10">Active</span>`
+                : `<span class="badge text-red-200 bg-red-400/10">Inactive</span>`;
+
+            return `
+                <tr class="hover:bg-white/[0.045] transition">
+                    <td class="px-5 py-4">
+                        <div class="font-bold text-slate-100">
+                            ${escapeHtml(branch.name)}
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(branch.organization)}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(branch.address)}
+                    </td>
+
+                    <td class="px-5 py-4">
+                        ${statusBadge}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-400">
+                        ${escapeHtml(branch.created)}
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center justify-end gap-2">
+                            <a href="${escapeHtml(branch.edit_url)}" class="btn-soft">
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </a>
+
+                            <form method="post" action="${escapeHtml(branch.delete_url)}" onsubmit="return confirm('Delete this branch?');">
+                                <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
+                                <button type="submit" class="btn-soft text-red-200">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    organizationFilter.addEventListener("change", function () {
+        loadBranches();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadBranches();
+    });
+</script>
+{% endblock %}

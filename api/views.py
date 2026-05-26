@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.http import JsonResponse
+from django.urls import reverse
 from organizations.models import Branch
 from profiles.models import Profile
 from django.core.paginator import Paginator
@@ -8,19 +9,29 @@ from django.db.models import Q
 def branches_json(request):
     organization_id = request.GET.get("organization_id")
 
-    branches = Branch.objects.filter(is_active=True)
+    branches = (
+        Branch.objects
+        .filter(is_active=True)
+        .select_related("organization")
+        .order_by("organization__name", "name")
+    )
 
     if organization_id:
         branches = branches.filter(organization_id=organization_id)
-    else:
-        branches = branches.none()
 
     data = [
         {
             "id": branch.id,
             "name": branch.name,
+            "address": branch.address or "-",
+            "organization_id": branch.organization_id,
+            "organization": branch.organization.name,
+            "is_active": branch.is_active,
+            "created": branch.created.strftime("%Y-%m-%d %H:%M"),
+            "edit_url": reverse("branch_edit", args=[branch.id]),
+            "delete_url": reverse("branch_delete", args=[branch.id]),
         }
-        for branch in branches.order_by("name")
+        for branch in branches
     ]
 
     return JsonResponse({"branches": data})
