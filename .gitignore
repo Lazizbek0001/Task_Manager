@@ -1,2 +1,7 @@
 venv/
 *.sqlite3
+backend/__pycache__/
+home/__pycache__/
+profiles/__pycache__/
+home/migrations/__pycache__/
+profiles/migrations/__pycache__/
