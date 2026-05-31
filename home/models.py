@@ -148,7 +148,6 @@ class PrizeRedemption(models.Model):
         ("pending", "Pending"),
         ("approved", "Approved"),
         ("rejected", "Rejected"),
-        ("cancelled", "Cancelled"),
     )
 
     profile = models.ForeignKey(

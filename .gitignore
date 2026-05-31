@@ -11,3 +11,8 @@ taskapp/__pycache__/
 taskapp/migrations/__pycache__/
 api/__pycache__/
 api/migrations/__pycache__/
+notifications/__pycache__/
+notifications/migrations/__pycache__/
+media/photos/
+media/prizes/
+media/task_attachments/

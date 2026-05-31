@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'home', 'profiles', 'organizations','taskapp','api',
+    'home', 'profiles', 'organizations','taskapp','api','notifications',
 ]
 
 MIDDLEWARE = [
@@ -63,6 +63,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 "home.context_processors.coin_balance",
+                "notifications.context_processors.notification_count",
             ],
         },
     },
@@ -121,3 +122,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+
+TELEGRAM_BOT_TOKEN = "6134510543:AAHB4GTY-gLzDVgcOg_cLTuGtDWhfrLDjRE"
+SITE_URL = "http://127.0.0.1:8000"

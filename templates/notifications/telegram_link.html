@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}Telegram Link | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-brands fa-telegram text-sky-300"></i>
+                    Telegram integration
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Link
+                    <span class="gradient-text">Telegram</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Generate a temporary code on the website, then send that code to the Telegram bot.
+                </p>
+            </div>
+
+            <a href="{% url 'notification_list' %}" class="btn-soft">
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+            </a>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+
+        <div class="lg:col-span-2 glass liquid-card p-6 space-y-6">
+            <div>
+                <h2 class="text-2xl font-black">Connection status</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Check whether your profile is linked to Telegram.
+                </p>
+            </div>
+
+            {% if telegram_account and telegram_account.is_linked %}
+                <div class="glass rounded-3xl p-5 border border-emerald-300/20">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-400/10 border border-emerald-300/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-check text-emerald-300 text-xl"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-black text-emerald-200">
+                                Telegram is linked
+                            </h3>
+
+                            <p class="text-slate-300 mt-2">
+                                Your notifications will also be sent to Telegram.
+                            </p>
+
+                            <div class="mt-4 grid sm:grid-cols-2 gap-3 text-sm">
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-400">Telegram username</p>
+                                    <p class="font-bold mt-1">
+                                        {% if telegram_account.telegram_username %}
+                                            @{{ telegram_account.telegram_username }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </p>
+                                </div>
+
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-400">Linked at</p>
+                                    <p class="font-bold mt-1">
+                                        {% if telegram_account.linked_at %}
+                                            {{ telegram_account.linked_at|date:"Y-m-d H:i" }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="glass rounded-3xl p-5 border border-yellow-300/20">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-yellow-400/10 border border-yellow-300/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-link text-yellow-300 text-xl"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-black text-yellow-200">
+                                Telegram is not linked
+                            </h3>
+
+                            <p class="text-slate-300 mt-2">
+                                Generate a code below and send it to your Telegram bot.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="glass rounded-3xl p-6">
+                <h2 class="text-2xl font-black">Temporary link code</h2>
+
+                <p class="text-sm text-slate-400 mt-1">
+                    The code is valid for a short time. Generate a new one if it expires.
+                </p>
+
+                <div id="codeBox" class="mt-6 hidden">
+                    <div class="glass-strong rounded-[30px] p-6 text-center">
+                        <p class="text-sm text-slate-400">Your Telegram code</p>
+
+                        <div id="telegramCode" class="text-5xl sm:text-7xl font-black tracking-[0.25em] mt-4 text-white">
+                            ------
+                        </div>
+
+                        <p class="text-sm text-slate-400 mt-4">
+                            Expires at:
+                            <span id="telegramCodeExpires" class="font-bold text-slate-200">-</span>
+                        </p>
+                    </div>
+                </div>
+
+                <button id="generateCodeBtn" type="button" class="btn-liquid mt-6">
+                    <i class="fa-solid fa-key"></i>
+                    Generate Code
+                </button>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+
+            <div class="glass liquid-card p-6 space-y-4">
+                <h2 class="text-2xl font-black">How to link</h2>
+
+                <div class="space-y-3">
+                    <div class="glass rounded-3xl p-4">
+                        <p class="font-bold">
+                            1. Generate code
+                        </p>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Click the button and copy the 6-digit code.
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="font-bold">
+                            2. Open Telegram bot
+                        </p>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Open your Telegram bot and press /start.
+                        </p>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="font-bold">
+                            3. Send code
+                        </p>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Send the code to the bot. If correct, your profile will be linked.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6">
+                <h2 class="text-2xl font-black">What will be sent?</h2>
+
+                <p class="text-sm text-slate-400 mt-3">
+                    After linking, important website notifications will also be delivered to Telegram:
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="badge">
+                        <i class="fa-solid fa-list-check text-sky-300"></i>
+                        Tasks
+                    </span>
+
+                    <span class="badge">
+                        <i class="fa-solid fa-gift text-yellow-300"></i>
+                        Prizes
+                    </span>
+
+                    <span class="badge">
+                        <i class="fa-solid fa-coins text-yellow-300"></i>
+                        Coins
+                    </span>
+
+                    <span class="badge">
+                        <i class="fa-solid fa-circle-info text-violet-300"></i>
+                        System
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const generateCodeUrl = "{% url 'telegram_generate_code' %}";
+
+    const generateCodeBtn = document.getElementById("generateCodeBtn");
+    const codeBox = document.getElementById("codeBox");
+    const telegramCode = document.getElementById("telegramCode");
+    const telegramCodeExpires = document.getElementById("telegramCodeExpires");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
+    }
+
+    async function generateTelegramCode() {
+        generateCodeBtn.disabled = true;
+        generateCodeBtn.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Generating...
+        `;
+
+        try {
+            const response = await fetch(generateCodeUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not generate code.");
+            }
+
+            telegramCode.textContent = data.code;
+            telegramCodeExpires.textContent = data.expires_at;
+            codeBox.classList.remove("hidden");
+
+            showMiniMessage(data.message, true);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        } finally {
+            generateCodeBtn.disabled = false;
+            generateCodeBtn.innerHTML = `
+                <i class="fa-solid fa-key"></i>
+                Generate Code
+            `;
+        }
+    }
+
+    generateCodeBtn.addEventListener("click", generateTelegramCode);
+</script>
+{% endblock %}

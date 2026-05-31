@@ -7,6 +7,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
 
+from notifications.services import create_notification
 from organizations.models import Organization, Branch
 from profiles.models import Profile
 from taskapp.models import Task, TaskAssignment, TaskComment
@@ -81,6 +82,12 @@ def task_create(request):
             start_date=start_date,
             due_date=due_date,
         )
+        create_notification(
+            profile=task_leader,
+            title="Task is assigned to as a leader",
+            body=f"The task {task.title} has been assigned to you as a leader deadline is {task.due_date}",
+            kind="prize",
+        )
 
         allowed_profiles = Profile.objects.filter(organization=organization)
 
@@ -96,6 +103,12 @@ def task_create(request):
                 defaults={
                     "assigned_by": assigned_by,
                 }
+            )
+            create_notification(
+                profile=profile,
+                title="Task is assigned",
+                body=f"The task {task.title} has been assigned to you deadline is {task.due_date}",
+                kind="prize",
             )
 
         messages.success(request, "Task created successfully.")
@@ -148,6 +161,12 @@ def task_assign(request, pk):
                     "assigned_by": assigned_by,
                 }
             )
+            create_notification(
+                profile=profile,
+                title="Task is assigned",
+                body=f"The task {task.title} has been assigned to you deadline is {task.due_date}",
+                kind="prize",
+            )
 
         messages.success(request, "Task assignments updated successfully.")
         return redirect("task_list")
@@ -179,6 +198,13 @@ def task_cancel(request, pk):
         cancelled_by = getattr(request.user, "profile", None)
 
     task.cancel(cancelled_by)
+    for attach in TaskAssignment.objects.filter(task__id=pk):
+        create_notification(
+            profile=attach.profile,
+            title="Task is assigned",
+            body=f"The task {task.title} has been canceled",
+            kind="task",
+        )
 
     messages.success(request, "Task cancelled successfully.")
     return redirect("task_list")
@@ -226,6 +252,12 @@ def task_complete(request, pk):
             reason="Task completed as leader",
             task=task,
         )
+        create_notification(
+            profile=assignment.profile,
+            title="Task is completed as a leader",
+            body=f"The task {task.title} has paased the review therefore you are granted with 25 coins for completing it as a leader",
+            kind="prize",
+        )
 
     started_assignments = task.assignments.filter(
         status="in_progress"
@@ -237,6 +269,12 @@ def task_complete(request, pk):
             amount=20,
             reason="Task completed as assignee",
             task=task,
+        )
+        create_notification(
+            profile=assignment.profile,
+            title="Task is completed",
+            body=f"The task {task.title} has paased the review therefore you are granted with 20 coins",
+            kind="prize",
         )
 
     messages.success(request, "Task completed successfully. Coins were awarded.")
@@ -308,6 +346,15 @@ def task_reject_review(request, pk):
         comment_data["kind"] = "system"
 
     TaskComment.objects.create(**comment_data)
+
+    for attach in TaskAssignment.objects.filter(task__id=task.id):
+        create_notification(
+            profile=attach.profile,
+            title="Task moved to review has been rejected",
+            body=f"Task {task.title} did not pass the review and has been rejected",
+            kind="task",
+        )
+        pass
 
     return JsonResponse({
         "success": True,

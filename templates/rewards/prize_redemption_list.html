@@ -1,0 +1,721 @@
+{% extends "base.html" %}
+
+{% block title %}Prize Redemptions | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-ticket text-yellow-300"></i>
+                    Admin prize requests
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Prize
+                    <span class="gradient-text">Redemptions</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Review prize requests, see full user and prize details, then approve or reject.
+                </p>
+            </div>
+
+            <a href="{% url 'prize_list' %}" class="btn-soft">
+                <i class="fa-solid fa-gift"></i>
+                Prize Shop
+            </a>
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-5">
+        <div class="grid lg:grid-cols-4 gap-4 items-end">
+            <div class="lg:col-span-2">
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Search
+                </label>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    class="input-liquid"
+                    placeholder="Search user, PIN, phone, prize, branch..."
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Status
+                </label>
+
+                <select id="statusFilter" class="input-liquid">
+                    <option value="">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Per page
+                </label>
+
+                <select id="perPageSelect" class="input-liquid">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+            <button type="button" onclick="loadRedemptions(currentPage)" class="btn-soft">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="glass liquid-card overflow-hidden">
+        <div class="p-5 border-b border-white/10">
+            <h2 class="text-2xl font-black">Requests</h2>
+            <p id="redemptionInfo" class="text-sm text-slate-400 mt-1">
+                Loading redemptions...
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[1250px]">
+                <thead>
+                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
+                        <th class="px-5 py-4">User</th>
+                        <th class="px-5 py-4">Prize</th>
+                        <th class="px-5 py-4">Branch</th>
+                        <th class="px-5 py-4">Cost</th>
+                        <th class="px-5 py-4">Status</th>
+                        <th class="px-5 py-4">Requested</th>
+                        <th class="px-5 py-4">Reviewed</th>
+                        <th class="px-5 py-4 text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="redemptionTableBody" class="divide-y divide-white/10">
+                    <tr>
+                        <td colspan="8" class="px-5 py-10 text-center text-slate-400">
+                            Loading redemptions...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div id="paginationInfo" class="text-sm text-slate-400">
+                Loading pagination...
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Prev
+                </button>
+
+                <div id="pageNumbers" class="flex items-center gap-2"></div>
+
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeDetailModal()"></div>
+
+        <div class="relative max-w-5xl mx-auto mt-8 px-4">
+            <div class="glass-strong liquid-card p-6 max-h-[88vh] overflow-y-auto">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <div class="badge">
+                            <i class="fa-solid fa-circle-info text-sky-300"></i>
+                            Redemption detail
+                        </div>
+
+                        <h2 id="modalTitle" class="text-3xl font-black mt-4">
+                            Redemption Detail
+                        </h2>
+                    </div>
+
+                    <button type="button" onclick="closeDetailModal()" class="btn-soft">
+                        <i class="fa-solid fa-xmark"></i>
+                        Close
+                    </button>
+                </div>
+
+                <div id="modalContent" class="mt-6">
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchTimer = null;
+    let redemptionCache = {};
+
+    const redemptionListJsonUrl = "{% url 'prize_redemption_list_json' %}";
+
+    const redemptionTableBody = document.getElementById("redemptionTableBody");
+    const redemptionInfo = document.getElementById("redemptionInfo");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageNumbers = document.getElementById("pageNumbers");
+
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const perPageSelect = document.getElementById("perPageSelect");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const detailModal = document.getElementById("detailModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalContent = document.getElementById("modalContent");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function escapeJsString(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("\\", "\\\\")
+            .replaceAll("'", "\\'")
+            .replaceAll('"', '\\"')
+            .replaceAll("\n", "\\n")
+            .replaceAll("\r", "\\r");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
+    }
+
+    function buildRedemptionUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", perPageSelect.value);
+
+        if (searchInput.value.trim()) {
+            params.set("search", searchInput.value.trim());
+        }
+
+        if (statusFilter.value) {
+            params.set("status", statusFilter.value);
+        }
+
+        return `${redemptionListJsonUrl}?${params.toString()}`;
+    }
+
+    function getStatusBadge(status, statusDisplay) {
+        if (status === "pending") {
+            return `<span class="badge text-yellow-200 bg-yellow-400/10">${escapeHtml(statusDisplay)}</span>`;
+        }
+
+        if (status === "approved") {
+            return `<span class="badge text-emerald-200 bg-emerald-400/10">${escapeHtml(statusDisplay)}</span>`;
+        }
+
+        if (status === "rejected") {
+            return `<span class="badge text-red-200 bg-red-400/10">${escapeHtml(statusDisplay)}</span>`;
+        }
+
+        return `<span class="badge">${escapeHtml(statusDisplay)}</span>`;
+    }
+
+    async function loadRedemptions(page = 1) {
+        currentPage = page;
+
+        redemptionTableBody.innerHTML = `
+            <tr>
+                <td colspan="8" class="px-5 py-10 text-center text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                    Loading redemptions...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const response = await fetch(buildRedemptionUrl(page), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Failed to load redemptions.");
+            }
+
+            redemptionCache = {};
+
+            (data.redemptions || []).forEach(item => {
+                redemptionCache[String(item.id)] = item;
+            });
+
+            renderRedemptions(data.redemptions || []);
+            renderPagination(data.pagination);
+
+        } catch (error) {
+            redemptionInfo.textContent = "Error loading redemptions.";
+
+            redemptionTableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="px-5 py-10 text-center text-red-300">
+                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                        ${escapeHtml(error.message)}
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    function renderRedemptions(redemptions) {
+        if (!redemptions.length) {
+            redemptionInfo.textContent = "0 redemptions found";
+
+            redemptionTableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="px-5 py-10 text-center text-slate-400">
+                        No redemptions found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        redemptionTableBody.innerHTML = redemptions.map(item => {
+            const userPhoto = item.profile_photo
+                ? `<img src="${escapeHtml(item.profile_photo)}" class="w-full h-full object-cover" alt="">`
+                : `<i class="fa-solid fa-user text-slate-300"></i>`;
+
+            const prizeImage = item.prize_image
+                ? `<img src="${escapeHtml(item.prize_image)}" class="w-full h-full object-cover" alt="">`
+                : `<i class="fa-solid fa-gift text-slate-300"></i>`;
+
+            const approveButton = item.status === "pending" ? `
+                <button
+                    type="button"
+                    class="btn-soft text-emerald-200"
+                    onclick="approveRedemption('${escapeJsString(item.approve_url)}', '${escapeJsString(item.id)}')"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Approve
+                </button>
+            ` : "";
+
+            const rejectButton = item.status === "pending" ? `
+                <button
+                    type="button"
+                    class="btn-soft text-red-200"
+                    onclick="rejectRedemption('${escapeJsString(item.reject_url)}', '${escapeJsString(item.id)}')"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                    Reject
+                </button>
+            ` : "";
+
+            return `
+                <tr id="redemption-row-${escapeHtml(item.id)}" class="hover:bg-white/[0.045] transition">
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                                ${userPhoto}
+                            </div>
+
+                            <div>
+                                <p class="font-bold text-slate-100">${escapeHtml(item.profile_full_name)}</p>
+                                <p class="text-xs text-slate-400">@${escapeHtml(item.profile_username)}</p>
+                                <p class="text-xs text-slate-500">PIN: ${escapeHtml(item.profile_pin)}</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                                ${prizeImage}
+                            </div>
+
+                            <div>
+                                <p class="font-bold text-slate-100">${escapeHtml(item.prize_name)}</p>
+                                <p class="text-xs text-slate-400">${escapeHtml(item.prize_organization)}</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(item.prize_branch)}
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <span class="badge text-yellow-200 bg-yellow-400/10">
+                            <i class="fa-solid fa-coins"></i>
+                            ${escapeHtml(item.cost)}
+                        </span>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        ${getStatusBadge(item.status, item.status_display)}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-400">
+                        ${escapeHtml(item.created)}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-400">
+                        <div>${escapeHtml(item.reviewed_by)}</div>
+                        <div class="text-xs text-slate-500">${escapeHtml(item.reviewed_at)}</div>
+                    </td>
+
+                    <td class="px-5 py-4">
+                        <div class="flex items-center justify-end gap-2 flex-wrap">
+                            <button
+                                type="button"
+                                class="btn-soft"
+                                onclick="openDetailModal('${escapeJsString(item.id)}')"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                Details
+                            </button>
+
+                            ${approveButton}
+                            ${rejectButton}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function openDetailModal(redemptionId) {
+        const item = redemptionCache[String(redemptionId)];
+
+        if (!item) {
+            showMiniMessage("Redemption detail not found.", false);
+            return;
+        }
+
+        modalTitle.textContent = `Request #${item.id} — ${item.prize_name}`;
+
+        const userPhoto = item.profile_photo
+            ? `<img src="${escapeHtml(item.profile_photo)}" class="w-full h-full object-cover" alt="">`
+            : `<i class="fa-solid fa-user text-slate-300 text-4xl"></i>`;
+
+        const prizeImage = item.prize_image
+            ? `<img src="${escapeHtml(item.prize_image)}" class="w-full h-full object-cover" alt="">`
+            : `<i class="fa-solid fa-gift text-slate-300 text-5xl"></i>`;
+
+        modalContent.innerHTML = `
+            <div class="grid lg:grid-cols-2 gap-6">
+                <div class="glass rounded-3xl p-5">
+                    <h3 class="text-2xl font-black mb-4">User detail</h3>
+
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-20 h-20 rounded-3xl bg-white/10 border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                            ${userPhoto}
+                        </div>
+
+                        <div>
+                            <p class="text-xl font-black">${escapeHtml(item.profile_full_name)}</p>
+                            <p class="text-slate-400">@${escapeHtml(item.profile_username)}</p>
+                            <p class="text-sm text-slate-500">${escapeHtml(item.profile_role)}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Phone</p>
+                            <p class="font-bold mt-1">${escapeHtml(item.profile_phone)}</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">PIN</p>
+                            <p class="font-bold mt-1">${escapeHtml(item.profile_pin)}</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Organization</p>
+                            <p class="font-bold mt-1">${escapeHtml(item.profile_organization)}</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Branch</p>
+                            <p class="font-bold mt-1">${escapeHtml(item.profile_branch)}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-5">
+                    <h3 class="text-2xl font-black mb-4">Prize detail</h3>
+
+                    <div class="h-52 rounded-3xl bg-white/10 border border-white/15 overflow-hidden flex items-center justify-center mb-5">
+                        ${prizeImage}
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Prize</p>
+                            <p class="font-bold mt-1">${escapeHtml(item.prize_name)}</p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-3">
+                            <p class="text-slate-400">Description</p>
+                            <p class="text-slate-300 mt-1 whitespace-pre-line">${escapeHtml(item.prize_description)}</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div class="glass rounded-2xl p-3">
+                                <p class="text-slate-400">Organization</p>
+                                <p class="font-bold mt-1">${escapeHtml(item.prize_organization)}</p>
+                            </div>
+
+                            <div class="glass rounded-2xl p-3">
+                                <p class="text-slate-400">Branch</p>
+                                <p class="font-bold mt-1">${escapeHtml(item.prize_branch)}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl p-5 mt-6">
+                <h3 class="text-2xl font-black mb-4">Redemption detail</h3>
+
+                <div class="grid md:grid-cols-3 gap-3 text-sm">
+                    <div class="glass rounded-2xl p-3">
+                        <p class="text-slate-400">Cost</p>
+                        <p class="font-bold mt-1">${escapeHtml(item.cost)} coins</p>
+                    </div>
+
+                    <div class="glass rounded-2xl p-3">
+                        <p class="text-slate-400">Status</p>
+                        <div class="mt-1">${getStatusBadge(item.status, item.status_display)}</div>
+                    </div>
+
+                    <div class="glass rounded-2xl p-3">
+                        <p class="text-slate-400">Requested</p>
+                        <p class="font-bold mt-1">${escapeHtml(item.created)}</p>
+                    </div>
+
+                    <div class="glass rounded-2xl p-3">
+                        <p class="text-slate-400">Reviewed by</p>
+                        <p class="font-bold mt-1">${escapeHtml(item.reviewed_by)}</p>
+                    </div>
+
+                    <div class="glass rounded-2xl p-3">
+                        <p class="text-slate-400">Reviewed at</p>
+                        <p class="font-bold mt-1">${escapeHtml(item.reviewed_at)}</p>
+                    </div>
+
+                    <div class="glass rounded-2xl p-3">
+                        <p class="text-slate-400">Note</p>
+                        <p class="font-bold mt-1">${escapeHtml(item.note)}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        detailModal.classList.remove("hidden");
+    }
+
+    function closeDetailModal() {
+        detailModal.classList.add("hidden");
+    }
+
+    async function approveRedemption(approveUrl, redemptionId) {
+        const note = prompt("Approval note optional:");
+
+        if (note === null) {
+            return;
+        }
+
+        try {
+            const formData = new FormData();
+            formData.append("note", note.trim());
+
+            const response = await fetch(approveUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not approve request.");
+            }
+
+            showMiniMessage(data.message, true);
+            loadRedemptions(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    async function rejectRedemption(rejectUrl, redemptionId) {
+        const note = prompt("Why are you rejecting this prize request?");
+
+        if (note === null) {
+            return;
+        }
+
+        if (!note.trim()) {
+            showMiniMessage("Reject note is required.", false);
+            return;
+        }
+
+        try {
+            const formData = new FormData();
+            formData.append("note", note.trim());
+
+            const response = await fetch(rejectUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not reject request.");
+            }
+
+            showMiniMessage(data.message, true);
+            loadRedemptions(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    function renderPagination(pagination) {
+        currentPage = pagination.current_page;
+        totalPages = pagination.total_pages;
+
+        redemptionInfo.textContent = `${pagination.total_items} redemptions found`;
+        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        prevBtn.disabled = !pagination.has_previous;
+        nextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers();
+    }
+
+    function renderPageNumbers() {
+        pageNumbers.innerHTML = "";
+
+        const maxButtons = 5;
+
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === currentPage
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loadRedemptions(page);
+
+            pageNumbers.appendChild(button);
+        }
+    }
+
+    function goPrevious() {
+        if (currentPage > 1) {
+            loadRedemptions(currentPage - 1);
+        }
+    }
+
+    function goNext() {
+        if (currentPage < totalPages) {
+            loadRedemptions(currentPage + 1);
+        }
+    }
+
+    searchInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => loadRedemptions(1), 350);
+    });
+
+    statusFilter.addEventListener("change", () => loadRedemptions(1));
+    perPageSelect.addEventListener("change", () => loadRedemptions(1));
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadRedemptions(1);
+    });
+</script>
+{% endblock %}

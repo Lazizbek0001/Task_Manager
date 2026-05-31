@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-gift text-yellow-300"></i>
+                    Prize management
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    {{ page_title }}
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Add a prize photo, coin price, stock amount and branch scope.
+                </p>
+            </div>
+
+            <a href="{% url 'prize_list' %}" class="btn-soft">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Prizes
+            </a>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="grid lg:grid-cols-3 gap-6">
+        {% csrf_token %}
+
+        <div class="lg:col-span-2 space-y-6">
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Prize details</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Main information users will see in the prize shop.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Prize name <span class="text-red-300">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        class="input-liquid"
+                        placeholder="Example: Wireless mouse, Gift card, Headphones..."
+                        value="{% if prize %}{{ prize.name }}{% endif %}"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        rows="6"
+                        class="input-liquid"
+                        placeholder="Describe the prize, rules, conditions or pickup details..."
+                    >{% if prize %}{{ prize.description }}{% endif %}</textarea>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Coin price <span class="text-red-300">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="cost"
+                            min="1"
+                            class="input-liquid"
+                            placeholder="Example: 100"
+                            value="{% if prize %}{{ prize.cost }}{% endif %}"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Stock
+                        </label>
+
+                        <input
+                            type="number"
+                            name="stock"
+                            min="0"
+                            class="input-liquid"
+                            placeholder="Example: 10"
+                            value="{% if prize %}{{ prize.stock }}{% else %}0{% endif %}"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Prize photo</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Upload an image that will be shown on the prize card.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Photo
+                    </label>
+
+                    <input
+                        id="imageInput"
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        class="input-liquid"
+                    >
+
+                    <p class="text-xs text-slate-500 mt-2">
+                        Recommended: square or landscape image, JPG/PNG/WebP.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-sm font-bold text-slate-300 mb-3">
+                            Current image
+                        </p>
+
+                        <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
+                            {% if prize and prize.image %}
+                                <img
+                                    src="{{ prize.image.url }}"
+                                    alt="{{ prize.name }}"
+                                    class="w-full h-full object-cover"
+                                >
+                            {% else %}
+                                <div class="text-center text-slate-400">
+                                    <i class="fa-solid fa-image text-4xl mb-3"></i>
+                                    <p>No current image</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-sm font-bold text-slate-300 mb-3">
+                            New preview
+                        </p>
+
+                        <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
+                            <img
+                                id="imagePreview"
+                                src=""
+                                alt=""
+                                class="hidden w-full h-full object-cover"
+                            >
+
+                            <div id="imagePreviewEmpty" class="text-center text-slate-400">
+                                <i class="fa-solid fa-eye text-4xl mb-3"></i>
+                                <p>Choose image to preview</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="space-y-6">
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Branch scope</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Select organization first. Branches load automatically.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Organization <span class="text-red-300">*</span>
+                    </label>
+
+                    <select id="organizationSelect" name="organization" class="input-liquid" required>
+                        <option value="">Select organization</option>
+
+                        {% for organization in organizations %}
+                            <option
+                                value="{{ organization.id }}"
+                                {% if prize and prize.organization_id == organization.id %}selected{% endif %}
+                            >
+                                {{ organization.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Branch <span class="text-red-300">*</span>
+                    </label>
+
+                    <select
+                        id="branchSelect"
+                        name="branch"
+                        class="input-liquid"
+                        data-selected-branch="{% if prize and prize.branch_id %}{{ prize.branch_id }}{% endif %}"
+                        disabled
+                        required
+                    >
+                        <option value="">Select organization first</option>
+                    </select>
+                </div>
+
+                <label class="glass rounded-3xl p-4 flex items-center justify-between gap-4 cursor-pointer">
+                    <div>
+                        <p class="font-bold">Active prize</p>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Users can request only active prizes.
+                        </p>
+                    </div>
+
+                    <input
+                        type="checkbox"
+                        name="is_active"
+                        class="w-5 h-5"
+                        {% if not prize or prize.is_active %}checked{% endif %}
+                    >
+                </label>
+
+                <div class="glass rounded-3xl p-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-violet-400/10 border border-violet-300/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-code-branch text-violet-300"></i>
+                        </div>
+
+                        <div>
+                            <p class="font-bold">Dynamic branches</p>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Branch list loads from <b>branches_json</b> after selecting an organization.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6 space-y-4">
+                <h2 class="text-2xl font-black">Summary</h2>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="text-sm text-slate-400">Mode</p>
+                    <p class="font-bold mt-1">{{ page_title }}</p>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="text-sm text-slate-400">Important</p>
+                    <p class="text-sm text-slate-300 mt-1">
+                        When users request a prize, coins are spent and a redemption request is created.
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 space-y-3">
+                    <button type="submit" class="btn-liquid w-full">
+                        <i class="fa-solid fa-check"></i>
+                        {{ submit_text }}
+                    </button>
+
+                    <a href="{% url 'prize_list' %}" class="btn-soft w-full">
+                        <i class="fa-solid fa-xmark"></i>
+                        Cancel
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const organizationSelect = document.getElementById("organizationSelect");
+    const branchSelect = document.getElementById("branchSelect");
+    const imageInput = document.getElementById("imageInput");
+    const imagePreview = document.getElementById("imagePreview");
+    const imagePreviewEmpty = document.getElementById("imagePreviewEmpty");
+
+    const branchesJsonUrl = "{% url 'branches_json' %}";
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function setBranchLoading() {
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+    }
+
+    function setBranchEmpty(message = "No branches found") {
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
+    }
+
+    function setBranchOptions(branches) {
+        const selectedBranchId = branchSelect.dataset.selectedBranch || "";
+
+        if (!branches.length) {
+            setBranchEmpty();
+            return;
+        }
+
+        branchSelect.disabled = false;
+        branchSelect.innerHTML = `<option value="">Select branch</option>`;
+
+        branches.forEach(branch => {
+            const option = document.createElement("option");
+            option.value = branch.id;
+            option.textContent = branch.name;
+
+            if (String(branch.id) === String(selectedBranchId)) {
+                option.selected = true;
+            }
+
+            branchSelect.appendChild(option);
+        });
+    }
+
+    async function loadBranches() {
+        const organizationId = organizationSelect.value;
+
+        if (!organizationId) {
+            setBranchEmpty("Select organization first");
+            return;
+        }
+
+        setBranchLoading();
+
+        try {
+            const url = `${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`;
+
+            const response = await fetch(url, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load branches");
+            }
+
+            const data = await response.json();
+            setBranchOptions(data.branches || []);
+
+        } catch (error) {
+            setBranchEmpty("Could not load branches");
+        }
+    }
+
+    function previewImage() {
+        const file = imageInput.files[0];
+
+        if (!file) {
+            imagePreview.classList.add("hidden");
+            imagePreview.src = "";
+            imagePreviewEmpty.classList.remove("hidden");
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
+
+        imagePreview.src = imageUrl;
+        imagePreview.classList.remove("hidden");
+        imagePreviewEmpty.classList.add("hidden");
+    }
+
+    organizationSelect.addEventListener("change", function () {
+        branchSelect.dataset.selectedBranch = "";
+        loadBranches();
+    });
+
+    imageInput.addEventListener("change", previewImage);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadBranches();
+    });
+</script>
+{% endblock %}

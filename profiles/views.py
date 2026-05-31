@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
+from notifications.services import create_notification
 from profiles.models import Profile
 from organizations.models import Organization, Branch
 from django.contrib import messages
@@ -160,6 +161,13 @@ def user_password_change(request):
         messages.error(request, "Please correct the password errors below.")
     else:
         form = PasswordChangeForm(request.user)
+        if hasattr(request.user, "profile"):
+            create_notification(
+                profile=request.user.profile,
+                title="Password changed",
+                body=f"Password is changed",
+                kind="password",
+            )
 
     return render(request, "users/password_change.html", {
         "form": form,
@@ -352,6 +360,12 @@ def user_task_start(request, task_id):
             reason="For staring the task",
             task=assignment.task,
         )
+    create_notification(
+        profile=profile,
+        title="Task is started",
+        body=f"You started the task {assignment.task.title}",
+        kind="task",
+    )
 
     return redirect("user_task_detail", task_id=task_id)
 
@@ -387,6 +401,13 @@ def user_task_review(request, task_id):
 
     task.status = "review"
     task.save(update_fields=["status", "updated"])
+    for attach in TaskAssignment.objects.filter(task__id=task_id):
+        create_notification(
+            profile=attach.profile,
+            title="Task is moved to review",
+            body=f"Task {task.title} is moved to review by the leader {task.task_leader.profile.name} {task.profile.surname}",
+            kind="task",
+        )
 
     messages.success(request, "Task moved to review successfully.")
     return redirect("user_task_detail", task_id=task_id)

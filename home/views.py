@@ -1,8 +1,75 @@
 # core/views.py
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.utils import timezone
 
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
-from django.shortcuts import render, redirect
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, render, redirect
+from notifications.services import create_notification
+from home.models import Prize, PrizeRedemption
+from home.rewards import get_wallet, refund_coins, spend_coins
+from organizations.models import Branch, Organization
+from profiles.models import Profile
+from django.urls import reverse
+from django.conf import settings
+
+
+def build_absolute_site_url(path):
+    site_url = getattr(settings, "SITE_URL", "").rstrip("/")
+
+    if not site_url:
+        return path
+
+    return f"{site_url}{path}"
+
+def get_request_profile(request):
+    if request.user.is_superuser:
+        return None
+
+    try:
+        return request.user.profile
+    except Profile.DoesNotExist:
+        return None
+
+
+def get_manageable_prize_queryset(request):
+    prizes = Prize.objects.select_related(
+        "organization",
+        "branch",
+        "created_by",
+    )
+
+    if request.user.is_superuser:
+        return prizes
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        return prizes.none()
+
+    if profile.role == "organization_admin":
+        return prizes.filter(organization=profile.organization)
+
+    if profile.role == "branch_admin":
+        return prizes.filter(branch=profile.branch)
+
+    return prizes.none()
+
+
+def can_manage_prizes(request):
+    if request.user.is_superuser:
+        return True
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        return False
+
+    return profile.role in ["organization_admin", "branch_admin"]
+
+
 
 
 def home(request):
@@ -38,3 +105,470 @@ def logout_page(request):
     logout(request)
     messages.success(request, "You logged out successfully.")
     return redirect("login_page")
+
+
+def prize_list(request):
+    profile = get_request_profile(request)
+
+    wallet = None
+
+    if profile:
+        wallet = get_wallet(profile)
+
+    return render(request, "rewards/prize_list.html", {
+        "wallet": wallet,
+        "can_manage": can_manage_prizes(request),
+    })
+
+
+def prize_create(request):
+    if not can_manage_prizes(request):
+        messages.error(request, "You do not have permission to add prizes.")
+        return redirect("prize_list")
+
+    profile = get_request_profile(request)
+
+    organizations = Organization.objects.filter(is_active=True).order_by("name")
+    branches = (
+        Branch.objects
+        .filter(is_active=True)
+        .select_related("organization")
+        .order_by("organization__name", "name")
+    )
+
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        description = request.POST.get("description", "").strip()
+        cost = request.POST.get("cost")
+        stock = request.POST.get("stock")
+        organization_id = request.POST.get("organization") or None
+        branch_id = request.POST.get("branch") or None
+        image = request.FILES.get("image")
+        is_active = request.POST.get("is_active") == "on"
+
+        if not name:
+            messages.error(request, "Prize name is required.")
+            return redirect("prize_create")
+
+        try:
+            cost = int(cost)
+        except (TypeError, ValueError):
+            messages.error(request, "Coin price must be a number.")
+            return redirect("prize_create")
+
+        try:
+            stock = int(stock)
+        except (TypeError, ValueError):
+            stock = 0
+
+        if cost <= 0:
+            messages.error(request, "Coin price must be greater than zero.")
+            return redirect("prize_create")
+
+        if stock < 0:
+            messages.error(request, "Stock cannot be negative.")
+            return redirect("prize_create")
+
+        organization = None
+        branch = None
+
+        if request.user.is_superuser:
+            organization = Organization.objects.filter(id=organization_id).first()
+            branch = Branch.objects.filter(id=branch_id).first() if branch_id else None
+
+        elif profile and profile.role == "organization_admin":
+            organization = profile.organization
+            branch = (
+                Branch.objects
+                .filter(id=branch_id, organization=organization)
+                .first()
+                if branch_id else None
+            )
+
+        elif profile and profile.role == "branch_admin":
+            organization = profile.organization
+            branch = profile.branch
+
+        if not organization:
+            messages.error(request, "Organization is required.")
+            return redirect("prize_create")
+
+        if not branch:
+            messages.error(request, "Branch is required.")
+            return redirect("prize_create")
+
+        if branch.organization_id != organization.id:
+            messages.error(request, "Selected branch does not belong to selected organization.")
+            return redirect("prize_create")
+
+        Prize.objects.create(
+            organization=organization,
+            branch=branch,
+            created_by=profile,
+            name=name,
+            description=description,
+            cost=cost,
+            stock=stock,
+            image=image,
+            is_active=is_active,
+        )
+
+        messages.success(request, "Prize created successfully.")
+        return redirect("prize_list")
+
+    return render(request, "rewards/prize_form.html", {
+        "prize": None,
+        "organizations": organizations,
+        "branches": branches,
+        "page_title": "Create Prize",
+        "submit_text": "Create Prize",
+    })
+
+
+def prize_edit(request, pk):
+    prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
+
+    profile = get_request_profile(request)
+
+    organizations = Organization.objects.filter(is_active=True).order_by("name")
+    branches = (
+        Branch.objects
+        .filter(is_active=True)
+        .select_related("organization")
+        .order_by("organization__name", "name")
+    )
+
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        description = request.POST.get("description", "").strip()
+        cost = request.POST.get("cost")
+        stock = request.POST.get("stock")
+        organization_id = request.POST.get("organization") or None
+        branch_id = request.POST.get("branch") or None
+        image = request.FILES.get("image")
+        is_active = request.POST.get("is_active") == "on"
+
+        if not name:
+            messages.error(request, "Prize name is required.")
+            return redirect("prize_edit", pk=prize.pk)
+
+        try:
+            cost = int(cost)
+        except (TypeError, ValueError):
+            messages.error(request, "Coin price must be a number.")
+            return redirect("prize_edit", pk=prize.pk)
+
+        try:
+            stock = int(stock)
+        except (TypeError, ValueError):
+            stock = 0
+
+        if cost <= 0:
+            messages.error(request, "Coin price must be greater than zero.")
+            return redirect("prize_edit", pk=prize.pk)
+
+        if stock < 0:
+            messages.error(request, "Stock cannot be negative.")
+            return redirect("prize_edit", pk=prize.pk)
+
+        organization = None
+        branch = None
+
+        if request.user.is_superuser:
+            organization = Organization.objects.filter(id=organization_id).first()
+            branch = Branch.objects.filter(id=branch_id).first() if branch_id else None
+
+        elif profile and profile.role == "organization_admin":
+            organization = profile.organization
+            branch = (
+                Branch.objects
+                .filter(id=branch_id, organization=organization)
+                .first()
+                if branch_id else None
+            )
+
+        elif profile and profile.role == "branch_admin":
+            organization = profile.organization
+            branch = profile.branch
+
+        if not organization:
+            messages.error(request, "Organization is required.")
+            return redirect("prize_edit", pk=prize.pk)
+
+        if not branch:
+            messages.error(request, "Branch is required.")
+            return redirect("prize_edit", pk=prize.pk)
+
+        if branch.organization_id != organization.id:
+            messages.error(request, "Selected branch does not belong to selected organization.")
+            return redirect("prize_edit", pk=prize.pk)
+
+        prize.organization = organization
+        prize.branch = branch
+        prize.name = name
+        prize.description = description
+        prize.cost = cost
+        prize.stock = stock
+        prize.is_active = is_active
+
+        if image:
+            prize.image = image
+
+        prize.save()
+
+        messages.success(request, "Prize updated successfully.")
+        return redirect("prize_list")
+
+    return render(request, "rewards/prize_form.html", {
+        "prize": prize,
+        "organizations": organizations,
+        "branches": branches,
+        "page_title": "Edit Prize",
+        "submit_text": "Save Changes",
+    })
+
+def prize_delete(request, pk):
+    prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
+
+    if request.method != "POST":
+        messages.error(request, "Invalid delete request.")
+        return redirect("prize_list")
+
+    prize.delete()
+
+    messages.success(request, "Prize deleted successfully.")
+    return redirect("prize_list")
+
+def prize_redeem(request, pk):
+    profile = get_request_profile(request)
+
+    if not profile:
+        messages.error(request, "Your user does not have a profile.")
+        return redirect("prize_list")
+
+    if request.method != "POST":
+        messages.error(request, "Invalid redeem request.")
+        return redirect("prize_list")
+
+    prize = get_object_or_404(
+        Prize.objects.select_related("organization", "branch"),
+        pk=pk,
+        is_active=True,
+        organization=profile.organization,
+        branch=profile.branch,
+    )
+
+    if prize.stock <= 0:
+        messages.error(request, "This prize is out of stock.")
+        return redirect("prize_list")
+
+    wallet = get_wallet(profile)
+
+    if wallet.balance < prize.cost:
+        messages.error(request, "You do not have enough coins.")
+        return redirect("prize_list")
+
+    spend_coins(
+        profile=profile,
+        amount=prize.cost,
+        reason=f"Prize request: {prize.name}",
+    )
+
+    prize.stock -= 1
+    prize.save(update_fields=["stock", "updated"])
+
+    PrizeRedemption.objects.create(
+        profile=profile,
+        prize=prize,
+        cost=prize.cost,
+        status="pending",
+    )
+    create_notification(
+        profile=profile,
+        title="Prize requested",
+        body=f"You requested a {prize.name} for {prize.cost} coins",
+        kind="prize",
+    )
+
+    messages.success(request, "Prize request sent successfully.")
+    return redirect("prize_list")
+
+
+
+@login_required
+def prize_history(request):
+    profile = get_request_profile(request)
+
+    if not profile:
+        messages.error(request, "Your user does not have a profile.")
+        return redirect("prize_list")
+
+    return render(request, "rewards/prize_history.html")
+
+def get_manageable_redemption_queryset(request):
+    redemptions = (
+        PrizeRedemption.objects
+        .select_related(
+            "profile",
+            "profile__user",
+            "prize",
+            "prize__organization",
+            "prize__branch",
+            "reviewed_by",
+            "reviewed_by__user",
+        )
+    )
+
+    if request.user.is_superuser:
+        return redemptions
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        return redemptions.none()
+
+    if profile.role == "organization_admin":
+        return redemptions.filter(prize__organization=profile.organization)
+
+    if profile.role == "branch_admin":
+        return redemptions.filter(prize__branch=profile.branch)
+
+    return redemptions.none()
+
+@login_required
+@transaction.atomic
+def prize_redemption_approve(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid approve request.",
+        }, status=400)
+
+    redemption = get_object_or_404(
+        get_manageable_redemption_queryset(request).select_for_update(),
+        pk=pk,
+    )
+
+    if redemption.status != "pending":
+        return JsonResponse({
+            "success": False,
+            "message": "Only pending prize requests can be approved.",
+        }, status=400)
+
+    admin_profile = get_request_profile(request)
+
+    note = request.POST.get("note", "").strip()
+
+    redemption.status = "approved"
+    redemption.reviewed_by = admin_profile
+    redemption.reviewed_at = timezone.now()
+
+    if note:
+        redemption.note = note
+
+    redemption.save(update_fields=[
+        "status",
+        "reviewed_by",
+        "reviewed_at",
+        "note",
+    ])
+    create_notification(
+        profile=redemption.profile,
+        title="Prize is approved",
+        body=f"{redemption.prize.name} is approved for {redemption.cost} coins",
+        kind="prize",
+    )
+
+    return JsonResponse({
+        "success": True,
+        "message": "Prize request approved successfully.",
+        "redemption": {
+            "id": redemption.id,
+            "status": redemption.status,
+            "status_display": redemption.get_status_display(),
+            "reviewed_by": admin_profile.full_name if admin_profile else "Superuser",
+            "reviewed_at": redemption.reviewed_at.strftime("%Y-%m-%d %H:%M"),
+            "note": redemption.note or "-",
+        }
+    })
+
+
+@login_required
+@transaction.atomic
+def prize_redemption_reject(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid reject request.",
+        }, status=400)
+
+    redemption = get_object_or_404(
+        get_manageable_redemption_queryset(request).select_for_update(),
+        pk=pk,
+    )
+
+    if redemption.status != "pending":
+        return JsonResponse({
+            "success": False,
+            "message": "Only pending prize requests can be rejected.",
+        }, status=400)
+
+    note = request.POST.get("note", "").strip()
+
+    if not note:
+        return JsonResponse({
+            "success": False,
+            "message": "Reject note is required.",
+        }, status=400)
+
+    admin_profile = get_request_profile(request)
+
+    prize = redemption.prize
+    prize.stock += 1
+    prize.save(update_fields=["stock", "updated"])
+
+    refund_coins(
+        profile=redemption.profile,
+        amount=redemption.cost,
+        reason=f"Prize request rejected: {prize.name}",
+    )
+
+    redemption.status = "rejected"
+    redemption.reviewed_by = admin_profile
+    redemption.reviewed_at = timezone.now()
+    redemption.note = note
+
+    redemption.save(update_fields=[
+        "status",
+        "reviewed_by",
+        "reviewed_at",
+        "note",
+    ])
+    create_notification(
+        profile=redemption.profile,
+        title="Prize is rejected",
+        body=f"Prize {prize.name} for {prize.cost} coins is rejected",
+        kind="prize",
+    )
+
+    return JsonResponse({
+        "success": True,
+        "message": "Prize request rejected. Coins were refunded.",
+        "redemption": {
+            "id": redemption.id,
+            "status": redemption.status,
+            "status_display": redemption.get_status_display(),
+            "reviewed_by": admin_profile.full_name if admin_profile else "Superuser",
+            "reviewed_at": redemption.reviewed_at.strftime("%Y-%m-%d %H:%M"),
+            "note": redemption.note,
+        }
+    })
+
+
+@login_required
+def prize_redemption_list(request):
+    if not can_manage_prizes(request):
+        messages.error(request, "You do not have permission to view prize redemptions.")
+        return redirect("prize_list")
+
+    return render(request, "rewards/prize_redemption_list.html")

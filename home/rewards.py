@@ -52,3 +52,22 @@ def spend_coins(profile, amount, reason):
     )
 
     return transaction_obj
+
+@transaction.atomic
+def refund_coins(profile, amount, reason):
+    if not profile or amount <= 0:
+        return None
+
+    wallet = get_wallet(profile)
+
+    wallet.balance += amount
+    wallet.save(update_fields=["balance", "updated"])
+
+    transaction_obj = CoinTransaction.objects.create(
+        profile=profile,
+        amount=amount,
+        transaction_type="refund",
+        reason=reason,
+    )
+
+    return transaction_obj

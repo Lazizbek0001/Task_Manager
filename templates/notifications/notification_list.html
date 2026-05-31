@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-bell text-yellow-300"></i>
+                    Notifications
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    My
+                    <span class="gradient-text">Notifications</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    View system, task, prize and coin notifications.
+                </p>
+            </div>
+
+            <a href="{% url 'telegram_link_page' %}" class="btn-soft">
+                <i class="fa-brands fa-telegram"></i>
+                Telegram Link
+            </a>
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-5">
+        <div class="grid md:grid-cols-3 gap-4 items-end">
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Status
+                </label>
+
+                <select id="statusFilter" class="input-liquid">
+                    <option value="">All notifications</option>
+                    <option value="unread">Unread only</option>
+                    <option value="read">Read only</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Per page
+                </label>
+
+                <select id="perPageSelect" class="input-liquid">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+
+            <button type="button" onclick="loadNotifications(currentPage)" class="btn-soft">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="glass liquid-card overflow-hidden">
+        <div class="p-5 border-b border-white/10">
+            <h2 class="text-2xl font-black">Notification list</h2>
+            <p id="notificationInfo" class="text-sm text-slate-400 mt-1">
+                Loading notifications...
+            </p>
+        </div>
+
+        <div id="notificationList" class="divide-y divide-white/10">
+            <div class="px-5 py-10 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading notifications...
+            </div>
+        </div>
+
+        <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div id="paginationInfo" class="text-sm text-slate-400">
+                Loading pagination...
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Prev
+                </button>
+
+                <div id="pageNumbers" class="flex items-center gap-2"></div>
+
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentPage = 1;
+    let totalPages = 1;
+
+    const notificationListJsonUrl = "{% url 'notification_list_json' %}";
+
+    const notificationList = document.getElementById("notificationList");
+    const notificationInfo = document.getElementById("notificationInfo");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageNumbers = document.getElementById("pageNumbers");
+
+    const statusFilter = document.getElementById("statusFilter");
+    const perPageSelect = document.getElementById("perPageSelect");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
+    }
+
+    function buildNotificationUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", perPageSelect.value);
+
+        if (statusFilter.value) {
+            params.set("status", statusFilter.value);
+        }
+
+        return `${notificationListJsonUrl}?${params.toString()}`;
+    }
+
+    function getKindIcon(kind) {
+        if (kind === "task") return "fa-list-check text-sky-300";
+        if (kind === "prize") return "fa-gift text-yellow-300";
+        if (kind === "coin") return "fa-coins text-yellow-300";
+        return "fa-circle-info text-violet-300";
+    }
+
+    async function markNotificationRead(markReadUrl, notificationId) {
+        try {
+            const response = await fetch(markReadUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not mark notification as read.");
+            }
+
+            const card = document.getElementById(`notification-${notificationId}`);
+
+            if (card) {
+                card.classList.remove("bg-white/[0.045]");
+                const unreadBadge = card.querySelector(".unread-badge");
+                if (unreadBadge) unreadBadge.remove();
+
+                const readBtn = card.querySelector(".mark-read-btn");
+                if (readBtn) readBtn.remove();
+            }
+
+            showMiniMessage(data.message, true);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    async function loadNotifications(page = 1) {
+        currentPage = page;
+
+        notificationList.innerHTML = `
+            <div class="px-5 py-10 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading notifications...
+            </div>
+        `;
+
+        try {
+            const response = await fetch(buildNotificationUrl(page), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Failed to load notifications.");
+            }
+
+            renderNotifications(data.notifications || []);
+            renderPagination(data.pagination);
+
+        } catch (error) {
+            notificationInfo.textContent = "Error loading notifications.";
+
+            notificationList.innerHTML = `
+                <div class="px-5 py-10 text-center text-red-300">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    ${escapeHtml(error.message)}
+                </div>
+            `;
+        }
+    }
+
+    function renderNotifications(notifications) {
+        if (!notifications.length) {
+            notificationInfo.textContent = "0 notifications found";
+
+            notificationList.innerHTML = `
+                <div class="px-5 py-10 text-center text-slate-400">
+                    <i class="fa-solid fa-bell text-4xl mb-4"></i>
+                    <p>No notifications found.</p>
+                </div>
+            `;
+            return;
+        }
+
+        notificationList.innerHTML = notifications.map(item => {
+            const icon = getKindIcon(item.kind);
+            const unreadClass = item.is_read ? "" : "bg-white/[0.045]";
+            const unreadBadge = item.is_read ? "" : `
+                <span class="unread-badge badge text-red-200 bg-red-400/10">
+                    Unread
+                </span>
+            `;
+
+            const openButton = item.url ? `
+                <a href="${escapeHtml(item.url)}" class="btn-soft">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Open
+                </a>
+            ` : "";
+
+            const markReadButton = item.is_read ? "" : `
+                <button
+                    type="button"
+                    class="btn-soft mark-read-btn"
+                    onclick="markNotificationRead('${escapeHtml(item.mark_read_url)}', '${escapeHtml(item.id)}')"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Mark read
+                </button>
+            `;
+
+            return `
+                <div id="notification-${escapeHtml(item.id)}" class="px-5 py-5 ${unreadClass}">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${icon} text-xl"></i>
+                            </div>
+
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-lg font-black text-slate-100">
+                                        ${escapeHtml(item.title)}
+                                    </h3>
+
+                                    ${unreadBadge}
+
+                                    <span class="badge">
+                                        ${escapeHtml(item.kind_display)}
+                                    </span>
+                                </div>
+
+                                <p class="text-slate-300 text-sm mt-2 whitespace-pre-line">
+                                    ${escapeHtml(item.body)}
+                                </p>
+
+                                <p class="text-xs text-slate-500 mt-3">
+                                    ${escapeHtml(item.created)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-wrap">
+                            ${openButton}
+                            ${markReadButton}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderPagination(pagination) {
+        currentPage = pagination.current_page;
+        totalPages = pagination.total_pages;
+
+        notificationInfo.textContent = `${pagination.total_items} notifications found`;
+        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        prevBtn.disabled = !pagination.has_previous;
+        nextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers();
+    }
+
+    function renderPageNumbers() {
+        pageNumbers.innerHTML = "";
+
+        const maxButtons = 5;
+
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === currentPage
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loadNotifications(page);
+
+            pageNumbers.appendChild(button);
+        }
+    }
+
+    function goPrevious() {
+        if (currentPage > 1) {
+            loadNotifications(currentPage - 1);
+        }
+    }
+
+    function goNext() {
+        if (currentPage < totalPages) {
+            loadNotifications(currentPage + 1);
+        }
+    }
+
+    statusFilter.addEventListener("change", () => loadNotifications(1));
+    perPageSelect.addEventListener("change", () => loadNotifications(1));
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadNotifications(1);
+    });
+</script>
+{% endblock %}
