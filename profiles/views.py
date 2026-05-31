@@ -343,6 +343,16 @@ def user_task_start(request, task_id):
     except Exception as error:
         messages.error(request, str(error))
 
+    from home.rewards import award_coins
+
+    if profile:
+        award_coins(
+            profile=profile,
+            amount=10,
+            reason="For staring the task",
+            task=assignment.task,
+        )
+
     return redirect("user_task_detail", task_id=task_id)
 
 @login_required

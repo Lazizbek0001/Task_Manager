@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from organizations.models import Organization, Branch
 from profiles.models import Profile
-from taskapp.models import Task, TaskAssignment
+from taskapp.models import Task, TaskAssignment, TaskComment
 # Create your views here.
 
 @login_required
@@ -116,6 +116,9 @@ def task_assign(request, pk):
         ),
         pk=pk,
     )
+    if task.status == 'completed':
+        messages.success(request, "You cannot assign users to the completed task.")
+        return redirect("home")
 
     current_assignee_ids = list(
         task.assignments.values_list("profile_id", flat=True)
@@ -182,10 +185,19 @@ def task_cancel(request, pk):
 
 @login_required
 def task_complete(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+    task = get_object_or_404(
+        Task.objects
+        .select_related("task_leader")
+        .prefetch_related("assignments", "assignments__profile"),
+        pk=pk,
+    )
 
     if request.method != "POST":
         messages.error(request, "Invalid complete request.")
+        return redirect("task_list")
+
+    if not request.user.is_superuser:
+        messages.error(request, "Only superuser can complete tasks.")
         return redirect("task_list")
 
     if task.status == "completed":
@@ -196,26 +208,111 @@ def task_complete(request, pk):
         messages.error(request, "Cancelled task cannot be completed.")
         return redirect("task_list")
 
-    if request.user.is_superuser:
-        task.status = "completed"
-        task.completed_at = timezone.now()
-        task.completed_by = task.task_leader
-        task.save(update_fields=["status", "completed_at", "completed_by", "updated"])
-
-        messages.success(request, "Task completed successfully.")
+    if task.status != "review":
+        messages.error(request, "Only tasks in review can be completed.")
         return redirect("task_list")
 
-    profile = getattr(request.user, "profile", None)
+    task.status = "completed"
+    task.completed_at = timezone.now()
+    task.completed_by = task.task_leader
+    task.save(update_fields=["status", "completed_at", "completed_by", "updated"])
 
-    if not profile:
-        messages.error(request, "Your user does not have a profile.")
-        return redirect("task_list")
+    from home.rewards import award_coins
 
-    if task.task_leader_id != profile.id:
-        messages.error(request, "Only task leader can complete this task.")
-        return redirect("task_list")
+    if task.task_leader:
+        award_coins(
+            profile=task.task_leader,
+            amount=25,
+            reason="Task completed as leader",
+            task=task,
+        )
 
-    task.finish(profile)
+    started_assignments = task.assignments.filter(
+        status="in_progress"
+    ).select_related("profile").exclude(profile__id=task.task_leader.profile.id)
 
-    messages.success(request, "Task completed successfully.")
+    for assignment in started_assignments:
+        award_coins(
+            profile=assignment.profile,
+            amount=20,
+            reason="Task completed as assignee",
+            task=task,
+        )
+
+    messages.success(request, "Task completed successfully. Coins were awarded.")
     return redirect("task_list")
+
+@login_required
+def task_delete(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid delete request.",
+        }, status=400)
+
+    task = get_object_or_404(Task, pk=pk)
+    task.delete()
+
+    return JsonResponse({
+        "success": True,
+        "message": "Task has been deleted!",
+        "task_id": pk,
+    })
+
+
+@login_required
+def task_reject_review(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid reject request.",
+        }, status=400)
+
+    if not request.user.is_superuser:
+        return JsonResponse({
+            "success": False,
+            "message": "Only superuser can reject reviewed tasks.",
+        }, status=403)
+
+    task = get_object_or_404(Task, pk=pk)
+
+    if task.status != "review":
+        return JsonResponse({
+            "success": False,
+            "message": "Only tasks in review can be rejected.",
+        }, status=400)
+
+    comment_body = request.POST.get("comment", "").strip()
+
+    if not comment_body:
+        return JsonResponse({
+            "success": False,
+            "message": "Reject comment is required.",
+        }, status=400)
+
+    task.status = "in_progress"
+    task.save(update_fields=["status", "updated"])
+
+    admin_profile = getattr(request.user, "profile", None)
+
+    comment_data = {
+        "task": task,
+        "body": f"Review rejected by admin:\n{comment_body}",
+        'by_admin': True,
+    }
+
+    if admin_profile:
+        comment_data["author"] = admin_profile
+
+    if "kind" in [field.name for field in TaskComment._meta.fields]:
+        comment_data["kind"] = "system"
+
+    TaskComment.objects.create(**comment_data)
+
+    return JsonResponse({
+        "success": True,
+        "message": "Review rejected. Task moved back to in progress.",
+        "task_id": task.id,
+        "new_status": task.status,
+        "new_status_display": task.get_status_display(),
+    })

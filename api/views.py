@@ -185,7 +185,7 @@ def task_list_json(request):
             | Q(created_by__surname__icontains=search)
             | Q(created_by__middle_name__icontains=search)
             | Q(created_by__user__username__icontains=search)
-        )
+        ).distinct()
 
     paginator = Paginator(tasks, per_page)
     page_obj = paginator.get_page(page_number)
@@ -218,18 +218,31 @@ def task_list_json(request):
             "created_by_id": task.created_by_id,
             "created_by": task.created_by.full_name if task.created_by else "-",
 
+            "completed_by_id": task.completed_by_id,
+            "completed_by": task.completed_by.full_name if task.completed_by else "-",
+
+            "cancelled_by_id": task.cancelled_by_id,
+            "cancelled_by": task.cancelled_by.full_name if task.cancelled_by else "-",
+
             "assignees_count": assignments.count(),
-            "accepted_count": assignments.filter(status__in=["accepted", "in_progress", "done"]).count(),
-            "started_count": assignments.filter(status__in=["in_progress", "done"]).count(),
+            "accepted_count": assignments.filter(
+                status__in=["accepted", "in_progress", "done"]
+            ).count(),
+            "started_count": assignments.filter(
+                status__in=["in_progress", "done"]
+            ).count(),
             "done_count": assignments.filter(status="done").count(),
 
             "start_date": task.start_date.strftime("%Y-%m-%d") if task.start_date else "-",
             "due_date": task.due_date.strftime("%Y-%m-%d") if task.due_date else "-",
             "created": task.created.strftime("%Y-%m-%d %H:%M"),
+            "updated": task.updated.strftime("%Y-%m-%d %H:%M"),
 
             "assign_url": reverse("task_assign", args=[task.id]),
             "cancel_url": reverse("task_cancel", args=[task.id]),
             "complete_url": reverse("task_complete", args=[task.id]),
+            "delete_url": reverse("task_delete", args=[task.id]),
+            "reject_url": reverse("task_reject_review", args=[task.id]),
         })
 
     return JsonResponse({

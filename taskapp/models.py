@@ -306,12 +306,14 @@ class TaskComment(models.Model):
         related_name="comments",
     )
 
+    by_admin = models.BooleanField(default=False)
+
     author = models.ForeignKey(
         Profile,
         on_delete=models.SET_NULL,
-        related_name="task_comments",
         null=True,
         blank=True,
+        related_name="task_comments",
     )
 
     body = models.TextField()

@@ -208,6 +208,17 @@
             .replaceAll("'", "&#039;");
     }
 
+    function escapeJsString(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("\\", "\\\\")
+            .replaceAll("'", "\\'")
+            .replaceAll('"', '\\"')
+            .replaceAll("\n", "\\n")
+            .replaceAll("\r", "\\r");
+    }
+
     function getCookie(name) {
         const cookies = document.cookie ? document.cookie.split(";") : [];
 
@@ -220,6 +231,26 @@
         }
 
         return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
     }
 
     function buildTasksUrl(page = 1) {
@@ -305,6 +336,81 @@
         }
     }
 
+    async function deleteTask(deleteUrl, taskId) {
+        const confirmed = confirm("Delete this task permanently?");
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            const response = await fetch(deleteUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not delete task.");
+            }
+
+            const row = document.getElementById(`task-row-${taskId}`);
+
+            if (row) {
+                row.remove();
+            }
+
+            showMiniMessage(data.message, true);
+            loadTasks(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    async function rejectReview(rejectUrl, taskId) {
+        const comment = prompt("Why are you rejecting this review?");
+
+        if (comment === null) {
+            return;
+        }
+
+        if (!comment.trim()) {
+            showMiniMessage("Reject comment is required.", false);
+            return;
+        }
+
+        try {
+            const formData = new FormData();
+            formData.append("comment", comment.trim());
+
+            const response = await fetch(rejectUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not reject review.");
+            }
+
+            showMiniMessage(data.message, true);
+            loadTasks(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
     async function loadTasks(page = 1) {
         currentPage = page;
 
@@ -365,7 +471,17 @@
             const statusClass = getStatusClass(task.status);
             const priorityClass = getPriorityClass(task.priority);
 
-            const isLocked = task.status === "completed" || task.status === "cancelled";
+            const isCompleted = task.status === "completed";
+            const isCancelled = task.status === "cancelled";
+            const isReview = task.status === "review";
+            const isLocked = isCompleted || isCancelled;
+
+            const assignButton = isLocked ? "" : `
+                <a href="${escapeHtml(task.assign_url)}" class="btn-soft">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Assign
+                </a>
+            `;
 
             const cancelButton = isLocked ? "" : `
                 <form method="post" action="${escapeHtml(task.cancel_url)}" onsubmit="return confirm('Cancel this task?');">
@@ -387,8 +503,30 @@
                 </form>
             `;
 
+            const rejectButton = isReview ? `
+                <button
+                    type="button"
+                    class="btn-soft text-yellow-200"
+                    onclick="rejectReview('${escapeJsString(task.reject_url)}', '${escapeJsString(task.id)}')"
+                >
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reject
+                </button>
+            ` : "";
+
+            const deleteButton = `
+                <button
+                    type="button"
+                    class="btn-soft text-red-300"
+                    onclick="deleteTask('${escapeJsString(task.delete_url)}', '${escapeJsString(task.id)}')"
+                >
+                    <i class="fa-solid fa-trash"></i>
+                    Delete
+                </button>
+            `;
+
             return `
-                <tr class="hover:bg-white/[0.045] transition">
+                <tr id="task-row-${escapeHtml(task.id)}" class="hover:bg-white/[0.045] transition">
                     <td class="px-5 py-4">
                         <div class="font-bold text-slate-100">
                             ${escapeHtml(task.title)}
@@ -427,7 +565,6 @@
                             <div>Total: <b>${task.assignees_count}</b></div>
                             <div>Accepted: <b>${task.accepted_count}</b></div>
                             <div>Started: <b>${task.started_count}</b></div>
-                            <div>Done: <b>${task.done_count}</b></div>
                         </div>
                     </td>
 
@@ -440,13 +577,11 @@
 
                     <td class="px-5 py-4">
                         <div class="flex items-center justify-end gap-2 flex-wrap">
-                            <a href="${escapeHtml(task.assign_url)}" class="btn-soft">
-                                <i class="fa-solid fa-user-plus"></i>
-                                Assign
-                            </a>
-
+                            ${assignButton}
                             ${completeButton}
+                            ${rejectButton}
                             ${cancelButton}
+                            ${deleteButton}
                         </div>
                     </td>
                 </tr>
