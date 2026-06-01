@@ -86,7 +86,7 @@ def task_create(request):
             profile=task_leader,
             title="Task is assigned to as a leader",
             body=f"The task {task.title} has been assigned to you as a leader deadline is {task.due_date}",
-            kind="prize",
+            kind="task",
         )
 
         allowed_profiles = Profile.objects.filter(organization=organization)
@@ -108,7 +108,7 @@ def task_create(request):
                 profile=profile,
                 title="Task is assigned",
                 body=f"The task {task.title} has been assigned to you deadline is {task.due_date}",
-                kind="prize",
+                kind="task",
             )
 
         messages.success(request, "Task created successfully.")
@@ -165,7 +165,7 @@ def task_assign(request, pk):
                 profile=profile,
                 title="Task is assigned",
                 body=f"The task {task.title} has been assigned to you deadline is {task.due_date}",
-                kind="prize",
+                kind="task",
             )
 
         messages.success(request, "Task assignments updated successfully.")
@@ -256,7 +256,7 @@ def task_complete(request, pk):
             profile=assignment.profile,
             title="Task is completed as a leader",
             body=f"The task {task.title} has paased the review therefore you are granted with 25 coins for completing it as a leader",
-            kind="prize",
+            kind="task",
         )
 
     started_assignments = task.assignments.filter(
@@ -274,7 +274,7 @@ def task_complete(request, pk):
             profile=assignment.profile,
             title="Task is completed",
             body=f"The task {task.title} has paased the review therefore you are granted with 20 coins",
-            kind="prize",
+            kind="task",
         )
 
     messages.success(request, "Task completed successfully. Coins were awarded.")
