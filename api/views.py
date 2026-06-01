@@ -14,9 +14,15 @@ from django.core.paginator import Paginator
 from django.db.models import Q, Count, Sum
 from django.utils import timezone
 from taskapp.models import Task, TaskAssignment
+from home.helpers import role_management
 
 def branches_json(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
+    access, sup = role_management(request)
+
     organization_id = request.GET.get("organization_id")
+    
 
     branches = (
         Branch.objects
@@ -24,9 +30,16 @@ def branches_json(request):
         .select_related("organization")
         .order_by("organization__name", "name")
     )
-
-    if organization_id:
+    if sup:
         branches = branches.filter(organization_id=organization_id)
+    elif access['org'] == organization_id:
+        if access["branch"]:
+            branches = branches.filter(id=access["branch"])
+        else:
+            branches = branches.filter(organization_id=organization_id)
+    else:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
+    
 
     data = [
         {
@@ -47,6 +60,10 @@ def branches_json(request):
 
 
 def profile_list_json(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
+    access, sup = role_management(request)
+
     search = request.GET.get("search", "").strip()
     role = request.GET.get("role", "").strip()
     organization_id = request.GET.get("organization_id")
@@ -68,6 +85,15 @@ def profile_list_json(request):
         .select_related("user", "organization", "branch")
         .order_by("-created")
     )
+    if sup:
+        profiles = profiles.filter(organization_id=organization_id)
+    elif access['org']:
+        if access["branch"]:
+            profiles = profiles.filter(branch__id=access["branch"])
+        else:
+            profiles = profiles.filter(organization__id=access['org'])
+    else:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
 
     if organization_id:
         profiles = profiles.filter(organization_id=organization_id)
@@ -132,6 +158,9 @@ def profile_list_json(request):
 
 
 def task_list_json(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
+    access, sup = role_management(request)
     organization_id = request.GET.get("organization_id")
     branch_id = request.GET.get("branch_id")
     status = request.GET.get("status", "").strip()
@@ -170,6 +199,15 @@ def task_list_json(request):
         )
         .order_by("-created")
     )
+    if sup:
+        pass
+    elif access['org'] == organization_id:
+        if access["branch"]:
+            tasks = tasks.filter(branch__id=access["branch"])
+        else:
+            branches = branches.filter(organization__id=access['org'])
+    else:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
 
     if organization_id:
         tasks = tasks.filter(organization_id=organization_id)
@@ -1172,5 +1210,226 @@ def dashboard_latest_tasks_json(request):
     return JsonResponse({
         "success": True,
         "tasks": data,
+        "pagination": pagination_payload(page_obj, paginator),
+    })
+
+
+def format_date(value):
+    if not value:
+        return "-"
+
+    return value.strftime("%Y-%m-%d")
+
+
+def format_datetime(value):
+    if not value:
+        return "-"
+
+    return value.strftime("%Y-%m-%d %H:%M")
+
+
+def paginate_queryset(queryset, request, default_per_page=10):
+    page_number = request.GET.get("page", 1)
+    per_page = request.GET.get("per_page", default_per_page)
+
+    try:
+        per_page = int(per_page)
+    except ValueError:
+        per_page = default_per_page
+
+    if per_page not in [5, 10, 20, 50]:
+        per_page = default_per_page
+
+    paginator = Paginator(queryset, per_page)
+    page_obj = paginator.get_page(page_number)
+
+    return paginator, page_obj
+
+
+def pagination_payload(page_obj, paginator):
+    return {
+        "current_page": page_obj.number,
+        "total_pages": paginator.num_pages,
+        "total_items": paginator.count,
+        "has_previous": page_obj.has_previous(),
+        "has_next": page_obj.has_next(),
+        "previous_page": page_obj.previous_page_number() if page_obj.has_previous() else None,
+        "next_page": page_obj.next_page_number() if page_obj.has_next() else None,
+        "start_index": page_obj.start_index() if paginator.count else 0,
+        "end_index": page_obj.end_index() if paginator.count else 0,
+    }
+
+
+def get_task_effective_end_date(task):
+    extended_date = getattr(task, "extended_date", None)
+
+    if extended_date:
+        return extended_date
+
+    return task.due_date
+
+
+def serialize_user_task(task):
+    end_date = get_task_effective_end_date(task)
+
+    return {
+        "id": task.id,
+        "title": task.title,
+        "description": task.description or "-",
+
+        "organization": task.organization.name if task.organization else "-",
+        "branch": task.branch.name if task.branch else "-",
+
+        "status": task.status,
+        "status_display": task.get_status_display(),
+
+        "priority": task.priority,
+        "priority_display": task.get_priority_display(),
+
+        "task_leader": task.task_leader.full_name if task.task_leader else "-",
+        "created_by": task.created_by.full_name if task.created_by else "-",
+
+        "start_date": format_date(task.start_date),
+        "due_date": format_date(task.due_date),
+        "extended_date": format_date(getattr(task, "extended_date", None)),
+        "end_date": format_date(end_date),
+
+        "created": format_datetime(task.created),
+
+        "detail_url": reverse("user_task_detail", args=[task.id]),
+    }
+
+
+def user_task_assignments_json(request):
+    profile = get_request_profile(request)
+
+    if not profile:
+        return JsonResponse({
+            "success": False,
+            "message": "Your user does not have a profile.",
+        }, status=403)
+
+    status = request.GET.get("status", "").strip()
+    search = request.GET.get("search", "").strip()
+
+    assignments = (
+        TaskAssignment.objects
+        .filter(profile=profile)
+        .select_related(
+            "task",
+            "task__organization",
+            "task__branch",
+            "task__task_leader",
+            "task__created_by",
+        )
+        .order_by("-assigned_at")
+    )
+
+    if status:
+        assignments = assignments.filter(status=status)
+
+    if search:
+        assignments = assignments.filter(
+            Q(task__title__icontains=search)
+            | Q(task__description__icontains=search)
+            | Q(task__organization__name__icontains=search)
+            | Q(task__branch__name__icontains=search)
+            | Q(task__task_leader__name__icontains=search)
+            | Q(task__task_leader__surname__icontains=search)
+            | Q(task__task_leader__middle_name__icontains=search)
+        )
+
+    paginator, page_obj = paginate_queryset(assignments, request)
+
+    data = []
+
+    for assignment in page_obj.object_list:
+        task = assignment.task
+        task_data = serialize_user_task(task)
+
+        task_is_locked = task.status in ["completed", "cancelled", "review"]
+
+        data.append({
+            "assignment_id": assignment.id,
+            "assignment_status": assignment.status,
+            "assignment_status_display": assignment.get_status_display(),
+
+            "assigned_at": format_datetime(assignment.assigned_at),
+            "accepted_at": format_datetime(getattr(assignment, "accepted_at", None)),
+            "started_at": format_datetime(getattr(assignment, "started_at", None)),
+            "done_at": format_datetime(getattr(assignment, "done_at", None)),
+
+            "can_accept": assignment.status == "assigned" and not task_is_locked,
+            "can_start": assignment.status == "accepted" and not task_is_locked,
+
+            "accept_url": reverse("user_task_accept", args=[task.id]),
+            "start_url": reverse("user_task_start", args=[task.id]),
+
+            "task": task_data,
+        })
+
+    return JsonResponse({
+        "success": True,
+        "assignments": data,
+        "pagination": pagination_payload(page_obj, paginator),
+    })
+
+
+
+def user_leading_tasks_json(request):
+    profile = get_request_profile(request)
+
+    if not profile:
+        return JsonResponse({
+            "success": False,
+            "message": "Your user does not have a profile.",
+        }, status=403)
+
+    status = request.GET.get("status", "").strip()
+    search = request.GET.get("search", "").strip()
+
+    tasks = (
+        Task.objects
+        .filter(task_leader=profile)
+        .select_related("organization", "branch", "created_by", "task_leader")
+        .prefetch_related("assignments", "assignments__profile", "assignments__profile__user")
+        .order_by("-created")
+    )
+
+    if status:
+        tasks = tasks.filter(status=status)
+
+    if search:
+        tasks = tasks.filter(
+            Q(title__icontains=search)
+            | Q(description__icontains=search)
+            | Q(organization__name__icontains=search)
+            | Q(branch__name__icontains=search)
+            | Q(created_by__name__icontains=search)
+            | Q(created_by__surname__icontains=search)
+            | Q(created_by__middle_name__icontains=search)
+        )
+
+    paginator, page_obj = paginate_queryset(tasks, request)
+
+    data = []
+
+    for task in page_obj.object_list:
+        assignments = task.assignments.all()
+
+        task_data = serialize_user_task(task)
+
+        task_data.update({
+            "assignees_count": assignments.count(),
+            "accepted_count": assignments.filter(status__in=["accepted", "in_progress", "done"]).count(),
+            "started_count": assignments.filter(status__in=["in_progress", "done"]).count(),
+            "done_count": assignments.filter(status="done").count(),
+        })
+
+        data.append(task_data)
+
+    return JsonResponse({
+        "success": True,
+        "leading_tasks": data,
         "pagination": pagination_payload(page_obj, paginator),
     })

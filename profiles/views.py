@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
+from home.helpers import role_management
 from notifications.services import create_notification
 from profiles.models import Profile
 from organizations.models import Organization, Branch
@@ -15,8 +16,19 @@ from django.contrib.auth.forms import PasswordChangeForm
 from taskapp.models import Task, TaskAssignment, TaskAttachment, TaskComment
 from django.utils import timezone
 
+@login_required(login_url='login')
 def profile_add(request):
+    access, sup = role_management(request)
     organizations = Organization.objects.filter(is_active=True).order_by("name")
+    if sup:
+        pass
+    elif access['org']:
+        if access["branch"]:
+            organizations = organizations.filter(id=access["org"])
+        else:
+            organizations = organizations.filter(id=access['org'])
+    else:
+        return redirect('home')
     if request.method == "POST":
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
@@ -91,7 +103,11 @@ def profile_add(request):
 
     return render(request, "profiles/profile_add.html", context)
 
+@login_required(login_url='login')
 def profile_list(request):
+    access, sup = role_management(request)
+    if not access['org']:
+        return redirect('home')
     return render(request, "profiles/profile_list.html")
 
 def get_request_profile(request):
@@ -122,7 +138,7 @@ def can_user_interact_with_task(task, profile):
     return True, ""
 
 
-@login_required
+@login_required(login_url='login')
 def users_data(request):
     profile = get_request_profile(request)
 
@@ -146,7 +162,7 @@ def users_data(request):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def user_password_change(request):
     if request.method == "POST":
         form = PasswordChangeForm(request.user, request.POST)
@@ -174,7 +190,7 @@ def user_password_change(request):
     })
 
 
-@login_required
+@login_required(login_url="login")
 def user_tasks(request):
     profile = get_request_profile(request)
 
@@ -182,34 +198,11 @@ def user_tasks(request):
         messages.error(request, "Your user does not have a profile.")
         return redirect("dashboard")
 
-    assignments = (
-        TaskAssignment.objects
-        .filter(profile=profile)
-        .select_related(
-            "task",
-            "task__organization",
-            "task__branch",
-            "task__task_leader",
-            "task__created_by",
-        )
-        .order_by("-assigned_at")
-    )
-
-    leading_tasks = (
-        Task.objects
-        .filter(task_leader=profile)
-        .select_related("organization", "branch", "created_by")
-        .prefetch_related("assignments", "assignments__profile")
-        .order_by("-created")
-    )
-
     return render(request, "users/user_tasks.html", {
         "profile": profile,
-        "assignments": assignments,
-        "leading_tasks": leading_tasks,
     })
 
-@login_required
+@login_required(login_url='login')
 def user_task_detail(request, task_id):
     profile = get_request_profile(request)
 
@@ -294,7 +287,7 @@ def user_task_detail(request, task_id):
         "can_interact": can_interact,
         "interaction_lock_reason": interaction_lock_reason,
     })
-@login_required
+@login_required(login_url='login')
 def user_task_accept(request, task_id):
     if request.method != "POST":
         messages.error(request, "Invalid request.")
@@ -323,7 +316,7 @@ def user_task_accept(request, task_id):
         messages.error(request, str(error))
 
     return redirect("user_task_detail", task_id=task_id)
-@login_required
+@login_required(login_url='login')
 def user_task_start(request, task_id):
     if request.method != "POST":
         messages.error(request, "Invalid request.")
@@ -369,7 +362,7 @@ def user_task_start(request, task_id):
 
     return redirect("user_task_detail", task_id=task_id)
 
-@login_required
+@login_required(login_url='login')
 def user_task_review(request, task_id):
     if request.method != "POST":
         messages.error(request, "Invalid request.")
@@ -412,8 +405,13 @@ def user_task_review(request, task_id):
     messages.success(request, "Task moved to review successfully.")
     return redirect("user_task_detail", task_id=task_id)
 
-@login_required
+
 def user_task_add_comment(request, task_id):
+    if not request.user.is_authenticated:
+        return JsonResponse({
+            "success": False,
+            "message": "You are not logged in.",
+        }, status=403)
     if request.method != "POST":
         return JsonResponse({
             "success": False,
@@ -558,7 +556,7 @@ def can_manage_profile(request, profile):
     return False
 
 
-@login_required
+@login_required(login_url='login')
 def profile_edit(request, pk):
     profile = get_object_or_404(
         get_manageable_profile_queryset(request),
@@ -676,7 +674,7 @@ def profile_edit(request, pk):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def profile_delete(request, pk):
     if request.method != "POST":
         return JsonResponse({
@@ -714,6 +712,11 @@ def profile_delete(request, pk):
 
 @login_required
 def profile_reset_password(request, pk):
+    if not request.user.is_superuser:
+        return JsonResponse({
+            "success": False,
+            "message": "You are not logged in.",
+        }, status=403)
     if request.method != "POST":
         return JsonResponse({
             "success": False,

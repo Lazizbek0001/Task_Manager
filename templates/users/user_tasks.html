@@ -10,7 +10,7 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-clipboard-check text-sky-300"></i>
-                    User tasks
+                    User workspace
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
@@ -19,180 +19,709 @@
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Open a task to see details, assignees, comments, attachments and available actions.
+                    View assigned tasks, accept/start them, and monitor tasks where you are the leader.
                 </p>
+
+                <div class="mt-5 inline-flex items-center gap-3 glass rounded-full px-5 py-3">
+                    <i class="fa-solid fa-user text-sky-300"></i>
+                    <span class="text-sm text-slate-400">Profile:</span>
+                    <span class="font-black">{{ profile.full_name }}</span>
+                </div>
             </div>
 
-            <a href="{% url 'users_data' %}" class="btn-soft">
-                <i class="fa-solid fa-id-card"></i>
-                My Profile
-            </a>
+            <button type="button" onclick="refreshAll()" class="btn-soft">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
         </div>
     </div>
 
-    <div class="glass liquid-card p-6">
-        <h2 class="text-2xl font-black">Assigned to me</h2>
-        <p class="text-sm text-slate-400 mt-1">
-            Tasks assigned directly to your profile.
-        </p>
+    <div class="grid lg:grid-cols-2 gap-6">
 
-        <div class="mt-6 grid lg:grid-cols-2 gap-4">
-            {% for assignment in assignments %}
-                <a href="{% url 'user_task_detail' assignment.task.id %}" class="glass rounded-3xl p-5 hover:bg-white/[0.06] transition block">
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="badge">
-                            Assignment: {{ assignment.get_status_display }}
-                        </span>
-
-                        <span class="badge">
-                            Task: {{ assignment.task.get_status_display }}
-                        </span>
-
-                        <span class="badge">
-                            {{ assignment.task.get_priority_display }}
-                        </span>
+        <div class="glass liquid-card overflow-hidden">
+            <div class="p-5 border-b border-white/10">
+                <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-black">Assigned to me</h2>
+                        <p id="assignmentInfo" class="text-sm text-slate-400 mt-1">
+                            Loading assigned tasks...
+                        </p>
                     </div>
 
-                    <h3 class="text-xl font-black">
-                        {{ assignment.task.title }}
-                    </h3>
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <input
+                            id="assignmentSearchInput"
+                            type="text"
+                            class="input-liquid"
+                            placeholder="Search..."
+                        >
 
-                    <p class="text-slate-400 text-sm mt-2 line-clamp-2">
-                        {{ assignment.task.description|default:"No description." }}
-                    </p>
+                        <select id="assignmentStatusFilter" class="input-liquid">
+                            <option value="">All</option>
+                            <option value="assigned">Assigned</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
 
-                    <div class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Organization</p>
-                            <p class="font-bold mt-1">{{ assignment.task.organization.name }}</p>
-                        </div>
-
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Branch</p>
-                            <p class="font-bold mt-1">
-                                {% if assignment.task.branch %}
-                                    {{ assignment.task.branch.name }}
-                                {% else %}
-                                    -
-                                {% endif %}
-                            </p>
-                        </div>
-
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Leader</p>
-                            <p class="font-bold mt-1">
-                                {% if assignment.task.task_leader %}
-                                    {{ assignment.task.task_leader.full_name }}
-                                {% else %}
-                                    -
-                                {% endif %}
-                            </p>
-                        </div>
-
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Due date</p>
-                            <p class="font-bold mt-1">{{ assignment.task.due_date|default:"-" }}</p>
-                        </div>
+                        <select id="assignmentPerPageSelect" class="input-liquid">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
                     </div>
-
-                    <div class="mt-5 flex items-center justify-between">
-                        <span class="text-sm text-slate-400">
-                            Click to open details
-                        </span>
-
-                        <span class="btn-soft">
-                            <i class="fa-solid fa-arrow-right"></i>
-                            Open
-                        </span>
-                    </div>
-                </a>
-            {% empty %}
-                <div class="glass rounded-3xl p-8 text-center text-slate-400 lg:col-span-2">
-                    <i class="fa-solid fa-inbox text-4xl mb-4"></i>
-                    <p>No assigned tasks found.</p>
                 </div>
-            {% endfor %}
-        </div>
-    </div>
+            </div>
 
-    <div class="glass liquid-card p-6">
-        <h2 class="text-2xl font-black">Tasks where I am leader</h2>
-        <p class="text-sm text-slate-400 mt-1">
-            Open the task detail page to move it to review.
-        </p>
-
-        <div class="mt-6 grid lg:grid-cols-2 gap-4">
-            {% for task in leading_tasks %}
-                <a href="{% url 'user_task_detail' task.id %}" class="glass rounded-3xl p-5 hover:bg-white/[0.06] transition block">
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="badge">
-                            {{ task.get_status_display }}
-                        </span>
-
-                        <span class="badge">
-                            {{ task.get_priority_display }}
-                        </span>
-
-                        <span class="badge">
-                            Assignees: {{ task.assignments.count }}
-                        </span>
-                    </div>
-
-                    <h3 class="text-xl font-black">
-                        {{ task.title }}
-                    </h3>
-
-                    <p class="text-slate-400 text-sm mt-2 line-clamp-2">
-                        {{ task.description|default:"No description." }}
-                    </p>
-
-                    <div class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Organization</p>
-                            <p class="font-bold mt-1">{{ task.organization.name }}</p>
-                        </div>
-
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Branch</p>
-                            <p class="font-bold mt-1">
-                                {% if task.branch %}
-                                    {{ task.branch.name }}
-                                {% else %}
-                                    -
-                                {% endif %}
-                            </p>
-                        </div>
-
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Start date</p>
-                            <p class="font-bold mt-1">{{ task.start_date|default:"-" }}</p>
-                        </div>
-
-                        <div class="glass rounded-2xl p-3">
-                            <p class="text-slate-400">Due date</p>
-                            <p class="font-bold mt-1">{{ task.due_date|default:"-" }}</p>
-                        </div>
-                    </div>
-
-                    <div class="mt-5 flex items-center justify-between">
-                        <span class="text-sm text-slate-400">
-                            Click to open details
-                        </span>
-
-                        <span class="btn-soft">
-                            <i class="fa-solid fa-arrow-right"></i>
-                            Open
-                        </span>
-                    </div>
-                </a>
-            {% empty %}
-                <div class="glass rounded-3xl p-8 text-center text-slate-400 lg:col-span-2">
-                    <i class="fa-solid fa-user-check text-4xl mb-4"></i>
-                    <p>You are not leader of any task yet.</p>
+            <div id="assignmentList" class="divide-y divide-white/10">
+                <div class="p-8 text-center text-slate-400">
+                    Loading assigned tasks...
                 </div>
-            {% endfor %}
+            </div>
+
+            <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div id="assignmentPaginationInfo" class="text-sm text-slate-400">
+                    Loading pagination...
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="assignmentPrevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goAssignmentPrevious()">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        Prev
+                    </button>
+
+                    <div id="assignmentPageNumbers" class="flex items-center gap-2"></div>
+
+                    <button id="assignmentNextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goAssignmentNext()">
+                        Next
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
         </div>
+
+        <div class="glass liquid-card overflow-hidden">
+            <div class="p-5 border-b border-white/10">
+                <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-black">Tasks I lead</h2>
+                        <p id="leadingInfo" class="text-sm text-slate-400 mt-1">
+                            Loading leading tasks...
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <input
+                            id="leadingSearchInput"
+                            type="text"
+                            class="input-liquid"
+                            placeholder="Search..."
+                        >
+
+                        <select id="leadingStatusFilter" class="input-liquid">
+                            <option value="">All</option>
+                            <option value="new">New</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="review">Review</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+
+                        <select id="leadingPerPageSelect" class="input-liquid">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="leadingList" class="divide-y divide-white/10">
+                <div class="p-8 text-center text-slate-400">
+                    Loading leading tasks...
+                </div>
+            </div>
+
+            <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div id="leadingPaginationInfo" class="text-sm text-slate-400">
+                    Loading pagination...
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="leadingPrevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goLeadingPrevious()">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        Prev
+                    </button>
+
+                    <div id="leadingPageNumbers" class="flex items-center gap-2"></div>
+
+                    <button id="leadingNextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goLeadingNext()">
+                        Next
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let assignmentCurrentPage = 1;
+    let assignmentTotalPages = 1;
+    let assignmentSearchTimer = null;
+
+    let leadingCurrentPage = 1;
+    let leadingTotalPages = 1;
+    let leadingSearchTimer = null;
+
+    const assignmentJsonUrl = "{% url 'user_task_assignments_json' %}";
+    const leadingJsonUrl = "{% url 'user_leading_tasks_json' %}";
+
+    const assignmentList = document.getElementById("assignmentList");
+    const assignmentInfo = document.getElementById("assignmentInfo");
+    const assignmentPaginationInfo = document.getElementById("assignmentPaginationInfo");
+    const assignmentPageNumbers = document.getElementById("assignmentPageNumbers");
+    const assignmentPrevBtn = document.getElementById("assignmentPrevBtn");
+    const assignmentNextBtn = document.getElementById("assignmentNextBtn");
+
+    const assignmentSearchInput = document.getElementById("assignmentSearchInput");
+    const assignmentStatusFilter = document.getElementById("assignmentStatusFilter");
+    const assignmentPerPageSelect = document.getElementById("assignmentPerPageSelect");
+
+    const leadingList = document.getElementById("leadingList");
+    const leadingInfo = document.getElementById("leadingInfo");
+    const leadingPaginationInfo = document.getElementById("leadingPaginationInfo");
+    const leadingPageNumbers = document.getElementById("leadingPageNumbers");
+    const leadingPrevBtn = document.getElementById("leadingPrevBtn");
+    const leadingNextBtn = document.getElementById("leadingNextBtn");
+
+    const leadingSearchInput = document.getElementById("leadingSearchInput");
+    const leadingStatusFilter = document.getElementById("leadingStatusFilter");
+    const leadingPerPageSelect = document.getElementById("leadingPerPageSelect");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function escapeJsString(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("\\", "\\\\")
+            .replaceAll("'", "\\'")
+            .replaceAll('"', '\\"')
+            .replaceAll("\n", "\\n")
+            .replaceAll("\r", "\\r");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
+    }
+
+    function getStatusBadge(status, display) {
+        if (status === "assigned" || status === "new") {
+            return `<span class="badge text-slate-200 bg-white/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "accepted") {
+            return `<span class="badge text-cyan-200 bg-cyan-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "in_progress") {
+            return `<span class="badge text-sky-200 bg-sky-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "review") {
+            return `<span class="badge text-yellow-200 bg-yellow-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "done" || status === "completed") {
+            return `<span class="badge text-emerald-200 bg-emerald-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "cancelled") {
+            return `<span class="badge text-red-200 bg-red-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        return `<span class="badge">${escapeHtml(display)}</span>`;
+    }
+
+    function buildAssignmentUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", assignmentPerPageSelect.value);
+
+        if (assignmentSearchInput.value.trim()) {
+            params.set("search", assignmentSearchInput.value.trim());
+        }
+
+        if (assignmentStatusFilter.value) {
+            params.set("status", assignmentStatusFilter.value);
+        }
+
+        return `${assignmentJsonUrl}?${params.toString()}`;
+    }
+
+    function buildLeadingUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", leadingPerPageSelect.value);
+
+        if (leadingSearchInput.value.trim()) {
+            params.set("search", leadingSearchInput.value.trim());
+        }
+
+        if (leadingStatusFilter.value) {
+            params.set("status", leadingStatusFilter.value);
+        }
+
+        return `${leadingJsonUrl}?${params.toString()}`;
+    }
+
+    async function postAction(url, successFallback) {
+        try {
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            let data = {};
+
+            try {
+                data = await response.json();
+            } catch (error) {
+                data = {};
+            }
+
+            if (!response.ok || data.success === false) {
+                throw new Error(data.message || "Action failed.");
+            }
+
+            showMiniMessage(data.message || successFallback, true);
+            refreshAll();
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    function acceptTask(url) {
+        postAction(url, "Task accepted successfully.");
+    }
+
+    function startTask(url) {
+        postAction(url, "Task started successfully.");
+    }
+
+    async function loadAssignments(page = 1) {
+        assignmentCurrentPage = page;
+
+        assignmentList.innerHTML = `
+            <div class="p-8 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading assigned tasks...
+            </div>
+        `;
+
+        try {
+            const response = await fetch(buildAssignmentUrl(page), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not load assigned tasks.");
+            }
+
+            renderAssignments(data.assignments || []);
+            renderAssignmentPagination(data.pagination);
+
+        } catch (error) {
+            assignmentInfo.textContent = "Error loading assigned tasks.";
+
+            assignmentList.innerHTML = `
+                <div class="p-8 text-center text-red-300">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    ${escapeHtml(error.message)}
+                </div>
+            `;
+        }
+    }
+
+    async function loadLeadingTasks(page = 1) {
+        leadingCurrentPage = page;
+
+        leadingList.innerHTML = `
+            <div class="p-8 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading leading tasks...
+            </div>
+        `;
+
+        try {
+            const response = await fetch(buildLeadingUrl(page), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not load leading tasks.");
+            }
+
+            renderLeadingTasks(data.leading_tasks || []);
+            renderLeadingPagination(data.pagination);
+
+        } catch (error) {
+            leadingInfo.textContent = "Error loading leading tasks.";
+
+            leadingList.innerHTML = `
+                <div class="p-8 text-center text-red-300">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    ${escapeHtml(error.message)}
+                </div>
+            `;
+        }
+    }
+
+    function renderAssignments(assignments) {
+        if (!assignments.length) {
+            assignmentInfo.textContent = "0 assigned tasks found";
+
+            assignmentList.innerHTML = `
+                <div class="p-8 text-center text-slate-400">
+                    No assigned tasks found.
+                </div>
+            `;
+            return;
+        }
+
+        assignmentList.innerHTML = assignments.map(item => {
+            const task = item.task;
+
+            const acceptButton = item.can_accept ? `
+                <button
+                    type="button"
+                    class="btn-soft text-cyan-200"
+                    onclick="acceptTask('${escapeJsString(item.accept_url)}')"
+                >
+                    <i class="fa-solid fa-handshake"></i>
+                    Accept
+                </button>
+            ` : "";
+
+            const startButton = item.can_start ? `
+                <button
+                    type="button"
+                    class="btn-soft text-sky-200"
+                    onclick="startTask('${escapeJsString(item.start_url)}')"
+                >
+                    <i class="fa-solid fa-play"></i>
+                    Start
+                </button>
+            ` : "";
+
+            return `
+                <div class="p-5 hover:bg-white/[0.045] transition">
+                    <div class="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-black text-lg text-slate-100">
+                                    ${escapeHtml(task.title)}
+                                </h3>
+
+                                ${getStatusBadge(item.assignment_status, item.assignment_status_display)}
+                                ${getStatusBadge(task.status, task.status_display)}
+                            </div>
+
+                            <p class="text-sm text-slate-400 mt-2 line-clamp-2">
+                                ${escapeHtml(task.description)}
+                            </p>
+
+                            <div class="mt-4 grid sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">Organization</p>
+                                    <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.organization)}</p>
+                                </div>
+
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">Branch</p>
+                                    <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.branch)}</p>
+                                </div>
+
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">Leader</p>
+                                    <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.task_leader)}</p>
+                                </div>
+
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">End date</p>
+                                    <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.end_date)}</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-xs text-slate-500">
+                                Assigned: ${escapeHtml(item.assigned_at)}
+                                · Accepted: ${escapeHtml(item.accepted_at)}
+                                · Started: ${escapeHtml(item.started_at)}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <a href="${escapeHtml(task.detail_url)}" class="btn-soft">
+                                <i class="fa-solid fa-eye"></i>
+                                Detail
+                            </a>
+
+                            ${acceptButton}
+                            ${startButton}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderLeadingTasks(tasks) {
+        if (!tasks.length) {
+            leadingInfo.textContent = "0 leading tasks found";
+
+            leadingList.innerHTML = `
+                <div class="p-8 text-center text-slate-400">
+                    No leading tasks found.
+                </div>
+            `;
+            return;
+        }
+
+        leadingList.innerHTML = tasks.map(task => {
+            return `
+                <div class="p-5 hover:bg-white/[0.045] transition">
+                    <div class="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-black text-lg text-slate-100">
+                                    ${escapeHtml(task.title)}
+                                </h3>
+
+                                ${getStatusBadge(task.status, task.status_display)}
+
+                                <span class="badge">
+                                    ${escapeHtml(task.priority_display)}
+                                </span>
+                            </div>
+
+                            <p class="text-sm text-slate-400 mt-2 line-clamp-2">
+                                ${escapeHtml(task.description)}
+                            </p>
+
+                            <div class="mt-4 grid sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">Organization</p>
+                                    <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.organization)}</p>
+                                </div>
+
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">Branch</p>
+                                    <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.branch)}</p>
+                                </div>
+
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">End date</p>
+                                    <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.end_date)}</p>
+                                </div>
+
+                                <div class="glass rounded-2xl p-3">
+                                    <p class="text-slate-500">Progress</p>
+                                    <p class="font-bold text-slate-200 mt-1">
+                                        ${escapeHtml(task.done_count)} / ${escapeHtml(task.assignees_count)} done
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-xs text-slate-500">
+                                Accepted: ${escapeHtml(task.accepted_count)}
+                                · Started: ${escapeHtml(task.started_count)}
+                                · Done: ${escapeHtml(task.done_count)}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <a href="${escapeHtml(task.detail_url)}" class="btn-soft">
+                                <i class="fa-solid fa-eye"></i>
+                                Detail
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderAssignmentPagination(pagination) {
+        assignmentCurrentPage = pagination.current_page;
+        assignmentTotalPages = pagination.total_pages;
+
+        assignmentInfo.textContent = `${pagination.total_items} assigned tasks found`;
+        assignmentPaginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        assignmentPrevBtn.disabled = !pagination.has_previous;
+        assignmentNextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers(
+            assignmentPageNumbers,
+            assignmentCurrentPage,
+            assignmentTotalPages,
+            loadAssignments
+        );
+    }
+
+    function renderLeadingPagination(pagination) {
+        leadingCurrentPage = pagination.current_page;
+        leadingTotalPages = pagination.total_pages;
+
+        leadingInfo.textContent = `${pagination.total_items} leading tasks found`;
+        leadingPaginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        leadingPrevBtn.disabled = !pagination.has_previous;
+        leadingNextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers(
+            leadingPageNumbers,
+            leadingCurrentPage,
+            leadingTotalPages,
+            loadLeadingTasks
+        );
+    }
+
+    function renderPageNumbers(container, current, total, loader) {
+        container.innerHTML = "";
+
+        const maxButtons = 5;
+
+        let startPage = Math.max(1, current - 2);
+        let endPage = Math.min(total, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === current
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loader(page);
+
+            container.appendChild(button);
+        }
+    }
+
+    function goAssignmentPrevious() {
+        if (assignmentCurrentPage > 1) {
+            loadAssignments(assignmentCurrentPage - 1);
+        }
+    }
+
+    function goAssignmentNext() {
+        if (assignmentCurrentPage < assignmentTotalPages) {
+            loadAssignments(assignmentCurrentPage + 1);
+        }
+    }
+
+    function goLeadingPrevious() {
+        if (leadingCurrentPage > 1) {
+            loadLeadingTasks(leadingCurrentPage - 1);
+        }
+    }
+
+    function goLeadingNext() {
+        if (leadingCurrentPage < leadingTotalPages) {
+            loadLeadingTasks(leadingCurrentPage + 1);
+        }
+    }
+
+    function refreshAll() {
+        loadAssignments(assignmentCurrentPage);
+        loadLeadingTasks(leadingCurrentPage);
+    }
+
+    assignmentSearchInput.addEventListener("input", function () {
+        clearTimeout(assignmentSearchTimer);
+        assignmentSearchTimer = setTimeout(() => loadAssignments(1), 350);
+    });
+
+    assignmentStatusFilter.addEventListener("change", () => loadAssignments(1));
+    assignmentPerPageSelect.addEventListener("change", () => loadAssignments(1));
+
+    leadingSearchInput.addEventListener("input", function () {
+        clearTimeout(leadingSearchTimer);
+        leadingSearchTimer = setTimeout(() => loadLeadingTasks(1), 350);
+    });
+
+    leadingStatusFilter.addEventListener("change", () => loadLeadingTasks(1));
+    leadingPerPageSelect.addEventListener("change", () => loadLeadingTasks(1));
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadAssignments(1);
+        loadLeadingTasks(1);
+    });
+</script>
 {% endblock %}

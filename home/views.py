@@ -75,7 +75,7 @@ def can_manage_prizes(request):
 def home(request):
     return render(request, "home.html")
 
-
+@login_required(login_url='login')
 def dashboard(request):
     return render(request, "dashboard.html")
 
@@ -100,13 +100,13 @@ def login_page(request):
 
     return render(request, "login.html")
 
-
+@login_required(login_url='login')
 def logout_page(request):
     logout(request)
     messages.success(request, "You logged out successfully.")
     return redirect("login_page")
 
-
+@login_required(login_url='login')
 def prize_list(request):
     profile = get_request_profile(request)
 
@@ -120,7 +120,7 @@ def prize_list(request):
         "can_manage": can_manage_prizes(request),
     })
 
-
+@login_required(login_url='login')
 def prize_create(request):
     if not can_manage_prizes(request):
         messages.error(request, "You do not have permission to add prizes.")
@@ -224,7 +224,7 @@ def prize_create(request):
         "submit_text": "Create Prize",
     })
 
-
+@login_required(login_url='login')
 def prize_edit(request, pk):
     prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
 
@@ -326,7 +326,7 @@ def prize_edit(request, pk):
         "page_title": "Edit Prize",
         "submit_text": "Save Changes",
     })
-
+@login_required(login_url='login')
 def prize_delete(request, pk):
     prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
 
@@ -339,6 +339,7 @@ def prize_delete(request, pk):
     messages.success(request, "Prize deleted successfully.")
     return redirect("prize_list")
 
+@login_required(login_url='login')
 def prize_redeem(request, pk):
     profile = get_request_profile(request)
 
@@ -395,7 +396,7 @@ def prize_redeem(request, pk):
 
 
 
-@login_required
+@login_required(login_url='login')
 def prize_history(request):
     profile = get_request_profile(request)
 
@@ -438,6 +439,8 @@ def get_manageable_redemption_queryset(request):
 @login_required
 @transaction.atomic
 def prize_redemption_approve(request, pk):
+    if not request.user.is_authenticated:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
     if request.method != "POST":
         return JsonResponse({
             "success": False,
@@ -456,7 +459,14 @@ def prize_redemption_approve(request, pk):
         }, status=400)
 
     admin_profile = get_request_profile(request)
-
+    if request.user.is_superuser:
+        pass
+    elif admin_profile.role == 'member':
+        return JsonResponse({
+            "success": False,
+            "message": "You cant approve it because you are not admin.",
+        }, status=400)
+    
     note = request.POST.get("note", "").strip()
 
     redemption.status = "approved"
@@ -496,6 +506,8 @@ def prize_redemption_approve(request, pk):
 @login_required
 @transaction.atomic
 def prize_redemption_reject(request, pk):
+    if not request.user.is_authenticated:
+        return JsonResponse({"data": "Forbidden", 'status': 403})
     if request.method != "POST":
         return JsonResponse({
             "success": False,
@@ -522,6 +534,13 @@ def prize_redemption_reject(request, pk):
         }, status=400)
 
     admin_profile = get_request_profile(request)
+    if request.user.is_superuser:
+        pass
+    elif admin_profile.role == 'member':
+        return JsonResponse({
+            "success": False,
+            "message": "You cant approve it because you are not admin.",
+        }, status=400)
 
     prize = redemption.prize
     prize.stock += 1
@@ -565,7 +584,7 @@ def prize_redemption_reject(request, pk):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def prize_redemption_list(request):
     if not can_manage_prizes(request):
         messages.error(request, "You do not have permission to view prize redemptions.")

@@ -9,6 +9,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
 
+from home.helpers import role_management
 from home.views import get_request_profile
 from notifications.services import create_notification
 from organizations.models import Organization, Branch
@@ -16,7 +17,7 @@ from profiles.models import Profile
 from taskapp.models import Task, TaskAssignment, TaskComment
 # Create your views here.
 
-@login_required
+@login_required(login_url='login')
 def task_list(request):
     organizations = Organization.objects.filter(is_active=True).order_by("name")
 
@@ -25,9 +26,14 @@ def task_list(request):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def task_create(request):
     organizations = Organization.objects.filter(is_active=True).order_by("name")
+    access, sup = role_management(request)
+    if not access['org']:
+        return redirect('home')
+    else:
+        organizations = organizations.filter(id=access['org'])
 
     if request.method == "POST":
         title = request.POST.get("title", "").strip()
@@ -122,8 +128,9 @@ def task_create(request):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def task_assign(request, pk):
+    
     task = get_object_or_404(
         Task.objects.select_related(
             "organization",
@@ -132,6 +139,18 @@ def task_assign(request, pk):
         ),
         pk=pk,
     )
+    access, sup = role_management(request)
+    if not access['org']:
+        return redirect('home')
+    else:
+        if access['branch']:
+            if task.branch.id != access['branch']:
+                return redirect('home')
+        elif access['org']:
+            if task.organization.id != access['org']:
+                return redirect('home')
+
+
     if task.status == 'completed':
         messages.success(request, "You cannot assign users to the completed task.")
         return redirect("home")
@@ -179,9 +198,19 @@ def task_assign(request, pk):
         "current_assignee_ids": current_assignee_ids,
     })
 
-@login_required
+@login_required(login_url='login')
 def task_cancel(request, pk):
     task = get_object_or_404(Task, pk=pk)
+    access, sup = role_management(request)
+    if not access['org']:
+        return redirect('home')
+    else:
+        if access['branch']:
+            if task.branch.id != access['branch']:
+                return redirect('home')
+        elif access['org']:
+            if task.organization.id != access['org']:
+                return redirect('home')
 
     if request.method != "POST":
         messages.error(request, "Invalid cancel request.")
@@ -212,7 +241,7 @@ def task_cancel(request, pk):
     messages.success(request, "Task cancelled successfully.")
     return redirect("task_list")
 
-@login_required
+@login_required(login_url='login')
 def task_complete(request, pk):
     task = get_object_or_404(
         Task.objects
@@ -220,6 +249,16 @@ def task_complete(request, pk):
         .prefetch_related("assignments", "assignments__profile"),
         pk=pk,
     )
+    access, sup = role_management(request)
+    if not access['org']:
+        return redirect('home')
+    else:
+        if access['branch']:
+            if task.branch.id != access['branch']:
+                return redirect('home')
+        elif access['org']:
+            if task.organization.id != access['org']:
+                return redirect('home')
 
     if request.method != "POST":
         messages.error(request, "Invalid complete request.")
@@ -283,7 +322,7 @@ def task_complete(request, pk):
     messages.success(request, "Task completed successfully. Coins were awarded.")
     return redirect("task_list")
 
-@login_required
+@login_required(login_url='login')
 def task_delete(request, pk):
     if request.method != "POST":
         return JsonResponse({
@@ -292,6 +331,16 @@ def task_delete(request, pk):
         }, status=400)
 
     task = get_object_or_404(Task, pk=pk)
+    access, sup = role_management(request)
+    if not access['org']:
+        return redirect('home')
+    else:
+        if access['branch']:
+            if task.branch.id != access['branch']:
+                return redirect('home')
+        elif access['org']:
+            if task.organization.id != access['org']:
+                return redirect('home')
     task.delete()
 
     return JsonResponse({
@@ -301,7 +350,7 @@ def task_delete(request, pk):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def task_reject_review(request, pk):
     if request.method != "POST":
         return JsonResponse({
@@ -309,11 +358,12 @@ def task_reject_review(request, pk):
             "message": "Invalid reject request.",
         }, status=400)
 
-    if not request.user.is_superuser:
-        return JsonResponse({
-            "success": False,
-            "message": "Only superuser can reject reviewed tasks.",
-        }, status=403)
+    if hasattr(request.user, 'profile'):
+        if request.user.profile.role == 'member':
+            return JsonResponse({
+                "success": False,
+                "message": "Only admin can reject reviewed tasks.",
+            }, status=403)
 
     task = get_object_or_404(Task, pk=pk)
 
@@ -335,6 +385,7 @@ def task_reject_review(request, pk):
     task.save(update_fields=["status", "updated"])
 
     admin_profile = getattr(request.user, "profile", None)
+                
 
     comment_data = {
         "task": task,
@@ -379,7 +430,7 @@ def parse_date_or_none(value):
         return None
 
 
-@login_required
+@login_required(login_url='login')
 def task_edit(request, pk):
     task = get_object_or_404(
         Task.objects.select_related(
@@ -414,7 +465,7 @@ def task_edit(request, pk):
 
         else:
             messages.error(request, "You do not have permission to edit tasks.")
-            return redirect("task_list")
+            return redirect("home")
 
     if request.method == "POST":
         title = request.POST.get("title", "").strip()
