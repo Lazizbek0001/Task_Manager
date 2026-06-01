@@ -1,0 +1,406 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Task | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-pen text-sky-300"></i>
+                    Task editing
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Edit
+                    <span class="gradient-text">Task</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Update task information, leader, dates and extended deadline.
+                </p>
+            </div>
+
+            <a href="{% url 'task_list' %}" class="btn-soft">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Tasks
+            </a>
+        </div>
+    </div>
+
+    <form method="post" class="grid lg:grid-cols-3 gap-6">
+        {% csrf_token %}
+
+        <div class="lg:col-span-2 space-y-6">
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Main information</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Basic task title and description.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Title <span class="text-red-300">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        class="input-liquid"
+                        value="{{ task.title }}"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        rows="7"
+                        class="input-liquid"
+                    >{{ task.description }}</textarea>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Dates</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Extended date is used when the deadline is moved forward.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Start date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="start_date"
+                            class="input-liquid"
+                            value="{% if task.start_date %}{{ task.start_date|date:'Y-m-d' }}{% endif %}"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Due date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="due_date"
+                            class="input-liquid"
+                            value="{% if task.due_date %}{{ task.due_date|date:'Y-m-d' }}{% endif %}"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Extended date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="extended_date"
+                            class="input-liquid"
+                            value="{% if task.extended_date %}{{ task.extended_date|date:'Y-m-d' }}{% endif %}"
+                        >
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-4 text-sm text-slate-300">
+                    <i class="fa-solid fa-circle-info text-sky-300 mr-2"></i>
+                    Extended date must be the same as or later than the due date.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="space-y-6">
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Scope</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Select organization first. Branches and leaders load automatically.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Organization <span class="text-red-300">*</span>
+                    </label>
+
+                    <select id="organizationSelect" name="organization" class="input-liquid" required>
+                        <option value="">Select organization</option>
+
+                        {% for organization in organizations %}
+                            <option
+                                value="{{ organization.id }}"
+                                {% if task.organization_id == organization.id %}selected{% endif %}
+                            >
+                                {{ organization.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Branch <span class="text-red-300">*</span>
+                    </label>
+
+                    <select
+                        id="branchSelect"
+                        name="branch"
+                        class="input-liquid"
+                        data-selected-branch="{{ task.branch_id }}"
+                        required
+                        disabled
+                    >
+                        <option value="">Select organization first</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Task leader <span class="text-red-300">*</span>
+                    </label>
+
+                    <select
+                        id="leaderSelect"
+                        name="task_leader"
+                        class="input-liquid"
+                        data-selected-leader="{{ task.task_leader_id }}"
+                        required
+                        disabled
+                    >
+                        <option value="">Select branch first</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Priority
+                    </label>
+
+                    <select name="priority" class="input-liquid">
+                        <option value="low" {% if task.priority == "low" %}selected{% endif %}>Low</option>
+                        <option value="normal" {% if task.priority == "normal" %}selected{% endif %}>Normal</option>
+                        <option value="high" {% if task.priority == "high" %}selected{% endif %}>High</option>
+                        <option value="urgent" {% if task.priority == "urgent" %}selected{% endif %}>Urgent</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6 space-y-4">
+                <h2 class="text-2xl font-black">Current status</h2>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="text-sm text-slate-400">Status</p>
+                    <p class="font-bold mt-1">{{ task.get_status_display }}</p>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="text-sm text-slate-400">Created by</p>
+                    <p class="font-bold mt-1">
+                        {% if task.created_by %}
+                            {{ task.created_by.full_name }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 space-y-3">
+                    <button type="submit" class="btn-liquid w-full">
+                        <i class="fa-solid fa-check"></i>
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'task_list' %}" class="btn-soft w-full">
+                        <i class="fa-solid fa-xmark"></i>
+                        Cancel
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const organizationSelect = document.getElementById("organizationSelect");
+    const branchSelect = document.getElementById("branchSelect");
+    const leaderSelect = document.getElementById("leaderSelect");
+
+    const branchesJsonUrl = "{% url 'branches_json' %}";
+    const profilesJsonUrl = "{% url 'profile_list_json' %}";
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function setBranchEmpty(message) {
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
+    }
+
+    function setLeaderEmpty(message) {
+        leaderSelect.disabled = true;
+        leaderSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
+    }
+
+    async function loadBranches() {
+        const organizationId = organizationSelect.value;
+        const selectedBranchId = branchSelect.dataset.selectedBranch || "";
+
+        setLeaderEmpty("Select branch first");
+
+        if (!organizationId) {
+            setBranchEmpty("Select organization first");
+            return;
+        }
+
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+
+        try {
+            const response = await fetch(`${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not load branches.");
+            }
+
+            const data = await response.json();
+            const branches = data.branches || [];
+
+            if (!branches.length) {
+                setBranchEmpty("No branches found");
+                return;
+            }
+
+            branchSelect.disabled = false;
+            branchSelect.innerHTML = `<option value="">Select branch</option>`;
+
+            branches.forEach(branch => {
+                const option = document.createElement("option");
+                option.value = branch.id;
+                option.textContent = branch.name;
+
+                if (String(branch.id) === String(selectedBranchId)) {
+                    option.selected = true;
+                }
+
+                branchSelect.appendChild(option);
+            });
+
+            if (branchSelect.value) {
+                await loadLeaders();
+            }
+
+        } catch (error) {
+            setBranchEmpty("Could not load branches");
+        }
+    }
+
+    async function loadLeaders() {
+        const organizationId = organizationSelect.value;
+        const branchId = branchSelect.value;
+        const selectedLeaderId = leaderSelect.dataset.selectedLeader || "";
+
+        if (!organizationId || !branchId) {
+            setLeaderEmpty("Select branch first");
+            return;
+        }
+
+        leaderSelect.disabled = true;
+        leaderSelect.innerHTML = `<option value="">Loading leaders...</option>`;
+
+        try {
+            const params = new URLSearchParams();
+            params.set("organization_id", organizationId);
+            params.set("branch_id", branchId);
+            params.set("per_page", "50");
+
+            const response = await fetch(`${profilesJsonUrl}?${params.toString()}`, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not load profiles.");
+            }
+
+            const data = await response.json();
+            const profiles = data.profiles || [];
+
+            if (!profiles.length) {
+                setLeaderEmpty("No profiles found");
+                return;
+            }
+
+            leaderSelect.disabled = false;
+            leaderSelect.innerHTML = `<option value="">Select task leader</option>`;
+
+            profiles.forEach(profile => {
+                const option = document.createElement("option");
+                option.value = profile.id;
+                option.textContent = profile.full_name || profile.username || `Profile #${profile.id}`;
+
+                if (String(profile.id) === String(selectedLeaderId)) {
+                    option.selected = true;
+                }
+
+                leaderSelect.appendChild(option);
+            });
+
+        } catch (error) {
+            setLeaderEmpty("Could not load profiles");
+        }
+    }
+
+    organizationSelect.addEventListener("change", function () {
+        branchSelect.dataset.selectedBranch = "";
+        leaderSelect.dataset.selectedLeader = "";
+        loadBranches();
+    });
+
+    branchSelect.addEventListener("change", function () {
+        leaderSelect.dataset.selectedLeader = "";
+        loadLeaders();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadBranches();
+    });
+</script>
+{% endblock %}

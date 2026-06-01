@@ -86,6 +86,7 @@ class Task(models.Model):
 
     start_date = models.DateField(null=True, blank=True)
     due_date = models.DateField(null=True, blank=True)
+    extended_date = models.DateField(null=True, blank=True)
 
     completed_at = models.DateTimeField(null=True, blank=True)
 

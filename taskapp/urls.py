@@ -9,4 +9,7 @@ urlpatterns = [
     path("<int:pk>/complete/", views.task_complete, name="task_complete"),
     path('<int:pk>/delete/', views.task_delete, name='task_delete'),
     path("<int:pk>/reject-review/", views.task_reject_review, name="task_reject_review"),
+
+    path("<int:pk>/edit/", views.task_edit, name="task_edit"),
+    
     ]

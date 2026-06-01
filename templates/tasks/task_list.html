@@ -124,7 +124,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[1350px]">
+            <table class="w-full min-w-[1450px]">
                 <thead>
                     <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
                         <th class="px-5 py-4">Task</th>
@@ -312,17 +312,21 @@
         branchFilter.disabled = true;
 
         try {
-            const response = await fetch(`${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`);
+            const response = await fetch(`${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
 
             if (!response.ok) {
-                throw new Error("Failed to load branches");
+                throw new Error("Failed to load branches.");
             }
 
             const data = await response.json();
 
             branchFilter.innerHTML = `<option value="">All branches</option>`;
 
-            data.branches.forEach(branch => {
+            (data.branches || []).forEach(branch => {
                 const option = document.createElement("option");
                 option.value = branch.id;
                 option.textContent = branch.name;
@@ -330,6 +334,7 @@
             });
 
             branchFilter.disabled = false;
+
         } catch (error) {
             branchFilter.innerHTML = `<option value="">Could not load branches</option>`;
             branchFilter.disabled = true;
@@ -431,7 +436,7 @@
             });
 
             if (!response.ok) {
-                throw new Error("Failed to load tasks");
+                throw new Error("Failed to load tasks.");
             }
 
             const data = await response.json();
@@ -475,6 +480,13 @@
             const isCancelled = task.status === "cancelled";
             const isReview = task.status === "review";
             const isLocked = isCompleted || isCancelled;
+
+            const editButton = isLocked ? "" : `
+                <a href="${escapeHtml(task.edit_url)}" class="btn-soft">
+                    <i class="fa-solid fa-pen"></i>
+                    Edit
+                </a>
+            `;
 
             const assignButton = isLocked ? "" : `
                 <a href="${escapeHtml(task.assign_url)}" class="btn-soft">
@@ -531,6 +543,7 @@
                         <div class="font-bold text-slate-100">
                             ${escapeHtml(task.title)}
                         </div>
+
                         <div class="text-sm text-slate-400 mt-1 max-w-md truncate">
                             ${escapeHtml(task.description)}
                         </div>
@@ -562,9 +575,10 @@
 
                     <td class="px-5 py-4 text-slate-300">
                         <div class="text-sm space-y-1">
-                            <div>Total: <b>${task.assignees_count}</b></div>
-                            <div>Accepted: <b>${task.accepted_count}</b></div>
-                            <div>Started: <b>${task.started_count}</b></div>
+                            <div>Total: <b>${numberOrZero(task.assignees_count)}</b></div>
+                            <div>Accepted: <b>${numberOrZero(task.accepted_count)}</b></div>
+                            <div>Started: <b>${numberOrZero(task.started_count)}</b></div>
+                            <div>Done: <b>${numberOrZero(task.done_count)}</b></div>
                         </div>
                     </td>
 
@@ -572,11 +586,13 @@
                         <div class="text-sm space-y-1">
                             <div>Start: ${escapeHtml(task.start_date)}</div>
                             <div>Due: ${escapeHtml(task.due_date)}</div>
+                            <div>Extended: ${escapeHtml(task.extended_date)}</div>
                         </div>
                     </td>
 
                     <td class="px-5 py-4">
                         <div class="flex items-center justify-end gap-2 flex-wrap">
+                            ${editButton}
                             ${assignButton}
                             ${completeButton}
                             ${rejectButton}
@@ -587,6 +603,14 @@
                 </tr>
             `;
         }).join("");
+    }
+
+    function numberOrZero(value) {
+        if (value === null || value === undefined || value === "") {
+            return 0;
+        }
+
+        return value;
     }
 
     function renderPagination(pagination) {

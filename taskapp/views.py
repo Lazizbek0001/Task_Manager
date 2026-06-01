@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -7,6 +9,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
 
+from home.views import get_request_profile
 from notifications.services import create_notification
 from organizations.models import Organization, Branch
 from profiles.models import Profile
@@ -362,4 +365,144 @@ def task_reject_review(request, pk):
         "task_id": task.id,
         "new_status": task.status,
         "new_status_display": task.get_status_display(),
+    })
+
+
+
+def parse_date_or_none(value):
+    if not value:
+        return None
+
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+@login_required
+def task_edit(request, pk):
+    task = get_object_or_404(
+        Task.objects.select_related(
+            "organization",
+            "branch",
+            "task_leader",
+            "created_by",
+        ),
+        pk=pk,
+    )
+
+    if task.status in ["completed", "cancelled"]:
+        messages.error(request, "Completed or cancelled tasks cannot be edited.")
+        return redirect("task_list")
+
+    request_profile = get_request_profile(request)
+
+    organizations = Organization.objects.filter(is_active=True).order_by("name")
+
+    if request.user.is_superuser:
+        allowed_organizations = organizations
+    else:
+        if not request_profile:
+            messages.error(request, "Your user does not have a profile.")
+            return redirect("task_list")
+
+        if request_profile.role == "organization_admin":
+            allowed_organizations = organizations.filter(id=request_profile.organization_id)
+
+        elif request_profile.role == "branch_admin":
+            allowed_organizations = organizations.filter(id=request_profile.organization_id)
+
+        else:
+            messages.error(request, "You do not have permission to edit tasks.")
+            return redirect("task_list")
+
+    if request.method == "POST":
+        title = request.POST.get("title", "").strip()
+        description = request.POST.get("description", "").strip()
+
+        organization_id = request.POST.get("organization") or None
+        branch_id = request.POST.get("branch") or None
+        task_leader_id = request.POST.get("task_leader") or None
+
+        priority = request.POST.get("priority", "normal").strip()
+
+        start_date = parse_date_or_none(request.POST.get("start_date"))
+        due_date = parse_date_or_none(request.POST.get("due_date"))
+        extended_date = parse_date_or_none(request.POST.get("extended_date"))
+
+        if not title:
+            messages.error(request, "Task title is required.")
+            return redirect("task_edit", pk=task.pk)
+
+        organization = allowed_organizations.filter(id=organization_id).first()
+
+        if not organization:
+            messages.error(request, "Valid organization is required.")
+            return redirect("task_edit", pk=task.pk)
+
+        branch = Branch.objects.filter(
+            id=branch_id,
+            organization=organization,
+            is_active=True,
+        ).first()
+
+        if not branch:
+            messages.error(request, "Valid branch is required.")
+            return redirect("task_edit", pk=task.pk)
+
+        if not request.user.is_superuser:
+            if request_profile.role == "branch_admin" and branch.id != request_profile.branch_id:
+                messages.error(request, "You can edit tasks only inside your branch.")
+                return redirect("task_edit", pk=task.pk)
+
+        task_leader = Profile.objects.filter(
+            id=task_leader_id,
+            organization=organization,
+            branch=branch,
+        ).first()
+
+        if not task_leader:
+            messages.error(request, "Valid task leader is required.")
+            return redirect("task_edit", pk=task.pk)
+
+        if priority not in ["low", "normal", "high", "urgent"]:
+            priority = "normal"
+
+        if start_date and due_date and start_date > due_date:
+            messages.error(request, "Start date cannot be after due date.")
+            return redirect("task_edit", pk=task.pk)
+
+        if extended_date and due_date and extended_date < due_date:
+            messages.error(request, "Extended date cannot be earlier than due date.")
+            return redirect("task_edit", pk=task.pk)
+
+        task.title = title
+        task.description = description
+        task.organization = organization
+        task.branch = branch
+        task.task_leader = task_leader
+        task.priority = priority
+        task.start_date = start_date
+        task.due_date = due_date
+        task.extended_date = extended_date
+
+        task.save(update_fields=[
+            "title",
+            "description",
+            "organization",
+            "branch",
+            "task_leader",
+            "priority",
+            "start_date",
+            "due_date",
+            "extended_date",
+            "updated",
+        ])
+
+        messages.success(request, "Task updated successfully.")
+        return redirect("task_list")
+
+    return render(request, "tasks/task_edit.html", {
+        "task": task,
+        "organizations": allowed_organizations,
     })

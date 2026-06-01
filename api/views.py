@@ -244,6 +244,8 @@ def task_list_json(request):
             "due_date": task.due_date.strftime("%Y-%m-%d") if task.due_date else "-",
             "created": task.created.strftime("%Y-%m-%d %H:%M"),
             "updated": task.updated.strftime("%Y-%m-%d %H:%M"),
+            "extended_date": task.extended_date.strftime("%Y-%m-%d") if task.extended_date else "-",
+            "edit_url": reverse("task_edit", args=[task.id]),
 
             "assign_url": reverse("task_assign", args=[task.id]),
             "cancel_url": reverse("task_cancel", args=[task.id]),
@@ -582,6 +584,16 @@ def prize_redemption_list_json(request):
         }
     })
 
+def model_has_field(model, field_name):
+    return any(field.name == field_name for field in model._meta.fields)
+
+def get_task_end_date(task):
+    extended_date = getattr(task, "extended_date", None)
+
+    if extended_date:
+        return extended_date
+
+    return task.due_date
 
 def get_dashboard_scope(request):
     profile = get_request_profile(request)
@@ -682,7 +694,24 @@ def parse_int(value, default=1):
         return default
 
 
+def safe_date(value):
+    if not value:
+        return "-"
+
+    return value.strftime("%Y-%m-%d")
+
+
+def safe_datetime(value):
+    if not value:
+        return "-"
+
+    return value.strftime("%Y-%m-%d %H:%M")
+
+
 def serialize_task(task):
+    end_date = get_task_end_date(task)
+    extended_date = getattr(task, "extended_date", None)
+
     return {
         "id": task.id,
         "title": task.title,
@@ -700,11 +729,15 @@ def serialize_task(task):
         "task_leader": task.task_leader.full_name if task.task_leader else "-",
         "created_by": task.created_by.full_name if task.created_by else "-",
 
-        "start_date": task.start_date.strftime("%Y-%m-%d") if task.start_date else "-",
-        "due_date": task.due_date.strftime("%Y-%m-%d") if task.due_date else "-",
-        "created": task.created.strftime("%Y-%m-%d %H:%M"),
-    }
+        "start_date": safe_date(task.start_date),
+        "due_date": safe_date(task.due_date),
+        "extended_date": safe_date(extended_date),
 
+        # this is the real final/end date used by dashboard/calendar
+        "end_date": safe_date(end_date),
+
+        "created": safe_datetime(task.created),
+    }
 
 def pagination_payload(page_obj, paginator):
     return {
@@ -761,14 +794,33 @@ def dashboard_summary_json(request):
 
     months.reverse()
 
-    completed_by_month_qs = (
-        tasks
-        .filter(status="completed", completed_at__date__gte=months[0])
-        .annotate(month=TruncMonth("completed_at"))
-        .values("month")
-        .annotate(count=Count("id"))
-        .order_by("month")
-    )
+    has_completed_at = model_has_field(Task, "completed_at")
+
+    if has_completed_at:
+        completed_by_month_qs = (
+            tasks
+            .filter(
+                status="completed",
+                completed_at__isnull=False,
+                completed_at__date__gte=months[0],
+            )
+            .annotate(month=TruncMonth("completed_at"))
+            .values("month")
+            .annotate(count=Count("id"))
+            .order_by("month")
+        )
+    else:
+        completed_by_month_qs = (
+            tasks
+            .filter(
+                status="completed",
+                updated__date__gte=months[0],
+            )
+            .annotate(month=TruncMonth("updated"))
+            .values("month")
+            .annotate(count=Count("id"))
+            .order_by("month")
+        )
 
     completed_map = {
         item["month"].date().replace(day=1): item["count"]
@@ -777,7 +829,6 @@ def dashboard_summary_json(request):
     }
 
     completed_months = []
-
     previous_count = None
 
     for month_date in months:
@@ -806,7 +857,7 @@ def dashboard_summary_json(request):
 
     top_wallets = []
 
-    for wallet in wallets.order_by("-balance")[:7]:
+    for wallet in wallets.order_by("-balance", "-total_earned")[:7]:
         top_wallets.append({
             "profile_id": wallet.profile_id,
             "full_name": wallet.profile.full_name,
@@ -831,7 +882,7 @@ def dashboard_summary_json(request):
             "profile__branch__name",
         )
         .annotate(completed_tasks=Count("task_id", distinct=True))
-        .order_by("-completed_tasks")[:7]
+        .order_by("-completed_tasks", "profile__surname", "profile__name")[:7]
     )
 
     top_task_people = []
@@ -906,7 +957,6 @@ def dashboard_top_wallets_json(request):
     })
 
 
-
 def dashboard_top_task_people_json(request):
     scope = get_dashboard_scope(request)
 
@@ -972,7 +1022,12 @@ def dashboard_calendar_json(request):
     if month < 1 or month > 12:
         month = today.month
 
-    _, last_day = calendar.monthrange(year, month)
+    try:
+        _, last_day = calendar.monthrange(year, month)
+    except calendar.IllegalMonthError:
+        year = today.year
+        month = today.month
+        _, last_day = calendar.monthrange(year, month)
 
     start_date = date(year, month, 1)
     end_date = date(year, month, last_day)
@@ -986,37 +1041,38 @@ def dashboard_calendar_json(request):
         .annotate(count=Count("id"))
     )
 
-    ended_qs = (
-        tasks
-        .filter(due_date__gte=start_date, due_date__lte=end_date)
-        .values("due_date")
-        .annotate(count=Count("id"))
-    )
-
     started_map = {
         item["start_date"]: item["count"]
         for item in started_qs
         if item["start_date"]
     }
 
-    ended_map = {
-        item["due_date"]: item["count"]
-        for item in ended_qs
-        if item["due_date"]
-    }
+    ended_map = {}
+
+    for task in tasks:
+        task_end_date = get_task_end_date(task)
+
+        if not task_end_date:
+            continue
+
+        if start_date <= task_end_date <= end_date:
+            ended_map[task_end_date] = ended_map.get(task_end_date, 0) + 1
 
     days = []
 
     for day in range(1, last_day + 1):
         current = date(year, month, day)
 
+        started_count = started_map.get(current, 0)
+        ended_count = ended_map.get(current, 0)
+
         days.append({
             "date": current.strftime("%Y-%m-%d"),
             "day": day,
             "weekday": current.strftime("%a"),
-            "started_count": started_map.get(current, 0),
-            "ended_count": ended_map.get(current, 0),
-            "total_count": started_map.get(current, 0) + ended_map.get(current, 0),
+            "started_count": started_count,
+            "ended_count": ended_count,
+            "total_count": started_count + ended_count,
         })
 
     return JsonResponse({
@@ -1026,6 +1082,7 @@ def dashboard_calendar_json(request):
         "month_label": start_date.strftime("%B %Y"),
         "days": days,
     })
+
 
 
 def dashboard_calendar_tasks_json(request):
@@ -1048,12 +1105,26 @@ def dashboard_calendar_tasks_json(request):
 
     if task_type == "start":
         tasks = tasks.filter(start_date=selected_date)
+
     elif task_type == "end":
-        tasks = tasks.filter(due_date=selected_date)
+        task_ids = [
+            task.id
+            for task in tasks
+            if get_task_end_date(task) == selected_date
+        ]
+
+        tasks = tasks.filter(id__in=task_ids)
+
     else:
-        tasks = tasks.filter(
-            Q(start_date=selected_date) | Q(due_date=selected_date)
-        ).distinct()
+        task_ids = []
+
+        for task in tasks:
+            task_end_date = get_task_end_date(task)
+
+            if task.start_date == selected_date or task_end_date == selected_date:
+                task_ids.append(task.id)
+
+        tasks = tasks.filter(id__in=task_ids)
 
     tasks = tasks.order_by("-created")
 
@@ -1063,9 +1134,11 @@ def dashboard_calendar_tasks_json(request):
     data = []
 
     for task in page_obj.object_list:
+        task_end_date = get_task_end_date(task)
+
         item = serialize_task(task)
         item["matched_start"] = task.start_date == selected_date
-        item["matched_end"] = task.due_date == selected_date
+        item["matched_end"] = task_end_date == selected_date
         data.append(item)
 
     return JsonResponse({
@@ -1075,7 +1148,6 @@ def dashboard_calendar_tasks_json(request):
         "tasks": data,
         "pagination": pagination_payload(page_obj, paginator),
     })
-
 
 
 def dashboard_latest_tasks_json(request):
