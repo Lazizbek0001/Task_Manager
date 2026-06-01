@@ -9,7 +9,12 @@ urlpatterns = [
     path("prizes/history/", views.prize_history_json, name="prize_history_json"),
     path("prizes/redemptions/", views.prize_redemption_list_json, name="prize_redemption_list_json"),
 
-
+    path("dashboard/summary/", views.dashboard_summary_json, name="dashboard_summary_json"),
+    path("dashboard/top-wallets/", views.dashboard_top_wallets_json, name="dashboard_top_wallets_json"),
+    path("dashboard/top-task-people/", views.dashboard_top_task_people_json, name="dashboard_top_task_people_json"),
+    path("dashboard/calendar/", views.dashboard_calendar_json, name="dashboard_calendar_json"),
+    path("dashboard/calendar/tasks/", views.dashboard_calendar_tasks_json, name="dashboard_calendar_tasks_json"),
+    path("dashboard/latest-tasks/", views.dashboard_latest_tasks_json, name="dashboard_latest_tasks_json"),
 
 ]
 

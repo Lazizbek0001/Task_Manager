@@ -1,15 +1,19 @@
+import calendar
+from datetime import date
+from django.db.models.functions import TruncMonth
+
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.urls import reverse
-from home.models import Prize, PrizeRedemption
+from home.models import CoinTransaction, CoinWallet, Prize, PrizeRedemption
 from home.rewards import get_wallet
 from home.views import can_manage_prizes, get_manageable_redemption_queryset, get_request_profile
 from organizations.models import Branch
 from profiles.models import Profile
 from django.core.paginator import Paginator
-from django.db.models import Q
-
-from taskapp.models import Task
+from django.db.models import Q, Count, Sum
+from django.utils import timezone
+from taskapp.models import Task, TaskAssignment
 
 def branches_json(request):
     organization_id = request.GET.get("organization_id")
@@ -576,4 +580,522 @@ def prize_redemption_list_json(request):
             "start_index": page_obj.start_index() if paginator.count else 0,
             "end_index": page_obj.end_index() if paginator.count else 0,
         }
+    })
+
+
+def get_dashboard_scope(request):
+    profile = get_request_profile(request)
+
+    tasks = Task.objects.select_related(
+        "organization",
+        "branch",
+        "task_leader",
+        "created_by",
+    )
+
+    profiles = Profile.objects.select_related(
+        "user",
+        "organization",
+        "branch",
+    )
+
+    wallets = CoinWallet.objects.select_related(
+        "profile",
+        "profile__user",
+        "profile__organization",
+        "profile__branch",
+    )
+
+    assignments = TaskAssignment.objects.select_related(
+        "task",
+        "task__organization",
+        "task__branch",
+        "profile",
+        "profile__user",
+        "profile__organization",
+        "profile__branch",
+    )
+
+    if request.user.is_superuser:
+        return {
+            "profile": profile,
+            "scope_title": "All system",
+            "tasks": tasks,
+            "profiles": profiles,
+            "wallets": wallets,
+            "assignments": assignments,
+            "is_admin_scope": True,
+        }
+
+    if not profile:
+        return {
+            "profile": None,
+            "scope_title": "No profile",
+            "tasks": Task.objects.none(),
+            "profiles": Profile.objects.none(),
+            "wallets": CoinWallet.objects.none(),
+            "assignments": TaskAssignment.objects.none(),
+            "is_admin_scope": False,
+        }
+
+    if profile.role == "organization_admin":
+        return {
+            "profile": profile,
+            "scope_title": profile.organization.name if profile.organization else "Organization",
+            "tasks": tasks.filter(organization=profile.organization),
+            "profiles": profiles.filter(organization=profile.organization),
+            "wallets": wallets.filter(profile__organization=profile.organization),
+            "assignments": assignments.filter(task__organization=profile.organization),
+            "is_admin_scope": True,
+        }
+
+    if profile.role == "branch_admin":
+        return {
+            "profile": profile,
+            "scope_title": profile.branch.name if profile.branch else "Branch",
+            "tasks": tasks.filter(branch=profile.branch),
+            "profiles": profiles.filter(branch=profile.branch),
+            "wallets": wallets.filter(profile__branch=profile.branch),
+            "assignments": assignments.filter(task__branch=profile.branch),
+            "is_admin_scope": True,
+        }
+
+    user_tasks = tasks.filter(
+        Q(assignments__profile=profile) | Q(task_leader=profile)
+    ).distinct()
+
+    return {
+        "profile": profile,
+        "scope_title": "My workspace",
+        "tasks": user_tasks,
+        "profiles": profiles.filter(id=profile.id),
+        "wallets": wallets.filter(profile=profile),
+        "assignments": assignments.filter(profile=profile),
+        "is_admin_scope": False,
+    }
+
+
+def parse_int(value, default=1):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def serialize_task(task):
+    return {
+        "id": task.id,
+        "title": task.title,
+        "description": task.description or "-",
+
+        "organization": task.organization.name if task.organization else "-",
+        "branch": task.branch.name if task.branch else "-",
+
+        "status": task.status,
+        "status_display": task.get_status_display(),
+
+        "priority": task.priority,
+        "priority_display": task.get_priority_display(),
+
+        "task_leader": task.task_leader.full_name if task.task_leader else "-",
+        "created_by": task.created_by.full_name if task.created_by else "-",
+
+        "start_date": task.start_date.strftime("%Y-%m-%d") if task.start_date else "-",
+        "due_date": task.due_date.strftime("%Y-%m-%d") if task.due_date else "-",
+        "created": task.created.strftime("%Y-%m-%d %H:%M"),
+    }
+
+
+def pagination_payload(page_obj, paginator):
+    return {
+        "current_page": page_obj.number,
+        "total_pages": paginator.num_pages,
+        "total_items": paginator.count,
+        "has_previous": page_obj.has_previous(),
+        "has_next": page_obj.has_next(),
+        "previous_page": page_obj.previous_page_number() if page_obj.has_previous() else None,
+        "next_page": page_obj.next_page_number() if page_obj.has_next() else None,
+        "start_index": page_obj.start_index() if paginator.count else 0,
+        "end_index": page_obj.end_index() if paginator.count else 0,
+    }
+
+
+
+def dashboard_summary_json(request):
+    scope = get_dashboard_scope(request)
+
+    tasks = scope["tasks"]
+    wallets = scope["wallets"]
+    assignments = scope["assignments"]
+
+    today = timezone.localdate()
+
+    task_stats = {
+        "total": tasks.count(),
+        "new": tasks.filter(status="new").count(),
+        "in_progress": tasks.filter(status="in_progress").count(),
+        "review": tasks.filter(status="review").count(),
+        "completed": tasks.filter(status="completed").count(),
+        "cancelled": tasks.filter(status="cancelled").count(),
+        "overdue": tasks.exclude(
+            status__in=["completed", "cancelled"]
+        ).filter(
+            due_date__lt=today
+        ).count(),
+    }
+
+    start_month = today.replace(day=1)
+
+    months = []
+    year = start_month.year
+    month = start_month.month
+
+    for _ in range(6):
+        months.append(date(year, month, 1))
+
+        month -= 1
+
+        if month == 0:
+            month = 12
+            year -= 1
+
+    months.reverse()
+
+    completed_by_month_qs = (
+        tasks
+        .filter(status="completed", completed_at__date__gte=months[0])
+        .annotate(month=TruncMonth("completed_at"))
+        .values("month")
+        .annotate(count=Count("id"))
+        .order_by("month")
+    )
+
+    completed_map = {
+        item["month"].date().replace(day=1): item["count"]
+        for item in completed_by_month_qs
+        if item["month"]
+    }
+
+    completed_months = []
+
+    previous_count = None
+
+    for month_date in months:
+        count = completed_map.get(month_date, 0)
+
+        if previous_count is None:
+            difference = 0
+            percent_change = 0
+        else:
+            difference = count - previous_count
+
+            if previous_count == 0:
+                percent_change = 100 if count > 0 else 0
+            else:
+                percent_change = round((difference / previous_count) * 100, 1)
+
+        completed_months.append({
+            "month": month_date.strftime("%Y-%m"),
+            "label": month_date.strftime("%b %Y"),
+            "count": count,
+            "difference": difference,
+            "percent_change": percent_change,
+        })
+
+        previous_count = count
+
+    top_wallets = []
+
+    for wallet in wallets.order_by("-balance")[:7]:
+        top_wallets.append({
+            "profile_id": wallet.profile_id,
+            "full_name": wallet.profile.full_name,
+            "username": wallet.profile.user.username,
+            "organization": wallet.profile.organization.name if wallet.profile.organization else "-",
+            "branch": wallet.profile.branch.name if wallet.profile.branch else "-",
+            "balance": wallet.balance,
+            "total_earned": wallet.total_earned,
+            "total_spent": wallet.total_spent,
+        })
+
+    top_task_people_qs = (
+        assignments
+        .filter(task__status="completed")
+        .values(
+            "profile_id",
+            "profile__name",
+            "profile__surname",
+            "profile__middle_name",
+            "profile__user__username",
+            "profile__organization__name",
+            "profile__branch__name",
+        )
+        .annotate(completed_tasks=Count("task_id", distinct=True))
+        .order_by("-completed_tasks")[:7]
+    )
+
+    top_task_people = []
+
+    for item in top_task_people_qs:
+        full_name = " ".join(filter(None, [
+            item["profile__surname"],
+            item["profile__name"],
+            item["profile__middle_name"],
+        ])) or item["profile__user__username"]
+
+        top_task_people.append({
+            "profile_id": item["profile_id"],
+            "full_name": full_name,
+            "username": item["profile__user__username"],
+            "organization": item["profile__organization__name"] or "-",
+            "branch": item["profile__branch__name"] or "-",
+            "completed_tasks": item["completed_tasks"],
+        })
+
+    latest_tasks = [
+        serialize_task(task)
+        for task in tasks.order_by("-created")[:7]
+    ]
+
+    return JsonResponse({
+        "success": True,
+        "scope": {
+            "title": scope["scope_title"],
+            "is_admin_scope": scope["is_admin_scope"],
+        },
+        "task_stats": task_stats,
+        "completed_months": completed_months,
+        "top_wallets": top_wallets,
+        "top_task_people": top_task_people,
+        "latest_tasks": latest_tasks,
+    })
+
+
+def dashboard_top_wallets_json(request):
+    scope = get_dashboard_scope(request)
+
+    page_number = request.GET.get("page", 1)
+    per_page = 20
+
+    wallets = scope["wallets"].order_by("-balance", "-total_earned")
+
+    paginator = Paginator(wallets, per_page)
+    page_obj = paginator.get_page(page_number)
+
+    data = []
+
+    start_rank = page_obj.start_index() if paginator.count else 0
+
+    for index, wallet in enumerate(page_obj.object_list, start=start_rank):
+        data.append({
+            "rank": index,
+            "profile_id": wallet.profile_id,
+            "full_name": wallet.profile.full_name,
+            "username": wallet.profile.user.username,
+            "organization": wallet.profile.organization.name if wallet.profile.organization else "-",
+            "branch": wallet.profile.branch.name if wallet.profile.branch else "-",
+            "balance": wallet.balance,
+            "total_earned": wallet.total_earned,
+            "total_spent": wallet.total_spent,
+        })
+
+    return JsonResponse({
+        "success": True,
+        "wallets": data,
+        "pagination": pagination_payload(page_obj, paginator),
+    })
+
+
+
+def dashboard_top_task_people_json(request):
+    scope = get_dashboard_scope(request)
+
+    page_number = request.GET.get("page", 1)
+    per_page = 20
+
+    qs = (
+        scope["assignments"]
+        .filter(task__status="completed")
+        .values(
+            "profile_id",
+            "profile__name",
+            "profile__surname",
+            "profile__middle_name",
+            "profile__user__username",
+            "profile__organization__name",
+            "profile__branch__name",
+        )
+        .annotate(completed_tasks=Count("task_id", distinct=True))
+        .order_by("-completed_tasks", "profile__surname", "profile__name")
+    )
+
+    paginator = Paginator(qs, per_page)
+    page_obj = paginator.get_page(page_number)
+
+    data = []
+
+    start_rank = page_obj.start_index() if paginator.count else 0
+
+    for index, item in enumerate(page_obj.object_list, start=start_rank):
+        full_name = " ".join(filter(None, [
+            item["profile__surname"],
+            item["profile__name"],
+            item["profile__middle_name"],
+        ])) or item["profile__user__username"]
+
+        data.append({
+            "rank": index,
+            "profile_id": item["profile_id"],
+            "full_name": full_name,
+            "username": item["profile__user__username"],
+            "organization": item["profile__organization__name"] or "-",
+            "branch": item["profile__branch__name"] or "-",
+            "completed_tasks": item["completed_tasks"],
+        })
+
+    return JsonResponse({
+        "success": True,
+        "people": data,
+        "pagination": pagination_payload(page_obj, paginator),
+    })
+
+
+
+def dashboard_calendar_json(request):
+    scope = get_dashboard_scope(request)
+
+    today = timezone.localdate()
+
+    year = parse_int(request.GET.get("year"), today.year)
+    month = parse_int(request.GET.get("month"), today.month)
+
+    if month < 1 or month > 12:
+        month = today.month
+
+    _, last_day = calendar.monthrange(year, month)
+
+    start_date = date(year, month, 1)
+    end_date = date(year, month, last_day)
+
+    tasks = scope["tasks"]
+
+    started_qs = (
+        tasks
+        .filter(start_date__gte=start_date, start_date__lte=end_date)
+        .values("start_date")
+        .annotate(count=Count("id"))
+    )
+
+    ended_qs = (
+        tasks
+        .filter(due_date__gte=start_date, due_date__lte=end_date)
+        .values("due_date")
+        .annotate(count=Count("id"))
+    )
+
+    started_map = {
+        item["start_date"]: item["count"]
+        for item in started_qs
+        if item["start_date"]
+    }
+
+    ended_map = {
+        item["due_date"]: item["count"]
+        for item in ended_qs
+        if item["due_date"]
+    }
+
+    days = []
+
+    for day in range(1, last_day + 1):
+        current = date(year, month, day)
+
+        days.append({
+            "date": current.strftime("%Y-%m-%d"),
+            "day": day,
+            "weekday": current.strftime("%a"),
+            "started_count": started_map.get(current, 0),
+            "ended_count": ended_map.get(current, 0),
+            "total_count": started_map.get(current, 0) + ended_map.get(current, 0),
+        })
+
+    return JsonResponse({
+        "success": True,
+        "year": year,
+        "month": month,
+        "month_label": start_date.strftime("%B %Y"),
+        "days": days,
+    })
+
+
+def dashboard_calendar_tasks_json(request):
+    scope = get_dashboard_scope(request)
+
+    date_value = request.GET.get("date", "").strip()
+    task_type = request.GET.get("type", "all").strip()
+    page_number = request.GET.get("page", 1)
+    per_page = 10
+
+    try:
+        selected_date = date.fromisoformat(date_value)
+    except ValueError:
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid date.",
+        }, status=400)
+
+    tasks = scope["tasks"]
+
+    if task_type == "start":
+        tasks = tasks.filter(start_date=selected_date)
+    elif task_type == "end":
+        tasks = tasks.filter(due_date=selected_date)
+    else:
+        tasks = tasks.filter(
+            Q(start_date=selected_date) | Q(due_date=selected_date)
+        ).distinct()
+
+    tasks = tasks.order_by("-created")
+
+    paginator = Paginator(tasks, per_page)
+    page_obj = paginator.get_page(page_number)
+
+    data = []
+
+    for task in page_obj.object_list:
+        item = serialize_task(task)
+        item["matched_start"] = task.start_date == selected_date
+        item["matched_end"] = task.due_date == selected_date
+        data.append(item)
+
+    return JsonResponse({
+        "success": True,
+        "date": selected_date.strftime("%Y-%m-%d"),
+        "type": task_type,
+        "tasks": data,
+        "pagination": pagination_payload(page_obj, paginator),
+    })
+
+
+
+def dashboard_latest_tasks_json(request):
+    scope = get_dashboard_scope(request)
+
+    page_number = request.GET.get("page", 1)
+    per_page = 10
+
+    tasks = scope["tasks"].order_by("-created")
+
+    paginator = Paginator(tasks, per_page)
+    page_obj = paginator.get_page(page_number)
+
+    data = [
+        serialize_task(task)
+        for task in page_obj.object_list
+    ]
+
+    return JsonResponse({
+        "success": True,
+        "tasks": data,
+        "pagination": pagination_payload(page_obj, paginator),
     })

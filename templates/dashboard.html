@@ -3,189 +3,987 @@
 {% block title %}Dashboard | Task Manager{% endblock %}
 
 {% block content %}
-<section class="space-y-8">
+<section class="space-y-6">
+
     <div class="glass-strong liquid-card p-6 sm:p-8">
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-chart-line text-sky-300"></i>
-                    Dashboard preview
+                    Dashboard
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    Good to see you,
-                    <span class="gradient-text">
-                        {% if user.is_authenticated %}
-                            {{ user.username }}
-                        {% else %}
-                            guest
-                        {% endif %}
-                    </span>
+                    Task
+                    <span class="gradient-text">Statistics</span>
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    This is the landing dashboard layout. Later we will connect real task counts,
-                    organization data, branches, users, assignments and statuses.
+                    Track task progress, completed task trends, top performers, top wallets, latest tasks and calendar activity.
+                </p>
+
+                <div class="mt-5 inline-flex items-center gap-3 glass rounded-full px-5 py-3">
+                    <i class="fa-solid fa-layer-group text-sky-300"></i>
+                    <span class="text-sm text-slate-400">Scope:</span>
+                    <span id="scopeTitle" class="font-black">Loading...</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="loadDashboardSummary()" class="btn-soft">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 xl:grid-cols-6 gap-4">
+        <div class="glass liquid-card p-5 stat-card">
+            <i class="fa-solid fa-list-check text-sky-300 text-2xl"></i>
+            <p id="cardTotalTasks" class="text-4xl font-black mt-5">0</p>
+            <p class="text-sm text-slate-400 mt-1">Total tasks</p>
+        </div>
+
+        <div class="glass liquid-card p-5 stat-card">
+            <i class="fa-solid fa-play text-cyan-300 text-2xl"></i>
+            <p id="cardInProgress" class="text-4xl font-black mt-5">0</p>
+            <p class="text-sm text-slate-400 mt-1">In progress</p>
+        </div>
+
+        <div class="glass liquid-card p-5 stat-card">
+            <i class="fa-solid fa-eye text-yellow-300 text-2xl"></i>
+            <p id="cardReview" class="text-4xl font-black mt-5">0</p>
+            <p class="text-sm text-slate-400 mt-1">Review</p>
+        </div>
+
+        <div class="glass liquid-card p-5 stat-card">
+            <i class="fa-solid fa-check text-emerald-300 text-2xl"></i>
+            <p id="cardCompleted" class="text-4xl font-black mt-5">0</p>
+            <p class="text-sm text-slate-400 mt-1">Completed</p>
+        </div>
+
+        <div class="glass liquid-card p-5 stat-card">
+            <i class="fa-solid fa-ban text-red-300 text-2xl"></i>
+            <p id="cardCancelled" class="text-4xl font-black mt-5">0</p>
+            <p class="text-sm text-slate-400 mt-1">Cancelled</p>
+        </div>
+
+        <div class="glass liquid-card p-5 stat-card">
+            <i class="fa-solid fa-clock text-orange-300 text-2xl"></i>
+            <p id="cardOverdue" class="text-4xl font-black mt-5">0</p>
+            <p class="text-sm text-slate-400 mt-1">Overdue</p>
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <h2 class="text-2xl font-black">Task calendar</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    See how many tasks start or end on each day.
                 </p>
             </div>
 
-            <div class="flex gap-3">
-                <a href="{% url 'home' %}" class="btn-soft">
-                    <i class="fa-solid fa-house"></i>
-                    Home
-                </a>
+            <div class="flex items-center gap-3 flex-wrap">
+                <button type="button" onclick="goPreviousCalendarMonth()" class="btn-soft">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Previous
+                </button>
 
-                {% if user.is_authenticated %}
-                    <a href="{% url 'admin:index' %}" class="btn-liquid">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        Admin
-                    </a>
-                {% endif %}
+                <button type="button" onclick="loadCalendar()" class="btn-soft">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+
+                <button type="button" onclick="goNextCalendarMonth()" class="btn-soft">
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <div id="calendarTitle" class="text-xl font-black mb-4">
+                Loading...
+            </div>
+
+            <div class="grid grid-cols-7 gap-2 text-center text-xs font-black text-slate-400 uppercase mb-2">
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+                <div>Sun</div>
+            </div>
+
+            <div id="calendarGrid" class="grid grid-cols-7 gap-2">
+                <div class="glass rounded-3xl p-5 text-center text-slate-400 col-span-7">
+                    Loading calendar...
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass liquid-card stat-card p-6">
-            <div class="flex items-center justify-between">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                    <i class="fa-solid fa-list-check text-sky-300 text-xl"></i>
-                </div>
-                <span class="badge">Preview</span>
-            </div>
-
-            <div class="mt-7">
-                <p class="text-4xl font-black">128</p>
-                <p class="text-slate-400 mt-1">Total tasks</p>
-            </div>
-        </div>
-
-        <div class="glass liquid-card stat-card p-6">
-            <div class="flex items-center justify-between">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                    <i class="fa-solid fa-spinner text-violet-300 text-xl"></i>
-                </div>
-                <span class="badge">Live soon</span>
-            </div>
-
-            <div class="mt-7">
-                <p class="text-4xl font-black">42</p>
-                <p class="text-slate-400 mt-1">In progress</p>
-            </div>
-        </div>
-
-        <div class="glass liquid-card stat-card p-6">
-            <div class="flex items-center justify-between">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                    <i class="fa-solid fa-building text-cyan-300 text-xl"></i>
-                </div>
-                <span class="badge">Scope</span>
-            </div>
-
-            <div class="mt-7">
-                <p class="text-4xl font-black">12</p>
-                <p class="text-slate-400 mt-1">Organizations</p>
-            </div>
-        </div>
-
-        <div class="glass liquid-card stat-card p-6">
-            <div class="flex items-center justify-between">
-                <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                    <i class="fa-solid fa-users text-emerald-300 text-xl"></i>
-                </div>
-                <span class="badge">Users</span>
-            </div>
-
-            <div class="mt-7">
-                <p class="text-4xl font-black">350</p>
-                <p class="text-slate-400 mt-1">Profiles</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="grid lg:grid-cols-3 gap-4">
-        <div class="lg:col-span-2 glass liquid-card p-6">
-            <div class="flex items-center justify-between gap-4 mb-6">
+    <div class="grid lg:grid-cols-2 gap-6">
+        <div class="glass liquid-card p-6">
+            <div class="flex items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-black">Recent task preview</h2>
-                    <p class="text-slate-400 text-sm mt-1">
-                        Static design for now. We will connect real tasks later.
+                    <h2 class="text-2xl font-black">Completed tasks over 6 months</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Compare each month with the previous month.
                     </p>
                 </div>
 
-                <span class="badge">
-                    <i class="fa-solid fa-eye"></i>
-                    Demo
-                </span>
+                <i class="fa-solid fa-chart-column text-emerald-300 text-2xl"></i>
             </div>
 
-            <div class="space-y-3">
-                <div class="glass rounded-3xl p-4 flex items-center justify-between gap-4">
-                    <div>
-                        <p class="font-bold">Prepare monthly branch report</p>
-                        <p class="text-sm text-slate-400 mt-1">Assigned members accepted and started work.</p>
-                    </div>
-                    <span class="badge">In progress</span>
-                </div>
-
-                <div class="glass rounded-3xl p-4 flex items-center justify-between gap-4">
-                    <div>
-                        <p class="font-bold">Review organization profile list</p>
-                        <p class="text-sm text-slate-400 mt-1">Waiting for task leader finish action.</p>
-                    </div>
-                    <span class="badge">Review</span>
-                </div>
-
-                <div class="glass rounded-3xl p-4 flex items-center justify-between gap-4">
-                    <div>
-                        <p class="font-bold">Create branch task workflow</p>
-                        <p class="text-sm text-slate-400 mt-1">New task created by admin.</p>
-                    </div>
-                    <span class="badge">New</span>
-                </div>
+            <div id="completedMonths" class="mt-6 space-y-4">
+                <div class="text-slate-400">Loading...</div>
             </div>
         </div>
 
         <div class="glass liquid-card p-6">
-            <h2 class="text-2xl font-black">Access levels</h2>
-            <p class="text-slate-400 text-sm mt-1">
-                The planned permission structure.
-            </p>
-
-            <div class="mt-6 space-y-3">
-                <div class="glass rounded-3xl p-4">
-                    <p class="font-bold">
-                        <i class="fa-solid fa-crown text-yellow-300 mr-2"></i>
-                        Superuser
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-black">Task status</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Current workflow distribution.
                     </p>
-                    <p class="text-sm text-slate-400 mt-1">Controls everything.</p>
                 </div>
 
-                <div class="glass rounded-3xl p-4">
-                    <p class="font-bold">
-                        <i class="fa-solid fa-building text-sky-300 mr-2"></i>
-                        Organization admin
+                <i class="fa-solid fa-chart-simple text-sky-300 text-2xl"></i>
+            </div>
+
+            <div id="taskBars" class="mt-6 space-y-4">
+                <div class="text-slate-400">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+        <div class="glass liquid-card overflow-hidden">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-black">Top wallets</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Top 7 profiles by coin balance.
                     </p>
-                    <p class="text-sm text-slate-400 mt-1">Controls one organization.</p>
                 </div>
 
-                <div class="glass rounded-3xl p-4">
-                    <p class="font-bold">
-                        <i class="fa-solid fa-code-branch text-violet-300 mr-2"></i>
-                        Branch admin
+                <button type="button" onclick="openWalletModal()" class="btn-soft">
+                    <i class="fa-solid fa-eye"></i>
+                    See more
+                </button>
+            </div>
+
+            <div id="topWalletsPreview" class="divide-y divide-white/10">
+                <div class="p-8 text-center text-slate-400">Loading...</div>
+            </div>
+        </div>
+
+        <div class="glass liquid-card overflow-hidden">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-black">Top task participants</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Top 7 people by completed task participation.
                     </p>
-                    <p class="text-sm text-slate-400 mt-1">Controls one branch.</p>
                 </div>
 
-                <div class="glass rounded-3xl p-4">
-                    <p class="font-bold">
-                        <i class="fa-solid fa-user-check text-emerald-300 mr-2"></i>
-                        Task leader
-                    </p>
-                    <p class="text-sm text-slate-400 mt-1">Finishes the task.</p>
+                <button type="button" onclick="openTaskPeopleModal()" class="btn-soft">
+                    <i class="fa-solid fa-eye"></i>
+                    See more
+                </button>
+            </div>
+
+            <div id="topTaskPeoplePreview" class="divide-y divide-white/10">
+                <div class="p-8 text-center text-slate-400">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass liquid-card overflow-hidden">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
+            <div>
+                <h2 class="text-2xl font-black">Latest tasks</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Recent tasks. Open modal to see more with pagination.
+                </p>
+            </div>
+
+            <button type="button" onclick="openLatestTasksModal()" class="btn-soft">
+                <i class="fa-solid fa-eye"></i>
+                See more
+            </button>
+        </div>
+
+        <div id="latestTasksPreview" class="divide-y divide-white/10">
+            <div class="p-8 text-center text-slate-400">Loading...</div>
+        </div>
+    </div>
+
+    <div id="dashboardModal" class="fixed inset-0 z-[120] hidden">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeDashboardModal()"></div>
+
+        <div class="relative max-w-6xl mx-auto mt-8 px-4">
+            <div class="glass-strong liquid-card p-6 max-h-[88vh] overflow-y-auto">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <div class="badge">
+                            <i id="modalIcon" class="fa-solid fa-circle-info text-sky-300"></i>
+                            Dashboard detail
+                        </div>
+
+                        <h2 id="modalTitle" class="text-3xl font-black mt-4">
+                            Details
+                        </h2>
+
+                        <p id="modalSubtitle" class="text-sm text-slate-400 mt-2">
+                            Loading...
+                        </p>
+                    </div>
+
+                    <button type="button" onclick="closeDashboardModal()" class="btn-soft">
+                        <i class="fa-solid fa-xmark"></i>
+                        Close
+                    </button>
+                </div>
+
+                <div id="modalContent" class="mt-6">
+                    Loading...
+                </div>
+
+                <div id="modalPagination" class="mt-6 border-t border-white/10 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div id="modalPaginationInfo" class="text-sm text-slate-400"></div>
+
+                    <div class="flex items-center gap-2">
+                        <button id="modalPrevBtn" type="button" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            Prev
+                        </button>
+
+                        <div id="modalPageNumbers" class="flex items-center gap-2"></div>
+
+                        <button id="modalNextBtn" type="button" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
+                            Next
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const summaryUrl = "{% url 'dashboard_summary_json' %}";
+    const topWalletsUrl = "{% url 'dashboard_top_wallets_json' %}";
+    const topTaskPeopleUrl = "{% url 'dashboard_top_task_people_json' %}";
+    const calendarUrl = "{% url 'dashboard_calendar_json' %}";
+    const calendarTasksUrl = "{% url 'dashboard_calendar_tasks_json' %}";
+    const latestTasksUrl = "{% url 'dashboard_latest_tasks_json' %}";
+
+    let modalMode = "";
+    let modalCurrentPage = 1;
+    let modalTotalPages = 1;
+    let modalExtra = {};
+    let currentCalendarDate = new Date();
+
+    const dashboardModal = document.getElementById("dashboardModal");
+    const modalIcon = document.getElementById("modalIcon");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalContent = document.getElementById("modalContent");
+    const modalPaginationInfo = document.getElementById("modalPaginationInfo");
+    const modalPageNumbers = document.getElementById("modalPageNumbers");
+    const modalPrevBtn = document.getElementById("modalPrevBtn");
+    const modalNextBtn = document.getElementById("modalNextBtn");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function numberFormat(value) {
+        return Number(value || 0).toLocaleString();
+    }
+
+    function buildUrl(baseUrl, paramsObj) {
+        const params = new URLSearchParams();
+
+        Object.keys(paramsObj).forEach(key => {
+            if (paramsObj[key] !== null && paramsObj[key] !== undefined && paramsObj[key] !== "") {
+                params.set(key, paramsObj[key]);
+            }
+        });
+
+        return `${baseUrl}?${params.toString()}`;
+    }
+
+    function getCalendarYear() {
+        return currentCalendarDate.getFullYear();
+    }
+
+    function getCalendarMonth() {
+        return currentCalendarDate.getMonth() + 1;
+    }
+
+    function goPreviousCalendarMonth() {
+        currentCalendarDate = new Date(
+            currentCalendarDate.getFullYear(),
+            currentCalendarDate.getMonth() - 1,
+            1
+        );
+
+        loadCalendar();
+    }
+
+    function goNextCalendarMonth() {
+        currentCalendarDate = new Date(
+            currentCalendarDate.getFullYear(),
+            currentCalendarDate.getMonth() + 1,
+            1
+        );
+
+        loadCalendar();
+    }
+
+    function getStatusBadge(status, display) {
+        if (status === "new") {
+            return `<span class="badge text-slate-200 bg-white/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "in_progress") {
+            return `<span class="badge text-sky-200 bg-sky-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "review") {
+            return `<span class="badge text-yellow-200 bg-yellow-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "completed") {
+            return `<span class="badge text-emerald-200 bg-emerald-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        if (status === "cancelled") {
+            return `<span class="badge text-red-200 bg-red-400/10">${escapeHtml(display)}</span>`;
+        }
+
+        return `<span class="badge">${escapeHtml(display)}</span>`;
+    }
+
+    function renderBar(label, value, total, iconClass = "fa-circle") {
+        const percent = total > 0 ? Math.round((value / total) * 100) : 0;
+
+        return `
+            <div>
+                <div class="flex items-center justify-between gap-3 text-sm mb-2">
+                    <div class="font-bold text-slate-200">
+                        <i class="fa-solid ${iconClass} mr-2 text-sky-300"></i>
+                        ${escapeHtml(label)}
+                    </div>
+
+                    <div class="text-slate-400">
+                        <b class="text-white">${numberFormat(value)}</b> / ${numberFormat(total)}
+                    </div>
+                </div>
+
+                <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full rounded-full bg-white/40" style="width: ${percent}%"></div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderPersonRow(item, valueLabel, value, rank = null) {
+        const rankHtml = rank !== null ? `
+            <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-black shrink-0">
+                #${escapeHtml(rank)}
+            </div>
+        ` : "";
+
+        return `
+            <div class="p-4 hover:bg-white/[0.045] transition">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                        ${rankHtml}
+
+                        <div class="min-w-0">
+                            <p class="font-black text-slate-100 truncate">
+                                ${escapeHtml(item.full_name)}
+                            </p>
+                            <p class="text-xs text-slate-400 truncate">
+                                @${escapeHtml(item.username)}
+                            </p>
+                            <p class="text-xs text-slate-500 truncate">
+                                ${escapeHtml(item.organization)} / ${escapeHtml(item.branch)}
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="badge text-yellow-200 bg-yellow-400/10 shrink-0">
+                        ${escapeHtml(valueLabel)}: ${numberFormat(value)}
+                    </span>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderTaskRow(task) {
+        return `
+            <div class="p-5 hover:bg-white/[0.045] transition">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+                    <div class="min-w-0">
+                        <h3 class="font-black text-lg text-slate-100 truncate">
+                            ${escapeHtml(task.title)}
+                        </h3>
+
+                        <p class="text-sm text-slate-400 mt-1 line-clamp-2">
+                            ${escapeHtml(task.description)}
+                        </p>
+
+                        <div class="mt-3 grid sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+                            <div class="glass rounded-2xl p-3">
+                                <p class="text-slate-500">Organization</p>
+                                <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.organization)}</p>
+                            </div>
+
+                            <div class="glass rounded-2xl p-3">
+                                <p class="text-slate-500">Branch</p>
+                                <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.branch)}</p>
+                            </div>
+
+                            <div class="glass rounded-2xl p-3">
+                                <p class="text-slate-500">Leader</p>
+                                <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.task_leader)}</p>
+                            </div>
+
+                            <div class="glass rounded-2xl p-3">
+                                <p class="text-slate-500">Due date</p>
+                                <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.due_date)}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        ${getStatusBadge(task.status, task.status_display)}
+                        <span class="badge">${escapeHtml(task.priority_display)}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    async function loadDashboardSummary() {
+        try {
+            const response = await fetch(summaryUrl, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not load dashboard summary.");
+            }
+
+            renderSummary(data);
+            await loadCalendar();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    function renderSummary(data) {
+        document.getElementById("scopeTitle").textContent = data.scope.title;
+
+        document.getElementById("cardTotalTasks").textContent = numberFormat(data.task_stats.total);
+        document.getElementById("cardInProgress").textContent = numberFormat(data.task_stats.in_progress);
+        document.getElementById("cardReview").textContent = numberFormat(data.task_stats.review);
+        document.getElementById("cardCompleted").textContent = numberFormat(data.task_stats.completed);
+        document.getElementById("cardCancelled").textContent = numberFormat(data.task_stats.cancelled);
+        document.getElementById("cardOverdue").textContent = numberFormat(data.task_stats.overdue);
+
+        renderTaskBars(data.task_stats);
+        renderCompletedMonths(data.completed_months || []);
+        renderTopWalletsPreview(data.top_wallets || []);
+        renderTopTaskPeoplePreview(data.top_task_people || []);
+        renderLatestTasksPreview(data.latest_tasks || []);
+    }
+
+    function renderTaskBars(stats) {
+        const total = stats.total || 0;
+
+        document.getElementById("taskBars").innerHTML = `
+            ${renderBar("New", stats.new, total, "fa-circle-plus")}
+            ${renderBar("In progress", stats.in_progress, total, "fa-play")}
+            ${renderBar("Review", stats.review, total, "fa-eye")}
+            ${renderBar("Completed", stats.completed, total, "fa-check")}
+            ${renderBar("Cancelled", stats.cancelled, total, "fa-ban")}
+            ${renderBar("Overdue", stats.overdue, total, "fa-clock")}
+        `;
+    }
+
+    function renderCompletedMonths(months) {
+        if (!months.length) {
+            document.getElementById("completedMonths").innerHTML = `
+                <div class="glass rounded-3xl p-6 text-center text-slate-400">
+                    No completed task data.
+                </div>
+            `;
+            return;
+        }
+
+        const maxValue = Math.max(...months.map(item => Number(item.count || 0)), 1);
+
+        document.getElementById("completedMonths").innerHTML = months.map(item => {
+            const percent = Math.round((Number(item.count || 0) / maxValue) * 100);
+
+            const differenceClass = item.difference > 0
+                ? "text-emerald-300"
+                : item.difference < 0
+                    ? "text-red-300"
+                    : "text-slate-400";
+
+            const differenceIcon = item.difference > 0
+                ? "fa-arrow-up"
+                : item.difference < 0
+                    ? "fa-arrow-down"
+                    : "fa-minus";
+
+            const differenceText = item.difference > 0
+                ? `+${item.difference}`
+                : String(item.difference);
+
+            return `
+                <div>
+                    <div class="flex items-center justify-between gap-3 text-sm mb-2">
+                        <div class="font-bold text-slate-200">
+                            ${escapeHtml(item.label)}
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span class="text-slate-400">
+                                Completed: <b class="text-white">${numberFormat(item.count)}</b>
+                            </span>
+
+                            <span class="${differenceClass} font-black">
+                                <i class="fa-solid ${differenceIcon} mr-1"></i>
+                                ${escapeHtml(differenceText)}
+                                (${escapeHtml(item.percent_change)}%)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="h-4 rounded-full bg-white/10 overflow-hidden">
+                        <div class="h-full rounded-full bg-white/40" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderTopWalletsPreview(wallets) {
+        if (!wallets.length) {
+            document.getElementById("topWalletsPreview").innerHTML = `
+                <div class="p-8 text-center text-slate-400">No wallet data.</div>
+            `;
+            return;
+        }
+
+        document.getElementById("topWalletsPreview").innerHTML = wallets.map((wallet, index) => {
+            return renderPersonRow(wallet, "Coins", wallet.balance, index + 1);
+        }).join("");
+    }
+
+    function renderTopTaskPeoplePreview(people) {
+        if (!people.length) {
+            document.getElementById("topTaskPeoplePreview").innerHTML = `
+                <div class="p-8 text-center text-slate-400">No participant data.</div>
+            `;
+            return;
+        }
+
+        document.getElementById("topTaskPeoplePreview").innerHTML = people.map((person, index) => {
+            return renderPersonRow(person, "Tasks", person.completed_tasks, index + 1);
+        }).join("");
+    }
+
+    function renderLatestTasksPreview(tasks) {
+        if (!tasks.length) {
+            document.getElementById("latestTasksPreview").innerHTML = `
+                <div class="p-8 text-center text-slate-400">No latest tasks.</div>
+            `;
+            return;
+        }
+
+        document.getElementById("latestTasksPreview").innerHTML = tasks.map(task => {
+            return renderTaskRow(task);
+        }).join("");
+    }
+
+    async function loadCalendar() {
+        const month = getCalendarMonth();
+        const year = getCalendarYear();
+
+        document.getElementById("calendarGrid").innerHTML = `
+            <div class="glass rounded-3xl p-5 text-center text-slate-400 col-span-7">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading calendar...
+            </div>
+        `;
+
+        try {
+            const response = await fetch(buildUrl(calendarUrl, { year, month }), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not load calendar.");
+            }
+
+            renderCalendar(data);
+
+        } catch (error) {
+            document.getElementById("calendarGrid").innerHTML = `
+                <div class="glass rounded-3xl p-5 text-center text-red-300 col-span-7">
+                    ${escapeHtml(error.message)}
+                </div>
+            `;
+        }
+    }
+
+    function renderCalendar(data) {
+        document.getElementById("calendarTitle").textContent = data.month_label;
+
+        const firstDate = new Date(`${data.year}-${String(data.month).padStart(2, "0")}-01T00:00:00`);
+        let firstWeekday = firstDate.getDay();
+
+        if (firstWeekday === 0) {
+            firstWeekday = 7;
+        }
+
+        const blanks = firstWeekday - 1;
+        let html = "";
+
+        for (let i = 0; i < blanks; i++) {
+            html += `<div class="rounded-3xl p-4 bg-white/[0.025] border border-white/5 min-h-[120px]"></div>`;
+        }
+
+        data.days.forEach(day => {
+            const hasTasks = day.total_count > 0;
+
+            html += `
+                <div class="glass rounded-3xl p-4 min-h-[120px] flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="font-black text-lg">${escapeHtml(day.day)}</div>
+                        <div class="text-xs text-slate-500">${escapeHtml(day.weekday)}</div>
+                    </div>
+
+                    <div class="mt-3 space-y-2 text-xs">
+                        <button
+                            type="button"
+                            class="w-full text-left badge ${day.started_count > 0 ? "text-sky-200 bg-sky-400/10" : ""}"
+                            onclick="openCalendarTasksModal('${escapeHtml(day.date)}', 'start')"
+                            ${day.started_count <= 0 ? "disabled" : ""}
+                        >
+                            Started: ${numberFormat(day.started_count)}
+                        </button>
+
+                        <button
+                            type="button"
+                            class="w-full text-left badge ${day.ended_count > 0 ? "text-yellow-200 bg-yellow-400/10" : ""}"
+                            onclick="openCalendarTasksModal('${escapeHtml(day.date)}', 'end')"
+                            ${day.ended_count <= 0 ? "disabled" : ""}
+                        >
+                            Ends: ${numberFormat(day.ended_count)}
+                        </button>
+                    </div>
+
+                    ${hasTasks ? `
+                        <button
+                            type="button"
+                            onclick="openCalendarTasksModal('${escapeHtml(day.date)}', 'all')"
+                            class="btn-soft text-xs mt-3 py-2"
+                        >
+                            View tasks
+                        </button>
+                    ` : `
+                        <div class="text-xs text-slate-500 mt-3">No tasks</div>
+                    `}
+                </div>
+            `;
+        });
+
+        document.getElementById("calendarGrid").innerHTML = html;
+    }
+
+    function openModal(title, subtitle, iconClass, mode, extra = {}) {
+        modalMode = mode;
+        modalCurrentPage = 1;
+        modalTotalPages = 1;
+        modalExtra = extra || {};
+
+        modalTitle.textContent = title;
+        modalSubtitle.textContent = subtitle;
+        modalIcon.className = iconClass;
+
+        modalContent.innerHTML = `
+            <div class="glass rounded-3xl p-8 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading...
+            </div>
+        `;
+
+        dashboardModal.classList.remove("hidden");
+        loadModalPage(1);
+    }
+
+    function closeDashboardModal() {
+        dashboardModal.classList.add("hidden");
+    }
+
+    function openWalletModal() {
+        openModal(
+            "Top wallets",
+            "Profiles ordered by coin balance. Showing 20 profiles per page.",
+            "fa-solid fa-coins text-yellow-300",
+            "wallets"
+        );
+    }
+
+    function openTaskPeopleModal() {
+        openModal(
+            "Top task participants",
+            "People ranked by completed task participation. Showing 20 profiles per page.",
+            "fa-solid fa-users text-sky-300",
+            "task_people"
+        );
+    }
+
+    function openLatestTasksModal() {
+        openModal(
+            "Latest tasks",
+            "Recently created tasks with pagination.",
+            "fa-solid fa-list-check text-sky-300",
+            "latest_tasks"
+        );
+    }
+
+    function openCalendarTasksModal(date, type) {
+        const typeText = type === "start"
+            ? "started"
+            : type === "end"
+                ? "ending"
+                : "started or ending";
+
+        openModal(
+            `Tasks on ${date}`,
+            `Tasks ${typeText} on selected date.`,
+            "fa-solid fa-calendar-days text-violet-300",
+            "calendar_tasks",
+            { date, type }
+        );
+    }
+
+    async function loadModalPage(page) {
+        modalCurrentPage = page;
+
+        modalContent.innerHTML = `
+            <div class="glass rounded-3xl p-8 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+                Loading...
+            </div>
+        `;
+
+        try {
+            let url = "";
+
+            if (modalMode === "wallets") {
+                url = buildUrl(topWalletsUrl, { page });
+            } else if (modalMode === "task_people") {
+                url = buildUrl(topTaskPeopleUrl, { page });
+            } else if (modalMode === "latest_tasks") {
+                url = buildUrl(latestTasksUrl, { page });
+            } else if (modalMode === "calendar_tasks") {
+                url = buildUrl(calendarTasksUrl, {
+                    page,
+                    date: modalExtra.date,
+                    type: modalExtra.type
+                });
+            }
+
+            const response = await fetch(url, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not load modal data.");
+            }
+
+            if (modalMode === "wallets") {
+                renderWalletModal(data.wallets || []);
+            } else if (modalMode === "task_people") {
+                renderTaskPeopleModal(data.people || []);
+            } else if (modalMode === "latest_tasks") {
+                renderTasksModal(data.tasks || []);
+            } else if (modalMode === "calendar_tasks") {
+                renderTasksModal(data.tasks || []);
+            }
+
+            renderModalPagination(data.pagination);
+
+        } catch (error) {
+            modalContent.innerHTML = `
+                <div class="glass rounded-3xl p-8 text-center text-red-300">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    ${escapeHtml(error.message)}
+                </div>
+            `;
+        }
+    }
+
+    function renderWalletModal(wallets) {
+        if (!wallets.length) {
+            modalContent.innerHTML = `
+                <div class="glass rounded-3xl p-8 text-center text-slate-400">
+                    No wallet data.
+                </div>
+            `;
+            return;
+        }
+
+        modalContent.innerHTML = `
+            <div class="glass liquid-card overflow-hidden">
+                <div class="divide-y divide-white/10">
+                    ${wallets.map(wallet => renderPersonRow(wallet, "Coins", wallet.balance, wallet.rank)).join("")}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderTaskPeopleModal(people) {
+        if (!people.length) {
+            modalContent.innerHTML = `
+                <div class="glass rounded-3xl p-8 text-center text-slate-400">
+                    No participant data.
+                </div>
+            `;
+            return;
+        }
+
+        modalContent.innerHTML = `
+            <div class="glass liquid-card overflow-hidden">
+                <div class="divide-y divide-white/10">
+                    ${people.map(person => renderPersonRow(person, "Tasks", person.completed_tasks, person.rank)).join("")}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderTasksModal(tasks) {
+        if (!tasks.length) {
+            modalContent.innerHTML = `
+                <div class="glass rounded-3xl p-8 text-center text-slate-400">
+                    No tasks found.
+                </div>
+            `;
+            return;
+        }
+
+        modalContent.innerHTML = `
+            <div class="glass liquid-card overflow-hidden">
+                <div class="divide-y divide-white/10">
+                    ${tasks.map(task => renderTaskRow(task)).join("")}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderModalPagination(pagination) {
+        modalCurrentPage = pagination.current_page;
+        modalTotalPages = pagination.total_pages;
+
+        modalPaginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        modalPrevBtn.disabled = !pagination.has_previous;
+        modalNextBtn.disabled = !pagination.has_next;
+
+        modalPrevBtn.onclick = function () {
+            if (modalCurrentPage > 1) {
+                loadModalPage(modalCurrentPage - 1);
+            }
+        };
+
+        modalNextBtn.onclick = function () {
+            if (modalCurrentPage < modalTotalPages) {
+                loadModalPage(modalCurrentPage + 1);
+            }
+        };
+
+        renderModalPageNumbers();
+    }
+
+    function renderModalPageNumbers() {
+        modalPageNumbers.innerHTML = "";
+
+        const maxButtons = 5;
+
+        let startPage = Math.max(1, modalCurrentPage - 2);
+        let endPage = Math.min(modalTotalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === modalCurrentPage
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loadModalPage(page);
+
+            modalPageNumbers.appendChild(button);
+        }
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeDashboardModal();
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        currentCalendarDate = new Date(
+            new Date().getFullYear(),
+            new Date().getMonth(),
+            1
+        );
+
+        loadDashboardSummary();
+    });
+</script>
 {% endblock %}
