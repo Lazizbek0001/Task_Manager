@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-user-pen text-sky-300"></i>
+                    Profile editing
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Edit
+                    <span class="gradient-text">Profile</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Update user account, profile data, organization, branch and role.
+                </p>
+            </div>
+
+            <a href="{% url 'profile_list' %}" class="btn-soft">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Profiles
+            </a>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="grid lg:grid-cols-3 gap-6">
+        {% csrf_token %}
+
+        <div class="lg:col-span-2 space-y-6">
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">User account</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Login and basic Django user information.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Username <span class="text-red-300">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="input-liquid"
+                            value="{{ profile.user.username }}"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="input-liquid"
+                            value="{{ profile.user.email }}"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            First name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="first_name"
+                            class="input-liquid"
+                            value="{{ profile.user.first_name }}"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Last name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="last_name"
+                            class="input-liquid"
+                            value="{{ profile.user.last_name }}"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Profile information</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Personal data used inside your task manager.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Surname
+                        </label>
+
+                        <input
+                            type="text"
+                            name="surname"
+                            class="input-liquid"
+                            value="{{ profile.surname }}"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="input-liquid"
+                            value="{{ profile.name }}"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Middle name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="middle_name"
+                            class="input-liquid"
+                            value="{{ profile.middle_name }}"
+                        >
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            Phone
+                        </label>
+
+                        <input
+                            type="text"
+                            name="phone"
+                            class="input-liquid"
+                            value="{{ profile.phone }}"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">
+                            PIN
+                        </label>
+
+                        <input
+                            type="text"
+                            name="pin"
+                            class="input-liquid"
+                            value="{{ profile.pin }}"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Photo</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Upload a new photo only if you want to replace the current one.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Profile photo
+                    </label>
+
+                    <input
+                        id="photoInput"
+                        type="file"
+                        name="photo"
+                        accept="image/*"
+                        class="input-liquid"
+                    >
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-sm font-bold text-slate-300 mb-3">
+                            Current photo
+                        </p>
+
+                        <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
+                            {% if profile.photo %}
+                                <img
+                                    src="{{ profile.photo.url }}"
+                                    alt="{{ profile.full_name }}"
+                                    class="w-full h-full object-cover"
+                                >
+                            {% else %}
+                                <div class="text-center text-slate-400">
+                                    <i class="fa-solid fa-user text-4xl mb-3"></i>
+                                    <p>No photo</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl p-4">
+                        <p class="text-sm font-bold text-slate-300 mb-3">
+                            New preview
+                        </p>
+
+                        <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
+                            <img
+                                id="photoPreview"
+                                src=""
+                                alt=""
+                                class="hidden w-full h-full object-cover"
+                            >
+
+                            <div id="photoPreviewEmpty" class="text-center text-slate-400">
+                                <i class="fa-solid fa-eye text-4xl mb-3"></i>
+                                <p>Choose image to preview</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="space-y-6">
+
+            <div class="glass liquid-card p-6 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black">Scope</h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Select organization first. Branches load automatically.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Organization <span class="text-red-300">*</span>
+                    </label>
+
+                    <select id="organizationSelect" name="organization" class="input-liquid" required>
+                        <option value="">Select organization</option>
+
+                        {% for organization in organizations %}
+                            <option
+                                value="{{ organization.id }}"
+                                {% if profile.organization_id == organization.id %}selected{% endif %}
+                            >
+                                {{ organization.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Branch <span class="text-red-300">*</span>
+                    </label>
+
+                    <select
+                        id="branchSelect"
+                        name="branch"
+                        class="input-liquid"
+                        data-selected-branch="{% if profile.branch_id %}{{ profile.branch_id }}{% endif %}"
+                        required
+                        disabled
+                    >
+                        <option value="">Select organization first</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-300 mb-2">
+                        Role
+                    </label>
+
+                    <select name="role" class="input-liquid">
+                        <option value="member" {% if profile.role == "member" %}selected{% endif %}>
+                            Member
+                        </option>
+
+                        <option value="branch_admin" {% if profile.role == "branch_admin" %}selected{% endif %}>
+                            Branch Admin
+                        </option>
+
+                        <option value="organization_admin" {% if profile.role == "organization_admin" %}selected{% endif %}>
+                            Organization Admin
+                        </option>
+                    </select>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-sky-400/10 border border-sky-300/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-circle-info text-sky-300"></i>
+                        </div>
+
+                        <div>
+                            <p class="font-bold">Branch loading</p>
+                            <p class="text-sm text-slate-400 mt-1">
+                                Branch list loads from <b>branches_json</b> based on selected organization.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass liquid-card p-6 space-y-4">
+                <h2 class="text-2xl font-black">Summary</h2>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="text-sm text-slate-400">Current full name</p>
+                    <p class="font-bold mt-1">
+                        {{ profile.full_name|default:"-" }}
+                    </p>
+                </div>
+
+                <div class="glass rounded-3xl p-4">
+                    <p class="text-sm text-slate-400">Current username</p>
+                    <p class="font-bold mt-1">
+                        @{{ profile.user.username }}
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-white/10 space-y-3">
+                    <button type="submit" class="btn-liquid w-full">
+                        <i class="fa-solid fa-check"></i>
+                        Save Changes
+                    </button>
+
+                    <a href="{% url 'profile_list' %}" class="btn-soft w-full">
+                        <i class="fa-solid fa-xmark"></i>
+                        Cancel
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const organizationSelect = document.getElementById("organizationSelect");
+    const branchSelect = document.getElementById("branchSelect");
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const photoPreviewEmpty = document.getElementById("photoPreviewEmpty");
+
+    const branchesJsonUrl = "{% url 'branches_json' %}";
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function setBranchLoading() {
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+    }
+
+    function setBranchEmpty(message = "No branches found") {
+        branchSelect.disabled = true;
+        branchSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
+    }
+
+    function setBranchOptions(branches) {
+        const selectedBranchId = branchSelect.dataset.selectedBranch || "";
+
+        if (!branches.length) {
+            setBranchEmpty();
+            return;
+        }
+
+        branchSelect.disabled = false;
+        branchSelect.innerHTML = `<option value="">Select branch</option>`;
+
+        branches.forEach(branch => {
+            const option = document.createElement("option");
+            option.value = branch.id;
+            option.textContent = branch.name;
+
+            if (String(branch.id) === String(selectedBranchId)) {
+                option.selected = true;
+            }
+
+            branchSelect.appendChild(option);
+        });
+    }
+
+    async function loadBranches() {
+        const organizationId = organizationSelect.value;
+
+        if (!organizationId) {
+            setBranchEmpty("Select organization first");
+            return;
+        }
+
+        setBranchLoading();
+
+        try {
+            const response = await fetch(`${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not load branches.");
+            }
+
+            const data = await response.json();
+
+            setBranchOptions(data.branches || []);
+
+        } catch (error) {
+            setBranchEmpty("Could not load branches");
+        }
+    }
+
+    function previewPhoto() {
+        const file = photoInput.files[0];
+
+        if (!file) {
+            photoPreview.classList.add("hidden");
+            photoPreview.src = "";
+            photoPreviewEmpty.classList.remove("hidden");
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
+
+        photoPreview.src = imageUrl;
+        photoPreview.classList.remove("hidden");
+        photoPreviewEmpty.classList.add("hidden");
+    }
+
+    organizationSelect.addEventListener("change", function () {
+        branchSelect.dataset.selectedBranch = "";
+        loadBranches();
+    });
+
+    photoInput.addEventListener("change", previewPhoto);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadBranches();
+    });
+</script>
+{% endblock %}

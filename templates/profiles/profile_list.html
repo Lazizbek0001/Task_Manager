@@ -10,60 +10,59 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-users text-sky-300"></i>
-                    Profile directory
+                    Profile control
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    User
-                    <span class="gradient-text">Profiles</span>
+                    Profiles
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    View users, roles, organizations and branches. Data is loaded through JSON with pagination.
+                    Manage users, branches, roles, passwords and profile data.
                 </p>
             </div>
 
-            <div class="flex gap-3">
-                <a href="{% url 'dashboard' %}" class="btn-soft">
-                    <i class="fa-solid fa-chart-line"></i>
-                    Dashboard
-                </a>
-
-                <a href="{% url 'profile_add' %}" class="btn-liquid">
-                    <i class="fa-solid fa-plus"></i>
-                    Add Profile
-                </a>
-            </div>
+            <a href="{% url 'profile_add' %}" class="btn-liquid">
+                <i class="fa-solid fa-user-plus"></i>
+                Add Profile
+            </a>
         </div>
     </div>
 
     <div class="glass liquid-card p-5">
-        <div class="grid lg:grid-cols-4 gap-4">
+        <div class="grid lg:grid-cols-5 gap-4 items-end">
             <div class="lg:col-span-2">
                 <label class="block text-sm font-bold text-slate-300 mb-2">
                     Search
                 </label>
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input
-                        id="searchInput"
-                        type="text"
-                        class="input-liquid pl-11"
-                        placeholder="Search username, full name, phone, PIN..."
-                    >
-                </div>
+                <input
+                    id="searchInput"
+                    type="text"
+                    class="input-liquid"
+                    placeholder="Search username, full name, phone, PIN..."
+                >
             </div>
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Role
+                    Organization
                 </label>
-                <select id="roleFilter" class="input-liquid">
-                    <option value="">All roles</option>
-                    <option value="organization_admin">Organization Admin</option>
-                    <option value="branch_admin">Branch Admin</option>
-                    <option value="manager">Manager</option>
-                    <option value="member">Member</option>
+                <select id="organizationFilter" class="input-liquid">
+                    <option value="">All organizations</option>
+                    {% for organization in organizations %}
+                        <option value="{{ organization.id }}">
+                            {{ organization.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Branch
+                </label>
+                <select id="branchFilter" class="input-liquid" disabled>
+                    <option value="">All branches</option>
                 </select>
             </div>
 
@@ -79,41 +78,41 @@
                 </select>
             </div>
         </div>
-    </div>
 
-    <div class="glass liquid-card overflow-hidden">
-        <div class="p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-                <h2 class="text-2xl font-black">Profiles list</h2>
-                <p id="tableInfo" class="text-sm text-slate-400 mt-1">
-                    Loading profiles...
-                </p>
-            </div>
-
-            <button onclick="loadProfiles(currentPage)" class="btn-soft">
+        <div class="mt-4 flex justify-end">
+            <button type="button" onclick="loadProfiles(currentPage)" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
                 Refresh
             </button>
         </div>
+    </div>
+
+    <div class="glass liquid-card overflow-hidden">
+        <div class="p-5 border-b border-white/10">
+            <h2 class="text-2xl font-black">Profile list</h2>
+            <p id="profileInfo" class="text-sm text-slate-400 mt-1">
+                Loading profiles...
+            </p>
+        </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[950px]">
+            <table class="w-full min-w-[1250px]">
                 <thead>
                     <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
                         <th class="px-5 py-4">User</th>
-                        <th class="px-5 py-4">Role</th>
                         <th class="px-5 py-4">Organization</th>
                         <th class="px-5 py-4">Branch</th>
+                        <th class="px-5 py-4">Role</th>
                         <th class="px-5 py-4">Phone</th>
                         <th class="px-5 py-4">PIN</th>
-                        <th class="px-5 py-4">Created</th>
+                        <th class="px-5 py-4 text-right">Actions</th>
                     </tr>
                 </thead>
 
-                <tbody id="profilesTableBody" class="divide-y divide-white/10">
+                <tbody id="profileTableBody" class="divide-y divide-white/10">
                     <tr>
                         <td colspan="7" class="px-5 py-10 text-center text-slate-400">
-                            Loading...
+                            Loading profiles...
                         </td>
                     </tr>
                 </tbody>
@@ -150,26 +149,21 @@
     let totalPages = 1;
     let searchTimer = null;
 
-    const profilesUrl = "{% url 'profile_list_json' %}";
+    const profilesJsonUrl = "{% url 'profile_list_json' %}";
+    const branchesJsonUrl = "{% url 'branches_json' %}";
 
-    const tableBody = document.getElementById("profilesTableBody");
-    const tableInfo = document.getElementById("tableInfo");
+    const profileTableBody = document.getElementById("profileTableBody");
+    const profileInfo = document.getElementById("profileInfo");
     const paginationInfo = document.getElementById("paginationInfo");
     const pageNumbers = document.getElementById("pageNumbers");
 
     const searchInput = document.getElementById("searchInput");
-    const roleFilter = document.getElementById("roleFilter");
+    const organizationFilter = document.getElementById("organizationFilter");
+    const branchFilter = document.getElementById("branchFilter");
     const perPageSelect = document.getElementById("perPageSelect");
 
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
-
-    function getRoleBadgeClass(role) {
-        if (role === "organization_admin") return "text-sky-200 bg-sky-400/10";
-        if (role === "branch_admin") return "text-violet-200 bg-violet-400/10";
-        if (role === "manager") return "text-emerald-200 bg-emerald-400/10";
-        return "text-slate-200 bg-white/10";
-    }
 
     function escapeHtml(value) {
         if (value === null || value === undefined) return "";
@@ -182,7 +176,52 @@
             .replaceAll("'", "&#039;");
     }
 
-    function buildUrl(page = 1) {
+    function escapeJsString(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("\\", "\\\\")
+            .replaceAll("'", "\\'")
+            .replaceAll('"', '\\"')
+            .replaceAll("\n", "\\n")
+            .replaceAll("\r", "\\r");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
+    }
+
+    function buildProfilesUrl(page = 1) {
         const params = new URLSearchParams();
 
         params.set("page", page);
@@ -192,17 +231,128 @@
             params.set("search", searchInput.value.trim());
         }
 
-        if (roleFilter.value) {
-            params.set("role", roleFilter.value);
+        if (organizationFilter.value) {
+            params.set("organization_id", organizationFilter.value);
         }
 
-        return `${profilesUrl}?${params.toString()}`;
+        if (branchFilter.value) {
+            params.set("branch_id", branchFilter.value);
+        }
+
+        return `${profilesJsonUrl}?${params.toString()}`;
+    }
+
+    async function loadBranches() {
+        const organizationId = organizationFilter.value;
+
+        branchFilter.innerHTML = `<option value="">All branches</option>`;
+
+        if (!organizationId) {
+            branchFilter.disabled = true;
+            return;
+        }
+
+        branchFilter.disabled = true;
+
+        try {
+            const response = await fetch(`${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`, {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load branches.");
+            }
+
+            const data = await response.json();
+
+            branchFilter.innerHTML = `<option value="">All branches</option>`;
+
+            (data.branches || []).forEach(branch => {
+                const option = document.createElement("option");
+                option.value = branch.id;
+                option.textContent = branch.name;
+                branchFilter.appendChild(option);
+            });
+
+            branchFilter.disabled = false;
+
+        } catch (error) {
+            branchFilter.innerHTML = `<option value="">Could not load branches</option>`;
+            branchFilter.disabled = true;
+        }
+    }
+
+    async function deleteProfile(deleteUrl, profileId) {
+        const confirmed = confirm("Delete this profile permanently? This will also delete the linked user account.");
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            const response = await fetch(deleteUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not delete profile.");
+            }
+
+            const row = document.getElementById(`profile-row-${profileId}`);
+
+            if (row) {
+                row.remove();
+            }
+
+            showMiniMessage(data.message, true);
+            loadProfiles(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    async function resetProfilePassword(resetUrl) {
+        const confirmed = confirm("Reset this user's password to 12345678?");
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            const response = await fetch(resetUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not reset password.");
+            }
+
+            showMiniMessage(data.message, true);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
     }
 
     async function loadProfiles(page = 1) {
         currentPage = page;
 
-        tableBody.innerHTML = `
+        profileTableBody.innerHTML = `
             <tr>
                 <td colspan="7" class="px-5 py-10 text-center text-slate-400">
                     <i class="fa-solid fa-spinner fa-spin mr-2"></i>
@@ -212,23 +362,25 @@
         `;
 
         try {
-            const response = await fetch(buildUrl(page), {
+            const response = await fetch(buildProfilesUrl(page), {
                 headers: {
                     "X-Requested-With": "XMLHttpRequest"
                 }
             });
 
             if (!response.ok) {
-                throw new Error("Failed to load profiles");
+                throw new Error("Failed to load profiles.");
             }
 
             const data = await response.json();
 
-            renderProfiles(data.profiles);
+            renderProfiles(data.profiles || []);
             renderPagination(data.pagination);
 
         } catch (error) {
-            tableBody.innerHTML = `
+            profileInfo.textContent = "Error loading profiles.";
+
+            profileTableBody.innerHTML = `
                 <tr>
                     <td colspan="7" class="px-5 py-10 text-center text-red-300">
                         <i class="fa-solid fa-triangle-exclamation mr-2"></i>
@@ -236,15 +388,14 @@
                     </td>
                 </tr>
             `;
-
-            tableInfo.textContent = "Error loading data.";
-            paginationInfo.textContent = "";
         }
     }
 
     function renderProfiles(profiles) {
         if (!profiles.length) {
-            tableBody.innerHTML = `
+            profileInfo.textContent = "0 profiles found";
+
+            profileTableBody.innerHTML = `
                 <tr>
                     <td colspan="7" class="px-5 py-10 text-center text-slate-400">
                         No profiles found.
@@ -254,55 +405,94 @@
             return;
         }
 
-        tableBody.innerHTML = profiles.map(profile => {
-            const roleClass = getRoleBadgeClass(profile.role);
+        profileTableBody.innerHTML = profiles.map(profile => {
+            const photoHtml = profile.photo ? `
+                <img
+                    src="${escapeHtml(profile.photo)}"
+                    alt="${escapeHtml(profile.full_name)}"
+                    class="w-full h-full object-cover"
+                >
+            ` : `
+                <i class="fa-solid fa-user text-slate-300"></i>
+            `;
 
-            const avatar = profile.photo
-                ? `<img src="${escapeHtml(profile.photo)}" class="w-11 h-11 rounded-2xl object-cover border border-white/15" alt="Profile">`
-                : `<div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center">
-                        <i class="fa-solid fa-user text-slate-300"></i>
-                   </div>`;
+            const editButton = `
+                <a href="${escapeHtml(profile.edit_url)}" class="btn-soft">
+                    <i class="fa-solid fa-pen"></i>
+                    Edit
+                </a>
+            `;
+
+            const resetPasswordButton = `
+                <button
+                    type="button"
+                    class="btn-soft text-yellow-200"
+                    onclick="resetProfilePassword('${escapeJsString(profile.reset_password_url)}')"
+                >
+                    <i class="fa-solid fa-key"></i>
+                    Reset Password
+                </button>
+            `;
+
+            const deleteButton = `
+                <button
+                    type="button"
+                    class="btn-soft text-red-300"
+                    onclick="deleteProfile('${escapeJsString(profile.delete_url)}', '${escapeJsString(profile.id)}')"
+                >
+                    <i class="fa-solid fa-trash"></i>
+                    Delete
+                </button>
+            `;
 
             return `
-                <tr class="hover:bg-white/[0.045] transition">
+                <tr id="profile-row-${escapeHtml(profile.id)}" class="hover:bg-white/[0.045] transition">
                     <td class="px-5 py-4">
                         <div class="flex items-center gap-3">
-                            ${avatar}
-                            <div>
-                                <div class="font-bold text-slate-100">
-                                    ${escapeHtml(profile.full_name)}
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                                ${photoHtml}
+                            </div>
+
+                            <div class="min-w-0">
+                                <div class="font-bold text-slate-100 truncate">
+                                    ${escapeHtml(profile.full_name || profile.username || "-")}
                                 </div>
-                                <div class="text-sm text-slate-400">
-                                    @${escapeHtml(profile.username)}
+
+                                <div class="text-xs text-slate-400 mt-1 truncate">
+                                    @${escapeHtml(profile.username || "-")}
                                 </div>
                             </div>
                         </div>
                     </td>
 
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(profile.organization || "-")}
+                    </td>
+
+                    <td class="px-5 py-4 text-slate-300">
+                        ${escapeHtml(profile.branch || "-")}
+                    </td>
+
                     <td class="px-5 py-4">
-                        <span class="badge ${roleClass}">
-                            ${escapeHtml(profile.role_display)}
+                        <span class="badge">
+                            ${escapeHtml(profile.role_display || profile.role || "-")}
                         </span>
                     </td>
 
                     <td class="px-5 py-4 text-slate-300">
-                        ${escapeHtml(profile.organization)}
+                        ${escapeHtml(profile.phone || "-")}
                     </td>
 
                     <td class="px-5 py-4 text-slate-300">
-                        ${escapeHtml(profile.branch)}
+                        ${escapeHtml(profile.pin || "-")}
                     </td>
 
-                    <td class="px-5 py-4 text-slate-300">
-                        ${escapeHtml(profile.phone)}
-                    </td>
-
-                    <td class="px-5 py-4 text-slate-300">
-                        ${escapeHtml(profile.pin)}
-                    </td>
-
-                    <td class="px-5 py-4 text-slate-400">
-                        ${escapeHtml(profile.created)}
+                    <td class="px-5 py-4">
+                        <div class="flex items-center justify-end gap-2 flex-wrap">
+                            ${editButton}
+                            ${resetPasswordButton}
+                            ${deleteButton}
+                        </div>
                     </td>
                 </tr>
             `;
@@ -313,7 +503,7 @@
         currentPage = pagination.current_page;
         totalPages = pagination.total_pages;
 
-        tableInfo.textContent = `${pagination.total_items} profiles found`;
+        profileInfo.textContent = `${pagination.total_items} profiles found`;
         paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
 
         prevBtn.disabled = !pagination.has_previous;
@@ -326,6 +516,7 @@
         pageNumbers.innerHTML = "";
 
         const maxButtons = 5;
+
         let startPage = Math.max(1, currentPage - 2);
         let endPage = Math.min(totalPages, startPage + maxButtons - 1);
 
@@ -362,19 +553,16 @@
 
     searchInput.addEventListener("input", function () {
         clearTimeout(searchTimer);
-
-        searchTimer = setTimeout(function () {
-            loadProfiles(1);
-        }, 350);
+        searchTimer = setTimeout(() => loadProfiles(1), 350);
     });
 
-    roleFilter.addEventListener("change", function () {
+    organizationFilter.addEventListener("change", async function () {
+        await loadBranches();
         loadProfiles(1);
     });
 
-    perPageSelect.addEventListener("change", function () {
-        loadProfiles(1);
-    });
+    branchFilter.addEventListener("change", () => loadProfiles(1));
+    perPageSelect.addEventListener("change", () => loadProfiles(1));
 
     document.addEventListener("DOMContentLoaded", function () {
         loadProfiles(1);

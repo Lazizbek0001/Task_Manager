@@ -7,7 +7,6 @@ from organizations.models import Branch, Organization
 ROLE_CHOICES = (
     ("organization_admin", "Organization Admin"),
     ("branch_admin", "Branch Admin"),
-    ("manager", "Manager"),
     ("member", "Member"),
 )
 

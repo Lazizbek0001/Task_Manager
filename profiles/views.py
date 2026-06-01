@@ -514,3 +514,230 @@ def user_task_add_attachment(request, task_id):
             "uploaded_at": attachment.uploaded_at.strftime("%Y-%m-%d %H:%M"),
         }
     })
+
+
+def get_manageable_profile_queryset(request):
+    profiles = Profile.objects.select_related(
+        "user",
+        "organization",
+        "branch",
+    )
+
+    if request.user.is_superuser:
+        return profiles
+
+    request_profile = get_request_profile(request)
+
+    if not request_profile:
+        return profiles.none()
+
+    if request_profile.role == "organization_admin":
+        return profiles.filter(organization=request_profile.organization)
+
+    if request_profile.role == "branch_admin":
+        return profiles.filter(branch=request_profile.branch)
+
+    return profiles.none()
+
+
+def can_manage_profile(request, profile):
+    if request.user.is_superuser:
+        return True
+
+    request_profile = get_request_profile(request)
+
+    if not request_profile:
+        return False
+
+    if request_profile.role == "organization_admin":
+        return profile.organization_id == request_profile.organization_id
+
+    if request_profile.role == "branch_admin":
+        return profile.branch_id == request_profile.branch_id
+
+    return False
+
+
+@login_required
+def profile_edit(request, pk):
+    profile = get_object_or_404(
+        get_manageable_profile_queryset(request),
+        pk=pk,
+    )
+
+    request_profile = get_request_profile(request)
+
+    organizations = Organization.objects.filter(is_active=True).order_by("name")
+
+    if not request.user.is_superuser:
+        if not request_profile:
+            messages.error(request, "Your user does not have a profile.")
+            return redirect("profile_list")
+
+        if request_profile.role in ["organization_admin", "branch_admin"]:
+            organizations = organizations.filter(id=request_profile.organization_id)
+
+    if request.method == "POST":
+        username = request.POST.get("username", "").strip()
+        first_name = request.POST.get("first_name", "").strip()
+        last_name = request.POST.get("last_name", "").strip()
+        email = request.POST.get("email", "").strip()
+
+        name = request.POST.get("name", "").strip()
+        surname = request.POST.get("surname", "").strip()
+        middle_name = request.POST.get("middle_name", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        pin = request.POST.get("pin", "").strip()
+        role = request.POST.get("role", "").strip()
+
+        organization_id = request.POST.get("organization") or None
+        branch_id = request.POST.get("branch") or None
+        photo = request.FILES.get("photo")
+
+        if not username:
+            messages.error(request, "Username is required.")
+            return redirect("profile_edit", pk=profile.pk)
+
+        username_exists = User.objects.filter(username=username).exclude(id=profile.user_id).exists()
+
+        if username_exists:
+            messages.error(request, "This username is already used.")
+            return redirect("profile_edit", pk=profile.pk)
+
+        if pin:
+            pin_exists = Profile.objects.filter(pin=pin).exclude(id=profile.id).exists()
+
+            if pin_exists:
+                messages.error(request, "This PIN is already used.")
+                return redirect("profile_edit", pk=profile.pk)
+
+        organization = organizations.filter(id=organization_id).first()
+
+        if not organization:
+            messages.error(request, "Valid organization is required.")
+            return redirect("profile_edit", pk=profile.pk)
+
+        branch = Branch.objects.filter(
+            id=branch_id,
+            organization=organization,
+            is_active=True,
+        ).first()
+
+        if not branch:
+            messages.error(request, "Valid branch is required.")
+            return redirect("profile_edit", pk=profile.pk)
+
+        if not request.user.is_superuser:
+            if request_profile.role == "branch_admin" and branch.id != request_profile.branch_id:
+                messages.error(request, "You can edit profiles only inside your branch.")
+                return redirect("profile_edit", pk=profile.pk)
+
+        allowed_roles = ["organization_admin", "branch_admin", "leader", "member"]
+
+        if role not in allowed_roles:
+            role = "member"
+
+        if not request.user.is_superuser:
+            if request_profile.role == "branch_admin" and role in ["organization_admin", "branch_admin"]:
+                messages.error(request, "Branch admin cannot create or edit admin roles.")
+                return redirect("profile_edit", pk=profile.pk)
+
+            if request_profile.role == "organization_admin" and role == "organization_admin":
+                messages.error(request, "Organization admin cannot assign organization admin role.")
+                return redirect("profile_edit", pk=profile.pk)
+
+        user = profile.user
+        user.username = username
+        user.first_name = first_name
+        user.last_name = last_name
+        user.email = email
+        user.save(update_fields=["username", "first_name", "last_name", "email"])
+
+        profile.name = name
+        profile.surname = surname
+        profile.middle_name = middle_name
+        profile.phone = phone
+        profile.pin = pin
+        profile.role = role
+        profile.organization = organization
+        profile.branch = branch
+
+        if photo:
+            profile.photo = photo
+
+        profile.save()
+
+        messages.success(request, "Profile updated successfully.")
+        return redirect("profile_list")
+
+    return render(request, "profiles/profile_edit.html", {
+        "profile": profile,
+        "organizations": organizations,
+    })
+
+
+@login_required
+def profile_delete(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid delete request.",
+        }, status=400)
+
+    profile = get_object_or_404(
+        get_manageable_profile_queryset(request),
+        pk=pk,
+    )
+
+    if profile.user_id == request.user.id:
+        return JsonResponse({
+            "success": False,
+            "message": "You cannot delete your own profile.",
+        }, status=400)
+
+    if profile.user.is_superuser:
+        return JsonResponse({
+            "success": False,
+            "message": "Superuser profile cannot be deleted here.",
+        }, status=400)
+
+    username = profile.user.username
+
+    user = profile.user
+    user.delete()
+
+    return JsonResponse({
+        "success": True,
+        "message": f"Profile '{username}' deleted successfully.",
+    })
+
+
+@login_required
+def profile_reset_password(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid reset password request.",
+        }, status=400)
+
+    profile = get_object_or_404(
+        get_manageable_profile_queryset(request),
+        pk=pk,
+    )
+
+    if profile.user.is_superuser and not request.user.is_superuser:
+        return JsonResponse({
+            "success": False,
+            "message": "You cannot reset superuser password.",
+        }, status=403)
+
+    default_password = "12345678"
+
+    profile.user.set_password(default_password)
+    profile.user.save(update_fields=["password"])
+
+    return JsonResponse({
+        "success": True,
+        "message": f"Password reset successfully. New password: {default_password}",
+        "default_password": default_password,
+    })

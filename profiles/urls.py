@@ -16,4 +16,9 @@ path("tasks/<int:task_id>/review/", views.user_task_review, name="user_task_revi
 
 path("tasks/<int:task_id>/comments/add/", views.user_task_add_comment, name="user_task_add_comment"),
 path("tasks/<int:task_id>/attachments/add/", views.user_task_add_attachment, name="user_task_add_attachment"),
+
+
+    path("<int:pk>/edit/", views.profile_edit, name="profile_edit"),
+    path("<int:pk>/delete/", views.profile_delete, name="profile_delete"),
+    path("<int:pk>/reset-password/", views.profile_reset_password, name="profile_reset_password"),
 ]

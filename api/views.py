@@ -110,6 +110,9 @@ def profile_list_json(request):
             "branch": profile.branch.name if profile.branch else "-",
             "created": profile.created.strftime("%Y-%m-%d %H:%M"),
             "photo": profile.photo.url if profile.photo else None,
+            "edit_url": reverse("profile_edit", args=[profile.id]),
+            "delete_url": reverse("profile_delete", args=[profile.id]),
+            "reset_password_url": reverse("profile_reset_password", args=[profile.id]),
         })
 
     return JsonResponse({
