@@ -33,14 +33,10 @@ def branches_json(request):
 
     organization_id = request.GET.get("organization_id")
 
-    if not organization_id:
-        return JsonResponse({
-            "success": True,
-            "branches": [],
-        })
 
     try:
-        organization_id = int(organization_id)
+        if organization_id:
+            organization_id = int(organization_id)
     except (TypeError, ValueError):
         return JsonResponse({
             "success": False,
@@ -55,7 +51,7 @@ def branches_json(request):
     )
 
     if sup:
-        branches = branches.filter(organization_id=organization_id)
+        branches = branches.filter(organization_id=organization_id) if organization_id else branches.all()
 
     elif isinstance(access, dict) and access.get("org") == organization_id:
         branch_id = access.get("branch")
@@ -100,6 +96,7 @@ def profile_list_json(request):
     search = request.GET.get("search", "").strip()
     role = request.GET.get("role", "").strip()
     organization_id = request.GET.get("organization_id")
+    
     branch_id = request.GET.get("branch_id")
 
     page_number = request.GET.get("page", 1)
@@ -116,10 +113,10 @@ def profile_list_json(request):
     profiles = (
         Profile.objects
         .select_related("user", "organization", "branch")
-        .order_by("-created")
+        .all().order_by("-created")
     )
     if sup:
-        profiles = profiles.filter(organization_id=organization_id)
+        pass
     elif access['org']:
         if access["branch"]:
             profiles = profiles.filter(branch__id=access["branch"])

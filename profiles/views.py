@@ -106,7 +106,8 @@ def profile_add(request):
 @login_required(login_url='login')
 def profile_list(request):
     access, sup = role_management(request)
-    if not access['org']:
+    print(access)
+    if not access:
         return redirect('home')
     return render(request, "profiles/profile_list.html")
 

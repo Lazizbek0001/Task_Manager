@@ -16,8 +16,8 @@ urlpatterns = [
     path("dashboard/calendar/tasks/", views.dashboard_calendar_tasks_json, name="dashboard_calendar_tasks_json"),
     path("dashboard/latest-tasks/", views.dashboard_latest_tasks_json, name="dashboard_latest_tasks_json"),
 
-    path("api/users/tasks/assignments/", views.user_task_assignments_json, name="user_task_assignments_json"),
-    path("api/users/tasks/leading/", views.user_leading_tasks_json, name="user_leading_tasks_json"),
+    path("users/tasks/assignments/", views.user_task_assignments_json, name="user_task_assignments_json"),
+    path("users/tasks/leading/", views.user_leading_tasks_json, name="user_leading_tasks_json"),
 
 ]
 

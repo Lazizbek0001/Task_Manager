@@ -30,14 +30,28 @@
     </div>
 
     <div class="glass liquid-card p-5">
-        <div class="grid md:grid-cols-3 gap-4 items-end">
-            <div class="md:col-span-2">
+        <div class="grid lg:grid-cols-5 gap-4 items-end">
+            <div class="lg:col-span-2">
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Search
+                </label>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    class="input-liquid"
+                    placeholder="Search branch, organization, address..."
+                >
+            </div>
+
+            <div class="lg:col-span-2">
                 <label class="block text-sm font-bold text-slate-300 mb-2">
                     Organization filter
                 </label>
 
                 <select id="organizationFilter" class="input-liquid">
                     <option value="">All organizations</option>
+
                     {% for organization in organizations %}
                         <option value="{{ organization.id }}">
                             {{ organization.name }}
@@ -46,7 +60,22 @@
                 </select>
             </div>
 
-            <button type="button" onclick="loadBranches()" class="btn-soft">
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Per page
+                </label>
+
+                <select id="perPageSelect" class="input-liquid">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+            <button type="button" onclick="loadBranches(currentPage)" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
                 Refresh
             </button>
@@ -64,7 +93,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[900px]">
+            <table class="w-full min-w-[950px]">
                 <thead>
                     <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
                         <th class="px-5 py-4">Branch</th>
@@ -85,6 +114,26 @@
                 </tbody>
             </table>
         </div>
+
+        <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div id="paginationInfo" class="text-sm text-slate-400">
+                Loading pagination...
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Prev
+                </button>
+
+                <div id="pageNumbers" class="flex items-center gap-2"></div>
+
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
     </div>
 
 </section>
@@ -92,10 +141,23 @@
 
 {% block extra_js %}
 <script>
-    const branchesJsonUrl = "{% url 'branches_json' %}";
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchTimer = null;
+
+    const branchListJsonUrl = "{% url 'branches_json' %}";
+
     const organizationFilter = document.getElementById("organizationFilter");
+    const searchInput = document.getElementById("searchInput");
+    const perPageSelect = document.getElementById("perPageSelect");
+
     const branchTableBody = document.getElementById("branchTableBody");
     const branchInfo = document.getElementById("branchInfo");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageNumbers = document.getElementById("pageNumbers");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
 
     function escapeHtml(value) {
         if (value === null || value === undefined) {
@@ -108,6 +170,19 @@
             .replaceAll(">", "&gt;")
             .replaceAll('"', "&quot;")
             .replaceAll("'", "&#039;");
+    }
+
+    function escapeJsString(value) {
+        if (value === null || value === undefined) {
+            return "";
+        }
+
+        return String(value)
+            .replaceAll("\\", "\\\\")
+            .replaceAll("'", "\\'")
+            .replaceAll('"', '\\"')
+            .replaceAll("\n", "\\n")
+            .replaceAll("\r", "\\r");
     }
 
     function getCookie(name) {
@@ -124,24 +199,88 @@
         return "";
     }
 
-    function buildBranchesUrl() {
-        const organizationId = organizationFilter.value;
-        const params = new URLSearchParams();
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
 
-        if (organizationId) {
-            params.set("organization_id", organizationId);
-        }
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
 
-        const queryString = params.toString();
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
 
-        if (queryString) {
-            return `${branchesJsonUrl}?${queryString}`;
-        }
+        const main = document.querySelector("main");
+        main.prepend(box);
 
-        return branchesJsonUrl;
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
     }
 
-    async function loadBranches() {
+    function buildBranchListUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", perPageSelect.value);
+
+        if (organizationFilter.value) {
+            params.set("organization_id", organizationFilter.value);
+        }
+
+        if (searchInput.value.trim()) {
+            params.set("search", searchInput.value.trim());
+        }
+
+        return `${branchListJsonUrl}?${params.toString()}`;
+    }
+
+    async function deleteBranch(deleteUrl, branchId) {
+        const confirmed = confirm("Delete this branch?");
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            const response = await fetch(deleteUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            let data = {};
+
+            try {
+                data = await response.json();
+            } catch (error) {
+                data = {};
+            }
+
+            if (!response.ok || data.success === false) {
+                throw new Error(data.message || "Could not delete branch.");
+            }
+
+            const row = document.getElementById(`branch-row-${branchId}`);
+
+            if (row) {
+                row.remove();
+            }
+
+            showMiniMessage(data.message || "Branch deleted successfully.", true);
+            loadBranches(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    async function loadBranches(page = 1) {
+        currentPage = page;
+
         branchTableBody.innerHTML = `
             <tr>
                 <td colspan="6" class="px-5 py-10 text-center text-slate-400">
@@ -152,18 +291,27 @@
         `;
 
         try {
-            const response = await fetch(buildBranchesUrl(), {
+            const response = await fetch(buildBranchListUrl(page), {
                 headers: {
                     "X-Requested-With": "XMLHttpRequest"
                 }
             });
 
-            if (!response.ok) {
-                throw new Error("Failed to load branches");
+            let data = {};
+
+            try {
+                data = await response.json();
+            } catch (error) {
+                data = {};
             }
 
-            const data = await response.json();
+            if (!response.ok || data.success === false) {
+                throw new Error(data.message || data.data || "Failed to load branches.");
+            }
+
             renderBranches(data.branches || []);
+            renderPagination(data.pagination);
+
         } catch (error) {
             branchInfo.textContent = "Error loading branches.";
 
@@ -171,17 +319,22 @@
                 <tr>
                     <td colspan="6" class="px-5 py-10 text-center text-red-300">
                         <i class="fa-solid fa-triangle-exclamation mr-2"></i>
-                        Could not load branches.
+                        ${escapeHtml(error.message)}
                     </td>
                 </tr>
             `;
+
+            paginationInfo.textContent = "";
+            pageNumbers.innerHTML = "";
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
         }
     }
 
     function renderBranches(branches) {
-        branchInfo.textContent = `${branches.length} branches found`;
-
         if (!branches.length) {
+            branchInfo.textContent = "0 branches found";
+
             branchTableBody.innerHTML = `
                 <tr>
                     <td colspan="6" class="px-5 py-10 text-center text-slate-400">
@@ -198,7 +351,7 @@
                 : `<span class="badge text-red-200 bg-red-400/10">Inactive</span>`;
 
             return `
-                <tr class="hover:bg-white/[0.045] transition">
+                <tr id="branch-row-${escapeHtml(branch.id)}" class="hover:bg-white/[0.045] transition">
                     <td class="px-5 py-4">
                         <div class="font-bold text-slate-100">
                             ${escapeHtml(branch.name)}
@@ -222,19 +375,20 @@
                     </td>
 
                     <td class="px-5 py-4">
-                        <div class="flex items-center justify-end gap-2">
+                        <div class="flex items-center justify-end gap-2 flex-wrap">
                             <a href="${escapeHtml(branch.edit_url)}" class="btn-soft">
                                 <i class="fa-solid fa-pen"></i>
                                 Edit
                             </a>
 
-                            <form method="post" action="${escapeHtml(branch.delete_url)}" onsubmit="return confirm('Delete this branch?');">
-                                <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
-                                <button type="submit" class="btn-soft text-red-200">
-                                    <i class="fa-solid fa-trash"></i>
-                                    Delete
-                                </button>
-                            </form>
+                            <button
+                                type="button"
+                                class="btn-soft text-red-200"
+                                onclick="deleteBranch('${escapeJsString(branch.delete_url)}', '${escapeJsString(branch.id)}')"
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                                Delete
+                            </button>
                         </div>
                     </td>
                 </tr>
@@ -242,12 +396,82 @@
         }).join("");
     }
 
+    function renderPagination(pagination) {
+        if (!pagination) {
+            branchInfo.textContent = "";
+            paginationInfo.textContent = "";
+            pageNumbers.innerHTML = "";
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            return;
+        }
+
+        currentPage = pagination.current_page;
+        totalPages = pagination.total_pages;
+
+        branchInfo.textContent = `${pagination.total_items} branches found`;
+        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        prevBtn.disabled = !pagination.has_previous;
+        nextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers();
+    }
+
+    function renderPageNumbers() {
+        pageNumbers.innerHTML = "";
+
+        const maxButtons = 5;
+
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === currentPage
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loadBranches(page);
+
+            pageNumbers.appendChild(button);
+        }
+    }
+
+    function goPrevious() {
+        if (currentPage > 1) {
+            loadBranches(currentPage - 1);
+        }
+    }
+
+    function goNext() {
+        if (currentPage < totalPages) {
+            loadBranches(currentPage + 1);
+        }
+    }
+
+    searchInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => loadBranches(1), 350);
+    });
+
     organizationFilter.addEventListener("change", function () {
-        loadBranches();
+        loadBranches(1);
+    });
+
+    perPageSelect.addEventListener("change", function () {
+        loadBranches(1);
     });
 
     document.addEventListener("DOMContentLoaded", function () {
-        loadBranches();
+        loadBranches(1);
     });
 </script>
 {% endblock %}

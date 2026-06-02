@@ -63,6 +63,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 "home.context_processors.coin_balance",
+                "home.context_processors.role_flags",
                 "notifications.context_processors.notification_count",
             ],
         },

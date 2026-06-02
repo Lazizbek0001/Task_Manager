@@ -56,7 +56,3 @@ class Profile(models.Model):
     def full_name(self):
         parts = [self.name, self.middle_name, self.surname]
         return " ".join(part for part in parts if part).strip() or self.user.username
-
-    @property
-    def is_manager(self):
-        return self.role == 'manager'

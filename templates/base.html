@@ -22,6 +22,7 @@
             --glass-border: rgba(255, 255, 255, 0.18);
             --text-soft: rgba(226, 232, 240, 0.78);
             --shadow-soft: 0 24px 90px rgba(0, 0, 0, 0.38);
+            --sidebar-width: 290px;
         }
 
         * {
@@ -105,6 +106,7 @@
         .page-shell {
             position: relative;
             z-index: 1;
+            min-height: 100vh;
         }
 
         .glass {
@@ -148,27 +150,110 @@
             z-index: 1;
         }
 
-        .nav-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            padding: 0.72rem 1rem;
-            border-radius: 9999px;
-            color: var(--text-soft);
-            transition: 180ms ease;
-            white-space: nowrap;
+        .sidebar {
+            width: var(--sidebar-width);
         }
 
-        .nav-link:hover {
+        .sidebar-scroll {
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+        }
+
+        .content-shell {
+            margin-left: var(--sidebar-width);
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            width: 100%;
+            padding: 0.82rem 0.95rem;
+            border-radius: 20px;
+            color: var(--text-soft);
+            transition: 180ms ease;
+            font-weight: 800;
+        }
+
+        .sidebar-link:hover {
             color: #ffffff;
             background: rgba(255, 255, 255, 0.105);
+            transform: translateX(3px);
+        }
+
+        .sidebar-link i {
+            width: 1.35rem;
+            text-align: center;
+        }
+
+        .sidebar-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: rgba(203, 213, 225, 0.52);
+            font-weight: 900;
+            padding: 0.85rem 0.95rem 0.35rem;
+        }
+
+        .topbar-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            border-radius: 9999px;
+            padding: 0.7rem 1rem;
+            color: rgba(226, 232, 240, 0.86);
+            background: rgba(255, 255, 255, 0.075);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: 180ms ease;
+            font-weight: 800;
+        }
+
+        .topbar-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
             transform: translateY(-1px);
         }
 
-        .nav-link-active {
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            width: 100%;
+            padding: 0.78rem 0.9rem;
+            border-radius: 18px;
+            color: var(--text-soft);
+            transition: 180ms ease;
+            font-weight: 800;
+        }
+
+        .dropdown-link:hover {
             color: #ffffff;
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid rgba(125, 211, 252, 0.22);
+            background: rgba(255, 255, 255, 0.105);
+        }
+
+        .dropdown-link i {
+            width: 1.35rem;
+            text-align: center;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.72rem 0.8rem;
+            border-radius: 18px;
+            color: var(--text-soft);
+            background: rgba(255, 255, 255, 0.065);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-weight: 800;
+            transition: 180ms ease;
+        }
+
+        .mobile-nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.12);
         }
 
         .btn-liquid {
@@ -282,20 +367,13 @@
             line-height: 1;
         }
 
-        @media (max-width: 1180px) {
-            .desktop-nav span {
+        @media (max-width: 1024px) {
+            .sidebar {
                 display: none;
             }
 
-            .desktop-nav .nav-link {
-                padding-left: 0.82rem;
-                padding-right: 0.82rem;
-            }
-        }
-
-        @media (max-width: 900px) {
-            .desktop-nav {
-                display: none;
+            .content-shell {
+                margin-left: 0;
             }
         }
     </style>
@@ -309,288 +387,435 @@
     <div class="liquid-orb orb-two"></div>
     <div class="liquid-orb orb-three"></div>
 
-    <div class="page-shell min-h-screen flex flex-col">
-        <header class="sticky top-0 z-50 px-4 pt-4">
-            <nav class="glass-strong max-w-7xl mx-auto rounded-[30px] px-4 sm:px-5 py-3">
-                <div class="flex items-center justify-between gap-4">
-                    <a href="{% url 'home' %}" class="flex items-center gap-3 shrink-0">
-                        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shadow-xl">
-                            <i class="fa-solid fa-layer-group text-sky-300 text-xl"></i>
-                        </div>
+    <div class="page-shell">
 
-                        <div class="hidden sm:block">
-                            <div class="text-lg sm:text-xl font-black tracking-tight">
-                                Task Manager
-                            </div>
-                            <div class="text-xs text-slate-400 -mt-0.5">
-                                Liquid organization workflow
-                            </div>
+        <aside class="sidebar fixed left-0 top-0 z-50 p-4">
+            <div class="glass-strong rounded-[32px] p-4 sidebar-scroll">
+                <a href="{% url 'home' %}" class="flex items-center gap-3 mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shadow-xl">
+                        <i class="fa-solid fa-layer-group text-sky-300 text-xl"></i>
+                    </div>
+
+                    <div>
+                        <div class="text-xl font-black tracking-tight">
+                            Task Manager
                         </div>
+                        <div class="text-xs text-slate-400 -mt-0.5">
+                            Liquid workflow
+                        </div>
+                    </div>
+                </a>
+
+                <nav class="space-y-1">
+                    <div class="sidebar-section-title">Main</div>
+
+                    <a href="{% url 'home' %}" class="sidebar-link">
+                        <i class="fa-solid fa-house text-sky-300"></i>
+                        <span>Home</span>
                     </a>
 
-                    <div class="desktop-nav flex items-center gap-2 overflow-x-auto">
-                        <a href="{% url 'home' %}" class="nav-link">
+                    
+
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="sidebar-link">
+                        <i class="fa-solid fa-chart-line text-emerald-300"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                        {% if can_see_my_tasks %}
+                            <a href="{% url 'user_tasks' %}" class="sidebar-link">
+                                <i class="fa-solid fa-clipboard-check text-cyan-300"></i>
+                                <span>My Tasks</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_task_list or can_see_profiles or can_see_organizations or can_see_branches %}
+                            <div class="sidebar-section-title">Management</div>
+                        {% endif %}
+
+                        {% if can_see_task_list %}
+                            <a href="{% url 'task_list' %}" class="sidebar-link">
+                                <i class="fa-solid fa-list-check text-sky-300"></i>
+                                <span>Tasks</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_profiles %}
+                            <a href="{% url 'profile_list' %}" class="sidebar-link">
+                                <i class="fa-solid fa-users text-violet-300"></i>
+                                <span>Profiles</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_organizations %}
+                            <a href="{% url 'organization_list' %}" class="sidebar-link">
+                                <i class="fa-solid fa-building text-indigo-300"></i>
+                                <span>Organizations</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_branches %}
+                            <a href="{% url 'branch_list' %}" class="sidebar-link">
+                                <i class="fa-solid fa-code-branch text-purple-300"></i>
+                                <span>Branches</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_prizes or can_see_prize_history or can_see_redemptions %}
+                            <div class="sidebar-section-title">Rewards</div>
+                        {% endif %}
+
+                        {% if can_see_prizes %}
+                            <a href="{% url 'prize_list' %}" class="sidebar-link">
+                                <i class="fa-solid fa-gift text-yellow-300"></i>
+                                <span>Prizes</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_prize_history %}
+                            <a href="{% url 'prize_history' %}" class="sidebar-link">
+                                <i class="fa-solid fa-clock-rotate-left text-orange-300"></i>
+                                <span>Prize History</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_redemptions %}
+                            <a href="{% url 'prize_redemption_list' %}" class="sidebar-link">
+                                <i class="fa-solid fa-ticket text-pink-300"></i>
+                                <span>Redemptions</span>
+                            </a>
+                        {% endif %}
+
+                        {% if can_see_admin_panel %}
+                            <div class="sidebar-section-title">Admin</div>
+
+                            <a href="{% url 'admin:index' %}" class="sidebar-link">
+                                <i class="fa-solid fa-shield-halved text-rose-300"></i>
+                                <span>Django Admin</span>
+                            </a>
+                        {% endif %}
+
+                    {% endif %}
+                </nav>
+            </div>
+        </aside>
+
+        <div class="content-shell">
+
+            <header class="sticky top-0 z-40 px-4 pt-4">
+                <div class="glass-strong rounded-[30px] px-4 sm:px-5 py-3">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <div class="text-sm text-slate-400">
+                                Welcome back
+                            </div>
+
+                            <div class="text-xl font-black">
+                                {% if user.is_authenticated %}
+                                    {% if is_superuser %}
+                                        {{ user.username }}
+                                    {% elif nav_profile and nav_profile.full_name %}
+                                        {{ nav_profile.full_name }}
+                                    {% else %}
+                                        {{ user.username }}
+                                    {% endif %}
+                                {% else %}
+                                    Guest
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            {% if user.is_authenticated %}
+
+                                <div class="hidden sm:flex items-center gap-2 topbar-link">
+                                    <i class="fa-solid fa-coins text-yellow-300"></i>
+                                    <span>{{ coin_balance|default:0 }}</span>
+                                    <span class="text-xs text-slate-400">coins</span>
+                                </div>
+
+                                
+
+                                <div class="relative" id="userDropdownWrapper">
+                                    <button
+                                        type="button"
+                                        id="userDropdownButton"
+                                        class="topbar-link"
+                                    >
+                                        <div class="w-9 h-9 rounded-full bg-white/10 border border-white/15 overflow-hidden flex items-center justify-center">
+                                            {% if is_superuser %}
+                                                <i class="fa-solid fa-crown text-yellow-300"></i>
+                                            {% else %}
+                                                {% if nav_profile and nav_profile.photo %}
+                                                    <img
+                                                        src="{{ nav_profile.photo.url }}"
+                                                        alt="Profile"
+                                                        class="w-full h-full object-cover"
+                                                    >
+                                                {% else %}
+                                                    <i class="fa-solid fa-user text-slate-300"></i>
+                                                {% endif %}
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="hidden md:block text-left leading-tight">
+                                            <div class="text-sm font-black max-w-[160px] truncate">
+                                                {% if is_superuser %}
+                                                    {{ user.username }}
+                                                {% elif nav_profile and nav_profile.full_name %}
+                                                    {{ nav_profile.full_name }}
+                                                {% else %}
+                                                    {{ user.username }}
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="text-xs text-slate-400">
+                                                {% if is_superuser %}
+                                                    Superuser
+                                                {% elif nav_profile %}
+                                                    {{ nav_profile.get_role_display }}
+                                                {% else %}
+                                                    User
+                                                {% endif %}
+                                            </div>
+                                        </div>
+
+                                        <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                                    </button>
+
+                                    <div
+                                        id="userDropdownMenu"
+                                        class="hidden absolute right-0 mt-3 w-72 glass-strong rounded-[28px] p-3 z-[100] border border-white/10"
+                                    >
+                                        <div class="px-3 py-3 border-b border-white/10">
+                                            <p class="text-sm text-slate-400">
+                                                Signed in as
+                                            </p>
+
+                                            <p class="font-black text-white mt-1 truncate">
+                                                {% if is_superuser %}
+                                                    {{ user.username }}
+                                                {% elif nav_profile and nav_profile.full_name %}
+                                                    {{ nav_profile.full_name }}
+                                                {% else %}
+                                                    {{ user.username }}
+                                                {% endif %}
+                                            </p>
+
+                                            <p class="text-xs text-slate-400 mt-1 truncate">
+                                                {% if is_superuser %}
+                                                    Superuser
+                                                {% elif nav_profile %}
+                                                    {{ nav_profile.get_role_display }}
+                                                {% else %}
+                                                    User
+                                                {% endif %}
+                                            </p>
+                                        </div>
+
+                                        <div class="py-2 space-y-1">
+                                            {% if not is_superuser and nav_profile %}
+                                                <a href="{% url 'users_data' %}" class="dropdown-link">
+                                                    <i class="fa-solid fa-user text-sky-300"></i>
+                                                    <span>My Profile</span>
+                                                </a>
+                                            {% endif %}
+
+                                            {% if can_see_notifications %}
+                                                <a href="{% url 'notification_list' %}" class="dropdown-link">
+                                                    <i class="fa-solid fa-bell text-red-300"></i>
+                                                    <span>Notifications</span>
+
+                                                    {% if notification_unread_count %}
+                                                        <span class="notification-dot ml-auto">
+                                                            {{ notification_unread_count }}
+                                                        </span>
+                                                    {% endif %}
+                                                </a>
+                                            {% endif %}
+
+                                            {% if can_see_telegram %}
+                                                <a href="{% url 'telegram_link_page' %}" class="dropdown-link">
+                                                    <i class="fa-brands fa-telegram text-sky-300"></i>
+                                                    <span>Telegram</span>
+                                                </a>
+                                            {% endif %}
+
+                                            <div class="dropdown-link">
+                                                <i class="fa-solid fa-coins text-yellow-300"></i>
+                                                <span>{{ coin_balance|default:0 }} coins</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="pt-2 border-t border-white/10">
+                                            <a href="{% url 'logout' %}" class="dropdown-link text-red-200">
+                                                <i class="fa-solid fa-right-from-bracket text-red-300"></i>
+                                                <span>Logout</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            {% else %}
+                                <a href="{% url 'login' %}" class="btn-liquid text-sm">
+                                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                                    <span>Login</span>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 lg:hidden">
+                        <a href="{% url 'home' %}" class="mobile-nav-link">
                             <i class="fa-solid fa-house"></i>
                             <span>Home</span>
                         </a>
 
-                        <a href="{% url 'dashboard' %}" class="nav-link">
+                        <a href="{% url 'dashboard' %}" class="mobile-nav-link">
                             <i class="fa-solid fa-chart-line"></i>
                             <span>Dashboard</span>
                         </a>
 
                         {% if user.is_authenticated %}
-                            <a href="{% url 'task_list' %}" class="nav-link">
-                                <i class="fa-solid fa-list-check"></i>
-                                <span>Tasks</span>
-                            </a>
-
-                            <a href="{% url 'user_tasks' %}" class="nav-link">
-                                <i class="fa-solid fa-clipboard-check"></i>
-                                <span>My Tasks</span>
-                            </a>
-
-                            <a href="{% url 'profile_list' %}" class="nav-link">
-                                <i class="fa-solid fa-users"></i>
-                                <span>Profiles</span>
-                            </a>
-
-                            <a href="{% url 'organization_list' %}" class="nav-link">
-                                <i class="fa-solid fa-building"></i>
-                                <span>Organizations</span>
-                            </a>
-
-                            <a href="{% url 'branch_list' %}" class="nav-link">
-                                <i class="fa-solid fa-code-branch"></i>
-                                <span>Branches</span>
-                            </a>
-
-                            <a href="{% url 'prize_list' %}" class="nav-link">
-                                <i class="fa-solid fa-gift"></i>
-                                <span>Prizes</span>
-                            </a>
-
-                            <a href="{% url 'prize_history' %}" class="nav-link">
-                                <i class="fa-solid fa-clock-rotate-left"></i>
-                                <span>Prize History</span>
-                            </a>
-
-                            {% if user.is_superuser or user.profile.role == "organization_admin" or user.profile.role == "branch_admin" %}
-                                <a href="{% url 'prize_redemption_list' %}" class="nav-link">
-                                    <i class="fa-solid fa-ticket"></i>
-                                    <span>Redemptions</span>
+                            {% if can_see_my_tasks %}
+                                <a href="{% url 'user_tasks' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                    <span>My Tasks</span>
                                 </a>
                             {% endif %}
 
-                            <a href="{% url 'notification_list' %}" class="nav-link">
-                                <i class="fa-solid fa-bell"></i>
-                                <span>Notifications</span>
+                            {% if can_see_task_list %}
+                                <a href="{% url 'task_list' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-list-check"></i>
+                                    <span>Tasks</span>
+                                </a>
+                            {% endif %}
 
-                                {% if notification_unread_count %}
-                                    <span class="notification-dot">
-                                        {{ notification_unread_count }}
-                                    </span>
-                                {% endif %}
-                            </a>
+                            {% if can_see_profiles %}
+                                <a href="{% url 'profile_list' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>Profiles</span>
+                                </a>
+                            {% endif %}
 
-                            <a href="{% url 'telegram_link_page' %}" class="nav-link">
-                                <i class="fa-brands fa-telegram"></i>
-                                <span>Telegram</span>
-                            </a>
+                            {% if can_see_organizations %}
+                                <a href="{% url 'organization_list' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-building"></i>
+                                    <span>Orgs</span>
+                                </a>
+                            {% endif %}
 
-                            <a href="{% url 'admin:index' %}" class="nav-link">
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <span>Admin</span>
-                            </a>
+                            {% if can_see_branches %}
+                                <a href="{% url 'branch_list' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-code-branch"></i>
+                                    <span>Branches</span>
+                                </a>
+                            {% endif %}
+
+                            {% if can_see_prizes %}
+                                <a href="{% url 'prize_list' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-gift"></i>
+                                    <span>Prizes</span>
+                                </a>
+                            {% endif %}
+
+                            {% if can_see_prize_history %}
+                                <a href="{% url 'prize_history' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                    <span>History</span>
+                                </a>
+                            {% endif %}
+
+                            {% if can_see_redemptions %}
+                                <a href="{% url 'prize_redemption_list' %}" class="mobile-nav-link">
+                                    <i class="fa-solid fa-ticket"></i>
+                                    <span>Requests</span>
+                                </a>
+                            {% endif %}
+
+                            {% if can_see_telegram %}
+                                <a href="{% url 'telegram_link_page' %}" class="mobile-nav-link">
+                                    <i class="fa-brands fa-telegram"></i>
+                                    <span>Telegram</span>
+                                </a>
+                            {% endif %}
                         {% endif %}
                     </div>
+                </div>
+            </header>
 
-                    <div class="flex items-center gap-3 shrink-0">
-                        {% if user.is_authenticated %}
-                            <div class="hidden sm:flex items-center gap-2 glass rounded-full px-4 py-2 border border-white/10">
-                                <i class="fa-solid fa-coins text-yellow-300"></i>
-                                <span class="text-sm font-black text-white">
-                                    {{ coin_balance }}
-                                </span>
-                                <span class="text-xs text-slate-400">
-                                    coins
-                                </span>
-                            </div>
-
-                            <a href="{% url 'notification_list' %}" class="relative hidden sm:flex items-center justify-center w-11 h-11 glass rounded-full border border-white/10">
-                                <i class="fa-solid fa-bell text-slate-200"></i>
-
-                                {% if notification_unread_count %}
-                                    <span class="absolute -top-1 -right-1 notification-dot">
-                                        {{ notification_unread_count }}
-                                    </span>
-                                {% endif %}
-                            </a>
-
-                            <div class="hidden lg:flex items-center gap-3 glass rounded-full pl-2 pr-4 py-2">
-                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/15 overflow-hidden">
-                                    {% if user.profile.photo %}
-                                        <img
-                                            src="{{ user.profile.photo.url }}"
-                                            alt="Profile"
-                                            class="w-10 h-10 object-cover"
-                                        >
+            {% if messages %}
+                <section class="max-w-7xl mx-auto w-full px-4 mt-5">
+                    <div class="space-y-3">
+                        {% for message in messages %}
+                            <div class="glass rounded-3xl px-5 py-4 flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
+                                    {% if message.tags == "success" %}
+                                        <i class="fa-solid fa-check text-emerald-300"></i>
+                                    {% elif message.tags == "error" %}
+                                        <i class="fa-solid fa-triangle-exclamation text-red-300"></i>
+                                    {% elif message.tags == "warning" %}
+                                        <i class="fa-solid fa-triangle-exclamation text-yellow-300"></i>
                                     {% else %}
-                                        <i class="fa-solid fa-user text-slate-300"></i>
+                                        <i class="fa-solid fa-circle-info text-sky-300"></i>
                                     {% endif %}
                                 </div>
 
-                                <div class="leading-tight">
-                                    <div class="text-sm font-bold max-w-[140px] truncate">
-                                        {% if user.profile.full_name %}
-                                            {{ user.profile.full_name }}
-                                        {% else %}
-                                            {{ user.username }}
-                                        {% endif %}
-                                    </div>
-                                    <div class="text-xs text-slate-400">
-                                        {% if user.is_superuser %}
-                                            Superuser
-                                        {% elif user.profile %}
-                                            {{ user.profile.get_role_display }}
-                                        {% else %}
-                                            User
-                                        {% endif %}
-                                    </div>
-                                </div>
+                                <p class="text-sm text-slate-200">{{ message }}</p>
                             </div>
-
-                            <a href="{% url 'logout' %}" class="btn-liquid btn-danger text-sm">
-                                <i class="fa-solid fa-right-from-bracket"></i>
-                                <span class="hidden sm:inline">Logout</span>
-                            </a>
-                        {% else %}
-                            <a href="{% url 'login_page' %}" class="btn-liquid text-sm">
-                                <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                                <span>Login</span>
-                            </a>
-                        {% endif %}
+                        {% endfor %}
                     </div>
+                </section>
+            {% endif %}
+
+            <main class="max-w-7xl mx-auto w-full px-4 py-8 min-h-[calc(100vh-140px)]">
+                {% block content %}{% endblock %}
+            </main>
+
+            <footer class="max-w-7xl mx-auto w-full px-4 pb-6">
+                <div class="glass rounded-[30px] px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
+                    <p>&copy; 2026 Task Manager. All rights reserved.</p>
+
+                    <p class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle text-[6px] text-emerald-300"></i>
+                        Organization-ready task platform
+                    </p>
                 </div>
+            </footer>
 
-                <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 md:hidden">
-                    <a href="{% url 'home' %}" class="nav-link justify-center">
-                        <i class="fa-solid fa-house"></i>
-                        <span>Home</span>
-                    </a>
-
-                    <a href="{% url 'dashboard' %}" class="nav-link justify-center">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <span>Dashboard</span>
-                    </a>
-
-                    {% if user.is_authenticated %}
-                        <a href="{% url 'task_list' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-list-check"></i>
-                            <span>Tasks</span>
-                        </a>
-
-                        <a href="{% url 'user_tasks' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-clipboard-check"></i>
-                            <span>My Tasks</span>
-                        </a>
-
-                        <a href="{% url 'profile_list' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-users"></i>
-                            <span>Profiles</span>
-                        </a>
-
-                        <a href="{% url 'organization_list' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-building"></i>
-                            <span>Orgs</span>
-                        </a>
-
-                        <a href="{% url 'branch_list' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-code-branch"></i>
-                            <span>Branches</span>
-                        </a>
-
-                        <a href="{% url 'prize_list' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-gift"></i>
-                            <span>Prizes</span>
-                        </a>
-
-                        <a href="{% url 'prize_history' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-clock-rotate-left"></i>
-                            <span>History</span>
-                        </a>
-
-                        {% if user.is_superuser or user.profile.role == "organization_admin" or user.profile.role == "branch_admin" %}
-                            <a href="{% url 'prize_redemption_list' %}" class="nav-link justify-center">
-                                <i class="fa-solid fa-ticket"></i>
-                                <span>Requests</span>
-                            </a>
-                        {% endif %}
-
-                        <a href="{% url 'notification_list' %}" class="nav-link justify-center">
-                            <i class="fa-solid fa-bell"></i>
-                            <span>Notifications</span>
-
-                            {% if notification_unread_count %}
-                                <span class="notification-dot">
-                                    {{ notification_unread_count }}
-                                </span>
-                            {% endif %}
-                        </a>
-
-                        <a href="{% url 'telegram_link_page' %}" class="nav-link justify-center">
-                            <i class="fa-brands fa-telegram"></i>
-                            <span>Telegram</span>
-                        </a>
-
-                        <div class="nav-link justify-center">
-                            <i class="fa-solid fa-coins text-yellow-300"></i>
-                            <span>{{ coin_balance }} coins</span>
-                        </div>
-                    {% endif %}
-                </div>
-            </nav>
-        </header>
-
-        {% if messages %}
-            <section class="max-w-7xl mx-auto w-full px-4 mt-5">
-                <div class="space-y-3">
-                    {% for message in messages %}
-                        <div class="glass rounded-3xl px-5 py-4 flex items-start gap-3">
-                            <div class="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                                {% if message.tags == "success" %}
-                                    <i class="fa-solid fa-check text-emerald-300"></i>
-                                {% elif message.tags == "error" %}
-                                    <i class="fa-solid fa-triangle-exclamation text-red-300"></i>
-                                {% elif message.tags == "warning" %}
-                                    <i class="fa-solid fa-triangle-exclamation text-yellow-300"></i>
-                                {% else %}
-                                    <i class="fa-solid fa-circle-info text-sky-300"></i>
-                                {% endif %}
-                            </div>
-
-                            <p class="text-sm text-slate-200">{{ message }}</p>
-                        </div>
-                    {% endfor %}
-                </div>
-            </section>
-        {% endif %}
-
-        <main class="max-w-7xl mx-auto w-full px-4 py-8 flex-1">
-            {% block content %}{% endblock %}
-        </main>
-
-        <footer class="max-w-7xl mx-auto w-full px-4 pb-6">
-            <div class="glass rounded-[30px] px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
-                <p>&copy; 2026 Task Manager. All rights reserved.</p>
-
-                <p class="flex items-center gap-2">
-                    <i class="fa-solid fa-circle text-[6px] text-emerald-300"></i>
-                    Organization-ready task platform
-                </p>
-            </div>
-        </footer>
+        </div>
     </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dropdownButton = document.getElementById("userDropdownButton");
+            const dropdownMenu = document.getElementById("userDropdownMenu");
+            const dropdownWrapper = document.getElementById("userDropdownWrapper");
+
+            if (!dropdownButton || !dropdownMenu || !dropdownWrapper) {
+                return;
+            }
+
+            dropdownButton.addEventListener("click", function (event) {
+                event.stopPropagation();
+                dropdownMenu.classList.toggle("hidden");
+            });
+
+            dropdownMenu.addEventListener("click", function (event) {
+                event.stopPropagation();
+            });
+
+            document.addEventListener("click", function () {
+                dropdownMenu.classList.add("hidden");
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    dropdownMenu.classList.add("hidden");
+                }
+            });
+        });
+    </script>
 
     {% block extra_js %}{% endblock %}
 </body>
