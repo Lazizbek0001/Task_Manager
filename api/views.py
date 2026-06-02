@@ -53,13 +53,19 @@ def branches_json(request):
     if sup:
         branches = branches.filter(organization_id=organization_id) if organization_id else branches.all()
 
-    elif isinstance(access, dict) and access.get("org") == organization_id:
+    elif isinstance(access, dict) and access.get("org"):
+        if organization_id:
+            if access['org'] != int(organization_id):
+                return JsonResponse({
+                "success": False,
+                "message": "Forbidden",
+            }, status=403)
         branch_id = access.get("branch")
-
+            
         if branch_id:
             branches = branches.filter(id=branch_id)
         else:
-            branches = branches.filter(organization_id=organization_id)
+            branches = branches.filter(organization_id=access['org'])
 
     else:
         return JsonResponse({
@@ -231,11 +237,12 @@ def task_list_json(request):
     )
     if sup:
         pass
-    elif access['org'] == organization_id:
+    
+    elif access['org']:
         if access["branch"]:
             tasks = tasks.filter(branch__id=access["branch"])
         else:
-            branches = branches.filter(organization__id=access['org'])
+            tasks = tasks.filter(organization__id=access['org'])
     else:
         return JsonResponse({"data": "Forbidden", 'status': 403})
 
@@ -342,6 +349,7 @@ def task_list_json(request):
 
 
 
+
 def prize_list_json(request):
     profile = get_request_profile(request)
 
@@ -366,14 +374,22 @@ def prize_list_json(request):
 
     if request.user.is_superuser:
         pass
+
     elif profile:
         prizes = prizes.filter(
-            is_active=True,
             organization=profile.organization,
         )
 
-        if profile.branch:
+        if profile.role not in ["organization_admin", "branch_admin"]:
+            prizes = prizes.filter(is_active=True)
+
+        if profile.role == "branch_admin":
             prizes = prizes.filter(branch=profile.branch)
+
+        elif profile.role not in ["organization_admin"]:
+            if profile.branch:
+                prizes = prizes.filter(branch=profile.branch)
+
     else:
         prizes = prizes.none()
 
@@ -388,14 +404,14 @@ def prize_list_json(request):
     if status == "active":
         prizes = prizes.filter(is_active=True)
 
-    if status == "inactive":
+    elif status == "inactive":
         prizes = prizes.filter(is_active=False)
 
-    if status == "available":
+    elif status == "available":
         prizes = prizes.filter(is_active=True, stock__gt=0)
 
-    if status == "out_of_stock":
-        prizes = prizes.filter(stock=0)
+    elif status == "out_of_stock":
+        prizes = prizes.filter(stock__lte=0)
 
     paginator = Paginator(prizes, per_page)
     page_obj = paginator.get_page(page_number)
@@ -412,12 +428,14 @@ def prize_list_json(request):
     data = []
 
     for prize in page_obj.object_list:
-        can_redeem = (
-            not can_manage
-            and prize.is_active
-            and prize.stock > 0
-            and wallet_balance >= prize.cost
-        )
+        can_redeem = False
+        not_enough_coins = False
+
+        if profile and prize.is_active and prize.stock > 0:
+            if wallet_balance >= prize.cost:
+                can_redeem = True
+            else:
+                not_enough_coins = True
 
         data.append({
             "id": prize.id,
@@ -434,12 +452,7 @@ def prize_list_json(request):
             "image": prize.image.url if prize.image else None,
 
             "can_redeem": can_redeem,
-            "not_enough_coins": (
-                not can_manage
-                and prize.is_active
-                and prize.stock > 0
-                and wallet_balance < prize.cost
-            ),
+            "not_enough_coins": not_enough_coins,
 
             "edit_url": reverse("prize_edit", args=[prize.id]),
             "delete_url": reverse("prize_delete", args=[prize.id]),
@@ -447,6 +460,7 @@ def prize_list_json(request):
         })
 
     return JsonResponse({
+        "success": True,
         "prizes": data,
         "wallet": {
             "balance": wallet_balance,
@@ -464,7 +478,6 @@ def prize_list_json(request):
             "end_index": page_obj.end_index() if paginator.count else 0,
         }
     })
-
 
 def prize_history_json(request):
     profile = get_request_profile(request)
