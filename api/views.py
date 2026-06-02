@@ -16,13 +16,36 @@ from django.utils import timezone
 from taskapp.models import Task, TaskAssignment
 from home.helpers import role_management
 
+from django.http import JsonResponse
+from django.urls import reverse
+
+from organizations.models import Branch
+
+
 def branches_json(request):
     if not request.user.is_authenticated:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
+        return JsonResponse({
+            "success": False,
+            "message": "Forbidden",
+        }, status=403)
+
     access, sup = role_management(request)
 
     organization_id = request.GET.get("organization_id")
-    
+
+    if not organization_id:
+        return JsonResponse({
+            "success": True,
+            "branches": [],
+        })
+
+    try:
+        organization_id = int(organization_id)
+    except (TypeError, ValueError):
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid organization id.",
+        }, status=400)
 
     branches = (
         Branch.objects
@@ -30,16 +53,23 @@ def branches_json(request):
         .select_related("organization")
         .order_by("organization__name", "name")
     )
+
     if sup:
         branches = branches.filter(organization_id=organization_id)
-    elif access['org'] == organization_id:
-        if access["branch"]:
-            branches = branches.filter(id=access["branch"])
+
+    elif isinstance(access, dict) and access.get("org") == organization_id:
+        branch_id = access.get("branch")
+
+        if branch_id:
+            branches = branches.filter(id=branch_id)
         else:
             branches = branches.filter(organization_id=organization_id)
+
     else:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
-    
+        return JsonResponse({
+            "success": False,
+            "message": "Forbidden",
+        }, status=403)
 
     data = [
         {
@@ -47,7 +77,7 @@ def branches_json(request):
             "name": branch.name,
             "address": branch.address or "-",
             "organization_id": branch.organization_id,
-            "organization": branch.organization.name,
+            "organization": branch.organization.name if branch.organization else "-",
             "is_active": branch.is_active,
             "created": branch.created.strftime("%Y-%m-%d %H:%M"),
             "edit_url": reverse("branch_edit", args=[branch.id]),
@@ -56,7 +86,10 @@ def branches_json(request):
         for branch in branches
     ]
 
-    return JsonResponse({"branches": data})
+    return JsonResponse({
+        "success": True,
+        "branches": data,
+    })
 
 
 def profile_list_json(request):

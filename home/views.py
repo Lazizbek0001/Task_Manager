@@ -35,10 +35,14 @@ def get_request_profile(request):
 
 
 def get_manageable_prize_queryset(request):
-    prizes = Prize.objects.select_related(
-        "organization",
-        "branch",
-        "created_by",
+    prizes = (
+        Prize.objects
+        .select_related(
+            "organization",
+            "branch",
+            "created_by",
+            "created_by__user",
+        )
     )
 
     if request.user.is_superuser:
@@ -58,6 +62,7 @@ def get_manageable_prize_queryset(request):
     return prizes.none()
 
 
+
 def can_manage_prizes(request):
     if request.user.is_superuser:
         return True
@@ -69,7 +74,54 @@ def can_manage_prizes(request):
 
     return profile.role in ["organization_admin", "branch_admin"]
 
+def get_prize_organizations_for_user(request):
+    organizations = Organization.objects.filter(is_active=True).order_by("name")
 
+    if request.user.is_superuser:
+        return organizations
+
+    profile = get_request_profile(request)
+
+    if not profile:
+        return organizations.none()
+
+    if profile.role in ["organization_admin", "branch_admin"]:
+        return organizations.filter(id=profile.organization_id)
+
+    return organizations.none()
+
+def resolve_prize_scope(request, organization_id, branch_id):
+    profile = get_request_profile(request)
+
+    organization = None
+    branch = None
+
+    if request.user.is_superuser:
+        organization = Organization.objects.filter(
+            id=organization_id,
+            is_active=True,
+        ).first()
+
+        branch = Branch.objects.filter(
+            id=branch_id,
+            organization=organization,
+            is_active=True,
+        ).first() if organization and branch_id else None
+
+    elif profile and profile.role == "organization_admin":
+        organization = profile.organization
+
+        branch = Branch.objects.filter(
+            id=branch_id,
+            organization=organization,
+            is_active=True,
+        ).first() if branch_id else None
+
+    elif profile and profile.role == "branch_admin":
+        organization = profile.organization
+        branch = profile.branch
+
+    return organization, branch
 
 
 def home(request):
@@ -120,21 +172,14 @@ def prize_list(request):
         "can_manage": can_manage_prizes(request),
     })
 
-@login_required(login_url='login')
+@login_required(login_url="login")
 def prize_create(request):
     if not can_manage_prizes(request):
         messages.error(request, "You do not have permission to add prizes.")
         return redirect("prize_list")
 
     profile = get_request_profile(request)
-
-    organizations = Organization.objects.filter(is_active=True).order_by("name")
-    branches = (
-        Branch.objects
-        .filter(is_active=True)
-        .select_related("organization")
-        .order_by("organization__name", "name")
-    )
+    organizations = get_prize_organizations_for_user(request)
 
     if request.method == "POST":
         name = request.POST.get("name", "").strip()
@@ -169,25 +214,11 @@ def prize_create(request):
             messages.error(request, "Stock cannot be negative.")
             return redirect("prize_create")
 
-        organization = None
-        branch = None
-
-        if request.user.is_superuser:
-            organization = Organization.objects.filter(id=organization_id).first()
-            branch = Branch.objects.filter(id=branch_id).first() if branch_id else None
-
-        elif profile and profile.role == "organization_admin":
-            organization = profile.organization
-            branch = (
-                Branch.objects
-                .filter(id=branch_id, organization=organization)
-                .first()
-                if branch_id else None
-            )
-
-        elif profile and profile.role == "branch_admin":
-            organization = profile.organization
-            branch = profile.branch
+        organization, branch = resolve_prize_scope(
+            request=request,
+            organization_id=organization_id,
+            branch_id=branch_id,
+        )
 
         if not organization:
             messages.error(request, "Organization is required.")
@@ -219,24 +250,19 @@ def prize_create(request):
     return render(request, "rewards/prize_form.html", {
         "prize": None,
         "organizations": organizations,
-        "branches": branches,
         "page_title": "Create Prize",
         "submit_text": "Create Prize",
     })
 
-@login_required(login_url='login')
+
+@login_required(login_url="login")
 def prize_edit(request, pk):
+    if not can_manage_prizes(request):
+        messages.error(request, "You do not have permission to edit prizes.")
+        return redirect("prize_list")
+
     prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
-
-    profile = get_request_profile(request)
-
-    organizations = Organization.objects.filter(is_active=True).order_by("name")
-    branches = (
-        Branch.objects
-        .filter(is_active=True)
-        .select_related("organization")
-        .order_by("organization__name", "name")
-    )
+    organizations = get_prize_organizations_for_user(request)
 
     if request.method == "POST":
         name = request.POST.get("name", "").strip()
@@ -271,25 +297,11 @@ def prize_edit(request, pk):
             messages.error(request, "Stock cannot be negative.")
             return redirect("prize_edit", pk=prize.pk)
 
-        organization = None
-        branch = None
-
-        if request.user.is_superuser:
-            organization = Organization.objects.filter(id=organization_id).first()
-            branch = Branch.objects.filter(id=branch_id).first() if branch_id else None
-
-        elif profile and profile.role == "organization_admin":
-            organization = profile.organization
-            branch = (
-                Branch.objects
-                .filter(id=branch_id, organization=organization)
-                .first()
-                if branch_id else None
-            )
-
-        elif profile and profile.role == "branch_admin":
-            organization = profile.organization
-            branch = profile.branch
+        organization, branch = resolve_prize_scope(
+            request=request,
+            organization_id=organization_id,
+            branch_id=branch_id,
+        )
 
         if not organization:
             messages.error(request, "Organization is required.")
@@ -322,10 +334,11 @@ def prize_edit(request, pk):
     return render(request, "rewards/prize_form.html", {
         "prize": prize,
         "organizations": organizations,
-        "branches": branches,
         "page_title": "Edit Prize",
         "submit_text": "Save Changes",
     })
+
+
 @login_required(login_url='login')
 def prize_delete(request, pk):
     prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
