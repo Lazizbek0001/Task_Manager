@@ -399,7 +399,7 @@ def user_task_review(request, task_id):
         create_notification(
             profile=attach.profile,
             title="Task is moved to review",
-            body=f"Task {task.title} is moved to review by the leader {task.task_leader.profile.name} {task.profile.surname}",
+            body=f"Task {task.title} is moved to review by the leader {task.task_leader.name} {task.profile.surname}",
             kind="task",
         )
 

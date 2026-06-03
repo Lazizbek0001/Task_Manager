@@ -1,4 +1,5 @@
 from datetime import datetime
+from django.db import transaction
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -241,86 +242,153 @@ def task_cancel(request, pk):
     messages.success(request, "Task cancelled successfully.")
     return redirect("task_list")
 
-@login_required(login_url='login')
+@login_required(login_url="login")
 def task_complete(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid complete request.",
+        }, status=400)
+
     task = get_object_or_404(
         Task.objects
-        .select_related("task_leader")
-        .prefetch_related("assignments", "assignments__profile"),
+        .select_related(
+            "organization",
+            "branch",
+            "task_leader",
+            "task_leader__user",
+        )
+        .prefetch_related(
+            "assignments",
+            "assignments__profile",
+            "assignments__profile__user",
+        ),
         pk=pk,
     )
-    access, sup = role_management(request)
-    if not access['org']:
-        return redirect('home')
-    else:
-        if access['branch']:
-            if task.branch.id != access['branch']:
-                return redirect('home')
-        elif access['org']:
-            if task.organization.id != access['org']:
-                return redirect('home')
 
-    if request.method != "POST":
-        messages.error(request, "Invalid complete request.")
-        return redirect("task_list")
+    access, sup = role_management(request)
+
+    if not access and not sup:
+        return JsonResponse({
+            "success": False,
+            "message": "You do not have permission to complete this task.",
+        }, status=403)
+
+    if not sup:
+        if isinstance(access, dict):
+            if access.get("branch"):
+                if task.branch_id != access["branch"]:
+                    return JsonResponse({
+                        "success": False,
+                        "message": "You cannot complete tasks from another branch.",
+                    }, status=403)
+
+            elif access.get("org"):
+                if task.organization_id != access["org"]:
+                    return JsonResponse({
+                        "success": False,
+                        "message": "You cannot complete tasks from another organization.",
+                    }, status=403)
 
     if not request.user.is_superuser:
-        messages.error(request, "Only superuser can complete tasks.")
-        return redirect("task_list")
+        return JsonResponse({
+            "success": False,
+            "message": "Only superuser can complete reviewed tasks.",
+        }, status=403)
 
     if task.status == "completed":
-        messages.error(request, "Task is already completed.")
-        return redirect("task_list")
+        return JsonResponse({
+            "success": False,
+            "message": "Task is already completed.",
+        }, status=400)
 
     if task.status == "cancelled":
-        messages.error(request, "Cancelled task cannot be completed.")
-        return redirect("task_list")
+        return JsonResponse({
+            "success": False,
+            "message": "Cancelled task cannot be completed.",
+        }, status=400)
 
     if task.status != "review":
-        messages.error(request, "Only tasks in review can be completed.")
-        return redirect("task_list")
-
-    task.status = "completed"
-    task.completed_at = timezone.now()
-    task.completed_by = task.task_leader
-    task.save(update_fields=["status", "completed_at", "completed_by", "updated"])
+        return JsonResponse({
+            "success": False,
+            "message": "Only tasks in review can be completed.",
+        }, status=400)
 
     from home.rewards import award_coins
 
-    if task.task_leader:
-        award_coins(
-            profile=task.task_leader,
-            amount=25,
-            reason="Task completed as leader",
-            task=task,
-        )
-        create_notification(
-            profile=assignment.profile,
-            title="Task is completed as a leader",
-            body=f"The task {task.title} has paased the review therefore you are granted with 25 coins for completing it as a leader",
-            kind="task",
+    awarded = {
+        "leader": False,
+        "assignees": 0,
+    }
+
+    with transaction.atomic():
+        task.status = "completed"
+        task.completed_at = timezone.now()
+
+        if task.task_leader:
+            task.completed_by = task.task_leader
+
+        task.save(update_fields=[
+            "status",
+            "completed_at",
+            "completed_by",
+            "updated",
+        ])
+
+        if task.task_leader:
+            award_coins(
+                profile=task.task_leader,
+                amount=25,
+                reason="Task completed as leader",
+                task=task,
+            )
+
+            create_notification(
+                profile=task.task_leader,
+                title="Task completed as leader",
+                body=f'Task "{task.title}" passed review. You received 25 coins as the task leader.',
+                kind="task",
+            )
+
+            awarded["leader"] = True
+
+        done_assignments = (
+            task.assignments
+            .filter(status="done")
+            .select_related("profile", "profile__user")
         )
 
-    started_assignments = task.assignments.filter(
-        status="in_progress"
-    ).select_related("profile").exclude(profile__id=task.task_leader.profile.id)
+        if task.task_leader_id:
+            done_assignments = done_assignments.exclude(
+                profile_id=task.task_leader_id
+            )
 
-    for assignment in started_assignments:
-        award_coins(
-            profile=assignment.profile,
-            amount=20,
-            reason="Task completed as assignee",
-            task=task,
-        )
-        create_notification(
-            profile=assignment.profile,
-            title="Task is completed",
-            body=f"The task {task.title} has paased the review therefore you are granted with 20 coins",
-            kind="task",
-        )
+        for assignment in done_assignments:
+            award_coins(
+                profile=assignment.profile,
+                amount=20,
+                reason="Task completed as assignee",
+                task=task,
+            )
 
-    messages.success(request, "Task completed successfully. Coins were awarded.")
-    return redirect("task_list")
+            create_notification(
+                profile=assignment.profile,
+                title="Task completed",
+                body=f'Task "{task.title}" passed review. You received 20 coins.',
+                kind="task",
+            )
+
+            awarded["assignees"] += 1
+
+    return JsonResponse({
+        "success": True,
+        "message": "Task approved and completed. Coins were awarded.",
+        "task_id": task.id,
+        "new_status": task.status,
+        "new_status_display": task.get_status_display(),
+        "awarded": awarded,
+    })
+
 
 @login_required(login_url='login')
 def task_delete(request, pk):
@@ -350,7 +418,7 @@ def task_delete(request, pk):
     })
 
 
-@login_required(login_url='login')
+@login_required(login_url="login")
 def task_reject_review(request, pk):
     if request.method != "POST":
         return JsonResponse({
@@ -358,8 +426,16 @@ def task_reject_review(request, pk):
             "message": "Invalid reject request.",
         }, status=400)
 
-    if hasattr(request.user, 'profile'):
-        if request.user.profile.role == 'member':
+    user_profile = getattr(request.user, "profile", None)
+
+    if not request.user.is_superuser:
+        if not user_profile:
+            return JsonResponse({
+                "success": False,
+                "message": "Your user does not have a profile.",
+            }, status=403)
+
+        if user_profile.role not in ["organization_admin", "branch_admin"]:
             return JsonResponse({
                 "success": False,
                 "message": "Only admin can reject reviewed tasks.",
@@ -381,34 +457,61 @@ def task_reject_review(request, pk):
             "message": "Reject comment is required.",
         }, status=400)
 
-    task.status = "in_progress"
-    task.save(update_fields=["status", "updated"])
+    with transaction.atomic():
+        update_data = {
+            "status": "in_progress",
+        }
 
-    admin_profile = getattr(request.user, "profile", None)
-                
+        task_field_names = [field.name for field in Task._meta.fields]
 
-    comment_data = {
-        "task": task,
-        "body": f"Review rejected by admin:\n{comment_body}",
-        'by_admin': True,
-    }
+        if "updated" in task_field_names:
+            update_data["updated"] = timezone.now()
 
-    if admin_profile:
-        comment_data["author"] = admin_profile
+        Task.objects.filter(pk=task.pk).update(**update_data)
 
-    if "kind" in [field.name for field in TaskComment._meta.fields]:
-        comment_data["kind"] = "system"
+        task.refresh_from_db()
 
-    TaskComment.objects.create(**comment_data)
+        assignment_field_names = [field.name for field in TaskAssignment._meta.fields]
 
-    for attach in TaskAssignment.objects.filter(task__id=task.id):
+        if "status" in assignment_field_names:
+            TaskAssignment.objects.filter(
+                task=task,
+                status="done",
+            ).update(
+                status="in_progress",
+            )
+
+        comment_data = {
+            "task": task,
+            "body": f"Review rejected by admin:\n{comment_body}",
+        }
+
+        comment_field_names = [field.name for field in TaskComment._meta.fields]
+
+        if "by_admin" in comment_field_names:
+            comment_data["by_admin"] = True
+
+        if "author" in comment_field_names and user_profile:
+            comment_data["author"] = user_profile
+
+        if "kind" in comment_field_names:
+            comment_data["kind"] = "system"
+
+        TaskComment.objects.create(**comment_data)
+
+    assignments = (
+        TaskAssignment.objects
+        .filter(task=task)
+        .select_related("profile")
+    )
+
+    for assignment in assignments:
         create_notification(
-            profile=attach.profile,
-            title="Task moved to review has been rejected",
-            body=f"Task {task.title} did not pass the review and has been rejected",
+            profile=assignment.profile,
+            title="Task review rejected",
+            body=f'Task "{task.title}" did not pass review and was moved back to in progress.',
             kind="task",
         )
-        pass
 
     return JsonResponse({
         "success": True,
@@ -417,7 +520,6 @@ def task_reject_review(request, pk):
         "new_status": task.status,
         "new_status_display": task.get_status_display(),
     })
-
 
 
 def parse_date_or_none(value):
@@ -557,3 +659,23 @@ def task_edit(request, pk):
         "task": task,
         "organizations": allowed_organizations,
     })
+
+def is_task_review_admin(request):
+    if request.user.is_superuser:
+        return True
+
+    profile = getattr(request.user, "profile", None)
+
+    if not profile:
+        return False
+
+    return profile.role in ["organization_admin", "branch_admin"]
+
+
+
+@login_required(login_url="login")
+def task_review_list(request):
+    if not is_task_review_admin(request):
+        return redirect("dashboard")
+
+    return render(request, "tasks/task_review_list.html")

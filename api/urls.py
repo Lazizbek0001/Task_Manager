@@ -1,4 +1,6 @@
 from django.urls import path
+
+from api.task_view import task_review_list_json
 from . import views
 
 urlpatterns = [
@@ -19,6 +21,7 @@ urlpatterns = [
     path("users/tasks/assignments/", views.user_task_assignments_json, name="user_task_assignments_json"),
     path("users/tasks/leading/", views.user_leading_tasks_json, name="user_leading_tasks_json"),
 
+    path("reviews/json/", task_review_list_json, name="task_review_list_json"),
 ]
 
 

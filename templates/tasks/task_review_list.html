@@ -1,0 +1,848 @@
+{% extends "base.html" %}
+
+{% block title %}Task Reviews | Task Manager{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+
+    <div class="glass-strong liquid-card p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+                <div class="badge">
+                    <i class="fa-solid fa-eye text-yellow-300"></i>
+                    Review control
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                    Task
+                    <span class="gradient-text">Reviews</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                    Check submitted tasks, view comments and attachments, then approve or reject the review.
+                </p>
+            </div>
+
+            <button type="button" onclick="loadReviewTasks(currentPage)" class="btn-soft">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="glass liquid-card p-5">
+        <div class="grid md:grid-cols-3 gap-4 items-end">
+            <div class="md:col-span-2">
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Search
+                </label>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    class="input-liquid"
+                    placeholder="Search by title, description, leader, branch..."
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">
+                    Per page
+                </label>
+
+                <select id="perPageSelect" class="input-liquid">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="mb-4">
+            <h2 class="text-2xl font-black">Waiting for review</h2>
+            <p id="reviewInfo" class="text-sm text-slate-400 mt-1">
+                Loading review tasks...
+            </p>
+        </div>
+
+        <div id="reviewTaskList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
+                <i class="fa-solid fa-spinner fa-spin text-4xl mb-4"></i>
+                <p>Loading review tasks...</p>
+            </div>
+        </div>
+
+        <div class="mt-6 glass rounded-[30px] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div id="paginationInfo" class="text-sm text-slate-400">
+                Loading pagination...
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Prev
+                </button>
+
+                <div id="pageNumbers" class="flex items-center gap-2 flex-wrap"></div>
+
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reviewModal" class="fixed inset-0 z-[120] hidden">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeReviewModal()"></div>
+
+        <div class="relative max-w-7xl mx-auto mt-6 px-4">
+            <div class="glass-strong liquid-card max-h-[90vh] overflow-y-auto">
+
+                <div class="sticky top-0 z-20 glass-strong border-b border-white/10 p-5 rounded-t-[32px]">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="min-w-0">
+                            <div id="modalBadges" class="flex flex-wrap gap-2 mb-3"></div>
+
+                            <h2 id="modalTitle" class="text-3xl sm:text-4xl font-black truncate">
+                                Task
+                            </h2>
+
+                            <p id="modalDescription" class="text-slate-300 mt-2 max-w-4xl line-clamp-2">
+                                -
+                            </p>
+                        </div>
+
+                        <button type="button" onclick="closeReviewModal()" class="btn-soft shrink-0">
+                            <i class="fa-solid fa-xmark"></i>
+                            Close
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5 grid xl:grid-cols-[1.3fr_0.95fr_330px] gap-5">
+
+                    <div class="space-y-5">
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="glass rounded-3xl p-4">
+                                <p class="text-xs text-slate-500">Organization</p>
+                                <p id="modalOrganization" class="font-bold text-slate-100 mt-1 truncate">-</p>
+                            </div>
+
+                            <div class="glass rounded-3xl p-4">
+                                <p class="text-xs text-slate-500">Branch</p>
+                                <p id="modalBranch" class="font-bold text-slate-100 mt-1 truncate">-</p>
+                            </div>
+
+                            <div class="glass rounded-3xl p-4">
+                                <p class="text-xs text-slate-500">Leader</p>
+                                <p id="modalLeader" class="font-bold text-slate-100 mt-1 truncate">-</p>
+                            </div>
+
+                            <div class="glass rounded-3xl p-4">
+                                <p class="text-xs text-slate-500">Created by</p>
+                                <p id="modalCreatedBy" class="font-bold text-slate-100 mt-1 truncate">-</p>
+                            </div>
+                        </div>
+
+                        <div class="glass rounded-3xl p-5">
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <h3 class="text-xl font-black">
+                                    <i class="fa-solid fa-users text-sky-300 mr-2"></i>
+                                    People in task
+                                </h3>
+
+                                <span id="modalPeopleCount" class="badge">0 people</span>
+                            </div>
+
+                            <div id="modalPeopleList" class="grid sm:grid-cols-2 gap-3">
+                                <div class="text-sm text-slate-400">
+                                    Loading people...
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass rounded-3xl p-5">
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <h3 class="text-xl font-black">
+                                    <i class="fa-solid fa-paperclip text-violet-300 mr-2"></i>
+                                    Attachments
+                                </h3>
+
+                                <span id="modalAttachmentCount" class="badge">0 files</span>
+                            </div>
+
+                            <div id="modalAttachmentList" class="space-y-3">
+                                <div class="text-sm text-slate-400">
+                                    No attachments.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="space-y-5">
+
+                        <div class="glass rounded-3xl p-5">
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <h3 class="text-xl font-black">
+                                    <i class="fa-solid fa-comments text-emerald-300 mr-2"></i>
+                                    Comments
+                                </h3>
+
+                                <span id="modalCommentCount" class="badge">0 comments</span>
+                            </div>
+
+                            <div id="modalCommentList" class="space-y-3 max-h-[560px] overflow-y-auto pr-1">
+                                <div class="text-sm text-slate-400">
+                                    No comments.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="space-y-5">
+
+                        <div class="glass rounded-3xl p-5">
+                            <h3 class="text-xl font-black mb-4">
+                                Progress
+                            </h3>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-2xl bg-white/5 p-3">
+                                    <p class="text-slate-500 text-xs">Total</p>
+                                    <p id="modalTotalCount" class="font-black text-2xl">0</p>
+                                </div>
+
+                                <div class="rounded-2xl bg-white/5 p-3">
+                                    <p class="text-slate-500 text-xs">Accepted</p>
+                                    <p id="modalAcceptedCount" class="font-black text-2xl">0</p>
+                                </div>
+
+                                <div class="rounded-2xl bg-white/5 p-3">
+                                    <p class="text-slate-500 text-xs">Started</p>
+                                    <p id="modalStartedCount" class="font-black text-2xl">0</p>
+                                </div>
+
+                                <div class="rounded-2xl bg-white/5 p-3">
+                                    <p class="text-slate-500 text-xs">Done</p>
+                                    <p id="modalDoneCount" class="font-black text-2xl">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass rounded-3xl p-5">
+                            <h3 class="text-xl font-black mb-4">
+                                Dates
+                            </h3>
+
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between gap-3">
+                                    <span class="text-slate-500">Start</span>
+                                    <span id="modalStartDate" class="font-bold text-slate-100 text-right">-</span>
+                                </div>
+
+                                <div class="flex justify-between gap-3">
+                                    <span class="text-slate-500">Due</span>
+                                    <span id="modalDueDate" class="font-bold text-slate-100 text-right">-</span>
+                                </div>
+
+                                <div class="flex justify-between gap-3">
+                                    <span class="text-slate-500">Extended</span>
+                                    <span id="modalExtendedDate" class="font-bold text-slate-100 text-right">-</span>
+                                </div>
+
+                                <div class="flex justify-between gap-3 border-t border-white/10 pt-3">
+                                    <span class="text-slate-500">End</span>
+                                    <span id="modalEndDate" class="font-black text-slate-100 text-right">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass rounded-3xl p-5">
+                            <h3 class="text-xl font-black mb-4">
+                                Decision
+                            </h3>
+
+                            <div class="space-y-3">
+                                <button id="approveBtn" type="button" class="btn-liquid w-full">
+                                    <i class="fa-solid fa-check"></i>
+                                    Approve & Complete
+                                </button>
+
+                                <button id="rejectBtn" type="button" class="btn-soft text-yellow-200 w-full">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    Reject to In Progress
+                                </button>
+                            </div>
+
+                            <p class="text-xs text-slate-500 mt-4">
+                                Approving calls your existing complete endpoint. Rejecting sends an admin comment.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentPage = 1;
+    let totalPages = 1;
+    let searchTimer = null;
+    let loadedTasks = [];
+    let currentTask = null;
+
+    const reviewJsonUrl = "{% url 'task_review_list_json' %}";
+
+    const reviewTaskList = document.getElementById("reviewTaskList");
+    const reviewInfo = document.getElementById("reviewInfo");
+    const paginationInfo = document.getElementById("paginationInfo");
+    const pageNumbers = document.getElementById("pageNumbers");
+
+    const searchInput = document.getElementById("searchInput");
+    const perPageSelect = document.getElementById("perPageSelect");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const reviewModal = document.getElementById("reviewModal");
+    const approveBtn = document.getElementById("approveBtn");
+    const rejectBtn = document.getElementById("rejectBtn");
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function escapeJsString(value) {
+        if (value === null || value === undefined) return "";
+
+        return String(value)
+            .replaceAll("\\", "\\\\")
+            .replaceAll("'", "\\'")
+            .replaceAll('"', '\\"')
+            .replaceAll("\n", "\\n")
+            .replaceAll("\r", "\\r");
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie ? document.cookie.split(";") : [];
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+                return decodeURIComponent(cookie.substring(name.length + 1));
+            }
+        }
+
+        return "";
+    }
+
+    function showMiniMessage(message, success = true) {
+        const box = document.createElement("div");
+
+        box.className = success
+            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
+            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
+
+        box.innerHTML = `
+            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
+            ${escapeHtml(message)}
+        `;
+
+        const main = document.querySelector("main");
+        main.prepend(box);
+
+        setTimeout(() => {
+            box.remove();
+        }, 3500);
+    }
+
+    function buildReviewUrl(page = 1) {
+        const params = new URLSearchParams();
+
+        params.set("page", page);
+        params.set("per_page", perPageSelect.value);
+
+        if (searchInput.value.trim()) {
+            params.set("search", searchInput.value.trim());
+        }
+
+        return `${reviewJsonUrl}?${params.toString()}`;
+    }
+
+    async function postReviewAction(url, formData = null) {
+        const options = {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": getCookie("csrftoken"),
+                "X-Requested-With": "XMLHttpRequest"
+            },
+        };
+
+        if (formData) {
+            options.body = formData;
+        }
+
+        const response = await fetch(url, options);
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Action failed.");
+        }
+
+        return data;
+    }
+
+    async function approveCurrentTask() {
+        if (!currentTask) return;
+
+        if (!confirm("Approve this task and mark it completed?")) {
+            return;
+        }
+
+        try {
+            const data = await postReviewAction(currentTask.complete_url);
+
+            closeReviewModal();
+            showMiniMessage(data.message || "Task approved and completed.", true);
+            loadReviewTasks(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    async function rejectCurrentTask() {
+        if (!currentTask) return;
+
+        const comment = prompt("Why are you rejecting this task?");
+
+        if (comment === null) {
+            return;
+        }
+
+        if (!comment.trim()) {
+            showMiniMessage("Reject comment is required.", false);
+            return;
+        }
+
+        try {
+            const formData = new FormData();
+            formData.append("comment", comment.trim());
+
+            const data = await postReviewAction(currentTask.reject_url, formData);
+
+            closeReviewModal();
+            showMiniMessage(data.message || "Task rejected.", true);
+            loadReviewTasks(currentPage);
+
+        } catch (error) {
+            showMiniMessage(error.message, false);
+        }
+    }
+
+    async function loadReviewTasks(page = 1) {
+        currentPage = page;
+
+        reviewTaskList.innerHTML = `
+            <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
+                <i class="fa-solid fa-spinner fa-spin text-4xl mb-4"></i>
+                <p>Loading review tasks...</p>
+            </div>
+        `;
+
+        try {
+            const response = await fetch(buildReviewUrl(page), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.success === false) {
+                throw new Error(data.message || "Could not load review tasks.");
+            }
+
+            loadedTasks = data.tasks || [];
+
+            renderReviewTasks(loadedTasks);
+            renderPagination(data.pagination);
+
+        } catch (error) {
+            reviewInfo.textContent = "Error loading review tasks.";
+
+            reviewTaskList.innerHTML = `
+                <div class="glass rounded-3xl p-8 text-center text-red-300 md:col-span-2 xl:col-span-3">
+                    <i class="fa-solid fa-triangle-exclamation text-4xl mb-4"></i>
+                    <p>${escapeHtml(error.message)}</p>
+                </div>
+            `;
+        }
+    }
+
+    function renderReviewTasks(tasks) {
+        if (!tasks.length) {
+            reviewInfo.textContent = "0 review tasks found";
+
+            reviewTaskList.innerHTML = `
+                <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
+                    <i class="fa-solid fa-circle-check text-5xl mb-4"></i>
+                    <p>No tasks are waiting for review.</p>
+                </div>
+            `;
+            return;
+        }
+
+        reviewTaskList.innerHTML = tasks.map(task => {
+            return `
+                <article class="glass liquid-card p-5 hover:bg-white/[0.035] transition">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-xl font-black text-slate-100 truncate">
+                                    ${escapeHtml(task.title)}
+                                </h3>
+
+                                <span class="badge text-yellow-200 bg-yellow-400/10">
+                                    ${escapeHtml(task.status_display)}
+                                </span>
+
+                                <span class="badge">
+                                    ${escapeHtml(task.priority_display)}
+                                </span>
+                            </div>
+
+                            <p class="text-sm text-slate-400 mt-2 line-clamp-2">
+                                ${escapeHtml(task.description)}
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="openReviewModal('${escapeJsString(task.id)}')"
+                            class="btn-soft shrink-0"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                            Details
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 mt-5 text-sm">
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                            <p class="text-slate-500 text-xs">Organization</p>
+                            <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.organization)}</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                            <p class="text-slate-500 text-xs">Branch</p>
+                            <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.branch)}</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                            <p class="text-slate-500 text-xs">End date</p>
+                            <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.end_date)}</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                            <p class="text-slate-500 text-xs">People</p>
+                            <p class="font-bold text-slate-100 mt-1">${escapeHtml(task.assignees_count)}</p>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    function openReviewModal(taskId) {
+        currentTask = loadedTasks.find(item => String(item.id) === String(taskId));
+
+        if (!currentTask) {
+            showMiniMessage("Task data not found.", false);
+            return;
+        }
+
+        const attachments = currentTask.attachments || [];
+        const comments = currentTask.comments || [];
+
+        document.getElementById("modalBadges").innerHTML = `
+            <span class="badge text-yellow-200 bg-yellow-400/10">
+                ${escapeHtml(currentTask.status_display)}
+            </span>
+
+            <span class="badge">
+                ${escapeHtml(currentTask.priority_display)}
+            </span>
+
+            <span class="badge">
+                <i class="fa-solid fa-users"></i>
+                ${escapeHtml(currentTask.assignees_count)} people
+            </span>
+
+            <span class="badge">
+                <i class="fa-solid fa-paperclip"></i>
+                ${attachments.length} files
+            </span>
+
+            <span class="badge">
+                <i class="fa-solid fa-comments"></i>
+                ${comments.length} comments
+            </span>
+        `;
+
+        document.getElementById("modalTitle").textContent = currentTask.title || "-";
+        document.getElementById("modalDescription").textContent = currentTask.description || "-";
+
+        document.getElementById("modalOrganization").textContent = currentTask.organization || "-";
+        document.getElementById("modalBranch").textContent = currentTask.branch || "-";
+        document.getElementById("modalLeader").textContent = currentTask.task_leader || "-";
+        document.getElementById("modalCreatedBy").textContent = currentTask.created_by || "-";
+
+        document.getElementById("modalPeopleCount").textContent = `${currentTask.assignees_count || 0} people`;
+        document.getElementById("modalTotalCount").textContent = currentTask.assignees_count || 0;
+        document.getElementById("modalAcceptedCount").textContent = currentTask.accepted_count || 0;
+        document.getElementById("modalStartedCount").textContent = currentTask.started_count || 0;
+        document.getElementById("modalDoneCount").textContent = currentTask.done_count || 0;
+
+        document.getElementById("modalStartDate").textContent = currentTask.start_date || "-";
+        document.getElementById("modalDueDate").textContent = currentTask.due_date || "-";
+        document.getElementById("modalExtendedDate").textContent = currentTask.extended_date || "-";
+        document.getElementById("modalEndDate").textContent = currentTask.end_date || "-";
+
+        renderPeople(currentTask.assignments || []);
+        renderAttachments(attachments);
+        renderComments(comments);
+
+        reviewModal.classList.remove("hidden");
+    }
+
+    function renderPeople(assignments) {
+        const box = document.getElementById("modalPeopleList");
+
+        if (!assignments.length) {
+            box.innerHTML = `
+                <div class="text-sm text-slate-400 sm:col-span-2">
+                    No assignees found.
+                </div>
+            `;
+            return;
+        }
+
+        box.innerHTML = assignments.map(item => {
+            return `
+                <div class="rounded-3xl bg-white/5 border border-white/10 p-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-black text-slate-100 truncate">
+                                ${escapeHtml(item.full_name || item.username || "-")}
+                            </p>
+
+                            <p class="text-xs text-slate-400 mt-1 truncate">
+                                @${escapeHtml(item.username || "-")}
+                            </p>
+                        </div>
+
+                        <span class="badge shrink-0">
+                            ${escapeHtml(item.status_display || item.status || "-")}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderAttachments(attachments) {
+        const box = document.getElementById("modalAttachmentList");
+        const count = document.getElementById("modalAttachmentCount");
+
+        count.textContent = `${attachments.length} files`;
+
+        if (!attachments.length) {
+            box.innerHTML = `
+                <div class="text-sm text-slate-400">
+                    No attachments uploaded.
+                </div>
+            `;
+            return;
+        }
+
+        box.innerHTML = attachments.map(item => {
+            return `
+                <a
+                    href="${escapeHtml(item.url)}"
+                    target="_blank"
+                    class="flex items-center justify-between gap-3 rounded-3xl bg-white/5 border border-white/10 p-4 hover:bg-white/10 transition"
+                >
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-2xl bg-violet-400/10 border border-violet-300/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file text-violet-300"></i>
+                        </div>
+
+                        <div class="min-w-0">
+                            <p class="font-black text-slate-100 truncate">
+                                ${escapeHtml(item.name || "Attachment")}
+                            </p>
+
+                            <p class="text-xs text-slate-400 truncate">
+                                Uploaded by ${escapeHtml(item.uploaded_by || "-")} · ${escapeHtml(item.created || "-")}
+                            </p>
+                        </div>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 shrink-0"></i>
+                </a>
+            `;
+        }).join("");
+    }
+
+    function renderComments(comments) {
+        const box = document.getElementById("modalCommentList");
+        const count = document.getElementById("modalCommentCount");
+
+        count.textContent = `${comments.length} comments`;
+
+        if (!comments.length) {
+            box.innerHTML = `
+                <div class="text-sm text-slate-400">
+                    No comments found.
+                </div>
+            `;
+            return;
+        }
+
+        box.innerHTML = comments.map(item => {
+            const adminBadge = item.by_admin
+                ? `<span class="badge text-yellow-200 bg-yellow-400/10">Admin</span>`
+                : "";
+
+            return `
+                <div class="rounded-3xl bg-white/5 border border-white/10 p-4">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="min-w-0">
+                            <p class="font-black text-slate-100 truncate">
+                                ${escapeHtml(item.author || "System")}
+                            </p>
+
+                            <p class="text-xs text-slate-500 mt-1">
+                                ${escapeHtml(item.created || "-")} · ${escapeHtml(item.kind || "comment")}
+                            </p>
+                        </div>
+
+                        ${adminBadge}
+                    </div>
+
+                    <p class="text-sm text-slate-300 whitespace-pre-line">
+                        ${escapeHtml(item.body || "-")}
+                    </p>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function closeReviewModal() {
+        reviewModal.classList.add("hidden");
+        currentTask = null;
+    }
+
+    function renderPagination(pagination) {
+        if (!pagination) {
+            reviewInfo.textContent = "0 review tasks found";
+            paginationInfo.textContent = "";
+            pageNumbers.innerHTML = "";
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            return;
+        }
+
+        currentPage = pagination.current_page;
+        totalPages = pagination.total_pages;
+
+        reviewInfo.textContent = `${pagination.total_items} review tasks found`;
+        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+
+        prevBtn.disabled = !pagination.has_previous;
+        nextBtn.disabled = !pagination.has_next;
+
+        renderPageNumbers();
+    }
+
+    function renderPageNumbers() {
+        pageNumbers.innerHTML = "";
+
+        const maxButtons = 5;
+
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+        if (endPage - startPage < maxButtons - 1) {
+            startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+
+        for (let page = startPage; page <= endPage; page++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+
+            button.className = page === currentPage
+                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
+                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
+
+            button.onclick = () => loadReviewTasks(page);
+            pageNumbers.appendChild(button);
+        }
+    }
+
+    function goPrevious() {
+        if (currentPage > 1) {
+            loadReviewTasks(currentPage - 1);
+        }
+    }
+
+    function goNext() {
+        if (currentPage < totalPages) {
+            loadReviewTasks(currentPage + 1);
+        }
+    }
+
+    searchInput.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => loadReviewTasks(1), 350);
+    });
+
+    perPageSelect.addEventListener("change", () => loadReviewTasks(1));
+
+    approveBtn.addEventListener("click", approveCurrentTask);
+    rejectBtn.addEventListener("click", rejectCurrentTask);
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeReviewModal();
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadReviewTasks(1);
+    });
+</script>
+{% endblock %}
