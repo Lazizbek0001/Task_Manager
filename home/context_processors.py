@@ -64,8 +64,8 @@ def role_flags(request):
         "can_see_my_tasks": is_authenticated and not is_superuser,
 
         "can_see_profiles": is_superuser or is_org_or_branch_admin,
-        "can_see_organizations": is_superuser or is_org_admin,
-        "can_see_branches": is_superuser or is_org_or_branch_admin,
+        "can_see_organizations": is_superuser,
+        "can_see_branches": is_superuser or is_org_admin,
 
         "can_see_prizes": is_authenticated,
         "can_see_prize_history": is_authenticated and not is_superuser,

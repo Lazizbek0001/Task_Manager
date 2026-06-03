@@ -4,8 +4,10 @@ from django.contrib import messages
 
 from organizations.models import Organization, Branch
 
-@login_required
+@login_required(login_url='login')
 def organization_list(request):
+    if not request.user.is_superuser:
+        return redirect('home')
     organizations = Organization.objects.all().order_by("name")
 
     context = {
@@ -15,8 +17,10 @@ def organization_list(request):
     return render(request, "organizations/organization_list.html", context)
 
 
-@login_required
+@login_required(login_url='login')
 def organization_create(request):
+    if not request.user.is_superuser:
+        return redirect('home')
     if request.method == "POST":
         name = request.POST.get("name", "").strip()
         description = request.POST.get("description", "").strip()
@@ -46,8 +50,10 @@ def organization_create(request):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def organization_edit(request, pk):
+    if not request.user.is_superuser:
+        return redirect('home')
     organization = get_object_or_404(Organization, pk=pk)
 
     if request.method == "POST":
@@ -78,8 +84,10 @@ def organization_edit(request, pk):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def organization_delete(request, pk):
+    if not request.user.is_superuser:
+        return redirect('home')
     organization = get_object_or_404(Organization, pk=pk)
 
     if request.method == "POST":
@@ -91,7 +99,7 @@ def organization_delete(request, pk):
     return redirect("organization_list")
 
 
-@login_required
+@login_required(login_url='login')
 def branch_list(request):
     organizations = Organization.objects.filter(is_active=True).order_by("name")
 
@@ -100,7 +108,7 @@ def branch_list(request):
     })
 
 
-@login_required
+@login_required(login_url='login')
 def branch_create(request):
     organizations = Organization.objects.filter(is_active=True).order_by("name")
 
