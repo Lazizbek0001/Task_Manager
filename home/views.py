@@ -144,7 +144,7 @@ def login_page(request):
 
         if user is None:
             messages.error(request, "Invalid username or password.")
-            return redirect("login_page")
+            return redirect("login")
 
         login(request, user)
         messages.success(request, "You logged in successfully.")
@@ -156,7 +156,7 @@ def login_page(request):
 def logout_page(request):
     logout(request)
     messages.success(request, "You logged out successfully.")
-    return redirect("login_page")
+    return redirect("login")
 
 @login_required(login_url='login')
 def prize_list(request):
