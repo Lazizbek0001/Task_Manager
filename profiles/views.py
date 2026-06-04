@@ -106,10 +106,13 @@ def profile_add(request):
 @login_required(login_url='login')
 def profile_list(request):
     access, sup = role_management(request)
-    print(access)
     if not access:
         return redirect('home')
-    return render(request, "profiles/profile_list.html")
+    organizations = Organization.objects.all()
+    if not sup:
+        if access['org']:
+            organizations = organizations.filter(id=access['org'])
+    return render(request, "profiles/profile_list.html", {'organizations':organizations})
 
 def get_request_profile(request):
     if request.user.is_superuser:

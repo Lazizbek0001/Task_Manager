@@ -1,24 +1,32 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Prize History | Task Manager{% endblock %}
 
-{% block content %}
-<section class="space-y-6">
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/prize_history.css' %}">
+{% endblock %}
 
-    <div class="glass-strong liquid-card p-6 sm:p-8">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+{% block content %}
+<section
+    class="prize-history-page"
+    id="prizeHistoryPage"
+    data-history-url="{% url 'prize_history_json' %}"
+>
+    <div class="glass-strong liquid-card history-hero p-6 sm:p-8">
+        <div class="history-hero-inner">
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-clock-rotate-left text-yellow-300"></i>
                     Prize history
                 </div>
 
-                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                <h1 class="history-title">
                     My Prize
                     <span class="gradient-text">History</span>
                 </h1>
 
-                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                <p class="history-subtitle">
                     Track all prize requests loaded through JSON with pagination.
                 </p>
             </div>
@@ -31,9 +39,9 @@
     </div>
 
     <div class="glass liquid-card p-5">
-        <div class="grid md:grid-cols-3 gap-4 items-end">
+        <div class="history-filter-grid">
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
+                <label class="filter-label">
                     Status
                 </label>
 
@@ -47,7 +55,7 @@
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
+                <label class="filter-label">
                     Per page
                 </label>
 
@@ -59,39 +67,43 @@
                 </select>
             </div>
 
-            <button type="button" onclick="loadHistory(currentPage)" class="btn-soft">
-                <i class="fa-solid fa-rotate"></i>
-                Refresh
-            </button>
+            <div class="filter-refresh">
+                <button type="button" id="refreshBtn" class="btn-soft">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+            </div>
         </div>
     </div>
 
-    <div class="glass liquid-card overflow-hidden">
-        <div class="p-5 border-b border-white/10">
-            <h2 class="text-2xl font-black">Requests</h2>
-            <p id="historyInfo" class="text-sm text-slate-400 mt-1">
-                Loading history...
-            </p>
+    <div class="glass liquid-card history-table-card">
+        <div class="history-table-header">
+            <div>
+                <h2>Requests</h2>
+                <p id="historyInfo">
+                    Loading history...
+                </p>
+            </div>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[1050px]">
+        <div class="history-table-wrap">
+            <table class="history-table">
                 <thead>
-                    <tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-white/10">
-                        <th class="px-5 py-4">Prize</th>
-                        <th class="px-5 py-4">Branch</th>
-                        <th class="px-5 py-4">Cost</th>
-                        <th class="px-5 py-4">Status</th>
-                        <th class="px-5 py-4">Requested</th>
-                        <th class="px-5 py-4">Reviewed by</th>
-                        <th class="px-5 py-4">Reviewed at</th>
-                        <th class="px-5 py-4">Note</th>
+                    <tr>
+                        <th>Prize</th>
+                        <th>Branch</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                        <th>Requested</th>
+                        <th>Reviewed by</th>
+                        <th>Reviewed at</th>
+                        <th>Note</th>
                     </tr>
                 </thead>
 
-                <tbody id="historyTableBody" class="divide-y divide-white/10">
+                <tbody id="historyTableBody">
                     <tr>
-                        <td colspan="8" class="px-5 py-10 text-center text-slate-400">
+                        <td colspan="8" class="loading-cell">
                             Loading history...
                         </td>
                     </tr>
@@ -99,265 +111,29 @@
             </table>
         </div>
 
-        <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div id="paginationInfo" class="text-sm text-slate-400">
+        <div class="history-pagination">
+            <div id="paginationInfo" class="pagination-info">
                 Loading pagination...
             </div>
 
-            <div class="flex items-center gap-2">
-                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+            <div class="pagination-buttons">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
                     Prev
                 </button>
 
-                <div id="pageNumbers" class="flex items-center gap-2"></div>
+                <div id="pageNumbers" class="page-numbers"></div>
 
-                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     Next
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
         </div>
     </div>
-
 </section>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-    let currentPage = 1;
-    let totalPages = 1;
-
-    const prizeHistoryJsonUrl = "{% url 'prize_history_json' %}";
-
-    const historyTableBody = document.getElementById("historyTableBody");
-    const historyInfo = document.getElementById("historyInfo");
-    const paginationInfo = document.getElementById("paginationInfo");
-    const pageNumbers = document.getElementById("pageNumbers");
-
-    const statusFilter = document.getElementById("statusFilter");
-    const perPageSelect = document.getElementById("perPageSelect");
-
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-
-    function escapeHtml(value) {
-        if (value === null || value === undefined) return "";
-
-        return String(value)
-            .replaceAll("&", "&amp;")
-            .replaceAll("<", "&lt;")
-            .replaceAll(">", "&gt;")
-            .replaceAll('"', "&quot;")
-            .replaceAll("'", "&#039;");
-    }
-
-    function buildHistoryUrl(page = 1) {
-        const params = new URLSearchParams();
-
-        params.set("page", page);
-        params.set("per_page", perPageSelect.value);
-
-        if (statusFilter.value) {
-            params.set("status", statusFilter.value);
-        }
-
-        return `${prizeHistoryJsonUrl}?${params.toString()}`;
-    }
-
-    function getStatusBadge(status, statusDisplay) {
-        if (status === "pending") {
-            return `<span class="badge text-yellow-200 bg-yellow-400/10">${escapeHtml(statusDisplay)}</span>`;
-        }
-
-        if (status === "approved") {
-            return `<span class="badge text-emerald-200 bg-emerald-400/10">${escapeHtml(statusDisplay)}</span>`;
-        }
-
-        if (status === "rejected") {
-            return `<span class="badge text-red-200 bg-red-400/10">${escapeHtml(statusDisplay)}</span>`;
-        }
-
-        if (status === "cancelled") {
-            return `<span class="badge text-slate-200 bg-white/10">${escapeHtml(statusDisplay)}</span>`;
-        }
-
-        return `<span class="badge">${escapeHtml(statusDisplay)}</span>`;
-    }
-
-    async function loadHistory(page = 1) {
-        currentPage = page;
-
-        historyTableBody.innerHTML = `
-            <tr>
-                <td colspan="8" class="px-5 py-10 text-center text-slate-400">
-                    <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                    Loading history...
-                </td>
-            </tr>
-        `;
-
-        try {
-            const response = await fetch(buildHistoryUrl(page), {
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest"
-                }
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "Failed to load history.");
-            }
-
-            renderHistory(data.redemptions || []);
-            renderPagination(data.pagination);
-
-        } catch (error) {
-            historyInfo.textContent = "Error loading history.";
-
-            historyTableBody.innerHTML = `
-                <tr>
-                    <td colspan="8" class="px-5 py-10 text-center text-red-300">
-                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
-                        ${escapeHtml(error.message)}
-                    </td>
-                </tr>
-            `;
-        }
-    }
-
-    function renderHistory(redemptions) {
-        if (!redemptions.length) {
-            historyInfo.textContent = "0 requests found";
-
-            historyTableBody.innerHTML = `
-                <tr>
-                    <td colspan="8" class="px-5 py-10 text-center text-slate-400">
-                        <i class="fa-solid fa-gift text-4xl mb-4"></i>
-                        <p>No prize history found.</p>
-                    </td>
-                </tr>
-            `;
-            return;
-        }
-
-        historyTableBody.innerHTML = redemptions.map(item => {
-            const imageHtml = item.prize_image
-                ? `<img src="${escapeHtml(item.prize_image)}" alt="${escapeHtml(item.prize_name)}" class="w-full h-full object-cover">`
-                : `<i class="fa-solid fa-gift text-slate-300"></i>`;
-
-            return `
-                <tr class="hover:bg-white/[0.045] transition">
-                    <td class="px-5 py-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
-                                ${imageHtml}
-                            </div>
-
-                            <div>
-                                <p class="font-bold text-slate-100">
-                                    ${escapeHtml(item.prize_name)}
-                                </p>
-                                <p class="text-xs text-slate-400">
-                                    ${escapeHtml(item.organization)}
-                                </p>
-                            </div>
-                        </div>
-                    </td>
-
-                    <td class="px-5 py-4 text-slate-300">
-                        ${escapeHtml(item.branch)}
-                    </td>
-
-                    <td class="px-5 py-4">
-                        <span class="badge text-yellow-200 bg-yellow-400/10">
-                            <i class="fa-solid fa-coins"></i>
-                            ${escapeHtml(item.cost)}
-                        </span>
-                    </td>
-
-                    <td class="px-5 py-4">
-                        ${getStatusBadge(item.status, item.status_display)}
-                    </td>
-
-                    <td class="px-5 py-4 text-slate-400">
-                        ${escapeHtml(item.created)}
-                    </td>
-
-                    <td class="px-5 py-4 text-slate-300">
-                        ${escapeHtml(item.reviewed_by)}
-                    </td>
-
-                    <td class="px-5 py-4 text-slate-400">
-                        ${escapeHtml(item.reviewed_at)}
-                    </td>
-
-                    <td class="px-5 py-4 text-slate-300">
-                        ${escapeHtml(item.note)}
-                    </td>
-                </tr>
-            `;
-        }).join("");
-    }
-
-    function renderPagination(pagination) {
-        currentPage = pagination.current_page;
-        totalPages = pagination.total_pages;
-
-        historyInfo.textContent = `${pagination.total_items} requests found`;
-        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
-
-        prevBtn.disabled = !pagination.has_previous;
-        nextBtn.disabled = !pagination.has_next;
-
-        renderPageNumbers();
-    }
-
-    function renderPageNumbers() {
-        pageNumbers.innerHTML = "";
-
-        const maxButtons = 5;
-
-        let startPage = Math.max(1, currentPage - 2);
-        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
-
-        if (endPage - startPage < maxButtons - 1) {
-            startPage = Math.max(1, endPage - maxButtons + 1);
-        }
-
-        for (let page = startPage; page <= endPage; page++) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = page;
-
-            button.className = page === currentPage
-                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
-                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
-
-            button.onclick = () => loadHistory(page);
-
-            pageNumbers.appendChild(button);
-        }
-    }
-
-    function goPrevious() {
-        if (currentPage > 1) {
-            loadHistory(currentPage - 1);
-        }
-    }
-
-    function goNext() {
-        if (currentPage < totalPages) {
-            loadHistory(currentPage + 1);
-        }
-    }
-
-    statusFilter.addEventListener("change", () => loadHistory(1));
-    perPageSelect.addEventListener("change", () => loadHistory(1));
-
-    document.addEventListener("DOMContentLoaded", function () {
-        loadHistory(1);
-    });
-</script>
+<script src="{% static 'js/prize_history.js' %}"></script>
 {% endblock %}

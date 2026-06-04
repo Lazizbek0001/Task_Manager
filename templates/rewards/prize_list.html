@@ -1,33 +1,41 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Prizes | Task Manager{% endblock %}
 
-{% block content %}
-<section class="space-y-6">
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/prize_list.css' %}">
+{% endblock %}
 
-    <div class="glass-strong liquid-card p-6 sm:p-8">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+{% block content %}
+<section
+    class="prizes-page"
+    id="prizesPage"
+    data-prizes-url="{% url 'prize_list_json' %}"
+>
+    <div class="glass-strong liquid-card prize-hero p-6 sm:p-8">
+        <div class="prize-hero-inner">
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-gift text-yellow-300"></i>
                     Prize shop
                 </div>
 
-                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                <h1 class="prize-title">
                     Rewards &
                     <span class="gradient-text">Prizes</span>
                 </h1>
 
-                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                <p class="prize-subtitle">
                     Use earned coins to buy prizes from your branch.
                 </p>
 
-                <div class="mt-5 inline-flex items-center gap-3 glass rounded-full px-5 py-3">
-                    <i class="fa-solid fa-coins text-yellow-300"></i>
-                    <span id="walletBalance" class="font-black text-xl">
+                <div class="wallet-pill">
+                    <i class="fa-solid fa-coins"></i>
+                    <span id="walletBalance">
                         {% if wallet %}{{ wallet.balance }}{% else %}0{% endif %}
                     </span>
-                    <span class="text-slate-400 text-sm">coins available</span>
+                    <small>coins available</small>
                 </div>
             </div>
 
@@ -41,9 +49,9 @@
     </div>
 
     <div class="glass liquid-card p-5">
-        <div class="grid lg:grid-cols-5 gap-4 items-end">
-            <div class="lg:col-span-2">
-                <label class="block text-sm font-bold text-slate-300 mb-2">
+        <div class="prize-filter-grid">
+            <div class="filter-search">
+                <label class="filter-label">
                     Search
                 </label>
 
@@ -56,7 +64,7 @@
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
+                <label class="filter-label">
                     Status
                 </label>
 
@@ -72,7 +80,7 @@
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
+                <label class="filter-label">
                     Per page
                 </label>
 
@@ -84,417 +92,56 @@
                 </select>
             </div>
 
-            <button type="button" onclick="loadPrizes(currentPage)" class="btn-soft">
-                <i class="fa-solid fa-rotate"></i>
-                Refresh
-            </button>
+            <div class="filter-refresh">
+                <button type="button" id="refreshBtn" class="btn-soft">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+            </div>
         </div>
     </div>
 
     <div>
-        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p id="prizeInfo" class="text-sm text-slate-400">
+        <div class="prize-list-header">
+            <p id="prizeInfo">
                 Loading prizes...
             </p>
 
-            <div class="text-xs text-slate-500">
+            <div>
                 Tip: admins can manage prizes and buy them if their profile has enough coins.
             </div>
         </div>
 
-        <div id="prizeGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-            <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
-                <i class="fa-solid fa-spinner fa-spin text-4xl mb-4"></i>
+        <div id="prizeGrid" class="prize-grid">
+            <div class="glass prize-state-card">
+                <i class="fa-solid fa-spinner fa-spin"></i>
                 <p>Loading prizes...</p>
             </div>
         </div>
 
-        <div class="mt-6 glass rounded-[30px] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div id="paginationInfo" class="text-sm text-slate-400">
+        <div class="prize-pagination glass">
+            <div id="paginationInfo" class="pagination-info">
                 Loading pagination...
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
-                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+            <div class="pagination-buttons">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
                     Prev
                 </button>
 
-                <div id="pageNumbers" class="flex items-center gap-2 flex-wrap"></div>
+                <div id="pageNumbers" class="page-numbers"></div>
 
-                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     Next
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
         </div>
     </div>
-
 </section>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-    let currentPage = 1;
-    let totalPages = 1;
-    let searchTimer = null;
-
-    const prizeListJsonUrl = "{% url 'prize_list_json' %}";
-
-    const prizeGrid = document.getElementById("prizeGrid");
-    const prizeInfo = document.getElementById("prizeInfo");
-    const paginationInfo = document.getElementById("paginationInfo");
-    const pageNumbers = document.getElementById("pageNumbers");
-    const walletBalance = document.getElementById("walletBalance");
-
-    const searchInput = document.getElementById("searchInput");
-    const statusFilter = document.getElementById("statusFilter");
-    const perPageSelect = document.getElementById("perPageSelect");
-
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-
-    function escapeHtml(value) {
-        if (value === null || value === undefined) return "";
-
-        return String(value)
-            .replaceAll("&", "&amp;")
-            .replaceAll("<", "&lt;")
-            .replaceAll(">", "&gt;")
-            .replaceAll('"', "&quot;")
-            .replaceAll("'", "&#039;");
-    }
-
-    function getCookie(name) {
-        const cookies = document.cookie ? document.cookie.split(";") : [];
-
-        for (let cookie of cookies) {
-            cookie = cookie.trim();
-
-            if (cookie.startsWith(name + "=")) {
-                return decodeURIComponent(cookie.substring(name.length + 1));
-            }
-        }
-
-        return "";
-    }
-
-    function showMiniMessage(message, success = true) {
-        const box = document.createElement("div");
-
-        box.className = success
-            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
-            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
-
-        box.innerHTML = `
-            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
-            ${escapeHtml(message)}
-        `;
-
-        const main = document.querySelector("main");
-        main.prepend(box);
-
-        setTimeout(() => {
-            box.remove();
-        }, 3500);
-    }
-
-    function buildPrizesUrl(page = 1) {
-        const params = new URLSearchParams();
-
-        params.set("page", page);
-        params.set("per_page", perPageSelect.value);
-
-        if (searchInput.value.trim()) {
-            params.set("search", searchInput.value.trim());
-        }
-
-        if (statusFilter.value) {
-            params.set("status", statusFilter.value);
-        }
-
-        return `${prizeListJsonUrl}?${params.toString()}`;
-    }
-
-    async function loadPrizes(page = 1) {
-        currentPage = page;
-
-        prizeGrid.innerHTML = `
-            <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
-                <i class="fa-solid fa-spinner fa-spin text-4xl mb-4"></i>
-                <p>Loading prizes...</p>
-            </div>
-        `;
-
-        try {
-            const response = await fetch(buildPrizesUrl(page), {
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest"
-                }
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || data.success === false) {
-                throw new Error(data.message || "Failed to load prizes");
-            }
-
-            if (walletBalance && data.wallet) {
-                walletBalance.textContent = data.wallet.balance;
-            }
-
-            renderPrizes(data.prizes || [], data.can_manage);
-            renderPagination(data.pagination);
-
-        } catch (error) {
-            prizeInfo.textContent = "Error loading prizes.";
-
-            prizeGrid.innerHTML = `
-                <div class="glass rounded-3xl p-8 text-center text-red-300 md:col-span-2 xl:col-span-3">
-                    <i class="fa-solid fa-triangle-exclamation text-4xl mb-4"></i>
-                    <p>${escapeHtml(error.message || "Could not load prizes.")}</p>
-                </div>
-            `;
-        }
-    }
-
-    function getUnavailableMessage(prize, canManage) {
-        if (Number(prize.stock || 0) <= 0) {
-            return {
-                icon: "fa-box-open",
-                text: "Out of stock",
-                className: "text-red-200 bg-red-400/10 border-red-300/20"
-            };
-        }
-
-        if (!prize.is_active) {
-            return {
-                icon: "fa-lock",
-                text: "Prize is inactive",
-                className: "text-slate-300 bg-white/10 border-white/10"
-            };
-        }
-
-        if (prize.not_enough_coins) {
-            return {
-                icon: "fa-coins",
-                text: "Not enough coins",
-                className: "text-yellow-200 bg-yellow-400/10 border-yellow-300/20"
-            };
-        }
-
-        if (canManage) {
-            return {
-                icon: "fa-user-shield",
-                text: "Buying unavailable for this account",
-                className: "text-slate-300 bg-white/10 border-white/10"
-            };
-        }
-
-        return {
-            icon: "fa-ban",
-            text: "Not available",
-            className: "text-red-200 bg-red-400/10 border-red-300/20"
-        };
-    }
-
-    function renderPrizes(prizes, canManage) {
-        if (!prizes.length) {
-            prizeInfo.textContent = "0 prizes found";
-
-            prizeGrid.innerHTML = `
-                <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
-                    <i class="fa-solid fa-gift text-5xl mb-4"></i>
-                    <p>No prizes found.</p>
-                </div>
-            `;
-            return;
-        }
-
-        prizeGrid.innerHTML = prizes.map(prize => {
-            const imageHtml = prize.image
-                ? `<img src="${escapeHtml(prize.image)}" alt="${escapeHtml(prize.name)}" class="w-full h-full object-cover transition duration-300 group-hover:scale-105">`
-                : `
-                    <div class="text-center text-slate-400">
-                        <i class="fa-solid fa-gift text-5xl mb-3"></i>
-                        <p>No image</p>
-                    </div>
-                `;
-
-            const activeBadge = prize.is_active
-                ? `<span class="badge text-emerald-200 bg-emerald-400/10">Active</span>`
-                : `<span class="badge text-red-200 bg-red-400/10">Inactive</span>`;
-
-            const stockBadge = Number(prize.stock || 0) > 0
-                ? `<span class="badge">Stock: ${escapeHtml(prize.stock)}</span>`
-                : `<span class="badge text-red-200 bg-red-400/10">Out of stock</span>`;
-
-            const manageActions = canManage ? `
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="${escapeHtml(prize.edit_url)}" class="btn-soft w-full">
-                        <i class="fa-solid fa-pen"></i>
-                        Edit
-                    </a>
-
-                    <form method="post" action="${escapeHtml(prize.delete_url)}" onsubmit="return confirm('Delete this prize?');">
-                        <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
-                        <button type="submit" class="btn-soft text-red-200 w-full">
-                            <i class="fa-solid fa-trash"></i>
-                            Delete
-                        </button>
-                    </form>
-                </div>
-            ` : "";
-
-            let buyAction = "";
-
-            if (prize.can_redeem) {
-                buyAction = `
-                    <form method="post" action="${escapeHtml(prize.redeem_url)}" onsubmit="return confirm('Buy this prize for ${escapeHtml(prize.cost)} coins?');">
-                        <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
-                        <button type="submit" class="btn-liquid w-full">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                            Buy Prize
-                        </button>
-                    </form>
-                `;
-            } else {
-                const unavailable = getUnavailableMessage(prize, canManage);
-
-                buyAction = `
-                    <div class="rounded-3xl px-4 py-3 border ${unavailable.className} flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                            <i class="fa-solid ${unavailable.icon}"></i>
-                        </div>
-
-                        <div>
-                            <p class="font-black text-sm">${escapeHtml(unavailable.text)}</p>
-                            <p class="text-xs opacity-75 mt-0.5">
-                                ${canManage ? "You can still edit or delete this prize." : "Check stock, active status, or your coin balance."}
-                            </p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            return `
-                <div class="glass liquid-card overflow-hidden group flex flex-col min-h-full">
-                    <div class="h-56 bg-white/10 border-b border-white/10 flex items-center justify-center overflow-hidden">
-                        ${imageHtml}
-                    </div>
-
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="min-w-0">
-                                <h2 class="text-2xl font-black truncate">
-                                    ${escapeHtml(prize.name)}
-                                </h2>
-
-                                <p class="text-sm text-slate-400 mt-1 truncate">
-                                    ${escapeHtml(prize.branch)}
-                                </p>
-
-                                <p class="text-xs text-slate-500 mt-1 truncate">
-                                    ${escapeHtml(prize.organization)}
-                                </p>
-                            </div>
-
-                            <span class="badge text-yellow-200 bg-yellow-400/10 shrink-0">
-                                <i class="fa-solid fa-coins"></i>
-                                ${escapeHtml(prize.cost)}
-                            </span>
-                        </div>
-
-                        <p class="text-slate-300 text-sm mt-4 line-clamp-3 min-h-[64px]">
-                            ${escapeHtml(prize.description)}
-                        </p>
-
-                        <div class="flex flex-wrap gap-2 mt-4">
-                            ${activeBadge}
-                            ${stockBadge}
-                        </div>
-
-                        <div class="mt-auto pt-5 space-y-3 border-t border-white/10 mt-5">
-                            ${manageActions}
-                            ${buyAction}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }).join("");
-    }
-
-    function renderPagination(pagination) {
-        if (!pagination) {
-            prizeInfo.textContent = "0 prizes found";
-            paginationInfo.textContent = "";
-            pageNumbers.innerHTML = "";
-            prevBtn.disabled = true;
-            nextBtn.disabled = true;
-            return;
-        }
-
-        currentPage = pagination.current_page;
-        totalPages = pagination.total_pages;
-
-        prizeInfo.textContent = `${pagination.total_items} prizes found`;
-        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
-
-        prevBtn.disabled = !pagination.has_previous;
-        nextBtn.disabled = !pagination.has_next;
-
-        renderPageNumbers();
-    }
-
-    function renderPageNumbers() {
-        pageNumbers.innerHTML = "";
-
-        const maxButtons = 5;
-
-        let startPage = Math.max(1, currentPage - 2);
-        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
-
-        if (endPage - startPage < maxButtons - 1) {
-            startPage = Math.max(1, endPage - maxButtons + 1);
-        }
-
-        for (let page = startPage; page <= endPage; page++) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = page;
-
-            button.className = page === currentPage
-                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
-                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
-
-            button.onclick = () => loadPrizes(page);
-
-            pageNumbers.appendChild(button);
-        }
-    }
-
-    function goPrevious() {
-        if (currentPage > 1) {
-            loadPrizes(currentPage - 1);
-        }
-    }
-
-    function goNext() {
-        if (currentPage < totalPages) {
-            loadPrizes(currentPage + 1);
-        }
-    }
-
-    searchInput.addEventListener("input", function () {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => loadPrizes(1), 350);
-    });
-
-    statusFilter.addEventListener("change", () => loadPrizes(1));
-    perPageSelect.addEventListener("change", () => loadPrizes(1));
-
-    document.addEventListener("DOMContentLoaded", function () {
-        loadPrizes(1);
-    });
-</script>
+<script src="{% static 'js/prize_list.js' %}"></script>
 {% endblock %}

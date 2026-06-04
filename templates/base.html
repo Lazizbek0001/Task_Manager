@@ -5,788 +5,312 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Task Manager{% endblock %}</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        /* ═══════════════════════════════════════════════
-           DESIGN TOKENS
-        ═══════════════════════════════════════════════ */
-        :root {
-            --sidebar-w: 268px;
-            --topbar-h: 62px;
-            --radius-card: 24px;
-
-            --glass-bg:        rgba(255,255,255,0.055);
-            --glass-bg-strong: rgba(255,255,255,0.10);
-            --glass-border:    rgba(255,255,255,0.10);
-            --shadow-soft:     0 20px 60px rgba(0,0,0,0.30);
-
-            --surface:    rgba(10,14,30,0.78);
-            --surface2:   rgba(14,18,38,0.90);
-
-            --text-muted: rgba(148,163,184,0.85);
-
-            --accent-sky:    #7dd3fc;
-            --accent-violet: #c4b5fd;
-            --accent-teal:   #6ee7b7;
-        }
-
-        /* ═══════════════════════════════════════════════
-           RESET + BASE
-        ═══════════════════════════════════════════════ */
-        *, *::before, *::after { box-sizing: border-box; }
-
-        * {
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255,255,255,0.12) transparent;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'DM Sans', system-ui, sans-serif;
-            min-height: 100vh;
-            color: #f1f5f9;
-            background: #080c1a;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, h5,
-        .font-black, .font-display { font-family: 'Syne', sans-serif; }
-
-        /* ═══════════════════════════════════════════════
-           ANIMATED BACKGROUND
-        ═══════════════════════════════════════════════ */
-        .bg-canvas {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-        }
-        .bg-canvas::before {
-            content: '';
-            position: absolute; inset: 0;
-            background:
-                radial-gradient(ellipse 55% 45% at 8% 0%,   rgba(99,102,241,.17) 0%, transparent 60%),
-                radial-gradient(ellipse 45% 55% at 92% 8%,  rgba(110,231,183,.12) 0%, transparent 55%),
-                radial-gradient(ellipse 65% 50% at 50% 100%,rgba(244,114,182,.09) 0%, transparent 60%),
-                linear-gradient(160deg, #080c1a 0%, #0c1124 50%, #080c1a 100%);
-        }
-        .bg-grid {
-            position: absolute; inset: 0;
-            background-image:
-                linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
-            background-size: 42px 42px;
-        }
-        .liquid-orb {
-            position: fixed; border-radius: 50%;
-            filter: blur(80px); pointer-events: none; z-index: 0;
-            animation: floatOrb 13s ease-in-out infinite alternate;
-        }
-        .orb-one   { width:360px;height:360px;left:-100px;top:120px; background:rgba(56,189,248,.14); }
-        .orb-two   { width:440px;height:440px;right:-150px;top:60px;  background:rgba(168,85,247,.12); animation-delay:1.4s; }
-        .orb-three { width:320px;height:320px;left:42%;bottom:-150px; background:rgba(45,212,191,.10); animation-delay:2.6s; }
-
-        @keyframes floatOrb {
-            from { transform: translate3d(0,0,0) scale(1); }
-            to   { transform: translate3d(26px,-20px,0) scale(1.06); }
-        }
-
-        /* ═══════════════════════════════════════════════
-           LAYOUT SHELL
-        ═══════════════════════════════════════════════ */
-        .page-shell { position: relative; z-index: 1; min-height: 100vh; display: flex; }
-
-        /* ═══════════════════════════════════════════════
-           SIDEBAR
-        ═══════════════════════════════════════════════ */
-        .sidebar {
-            width: var(--sidebar-w);
-            position: fixed; top: 0; left: 0; bottom: 0; z-index: 60;
-            display: flex; flex-direction: column;
-            background: var(--surface2);
-            border-right: 1px solid var(--glass-border);
-            backdrop-filter: blur(28px) saturate(160%);
-            -webkit-backdrop-filter: blur(28px) saturate(160%);
-            transition: transform 0.30s cubic-bezier(0.4,0,0.2,1);
-        }
-
-        .sidebar-inner {
-            display: flex; flex-direction: column;
-            height: 100%; overflow-y: auto;
-            padding: 0 0 1.5rem;
-        }
-
-        /* Logo */
-        .sidebar-logo {
-            display: flex; align-items: center; gap: 0.75rem;
-            padding: 1.2rem 1.1rem 1rem;
-            border-bottom: 1px solid var(--glass-border);
-            text-decoration: none; flex-shrink: 0;
-        }
-        .sidebar-logo-icon {
-            width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-            background: linear-gradient(135deg, rgba(110,231,183,.22), rgba(99,102,241,.22));
-            border: 1px solid rgba(255,255,255,.13);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1rem; color: var(--accent-teal);
-        }
-        .sidebar-logo-text { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800; color: #f8fafc; }
-        .sidebar-logo-sub  { font-size: 0.65rem; color: var(--text-muted); font-weight: 400; margin-top: 1px; }
-
-        /* Nav */
-        .nav-section { padding: 1.1rem 0.7rem 0; }
-        .nav-label {
-            font-size: 0.60rem; text-transform: uppercase; letter-spacing: 0.14em;
-            color: rgba(148,163,184,.40); font-family: 'Syne', sans-serif; font-weight: 700;
-            padding: 0 0.55rem 0.45rem;
-        }
-        .sidebar-link {
-            display: flex; align-items: center; gap: 0.7rem;
-            width: 100%; padding: 0.58rem 0.7rem; border-radius: 12px;
-            color: var(--text-muted); font-size: 0.855rem; font-weight: 500;
-            text-decoration: none;
-            transition: all 0.17s ease;
-        }
-        .sidebar-link:hover {
-            color: #f8fafc;
-            background: rgba(255,255,255,.065);
-        }
-        .sidebar-link.active {
-            color: #f8fafc;
-            background: rgba(110,231,183,.09);
-            border: 1px solid rgba(110,231,183,.14);
-        }
-        .sidebar-link .nav-icon {
-            width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.78rem;
-            background: rgba(255,255,255,.05);
-            border: 1px solid rgba(255,255,255,.06);
-            transition: background 0.17s;
-        }
-        .sidebar-link:hover .nav-icon,
-        .sidebar-link.active .nav-icon { background: rgba(255,255,255,.10); }
-
-        /* Sidebar footer */
-        .sidebar-footer {
-            margin-top: auto; padding: 1rem 0.7rem 0;
-            border-top: 1px solid var(--glass-border);
-        }
-        .sidebar-coin-pill {
-            display: flex; align-items: center; gap: 0.55rem;
-            padding: 0.55rem 0.7rem; border-radius: 10px;
-            background: rgba(253,230,138,.06);
-            border: 1px solid rgba(253,230,138,.11);
-            font-size: 0.80rem; color: #fde68a; font-weight: 600;
-        }
-
-        /* Mobile backdrop */
-        .sidebar-backdrop {
-            display: none; position: fixed; inset: 0; z-index: 55;
-            background: rgba(0,0,0,.55); backdrop-filter: blur(4px);
-        }
-        .sidebar-backdrop.open { display: block; }
-
-        /* ═══════════════════════════════════════════════
-           TOP BAR
-        ═══════════════════════════════════════════════ */
-        .topbar {
-            position: fixed; top: 0; right: 0; z-index: 50;
-            left: var(--sidebar-w);
-            height: var(--topbar-h);
-            display: flex; align-items: center;
-            padding: 0 1.25rem; gap: 0.85rem;
-            background: var(--surface);
-            border-bottom: 1px solid var(--glass-border);
-            backdrop-filter: blur(24px) saturate(160%);
-            -webkit-backdrop-filter: blur(24px) saturate(160%);
-            transition: left 0.30s cubic-bezier(0.4,0,0.2,1);
-        }
-
-        .hamburger {
-            display: none; align-items: center; justify-content: center;
-            width: 34px; height: 34px; border-radius: 8px;
-            background: rgba(255,255,255,.06); border: 1px solid var(--glass-border);
-            color: #cbd5e1; cursor: pointer; flex-shrink: 0;
-            transition: background 0.17s;
-        }
-        .hamburger:hover { background: rgba(255,255,255,.10); }
-
-        .topbar-welcome { flex: 1; min-width: 0; }
-        .topbar-greeting { font-size: 0.68rem; color: var(--text-muted); }
-        .topbar-name     { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .topbar-actions { display: flex; align-items: center; gap: 0.45rem; }
-
-        .topbar-coin {
-            display: inline-flex; align-items: center; gap: 0.4rem;
-            padding: 0.38rem 0.7rem; border-radius: 20px;
-            background: rgba(253,230,138,.07); border: 1px solid rgba(253,230,138,.13);
-            font-size: 0.78rem; color: #fde68a; font-weight: 600;
-        }
-
-        /* User dropdown button */
-        .user-btn {
-            display: inline-flex; align-items: center; gap: 0.48rem;
-            padding: 0.32rem 0.7rem 0.32rem 0.32rem;
-            background: rgba(255,255,255,.065); border: 1px solid var(--glass-border);
-            border-radius: 30px; cursor: pointer; transition: background 0.17s;
-            font-size: 0.80rem; font-weight: 600; color: #e2e8f0;
-        }
-        .user-btn:hover { background: rgba(255,255,255,.10); }
-        .user-avatar {
-            width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
-            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
-            display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
-            flex-shrink: 0;
-        }
-        .user-meta { display: flex; flex-direction: column; line-height: 1.15; }
-        .user-meta-name { font-size: 0.78rem; font-weight: 700; color: #e2e8f0; }
-        .user-meta-role { font-size: 0.63rem; color: var(--text-muted); font-weight: 400; }
-
-        /* Dropdown */
-        .dropdown-wrap { position: relative; }
-        .dropdown-menu {
-            position: absolute; right: 0; top: calc(100% + 8px);
-            width: 244px; border-radius: 18px;
-            background: var(--surface2);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
-            box-shadow: 0 24px 60px rgba(0,0,0,.50);
-            padding: 0.45rem; z-index: 200;
-            opacity: 0; pointer-events: none;
-            transform: translateY(-6px) scale(0.97);
-            transition: all 0.17s cubic-bezier(0.4,0,0.2,1);
-        }
-        .dropdown-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
-
-        .dd-head { padding: 0.5rem 0.6rem 0.7rem; border-bottom: 1px solid var(--glass-border); margin-bottom: 0.35rem; }
-        .dd-head-label { font-size: 0.65rem; color: var(--text-muted); }
-        .dd-head-name  { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 800; color: #f8fafc; margin-top: 0.12rem; }
-        .dd-head-role  { font-size: 0.68rem; color: var(--text-muted); }
-
-        .dropdown-link {
-            display: flex; align-items: center; gap: 0.65rem;
-            padding: 0.50rem 0.62rem; border-radius: 10px;
-            color: var(--text-muted); font-size: 0.82rem; font-weight: 500;
-            text-decoration: none; transition: all 0.14s; cursor: pointer;
-        }
-        .dropdown-link:hover { color: #f8fafc; background: rgba(255,255,255,.065); }
-        .dropdown-link i { width: 1.2rem; text-align: center; }
-
-        .dd-sep { height: 1px; background: var(--glass-border); margin: 0.35rem 0; }
-
-        .notification-dot {
-            min-width: 18px; height: 18px; padding: 0 4px;
-            border-radius: 9px; background: #ef4444;
-            color: white; font-size: 0.60rem; font-weight: 800;
-            display: inline-flex; align-items: center; justify-content: center;
-            margin-left: auto;
-        }
-
-        /* ═══════════════════════════════════════════════
-           MAIN AREA
-        ═══════════════════════════════════════════════ */
-        .content-shell {
-            margin-left: var(--sidebar-w);
-            padding-top: var(--topbar-h);
-            min-height: 100vh;
-            display: flex; flex-direction: column;
-            flex: 1;
-            transition: margin-left 0.30s cubic-bezier(0.4,0,0.2,1);
-        }
-
-        /* ═══════════════════════════════════════════════
-           LEGACY GLASS CLASSES  (used by all child templates)
-        ═══════════════════════════════════════════════ */
-        .glass {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--shadow-soft);
-            backdrop-filter: blur(24px) saturate(170%);
-            -webkit-backdrop-filter: blur(24px) saturate(170%);
-        }
-        .glass-strong {
-            background: var(--glass-bg-strong);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--shadow-soft);
-            backdrop-filter: blur(32px) saturate(200%);
-            -webkit-backdrop-filter: blur(32px) saturate(200%);
-        }
-        .liquid-card {
-            position: relative; overflow: hidden;
-            border-radius: var(--radius-card);
-        }
-        .liquid-card::before {
-            content: "";
-            position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,.14) 0%, transparent 30%, rgba(255,255,255,.06) 100%);
-            pointer-events: none;
-        }
-        .liquid-card > * { position: relative; z-index: 1; }
-
-        /* ═══════════════════════════════════════════════
-           GRADIENT TEXT
-        ═══════════════════════════════════════════════ */
-        .gradient-text {
-            color: transparent;
-            background-clip: text;
-            -webkit-background-clip: text;
-            background-image: linear-gradient(90deg, #7dd3fc, #c4b5fd, #6ee7b7);
-        }
-
-        /* ═══════════════════════════════════════════════
-           BADGE
-        ═══════════════════════════════════════════════ */
-        .badge {
-            display: inline-flex; align-items: center; gap: 0.4rem;
-            padding: 0.38rem 0.68rem; border-radius: 9999px;
-            font-size: 0.76rem; font-weight: 700;
-            border: 1px solid rgba(255,255,255,.14);
-            background: rgba(255,255,255,.075);
-            color: rgba(241,245,249,.9);
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        /* ═══════════════════════════════════════════════
-           BUTTONS
-        ═══════════════════════════════════════════════ */
-        .btn-liquid {
-            display: inline-flex; align-items: center; justify-content: center;
-            gap: 0.5rem; border-radius: 9999px;
-            padding: 0.7rem 1.1rem; font-weight: 700; color: white;
-            transition: all 0.20s ease;
-            border: 1px solid rgba(255,255,255,.18);
-            background: linear-gradient(135deg, rgba(56,189,248,.95), rgba(168,85,247,.88));
-            box-shadow: 0 14px 40px rgba(56,189,248,.20);
-            font-family: 'DM Sans', sans-serif;
-            text-decoration: none;
-        }
-        .btn-liquid:hover { transform: translateY(-2px); box-shadow: 0 20px 50px rgba(56,189,248,.30); }
-
-        .btn-soft {
-            display: inline-flex; align-items: center; justify-content: center;
-            gap: 0.5rem; border-radius: 9999px;
-            padding: 0.7rem 1.1rem; font-weight: 700; color: white;
-            transition: all 0.20s ease;
-            border: 1px solid rgba(255,255,255,.14);
-            background: rgba(255,255,255,.08);
-            font-family: 'DM Sans', sans-serif;
-            text-decoration: none;
-        }
-        .btn-soft:hover { background: rgba(255,255,255,.13); transform: translateY(-1px); }
-
-        .btn-danger {
-            background: linear-gradient(135deg, rgba(248,113,113,.95), rgba(244,63,94,.88));
-            box-shadow: 0 14px 40px rgba(244,63,94,.22);
-        }
-
-        /* Login button (topbar) */
-        .btn-login-topbar {
-            display: inline-flex; align-items: center; gap: 0.45rem;
-            padding: 0.48rem 0.95rem; border-radius: 20px;
-            background: linear-gradient(135deg, rgba(110,231,183,.22), rgba(99,102,241,.22));
-            border: 1px solid rgba(255,255,255,.12);
-            color: #f8fafc; font-size: 0.82rem; font-weight: 600;
-            text-decoration: none; transition: all 0.18s;
-        }
-        .btn-login-topbar:hover { background: linear-gradient(135deg, rgba(110,231,183,.32), rgba(99,102,241,.32)); transform: translateY(-1px); }
-
-        /* ═══════════════════════════════════════════════
-           INPUTS
-        ═══════════════════════════════════════════════ */
-        .input-liquid {
-            width: 100%; border-radius: 16px;
-            background: rgba(255,255,255,.075);
-            border: 1px solid rgba(255,255,255,.12);
-            color: #ffffff; padding: 0.82rem 0.95rem;
-            outline: none; transition: all 0.18s ease;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.875rem;
-        }
-        .input-liquid:focus {
-            border-color: rgba(56,189,248,.65);
-            box-shadow: 0 0 0 3px rgba(56,189,248,.13);
-            background: rgba(255,255,255,.11);
-        }
-        .input-liquid::placeholder { color: rgba(203,213,225,.50); }
-        .input-liquid option { color: #0f172a; background: #ffffff; }
-
-        /* ═══════════════════════════════════════════════
-           STAT CARDS (dashboard)
-        ═══════════════════════════════════════════════ */
-        .stat-card { min-height: 148px; }
-
-        /* ═══════════════════════════════════════════════
-           MESSAGES
-        ═══════════════════════════════════════════════ */
-        .messages-wrap { max-width: 1280px; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 0; }
-        .msg-bar {
-            display: flex; align-items: flex-start; gap: 0.75rem;
-            padding: 0.8rem 1rem; border-radius: 14px; margin-bottom: 0.5rem;
-            border: 1px solid var(--glass-border);
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-        }
-        .msg-bar.success { background: rgba(110,231,183,.07); border-color: rgba(110,231,183,.18); }
-        .msg-bar.error   { background: rgba(248,113,113,.07); border-color: rgba(248,113,113,.18); }
-        .msg-bar.warning { background: rgba(253,186,116,.07); border-color: rgba(253,186,116,.18); }
-        .msg-icon { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; flex-shrink: 0; background: rgba(255,255,255,.07); }
-
-        /* ═══════════════════════════════════════════════
-           FOOTER
-        ═══════════════════════════════════════════════ */
-        .footer-outer { max-width: 1280px; width: 100%; margin: 0 auto; padding: 1rem 1.5rem 1.5rem; }
-        .footer-inner {
-            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-            padding: 0.82rem 1.2rem; border-radius: 14px;
-            background: var(--glass-bg); border: 1px solid var(--glass-border);
-            font-size: 0.77rem; color: var(--text-muted);
-        }
-
-        /* ═══════════════════════════════════════════════
-           TOPBAR LINK (old class used by some content)
-        ═══════════════════════════════════════════════ */
-        .topbar-link {
-            display: inline-flex; align-items: center; justify-content: center;
-            gap: 0.5rem; border-radius: 9999px; padding: 0.6rem 0.95rem;
-            color: rgba(226,232,240,.86);
-            background: rgba(255,255,255,.07);
-            border: 1px solid rgba(255,255,255,.11);
-            transition: 0.17s ease; font-weight: 700;
-        }
-        .topbar-link:hover { color: white; background: rgba(255,255,255,.12); transform: translateY(-1px); }
-
-        /* ═══════════════════════════════════════════════
-           RESPONSIVE
-        ═══════════════════════════════════════════════ */
-        @media (max-width: 1023px) {
-            .sidebar        { transform: translateX(calc(-1 * var(--sidebar-w))); }
-            .sidebar.open   { transform: translateX(0); }
-            .topbar         { left: 0 !important; }
-            .content-shell  { margin-left: 0 !important; }
-            .hamburger      { display: flex !important; }
-            .user-meta      { display: none; }
-            .topbar-coin    { display: none; }
-        }
-
-        @media (max-width: 480px) {
-            main.main-content { padding: 1.1rem 0.85rem; }
-            .topbar           { padding: 0 0.85rem; gap: 0.6rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
     {% block extra_css %}{% endblock %}
 </head>
 <body>
 
-<!-- Background -->
-<div class="bg-canvas"><div class="bg-grid"></div></div>
-<div class="liquid-orb orb-one"></div>
-<div class="liquid-orb orb-two"></div>
-<div class="liquid-orb orb-three"></div>
+<div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
 
-<!-- Mobile backdrop -->
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-<div class="page-shell">
-
-    <!-- ══════════════ SIDEBAR ══════════════ -->
-    <aside class="sidebar" id="sidebar">
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
         <div class="sidebar-inner">
-
-            <!-- Logo -->
-            <a href="{% url 'home' %}" class="sidebar-logo">
-                <div class="sidebar-logo-icon"><i class="fa-solid fa-layer-group"></i></div>
-                <div>
-                    <div class="sidebar-logo-text">Task Manager</div>
-                    <div class="sidebar-logo-sub">Liquid workflow</div>
-                </div>
+            <a href="{% url 'home' %}" class="brand" aria-label="Task Manager home">
+                <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
+                <span class="brand-text">
+                    <span class="brand-title">Task Manager</span>
+                    <span class="brand-subtitle">Organization workflow</span>
+                </span>
             </a>
 
-            <!-- Main nav -->
-            <nav class="nav-section">
-                <div class="nav-label">Main</div>
-                <a href="{% url 'home' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-house" style="color:#7dd3fc;"></i></div>
-                    <span>Home</span>
-                </a>
+            <div class="sidebar-scroll">
+                <nav class="nav-section" aria-label="Main navigation">
+                    <div class="nav-label">Main</div>
+
+                    <a href="{% url 'home' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-house" style="color:#7dd3fc;"></i></span>
+                        <span>Home</span>
+                    </a>
+
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-chart-line" style="color:#6ee7b7;"></i></span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    {% if can_see_my_tasks %}
+                    <a href="{% url 'user_tasks' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-clipboard-check" style="color:#67e8f9;"></i></span>
+                        <span>My Tasks</span>
+                    </a>
+                    {% endif %}
+                    {% endif %}
+                </nav>
 
                 {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-chart-line" style="color:#6ee7b7;"></i></div>
-                    <span>Dashboard</span>
-                </a>
+                {% if can_see_task_list or can_see_profiles or can_see_organizations or can_see_branches %}
+                <nav class="nav-section" aria-label="Management navigation">
+                    <div class="nav-label">Management</div>
 
-                {% if can_see_my_tasks %}
-                <a href="{% url 'user_tasks' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-clipboard-check" style="color:#67e8f9;"></i></div>
-                    <span>My Tasks</span>
-                </a>
+                    {% if can_see_task_list %}
+                    <a href="{% url 'task_list' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-list-check" style="color:#7dd3fc;"></i></span>
+                        <span>Tasks</span>
+                    </a>
+                    {% endif %}
+
+                    {% if can_see_profiles %}
+                    <a href="{% url 'profile_list' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-users" style="color:#c4b5fd;"></i></span>
+                        <span>Profiles</span>
+                    </a>
+                    {% endif %}
+
+                    {% if can_see_organizations %}
+                    <a href="{% url 'organization_list' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-building" style="color:#a5b4fc;"></i></span>
+                        <span>Organizations</span>
+                    </a>
+                    {% endif %}
+
+                    {% if can_see_branches %}
+                    <a href="{% url 'branch_list' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-code-branch" style="color:#d8b4fe;"></i></span>
+                        <span>Branches</span>
+                    </a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+
+                {% if can_see_prizes or can_see_prize_history or can_see_redemptions %}
+                <nav class="nav-section" aria-label="Rewards navigation">
+                    <div class="nav-label">Rewards</div>
+
+                    {% if can_see_prizes %}
+                    <a href="{% url 'prize_list' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-gift" style="color:#fde68a;"></i></span>
+                        <span>Prizes</span>
+                    </a>
+                    {% endif %}
+
+                    {% if can_see_prize_history %}
+                    <a href="{% url 'prize_history' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-clock-rotate-left" style="color:#fed7aa;"></i></span>
+                        <span>Prize History</span>
+                    </a>
+                    {% endif %}
+
+                    {% if can_see_redemptions %}
+                    <a href="{% url 'prize_redemption_list' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-ticket" style="color:#fbcfe8;"></i></span>
+                        <span>Redemptions</span>
+                    </a>
+                    {% endif %}
+                </nav>
                 {% endif %}
                 {% endif %}
-            </nav>
+            </div>
 
             {% if user.is_authenticated %}
-            {% if can_see_task_list or can_see_profiles or can_see_organizations or can_see_branches %}
-            <nav class="nav-section">
-                <div class="nav-label">Management</div>
-                {% if can_see_task_list %}
-                <a href="{% url 'task_list' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-list-check" style="color:#7dd3fc;"></i></div>
-                    <span>Tasks</span>
-                </a>
-                {% endif %}
-                {% if can_see_profiles %}
-                <a href="{% url 'profile_list' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-users" style="color:#c4b5fd;"></i></div>
-                    <span>Profiles</span>
-                </a>
-                {% endif %}
-                {% if can_see_organizations %}
-                <a href="{% url 'organization_list' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-building" style="color:#a5b4fc;"></i></div>
-                    <span>Organizations</span>
-                </a>
-                {% endif %}
-                {% if can_see_branches %}
-                <a href="{% url 'branch_list' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-code-branch" style="color:#d8b4fe;"></i></div>
-                    <span>Branches</span>
-                </a>
-                {% endif %}
-            </nav>
-            {% endif %}
-
-            {% if can_see_prizes or can_see_prize_history or can_see_redemptions %}
-            <nav class="nav-section">
-                <div class="nav-label">Rewards</div>
-                {% if can_see_prizes %}
-                <a href="{% url 'prize_list' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-gift" style="color:#fde68a;"></i></div>
-                    <span>Prizes</span>
-                </a>
-                {% endif %}
-                {% if can_see_prize_history %}
-                <a href="{% url 'prize_history' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-clock-rotate-left" style="color:#fed7aa;"></i></div>
-                    <span>Prize History</span>
-                </a>
-                {% endif %}
-                {% if can_see_redemptions %}
-                <a href="{% url 'prize_redemption_list' %}" class="sidebar-link">
-                    <div class="nav-icon"><i class="fa-solid fa-ticket" style="color:#fbcfe8;"></i></div>
-                    <span>Redemptions</span>
-                </a>
-                {% endif %}
-            </nav>
-            {% endif %}
-
-            <!-- Sidebar coin balance -->
             <div class="sidebar-footer">
-                <div class="sidebar-coin-pill">
+                <div class="coin-card">
                     <i class="fa-solid fa-coins"></i>
-                    <span>{{ coin_balance|default:0 }} coins</span>
+                    <div>
+                        <strong>{{ coin_balance|default:0 }} coins</strong>
+                        <span>Current balance</span>
+                    </div>
                 </div>
             </div>
             {% endif %}
-
         </div>
     </aside>
-    <!-- ══════════════ END SIDEBAR ══════════════ -->
 
-    <!-- Content right of sidebar -->
-    <div class="content-shell" id="contentShell">
-
-        <!-- ══════════════ TOPBAR ══════════════ -->
+    <div class="main-wrap" id="mainWrap">
         <header class="topbar" id="topbar">
-            <!-- Hamburger (mobile) -->
-            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
-                <i class="fa-solid fa-bars" style="font-size:0.82rem;"></i>
+            <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
             </button>
 
-            <!-- Welcome -->
-            <div class="topbar-welcome">
-                <div class="topbar-greeting">Welcome back</div>
+            <button class="icon-btn" id="collapseBtn" type="button" aria-label="Collapse sidebar">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <div class="topbar-title">
+                <div class="topbar-kicker">Welcome back</div>
                 <div class="topbar-name">
                     {% if user.is_authenticated %}
                         {% if is_superuser %}{{ user.username }}
                         {% elif nav_profile and nav_profile.full_name %}{{ nav_profile.full_name }}
-                        {% else %}{{ user.username }}
-                        {% endif %}
-                    {% else %}Guest{% endif %}
+                        {% else %}{{ user.username }}{% endif %}
+                    {% else %}
+                        Guest
+                    {% endif %}
                 </div>
             </div>
 
-            <!-- Actions -->
             <div class="topbar-actions">
                 {% if user.is_authenticated %}
-
-                <!-- Coin (desktop) -->
-                <div class="topbar-coin">
-                    <i class="fa-solid fa-coins"></i>
-                    {{ coin_balance|default:0 }}
-                </div>
-
-                <!-- User dropdown -->
-                <div class="dropdown-wrap" id="dropdownWrap">
-                    <button class="user-btn" id="dropdownBtn" type="button">
-                        <div class="user-avatar">
-                            {% if is_superuser %}
-                                <i class="fa-solid fa-crown" style="color:#fde68a;"></i>
-                            {% elif nav_profile and nav_profile.photo %}
-                                <img src="{{ nav_profile.photo.url }}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
-                            {% else %}
-                                <i class="fa-solid fa-user" style="color:#94a3b8;"></i>
-                            {% endif %}
-                        </div>
-                        <div class="user-meta">
-                            <span class="user-meta-name">
-                                {% if is_superuser %}{{ user.username }}
-                                {% elif nav_profile and nav_profile.full_name %}{{ nav_profile.full_name }}
-                                {% else %}{{ user.username }}{% endif %}
-                            </span>
-                            <span class="user-meta-role">
-                                {% if is_superuser %}Superuser
-                                {% elif nav_profile %}{{ nav_profile.get_role_display }}
-                                {% else %}User{% endif %}
-                            </span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem;color:#64748b;margin-left:1px;"></i>
-                    </button>
-
-                    <div class="dropdown-menu" id="dropdownMenu">
-                        <div class="dd-head">
-                            <div class="dd-head-label">Signed in as</div>
-                            <div class="dd-head-name">
-                                {% if is_superuser %}{{ user.username }}
-                                {% elif nav_profile and nav_profile.full_name %}{{ nav_profile.full_name }}
-                                {% else %}{{ user.username }}{% endif %}
-                            </div>
-                            <div class="dd-head-role">
-                                {% if is_superuser %}Superuser
-                                {% elif nav_profile %}{{ nav_profile.get_role_display }}
-                                {% else %}User{% endif %}
-                            </div>
-                        </div>
-
-                        {% if not is_superuser and nav_profile %}
-                        <a href="{% url 'users_data' %}" class="dropdown-link">
-                            <i class="fa-solid fa-user" style="color:#7dd3fc;"></i>
-                            My Profile
-                        </a>
-                        {% endif %}
-
-                        {% if can_see_notifications %}
-                        <a href="{% url 'notification_list' %}" class="dropdown-link">
-                            <i class="fa-solid fa-bell" style="color:#fca5a5;"></i>
-                            Notifications
-                            {% if notification_unread_count %}<span class="notification-dot">{{ notification_unread_count }}</span>{% endif %}
-                        </a>
-                        {% endif %}
-
-                        {% if can_see_telegram %}
-                        <a href="{% url 'telegram_link_page' %}" class="dropdown-link">
-                            <i class="fa-brands fa-telegram" style="color:#7dd3fc;"></i>
-                            Telegram
-                        </a>
-                        {% endif %}
-
-                        <div class="dropdown-link" style="cursor:default;">
-                            <i class="fa-solid fa-coins" style="color:#fde68a;"></i>
-                            {{ coin_balance|default:0 }} coins
-                        </div>
-
-                        <div class="dd-sep"></div>
-
-                        <a href="{% url 'logout' %}" class="dropdown-link" style="color:#fca5a5;">
-                            <i class="fa-solid fa-right-from-bracket" style="color:#fca5a5;"></i>
-                            Logout
-                        </a>
+                    <div class="desktop-pill">
+                        <i class="fa-solid fa-coins"></i>
+                        <span>{{ coin_balance|default:0 }}</span>
                     </div>
-                </div>
 
+                    {% if can_see_notifications %}
+                    <a href="{% url 'notification_list' %}" class="icon-btn" aria-label="Notifications">
+                        <i class="fa-solid fa-bell"></i>
+                        {% if notification_unread_count %}
+                            <span class="count-badge">{{ notification_unread_count }}</span>
+                        {% endif %}
+                    </a>
+                    {% endif %}
+
+                    <div class="dropdown-wrap" id="dropdownWrap">
+                        <button class="user-btn" id="dropdownBtn" type="button" aria-haspopup="menu" aria-expanded="false">
+                            <span class="avatar">
+                                {% if is_superuser %}
+                                    <i class="fa-solid fa-crown" style="color:#fde68a;"></i>
+                                {% elif nav_profile and nav_profile.photo %}
+                                    <img src="{{ nav_profile.photo.url }}" alt="Profile photo">
+                                {% else %}
+                                    <i class="fa-solid fa-user" style="color:#cbd5e1;"></i>
+                                {% endif %}
+                            </span>
+
+                            <span class="user-text">
+                                <strong>
+                                    {% if is_superuser %}{{ user.username }}
+                                    {% elif nav_profile and nav_profile.full_name %}{{ nav_profile.full_name }}
+                                    {% else %}{{ user.username }}{% endif %}
+                                </strong>
+                                <span>
+                                    {% if is_superuser %}Superuser
+                                    {% elif nav_profile %}{{ nav_profile.get_role_display }}
+                                    {% else %}User{% endif %}
+                                </span>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-down" style="font-size:.66rem;color:#94a3b8;"></i>
+                        </button>
+
+                        <div class="dropdown-menu" id="dropdownMenu" role="menu">
+                            <div class="dropdown-head">
+                                <span class="avatar">
+                                    {% if is_superuser %}
+                                        <i class="fa-solid fa-crown" style="color:#fde68a;"></i>
+                                    {% elif nav_profile and nav_profile.photo %}
+                                        <img src="{{ nav_profile.photo.url }}" alt="Profile photo">
+                                    {% else %}
+                                        <i class="fa-solid fa-user" style="color:#cbd5e1;"></i>
+                                    {% endif %}
+                                </span>
+
+                                <div style="min-width:0;">
+                                    <strong>
+                                        {% if is_superuser %}{{ user.username }}
+                                        {% elif nav_profile and nav_profile.full_name %}{{ nav_profile.full_name }}
+                                        {% else %}{{ user.username }}{% endif %}
+                                    </strong>
+                                    <span>
+                                        {% if is_superuser %}Superuser
+                                        {% elif nav_profile %}{{ nav_profile.get_role_display }}
+                                        {% else %}User{% endif %}
+                                    </span>
+                                </div>
+                            </div>
+
+                            {% if not is_superuser and nav_profile %}
+                            <a href="{% url 'users_data' %}" class="dropdown-link" role="menuitem">
+                                <i class="fa-solid fa-user" style="color:#7dd3fc;"></i>
+                                My Profile
+                            </a>
+                            {% endif %}
+
+                            {% if can_see_notifications %}
+                            <a href="{% url 'notification_list' %}" class="dropdown-link" role="menuitem">
+                                <i class="fa-solid fa-bell" style="color:#fca5a5;"></i>
+                                Notifications
+                                {% if notification_unread_count %}
+                                    <span class="notification-dot">{{ notification_unread_count }}</span>
+                                {% endif %}
+                            </a>
+                            {% endif %}
+
+                            {% if can_see_telegram %}
+                            <a href="{% url 'telegram_link_page' %}" class="dropdown-link" role="menuitem">
+                                <i class="fa-brands fa-telegram" style="color:#7dd3fc;"></i>
+                                Telegram
+                            </a>
+                            {% endif %}
+
+                            <div class="dropdown-static">
+                                <i class="fa-solid fa-coins" style="color:#fde68a;"></i>
+                                {{ coin_balance|default:0 }} coins
+                            </div>
+
+                            <div class="dropdown-sep"></div>
+
+                            <a href="{% url 'logout' %}" class="dropdown-link logout-link" role="menuitem">
+                                <i class="fa-solid fa-right-from-bracket" style="color:#fca5a5;"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
                 {% else %}
-                <a href="{% url 'login' %}" class="btn-login-topbar">
-                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                    Login
-                </a>
+                    <a href="{% url 'login' %}" class="login-btn">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        Login
+                    </a>
                 {% endif %}
             </div>
         </header>
-        <!-- ══════════════ END TOPBAR ══════════════ -->
 
-        <!-- Flash messages -->
         {% if messages %}
         <div class="messages-wrap">
             {% for message in messages %}
             <div class="msg-bar {% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% endif %}">
                 <div class="msg-icon">
-                    {% if message.tags == "success" %}<i class="fa-solid fa-check" style="color:#6ee7b7;"></i>
-                    {% elif message.tags == "error" %}<i class="fa-solid fa-triangle-exclamation" style="color:#fca5a5;"></i>
-                    {% elif message.tags == "warning" %}<i class="fa-solid fa-triangle-exclamation" style="color:#fde68a;"></i>
-                    {% else %}<i class="fa-solid fa-circle-info" style="color:#7dd3fc;"></i>
+                    {% if message.tags == "success" %}
+                        <i class="fa-solid fa-check" style="color:#6ee7b7;"></i>
+                    {% elif message.tags == "error" %}
+                        <i class="fa-solid fa-triangle-exclamation" style="color:#fca5a5;"></i>
+                    {% elif message.tags == "warning" %}
+                        <i class="fa-solid fa-triangle-exclamation" style="color:#fde68a;"></i>
+                    {% else %}
+                        <i class="fa-solid fa-circle-info" style="color:#7dd3fc;"></i>
                     {% endif %}
                 </div>
-                <p style="font-size:0.84rem;color:#e2e8f0;margin:0;padding-top:0.1rem;">{{ message }}</p>
+                <p>{{ message }}</p>
             </div>
             {% endfor %}
         </div>
         {% endif %}
 
-        <!-- Page content -->
-        <main class="main-content" style="max-width:1280px;width:100%;margin:0 auto;padding:2rem 1.5rem;flex:1;">
+        <main class="main-content content-container">
             {% block content %}{% endblock %}
         </main>
 
-        <!-- Footer -->
-        <div class="footer-outer">
+        <footer class="footer-outer">
             <div class="footer-inner">
                 <span>&copy; 2026 Task Manager. All rights reserved.</span>
-                <span style="display:flex;align-items:center;gap:0.4rem;">
-                    <i class="fa-solid fa-circle" style="font-size:5px;color:#6ee7b7;"></i>
+                <span style="display:flex;align-items:center;gap:.45rem;">
+                    <i class="fa-solid fa-circle" style="font-size:6px;color:#6ee7b7;"></i>
                     Organization-ready task platform
                 </span>
             </div>
-        </div>
+        </footer>
+    </div>
+</div>
 
-    </div><!-- end content-shell -->
-</div><!-- end page-shell -->
-
-<script>
-(function () {
-    const sidebar    = document.getElementById('sidebar');
-    const backdrop   = document.getElementById('sidebarBackdrop');
-    const hamburger  = document.getElementById('hamburgerBtn');
-    const ddBtn      = document.getElementById('dropdownBtn');
-    const ddMenu     = document.getElementById('dropdownMenu');
-
-    /* ---------- sidebar (mobile) ---------- */
-    function openSidebar()  { sidebar.classList.add('open'); backdrop.classList.add('open'); document.body.style.overflow='hidden'; }
-    function closeSidebar() { sidebar.classList.remove('open'); backdrop.classList.remove('open'); document.body.style.overflow=''; }
-
-    hamburger && hamburger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
-    backdrop  && backdrop.addEventListener('click', closeSidebar);
-
-    /* ---------- user dropdown ---------- */
-    if (ddBtn && ddMenu) {
-        ddBtn.addEventListener('click', e => { e.stopPropagation(); ddMenu.classList.toggle('open'); });
-        ddMenu.addEventListener('click', e => e.stopPropagation());
-        document.addEventListener('click', () => ddMenu && ddMenu.classList.remove('open'));
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { ddMenu && ddMenu.classList.remove('open'); closeSidebar(); }
-        });
-    }
-
-    /* ---------- active nav link ---------- */
-    document.querySelectorAll('.sidebar-link').forEach(link => {
-        if (link.href === window.location.href) link.classList.add('active');
-    });
-})();
-</script>
+<script src="{% static 'js/base.js' %}"></script>
 
 {% block extra_js %}{% endblock %}
 </body>

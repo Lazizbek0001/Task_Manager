@@ -1,0 +1,446 @@
+.prizes-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.prize-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.prize-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -105px;
+    top: -115px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(251, 191, 36, .24), transparent 68%);
+    pointer-events: none;
+}
+
+.prize-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.prize-title {
+    margin-top: 1.2rem;
+    color: #fff;
+    font-size: clamp(2.4rem, 6vw, 4.7rem);
+    line-height: .95;
+    font-weight: 950;
+}
+
+.prize-subtitle {
+    max-width: 46rem;
+    margin-top: 1rem;
+    color: rgba(203, 213, 225, .78);
+    font-size: clamp(.98rem, 1.5vw, 1.12rem);
+    line-height: 1.65;
+}
+
+.wallet-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1.25rem;
+    padding: .75rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 191, 36, .18);
+    background: rgba(255, 255, 255, .075);
+    box-shadow: 0 16px 42px rgba(251, 191, 36, .08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.wallet-pill i {
+    color: #facc15;
+}
+
+.wallet-pill span {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 950;
+}
+
+.wallet-pill small {
+    color: rgba(148, 163, 184, .86);
+    font-size: .84rem;
+    font-weight: 750;
+}
+
+.prize-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 2fr) minmax(160px, 1fr) minmax(140px, 1fr) auto;
+    gap: 1rem;
+    align-items: end;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: .5rem;
+    color: rgba(203, 213, 225, .84);
+    font-size: .84rem;
+    font-weight: 850;
+}
+
+.filter-refresh {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.prize-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.prize-list-header p {
+    color: rgba(148, 163, 184, .84);
+    font-size: .9rem;
+    margin: 0;
+}
+
+.prize-list-header div {
+    color: rgba(148, 163, 184, .66);
+    font-size: .78rem;
+}
+
+.prize-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.prize-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+.prize-image-box {
+    height: 14rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .08);
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+
+.prize-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease;
+}
+
+.prize-card:hover .prize-image-box img {
+    transform: scale(1.045);
+}
+
+.prize-no-image {
+    color: rgba(148, 163, 184, .85);
+    text-align: center;
+}
+
+.prize-no-image i {
+    display: block;
+    margin-bottom: .75rem;
+    font-size: 3rem;
+}
+
+.prize-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.35rem;
+}
+
+.prize-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.prize-name {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 950;
+}
+
+.prize-branch {
+    margin-top: .25rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(148, 163, 184, .86);
+    font-size: .88rem;
+    font-weight: 750;
+}
+
+.prize-organization {
+    margin-top: .18rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(148, 163, 184, .58);
+    font-size: .76rem;
+    font-weight: 700;
+}
+
+.prize-cost {
+    flex: 0 0 auto;
+    color: #fde68a;
+    background: rgba(251, 191, 36, .12);
+    border-color: rgba(251, 191, 36, .22);
+}
+
+.prize-description {
+    min-height: 64px;
+    margin-top: 1rem;
+    color: rgba(203, 213, 225, .82);
+    font-size: .9rem;
+    line-height: 1.55;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.prize-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.prize-actions {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, .10);
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.manage-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+.manage-actions .btn-soft,
+.manage-actions form,
+.manage-actions button,
+.buy-action form,
+.buy-action button {
+    width: 100%;
+}
+
+.unavailable-box {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem 1rem;
+    border-radius: 1.25rem;
+    border: 1px solid;
+}
+
+.unavailable-box-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, .10);
+}
+
+.unavailable-box strong {
+    display: block;
+    font-size: .88rem;
+    font-weight: 950;
+}
+
+.unavailable-box p {
+    margin-top: .15rem;
+    opacity: .75;
+    font-size: .75rem;
+}
+
+.prize-state-card {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: rgba(148, 163, 184, .86);
+}
+
+.prize-state-card i {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+}
+
+.prize-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: 30px;
+}
+
+.pagination-info {
+    color: rgba(148, 163, 184, .84);
+    font-size: .88rem;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.page-number-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .08);
+    color: rgba(203, 213, 225, .90);
+    font-weight: 900;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.page-number-btn:hover {
+    background: rgba(255, 255, 255, .14);
+    transform: translateY(-1px);
+}
+
+.page-number-btn.active {
+    color: #fff;
+    background: rgba(251, 191, 36, .22);
+    border-color: rgba(253, 230, 138, .34);
+}
+
+@media (max-width: 1180px) {
+    .prize-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .filter-refresh {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .prize-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .prize-hero-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .prize-hero .btn-liquid {
+        width: 100%;
+    }
+
+    .wallet-pill {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-radius: 1.25rem;
+    }
+
+    .prize-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-refresh {
+        justify-content: stretch;
+    }
+
+    .filter-refresh .btn-soft {
+        width: 100%;
+    }
+
+    .prize-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .prize-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prize-pagination {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagination-info {
+        text-align: center;
+    }
+
+    .pagination-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 520px) {
+    .prize-title {
+        font-size: 2.25rem;
+    }
+
+    .prize-subtitle {
+        font-size: .95rem;
+    }
+
+    .prize-body {
+        padding: 1rem;
+    }
+
+    .manage-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .page-number-btn {
+        width: 36px;
+        height: 36px;
+    }
+}

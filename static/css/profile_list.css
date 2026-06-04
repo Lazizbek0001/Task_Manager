@@ -1,0 +1,419 @@
+.profiles-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -90px;
+    top: -90px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(56, 189, 248, .22), transparent 68%);
+    pointer-events: none;
+}
+
+.profile-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.profile-title {
+    font-size: clamp(2.4rem, 6vw, 4.7rem);
+    line-height: .95;
+    font-weight: 950;
+    margin-top: 1.2rem;
+}
+
+.profile-subtitle {
+    max-width: 46rem;
+    margin-top: 1rem;
+    color: rgba(203, 213, 225, .78);
+    font-size: clamp(.98rem, 1.5vw, 1.12rem);
+    line-height: 1.65;
+}
+
+.profile-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 2fr) repeat(3, minmax(170px, 1fr)) auto;
+    gap: 1rem;
+    align-items: end;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: .5rem;
+    color: rgba(203, 213, 225, .84);
+    font-size: .84rem;
+    font-weight: 850;
+}
+
+.profile-table-card {
+    overflow: visible;
+}
+
+.profile-table-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+
+.profile-table-title {
+    font-size: 1.35rem;
+    font-weight: 950;
+    color: #fff;
+}
+
+.profile-table-subtitle {
+    margin-top: .22rem;
+    color: rgba(148, 163, 184, .82);
+    font-size: .88rem;
+}
+
+.profile-table-wrap {
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+.profile-table {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.profile-table thead tr {
+    color: rgba(148, 163, 184, .88);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.profile-table th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+    white-space: nowrap;
+}
+
+.profile-table td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.profile-table tbody tr {
+    transition: background .16s ease;
+}
+
+.profile-table tbody tr:hover {
+    background: rgba(255, 255, 255, .045);
+}
+
+.profile-user-cell {
+    display: flex;
+    align-items: center;
+    gap: .82rem;
+    min-width: 0;
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .14);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-user-name {
+    max-width: 260px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #f8fafc;
+    font-weight: 900;
+}
+
+.profile-username {
+    max-width: 260px;
+    margin-top: .25rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: rgba(148, 163, 184, .82);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.profile-muted-cell {
+    color: rgba(203, 213, 225, .82);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .44rem .72rem;
+    border-radius: 999px;
+    background: rgba(125, 211, 252, .10);
+    border: 1px solid rgba(125, 211, 252, .18);
+    color: #e0f2fe;
+    font-size: .78rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.profile-actions-cell {
+    position: relative;
+    text-align: right;
+    width: 80px;
+}
+
+.action-menu-wrap {
+    position: relative;
+    display: inline-flex;
+    justify-content: flex-end;
+}
+
+.action-dots-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .075);
+    color: rgba(226, 232, 240, .92);
+    cursor: pointer;
+    transition: background .16s ease, transform .16s ease, border-color .16s ease;
+}
+
+.action-dots-btn:hover {
+    background: rgba(255, 255, 255, .13);
+    border-color: rgba(255, 255, 255, .22);
+    transform: translateY(-1px);
+}
+
+.action-menu {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    z-index: 30;
+    width: 220px;
+    padding: .45rem;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(15, 23, 42, .97);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .46);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px) scale(.98);
+    transition: opacity .15s ease, transform .15s ease;
+    text-align: left;
+}
+
+.action-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.action-menu-item {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .58rem .68rem;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: rgba(226, 232, 240, .88);
+    font-size: .86rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.action-menu-item:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.action-menu-item i {
+    width: 18px;
+    text-align: center;
+}
+
+.action-menu-item.danger {
+    color: #fecdd3;
+}
+
+.action-menu-separator {
+    height: 1px;
+    margin: .35rem .25rem;
+    background: rgba(255, 255, 255, .10);
+}
+
+.pagination-shell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, .10);
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.page-number-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .08);
+    color: rgba(203, 213, 225, .90);
+    font-weight: 900;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.page-number-btn:hover {
+    background: rgba(255, 255, 255, .14);
+    transform: translateY(-1px);
+}
+
+.page-number-btn.active {
+    color: #fff;
+    background: rgba(56, 189, 248, .24);
+    border-color: rgba(125, 211, 252, .35);
+}
+
+.loading-cell,
+.empty-cell,
+.error-cell {
+    padding: 2.5rem 1.25rem !important;
+    text-align: center;
+    color: rgba(148, 163, 184, .90);
+}
+
+.error-cell {
+    color: #fca5a5;
+}
+
+@media (max-width: 1180px) {
+    .profile-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .filter-refresh {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 760px) {
+    .profile-hero-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-hero .btn-liquid {
+        width: 100%;
+    }
+
+    .profile-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-refresh {
+        justify-content: stretch;
+    }
+
+    .filter-refresh button {
+        width: 100%;
+    }
+
+    .profile-table-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagination-shell {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagination-buttons {
+        justify-content: center;
+    }
+
+    #paginationInfo {
+        text-align: center;
+    }
+}
+
+@media (max-width: 520px) {
+    .profile-table {
+        min-width: 980px;
+    }
+
+    .profile-title {
+        font-size: 2.25rem;
+    }
+
+    .profile-subtitle {
+        font-size: .95rem;
+    }
+
+    .profile-table-header,
+    .pagination-shell {
+        padding: 1rem;
+    }
+
+    .profile-table th,
+    .profile-table td {
+        padding: .9rem 1rem;
+    }
+}

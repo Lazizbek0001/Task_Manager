@@ -1,23 +1,32 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Tasks | Task Manager{% endblock %}
 
-{% block content %}
-<section class="space-y-6">
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/task_list.css' %}">
+{% endblock %}
 
-    <div class="glass-strong liquid-card p-6 sm:p-8">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+{% block content %}
+<section
+    class="tasks-page"
+    id="tasksPage"
+    data-tasks-url="{% url 'task_list_json' %}"
+    data-branches-url="{% url 'branches_json' %}"
+>
+    <div class="glass-strong liquid-card task-hero p-6 sm:p-8">
+        <div class="task-hero-inner">
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-list-check text-sky-300"></i>
                     Task control
                 </div>
 
-                <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
+                <h1 class="task-title">
                     Tasks
                 </h1>
 
-                <p class="text-slate-300 text-lg mt-4 max-w-3xl">
+                <p class="task-subtitle">
                     Manage tasks by organization, branch, status and priority.
                 </p>
             </div>
@@ -30,12 +39,9 @@
     </div>
 
     <div class="glass liquid-card p-5">
-        <div class="grid xl:grid-cols-7 lg:grid-cols-4 gap-4 items-end">
-            <div class="xl:col-span-2 lg:col-span-2">
-                <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Search
-                </label>
-
+        <div class="task-filter-grid">
+            <div class="filter-search">
+                <label class="filter-label">Search</label>
                 <input
                     id="searchInput"
                     type="text"
@@ -45,10 +51,7 @@
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Organization
-                </label>
-
+                <label class="filter-label">Organization</label>
                 <select id="organizationFilter" class="input-liquid">
                     <option value="">All organizations</option>
                     {% for organization in organizations %}
@@ -60,20 +63,14 @@
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Branch
-                </label>
-
+                <label class="filter-label">Branch</label>
                 <select id="branchFilter" class="input-liquid" disabled>
                     <option value="">All branches</option>
                 </select>
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Status
-                </label>
-
+                <label class="filter-label">Status</label>
                 <select id="statusFilter" class="input-liquid">
                     <option value="">All statuses</option>
                     <option value="new">New</option>
@@ -85,10 +82,7 @@
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Priority
-                </label>
-
+                <label class="filter-label">Priority</label>
                 <select id="priorityFilter" class="input-liquid">
                     <option value="">All priorities</option>
                     <option value="low">Low</option>
@@ -99,10 +93,7 @@
             </div>
 
             <div>
-                <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Per page
-                </label>
-
+                <label class="filter-label">Per page</label>
                 <select id="perPageSelect" class="input-liquid">
                     <option value="5">5</option>
                     <option value="10" selected>10</option>
@@ -112,12 +103,12 @@
             </div>
         </div>
 
-        <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p class="text-xs text-slate-500">
+        <div class="task-filter-footer">
+            <p>
                 Open a task to see full details, assignees and actions.
             </p>
 
-            <button type="button" onclick="loadTasks(currentPage)" class="btn-soft">
+            <button type="button" id="refreshBtn" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
                 Refresh
             </button>
@@ -125,36 +116,36 @@
     </div>
 
     <div>
-        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="task-list-header">
             <div>
-                <h2 class="text-2xl font-black">Task list</h2>
-                <p id="taskInfo" class="text-sm text-slate-400 mt-1">
+                <h2>Task list</h2>
+                <p id="taskInfo">
                     Loading tasks...
                 </p>
             </div>
         </div>
 
-        <div id="taskList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-            <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
-                <i class="fa-solid fa-spinner fa-spin text-4xl mb-4"></i>
+        <div id="taskList" class="task-grid">
+            <div class="glass task-state-card">
+                <i class="fa-solid fa-spinner fa-spin"></i>
                 <p>Loading tasks...</p>
             </div>
         </div>
 
-        <div class="mt-6 glass rounded-[30px] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div id="paginationInfo" class="text-sm text-slate-400">
+        <div class="task-pagination glass">
+            <div id="paginationInfo" class="pagination-info">
                 Loading pagination...
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
-                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
+            <div class="pagination-buttons">
+                <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
                     Prev
                 </button>
 
-                <div id="pageNumbers" class="flex items-center gap-2 flex-wrap"></div>
+                <div id="pageNumbers" class="page-numbers"></div>
 
-                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
+                <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     Next
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
@@ -162,136 +153,126 @@
         </div>
     </div>
 
-    <div id="taskModal" class="fixed inset-0 z-[120] hidden">
-        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeTaskModal()"></div>
+    <div id="taskModal" class="task-modal hidden">
+        <div class="task-modal-backdrop" id="taskModalBackdrop"></div>
 
-        <div class="relative max-w-5xl mx-auto mt-8 px-4">
-            <div class="glass-strong liquid-card p-6 max-h-[88vh] overflow-y-auto">
-                <div class="flex items-start justify-between gap-4">
+        <div class="task-modal-shell">
+            <div class="glass-strong liquid-card task-modal-card">
+                <div class="task-modal-head">
                     <div class="min-w-0">
-                        <div id="modalTaskBadges" class="flex flex-wrap gap-2 mb-4"></div>
+                        <div id="modalTaskBadges" class="task-modal-badges"></div>
 
-                        <h2 id="modalTaskTitle" class="text-3xl sm:text-4xl font-black truncate">
+                        <h2 id="modalTaskTitle" class="task-modal-title">
                             Task
                         </h2>
 
-                        <p id="modalTaskDescription" class="text-slate-300 mt-3 max-w-3xl">
+                        <p id="modalTaskDescription" class="task-modal-description">
                             -
                         </p>
                     </div>
 
-                    <button type="button" onclick="closeTaskModal()" class="btn-soft shrink-0">
+                    <button type="button" id="closeTaskModalBtn" class="btn-soft shrink-0">
                         <i class="fa-solid fa-xmark"></i>
                         Close
                     </button>
                 </div>
 
-                <div class="grid lg:grid-cols-3 gap-5 mt-6">
-                    <div class="lg:col-span-2 space-y-5">
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Organization</p>
-                                <p id="modalOrganization" class="font-bold text-slate-100 mt-1">-</p>
+                <div class="task-modal-grid">
+                    <div class="task-modal-main">
+                        <div class="task-info-grid">
+                            <div class="task-info-box">
+                                <p>Organization</p>
+                                <strong id="modalOrganization">-</strong>
                             </div>
 
-                            <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Branch</p>
-                                <p id="modalBranch" class="font-bold text-slate-100 mt-1">-</p>
+                            <div class="task-info-box">
+                                <p>Branch</p>
+                                <strong id="modalBranch">-</strong>
                             </div>
 
-                            <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Leader</p>
-                                <p id="modalLeader" class="font-bold text-slate-100 mt-1">-</p>
+                            <div class="task-info-box">
+                                <p>Leader</p>
+                                <strong id="modalLeader">-</strong>
                             </div>
 
-                            <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Created by</p>
-                                <p id="modalCreatedBy" class="font-bold text-slate-100 mt-1">-</p>
+                            <div class="task-info-box">
+                                <p>Created by</p>
+                                <strong id="modalCreatedBy">-</strong>
                             </div>
                         </div>
 
-                        <div class="glass rounded-3xl p-5">
-                            <div class="flex items-center justify-between gap-4 mb-4">
-                                <h3 class="text-xl font-black">
-                                    People in task
-                                </h3>
-
+                        <div class="glass task-panel">
+                            <div class="task-panel-head">
+                                <h3>People in task</h3>
                                 <span id="modalPeopleCount" class="badge">
                                     0 people
                                 </span>
                             </div>
 
-                            <div id="modalPeopleList" class="grid sm:grid-cols-2 gap-3">
-                                <div class="text-slate-400 text-sm">
+                            <div id="modalPeopleList" class="people-grid">
+                                <div class="task-muted-text">
                                     No assignee data.
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="space-y-5">
-                        <div class="glass rounded-3xl p-5">
-                            <h3 class="text-xl font-black mb-4">
-                                Progress
-                            </h3>
+                    <div class="task-modal-side">
+                        <div class="glass task-panel">
+                            <h3>Progress</h3>
 
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Total</p>
-                                    <p id="modalTotalCount" class="font-black text-2xl">0</p>
+                            <div class="progress-grid">
+                                <div>
+                                    <p>Total</p>
+                                    <strong id="modalTotalCount">0</strong>
                                 </div>
 
-                                <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Accepted</p>
-                                    <p id="modalAcceptedCount" class="font-black text-2xl">0</p>
+                                <div>
+                                    <p>Accepted</p>
+                                    <strong id="modalAcceptedCount">0</strong>
                                 </div>
 
-                                <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Started</p>
-                                    <p id="modalStartedCount" class="font-black text-2xl">0</p>
+                                <div>
+                                    <p>Started</p>
+                                    <strong id="modalStartedCount">0</strong>
                                 </div>
 
-                                <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Done</p>
-                                    <p id="modalDoneCount" class="font-black text-2xl">0</p>
+                                <div>
+                                    <p>Done</p>
+                                    <strong id="modalDoneCount">0</strong>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="glass rounded-3xl p-5">
-                            <h3 class="text-xl font-black mb-4">
-                                Dates
-                            </h3>
+                        <div class="glass task-panel">
+                            <h3>Dates</h3>
 
-                            <div class="space-y-3 text-sm">
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-slate-500">Start</span>
-                                    <span id="modalStartDate" class="font-bold text-slate-100">-</span>
+                            <div class="date-list">
+                                <div>
+                                    <span>Start</span>
+                                    <strong id="modalStartDate">-</strong>
                                 </div>
 
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-slate-500">Due</span>
-                                    <span id="modalDueDate" class="font-bold text-slate-100">-</span>
+                                <div>
+                                    <span>Due</span>
+                                    <strong id="modalDueDate">-</strong>
                                 </div>
 
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-slate-500">Extended</span>
-                                    <span id="modalExtendedDate" class="font-bold text-slate-100">-</span>
+                                <div>
+                                    <span>Extended</span>
+                                    <strong id="modalExtendedDate">-</strong>
                                 </div>
 
-                                <div class="flex justify-between gap-3 border-t border-white/10 pt-3">
-                                    <span class="text-slate-500">End date</span>
-                                    <span id="modalEndDate" class="font-black text-slate-100">-</span>
+                                <div class="date-list-end">
+                                    <span>End date</span>
+                                    <strong id="modalEndDate">-</strong>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="glass rounded-3xl p-5">
-                            <h3 class="text-xl font-black mb-4">
-                                Actions
-                            </h3>
-
-                            <div id="modalActions" class="grid grid-cols-2 gap-2"></div>
+                        <div class="glass task-panel">
+                            <h3>Actions</h3>
+                            <div id="modalActions" class="modal-actions"></div>
                         </div>
                     </div>
                 </div>
@@ -303,649 +284,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-    let currentPage = 1;
-    let totalPages = 1;
-    let searchTimer = null;
-    let loadedTasks = [];
-
-    const tasksJsonUrl = "{% url 'task_list_json' %}";
-    const branchesJsonUrl = "{% url 'branches_json' %}";
-
-    const taskList = document.getElementById("taskList");
-    const taskInfo = document.getElementById("taskInfo");
-    const paginationInfo = document.getElementById("paginationInfo");
-    const pageNumbers = document.getElementById("pageNumbers");
-
-    const searchInput = document.getElementById("searchInput");
-    const organizationFilter = document.getElementById("organizationFilter");
-    const branchFilter = document.getElementById("branchFilter");
-    const statusFilter = document.getElementById("statusFilter");
-    const priorityFilter = document.getElementById("priorityFilter");
-    const perPageSelect = document.getElementById("perPageSelect");
-
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-
-    const taskModal = document.getElementById("taskModal");
-
-    function escapeHtml(value) {
-        if (value === null || value === undefined) return "";
-
-        return String(value)
-            .replaceAll("&", "&amp;")
-            .replaceAll("<", "&lt;")
-            .replaceAll(">", "&gt;")
-            .replaceAll('"', "&quot;")
-            .replaceAll("'", "&#039;");
-    }
-
-    function escapeJsString(value) {
-        if (value === null || value === undefined) return "";
-
-        return String(value)
-            .replaceAll("\\", "\\\\")
-            .replaceAll("'", "\\'")
-            .replaceAll('"', '\\"')
-            .replaceAll("\n", "\\n")
-            .replaceAll("\r", "\\r");
-    }
-
-    function getCookie(name) {
-        const cookies = document.cookie ? document.cookie.split(";") : [];
-
-        for (let cookie of cookies) {
-            cookie = cookie.trim();
-
-            if (cookie.startsWith(name + "=")) {
-                return decodeURIComponent(cookie.substring(name.length + 1));
-            }
-        }
-
-        return "";
-    }
-
-    function showMiniMessage(message, success = true) {
-        const box = document.createElement("div");
-
-        box.className = success
-            ? "glass rounded-3xl px-5 py-4 text-emerald-200 mb-4"
-            : "glass rounded-3xl px-5 py-4 text-red-300 mb-4";
-
-        box.innerHTML = `
-            <i class="fa-solid ${success ? "fa-check" : "fa-triangle-exclamation"} mr-2"></i>
-            ${escapeHtml(message)}
-        `;
-
-        const main = document.querySelector("main");
-        main.prepend(box);
-
-        setTimeout(() => {
-            box.remove();
-        }, 3500);
-    }
-
-    function buildTasksUrl(page = 1) {
-        const params = new URLSearchParams();
-
-        params.set("page", page);
-        params.set("per_page", perPageSelect.value);
-
-        if (searchInput.value.trim()) {
-            params.set("search", searchInput.value.trim());
-        }
-
-        if (organizationFilter.value) {
-            params.set("organization_id", organizationFilter.value);
-        }
-
-        if (branchFilter.value) {
-            params.set("branch_id", branchFilter.value);
-        }
-
-        if (statusFilter.value) {
-            params.set("status", statusFilter.value);
-        }
-
-        if (priorityFilter.value) {
-            params.set("priority", priorityFilter.value);
-        }
-
-        return `${tasksJsonUrl}?${params.toString()}`;
-    }
-
-    function getStatusClass(status) {
-        if (status === "new") return "text-slate-200 bg-white/10 border-white/10";
-        if (status === "in_progress") return "text-sky-200 bg-sky-400/10 border-sky-300/20";
-        if (status === "review") return "text-yellow-200 bg-yellow-400/10 border-yellow-300/20";
-        if (status === "completed") return "text-emerald-200 bg-emerald-400/10 border-emerald-300/20";
-        if (status === "cancelled") return "text-red-200 bg-red-400/10 border-red-300/20";
-        return "text-slate-200 bg-white/10 border-white/10";
-    }
-
-    function getPriorityClass(priority) {
-        if (priority === "low") return "text-slate-200 bg-white/10 border-white/10";
-        if (priority === "normal") return "text-sky-200 bg-sky-400/10 border-sky-300/20";
-        if (priority === "high") return "text-yellow-200 bg-yellow-400/10 border-yellow-300/20";
-        if (priority === "urgent") return "text-red-200 bg-red-400/10 border-red-300/20";
-        return "text-slate-200 bg-white/10 border-white/10";
-    }
-
-    function getTaskStateIcon(status) {
-        if (status === "completed") return "fa-circle-check text-emerald-300";
-        if (status === "cancelled") return "fa-circle-xmark text-red-300";
-        if (status === "review") return "fa-eye text-yellow-300";
-        if (status === "in_progress") return "fa-spinner text-sky-300";
-        return "fa-circle-plus text-slate-300";
-    }
-
-    function numberOrZero(value) {
-        if (value === null || value === undefined || value === "") {
-            return 0;
-        }
-
-        return value;
-    }
-
-    function getEndDate(task) {
-        if (task.end_date && task.end_date !== "-") {
-            return task.end_date;
-        }
-
-        if (task.extended_date && task.extended_date !== "-") {
-            return task.extended_date;
-        }
-
-        return task.due_date || "-";
-    }
-
-    async function loadBranches() {
-        const organizationId = organizationFilter.value;
-
-        branchFilter.innerHTML = `<option value="">All branches</option>`;
-
-        if (!organizationId) {
-            branchFilter.disabled = true;
-            return;
-        }
-
-        branchFilter.disabled = true;
-
-        try {
-            const response = await fetch(`${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`, {
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest"
-                }
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || data.success === false || data.status === 403) {
-                throw new Error(data.message || data.data || "Failed to load branches.");
-            }
-
-            branchFilter.innerHTML = `<option value="">All branches</option>`;
-
-            (data.branches || []).forEach(branch => {
-                const option = document.createElement("option");
-                option.value = branch.id;
-                option.textContent = branch.name;
-                branchFilter.appendChild(option);
-            });
-
-            branchFilter.disabled = false;
-
-        } catch (error) {
-            branchFilter.innerHTML = `<option value="">Could not load branches</option>`;
-            branchFilter.disabled = true;
-        }
-    }
-
-    async function deleteTask(deleteUrl, taskId) {
-        const confirmed = confirm("Delete this task permanently?");
-
-        if (!confirmed) {
-            return;
-        }
-
-        try {
-            const response = await fetch(deleteUrl, {
-                method: "POST",
-                headers: {
-                    "X-CSRFToken": getCookie("csrftoken"),
-                    "X-Requested-With": "XMLHttpRequest"
-                }
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "Could not delete task.");
-            }
-
-            closeTaskModal();
-            showMiniMessage(data.message, true);
-            loadTasks(currentPage);
-
-        } catch (error) {
-            showMiniMessage(error.message, false);
-        }
-    }
-
-    async function rejectReview(rejectUrl, taskId) {
-        const comment = prompt("Why are you rejecting this review?");
-
-        if (comment === null) {
-            return;
-        }
-
-        if (!comment.trim()) {
-            showMiniMessage("Reject comment is required.", false);
-            return;
-        }
-
-        try {
-            const formData = new FormData();
-            formData.append("comment", comment.trim());
-
-            const response = await fetch(rejectUrl, {
-                method: "POST",
-                headers: {
-                    "X-CSRFToken": getCookie("csrftoken"),
-                    "X-Requested-With": "XMLHttpRequest"
-                },
-                body: formData
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "Could not reject review.");
-            }
-
-            closeTaskModal();
-            showMiniMessage(data.message, true);
-            loadTasks(currentPage);
-
-        } catch (error) {
-            showMiniMessage(error.message, false);
-        }
-    }
-
-    async function loadTasks(page = 1) {
-        currentPage = page;
-
-        taskList.innerHTML = `
-            <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
-                <i class="fa-solid fa-spinner fa-spin text-4xl mb-4"></i>
-                <p>Loading tasks...</p>
-            </div>
-        `;
-
-        try {
-            const response = await fetch(buildTasksUrl(page), {
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest"
-                }
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || data.success === false) {
-                throw new Error(data.message || "Failed to load tasks.");
-            }
-
-            loadedTasks = data.tasks || [];
-
-            renderTasks(loadedTasks);
-            renderPagination(data.pagination);
-
-        } catch (error) {
-            taskInfo.textContent = "Error loading tasks.";
-
-            taskList.innerHTML = `
-                <div class="glass rounded-3xl p-8 text-center text-red-300 md:col-span-2 xl:col-span-3">
-                    <i class="fa-solid fa-triangle-exclamation text-4xl mb-4"></i>
-                    <p>${escapeHtml(error.message || "Could not load tasks.")}</p>
-                </div>
-            `;
-        }
-    }
-
-    function renderTasks(tasks) {
-        if (!tasks.length) {
-            taskInfo.textContent = "0 tasks found";
-
-            taskList.innerHTML = `
-                <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
-                    <i class="fa-solid fa-list-check text-5xl mb-4"></i>
-                    <p>No tasks found.</p>
-                </div>
-            `;
-            return;
-        }
-
-        taskList.innerHTML = tasks.map(task => {
-            const statusClass = getStatusClass(task.status);
-            const priorityClass = getPriorityClass(task.priority);
-            const stateIcon = getTaskStateIcon(task.status);
-            const endDate = getEndDate(task);
-
-            return `
-                <article class="glass liquid-card p-5 hover:bg-white/[0.035] transition">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="flex items-start gap-4 min-w-0">
-                            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
-                                <i class="fa-solid ${stateIcon} text-xl"></i>
-                            </div>
-
-                            <div class="min-w-0">
-                                <h3 class="text-xl font-black text-slate-100 truncate">
-                                    ${escapeHtml(task.title)}
-                                </h3>
-
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    <span class="badge ${statusClass}">
-                                        ${escapeHtml(task.status_display)}
-                                    </span>
-
-                                    <span class="badge ${priorityClass}">
-                                        ${escapeHtml(task.priority_display)}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button
-                            type="button"
-                            onclick="openTaskModal('${escapeJsString(task.id)}')"
-                            class="btn-soft shrink-0"
-                        >
-                            <i class="fa-solid fa-eye"></i>
-                            View
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 mt-5 text-sm">
-                        <div class="rounded-2xl bg-white/5 p-3">
-                            <p class="text-slate-500 text-xs">Organization</p>
-                            <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.organization)}</p>
-                        </div>
-
-                        <div class="rounded-2xl bg-white/5 p-3">
-                            <p class="text-slate-500 text-xs">Branch</p>
-                            <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.branch)}</p>
-                        </div>
-
-                        <div class="rounded-2xl bg-white/5 p-3">
-                            <p class="text-slate-500 text-xs">End date</p>
-                            <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(endDate)}</p>
-                        </div>
-
-                        <div class="rounded-2xl bg-white/5 p-3">
-                            <p class="text-slate-500 text-xs">People</p>
-                            <p class="font-bold text-slate-100 mt-1">
-                                ${numberOrZero(task.assignees_count)}
-                            </p>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }).join("");
-    }
-
-    function openTaskModal(taskId) {
-        const task = loadedTasks.find(item => String(item.id) === String(taskId));
-
-        if (!task) {
-            showMiniMessage("Task data not found.", false);
-            return;
-        }
-
-        const statusClass = getStatusClass(task.status);
-        const priorityClass = getPriorityClass(task.priority);
-        const endDate = getEndDate(task);
-
-        document.getElementById("modalTaskBadges").innerHTML = `
-            <span class="badge ${statusClass}">
-                ${escapeHtml(task.status_display)}
-            </span>
-
-            <span class="badge ${priorityClass}">
-                ${escapeHtml(task.priority_display)}
-            </span>
-
-            <span class="badge">
-                <i class="fa-solid fa-users"></i>
-                ${numberOrZero(task.assignees_count)} people
-            </span>
-        `;
-
-        document.getElementById("modalTaskTitle").textContent = task.title || "-";
-        document.getElementById("modalTaskDescription").textContent = task.description || "-";
-
-        document.getElementById("modalOrganization").textContent = task.organization || "-";
-        document.getElementById("modalBranch").textContent = task.branch || "-";
-        document.getElementById("modalLeader").textContent = task.task_leader || "-";
-        document.getElementById("modalCreatedBy").textContent = task.created_by || "-";
-
-        document.getElementById("modalPeopleCount").textContent = `${numberOrZero(task.assignees_count)} people`;
-        document.getElementById("modalTotalCount").textContent = numberOrZero(task.assignees_count);
-        document.getElementById("modalAcceptedCount").textContent = numberOrZero(task.accepted_count);
-        document.getElementById("modalStartedCount").textContent = numberOrZero(task.started_count);
-        document.getElementById("modalDoneCount").textContent = numberOrZero(task.done_count);
-
-        document.getElementById("modalStartDate").textContent = task.start_date || "-";
-        document.getElementById("modalDueDate").textContent = task.due_date || "-";
-        document.getElementById("modalExtendedDate").textContent = task.extended_date || "-";
-        document.getElementById("modalEndDate").textContent = endDate || "-";
-
-        renderModalPeople(task);
-        renderModalActions(task);
-
-        taskModal.classList.remove("hidden");
-    }
-
-    function renderModalPeople(task) {
-        const peopleBox = document.getElementById("modalPeopleList");
-        const assignments = task.assignments || task.assignees || [];
-
-        if (!assignments.length) {
-            peopleBox.innerHTML = `
-                <div class="text-sm text-slate-400 sm:col-span-2">
-                    Assignee names are not included in the current JSON response.
-                    Add assignments list to task_list_json to show names here.
-                </div>
-            `;
-            return;
-        }
-
-        peopleBox.innerHTML = assignments.map(item => {
-            const fullName = item.full_name || item.name || item.profile || item.username || "-";
-            const status = item.status_display || item.status || "-";
-
-            return `
-                <div class="rounded-3xl bg-white/5 border border-white/10 p-4">
-                    <p class="font-black text-slate-100 truncate">
-                        ${escapeHtml(fullName)}
-                    </p>
-
-                    <p class="text-xs text-slate-400 mt-1">
-                        ${escapeHtml(status)}
-                    </p>
-                </div>
-            `;
-        }).join("");
-    }
-
-    function renderModalActions(task) {
-        const actionsBox = document.getElementById("modalActions");
-
-        const isCompleted = task.status === "completed";
-        const isCancelled = task.status === "cancelled";
-        const isReview = task.status === "review";
-        const isLocked = isCompleted || isCancelled;
-
-        let html = "";
-
-        if (!isLocked) {
-            html += `
-                <a href="${escapeHtml(task.edit_url)}" class="btn-soft w-full">
-                    <i class="fa-solid fa-pen"></i>
-                    Edit
-                </a>
-
-                <a href="${escapeHtml(task.assign_url)}" class="btn-soft w-full">
-                    <i class="fa-solid fa-user-plus"></i>
-                    Assign
-                </a>
-
-                <form method="post" action="${escapeHtml(task.complete_url)}" onsubmit="return confirm('Mark this task as completed?');" class="w-full">
-                    <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
-                    <button type="submit" class="btn-soft text-emerald-200 w-full">
-                        <i class="fa-solid fa-check"></i>
-                        Complete
-                    </button>
-                </form>
-
-                <form method="post" action="${escapeHtml(task.cancel_url)}" onsubmit="return confirm('Cancel this task?');" class="w-full">
-                    <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
-                    <button type="submit" class="btn-soft text-red-200 w-full">
-                        <i class="fa-solid fa-ban"></i>
-                        Cancel
-                    </button>
-                </form>
-            `;
-        }
-
-        if (isReview && !isLocked) {
-            html += `
-                <button
-                    type="button"
-                    class="btn-soft text-yellow-200 w-full"
-                    onclick="rejectReview('${escapeJsString(task.reject_url)}', '${escapeJsString(task.id)}')"
-                >
-                    <i class="fa-solid fa-rotate-left"></i>
-                    Reject
-                </button>
-            `;
-        }
-
-        html += `
-            <button
-                type="button"
-                class="btn-soft text-red-300 w-full"
-                onclick="deleteTask('${escapeJsString(task.delete_url)}', '${escapeJsString(task.id)}')"
-            >
-                <i class="fa-solid fa-trash"></i>
-                Delete
-            </button>
-        `;
-
-        if (isLocked) {
-            html = `
-                <div class="rounded-3xl px-4 py-3 border bg-white/10 border-white/10 text-slate-300 col-span-2">
-                    <p class="font-black text-sm">
-                        ${isCompleted ? "Task completed" : "Task cancelled"}
-                    </p>
-                    <p class="text-xs opacity-75 mt-1">
-                        Workflow actions are locked. You can only delete this task.
-                    </p>
-                </div>
-            ` + html;
-        }
-
-        actionsBox.innerHTML = html;
-    }
-
-    function closeTaskModal() {
-        taskModal.classList.add("hidden");
-    }
-
-    function renderPagination(pagination) {
-        if (!pagination) {
-            taskInfo.textContent = "0 tasks found";
-            paginationInfo.textContent = "";
-            pageNumbers.innerHTML = "";
-            prevBtn.disabled = true;
-            nextBtn.disabled = true;
-            return;
-        }
-
-        currentPage = pagination.current_page;
-        totalPages = pagination.total_pages;
-
-        taskInfo.textContent = `${pagination.total_items} tasks found`;
-        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
-
-        prevBtn.disabled = !pagination.has_previous;
-        nextBtn.disabled = !pagination.has_next;
-
-        renderPageNumbers();
-    }
-
-    function renderPageNumbers() {
-        pageNumbers.innerHTML = "";
-
-        const maxButtons = 5;
-
-        let startPage = Math.max(1, currentPage - 2);
-        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
-
-        if (endPage - startPage < maxButtons - 1) {
-            startPage = Math.max(1, endPage - maxButtons + 1);
-        }
-
-        for (let page = startPage; page <= endPage; page++) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = page;
-
-            button.className = page === currentPage
-                ? "w-10 h-10 rounded-full bg-sky-400/25 border border-sky-300/30 text-white font-black"
-                : "w-10 h-10 rounded-full bg-white/10 border border-white/10 text-slate-300 hover:bg-white/15 transition";
-
-            button.onclick = () => loadTasks(page);
-
-            pageNumbers.appendChild(button);
-        }
-    }
-
-    function goPrevious() {
-        if (currentPage > 1) {
-            loadTasks(currentPage - 1);
-        }
-    }
-
-    function goNext() {
-        if (currentPage < totalPages) {
-            loadTasks(currentPage + 1);
-        }
-    }
-
-    searchInput.addEventListener("input", function () {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => loadTasks(1), 350);
-    });
-
-    organizationFilter.addEventListener("change", async function () {
-        await loadBranches();
-        loadTasks(1);
-    });
-
-    branchFilter.addEventListener("change", () => loadTasks(1));
-    statusFilter.addEventListener("change", () => loadTasks(1));
-    priorityFilter.addEventListener("change", () => loadTasks(1));
-    perPageSelect.addEventListener("change", () => loadTasks(1));
-
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            closeTaskModal();
-        }
-    });
-
-    document.addEventListener("DOMContentLoaded", function () {
-        loadTasks(1);
-    });
-</script>
+<script src="{% static 'js/task_list.js' %}"></script>
 {% endblock %}

@@ -1,0 +1,323 @@
+.organizations-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.organization-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.organization-hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -95px;
+    top: -105px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(56, 189, 248, .22), transparent 68%);
+    pointer-events: none;
+}
+
+.organization-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.organization-title {
+    margin-top: 1.2rem;
+    color: #fff;
+    font-size: clamp(2.4rem, 6vw, 4.7rem);
+    line-height: .95;
+    font-weight: 950;
+}
+
+.organization-subtitle {
+    max-width: 46rem;
+    margin-top: 1rem;
+    color: rgba(203, 213, 225, .78);
+    font-size: clamp(.98rem, 1.5vw, 1.12rem);
+    line-height: 1.65;
+}
+
+.organization-table-card {
+    overflow: visible;
+}
+
+.organization-table-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+
+.organization-table-header h2 {
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 950;
+}
+
+.organization-table-header p {
+    margin-top: .22rem;
+    color: rgba(148, 163, 184, .82);
+    font-size: .88rem;
+}
+
+.organization-table-wrap {
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+.organization-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.organization-table thead tr {
+    color: rgba(148, 163, 184, .88);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.organization-table th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, .10);
+    white-space: nowrap;
+}
+
+.organization-table td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.organization-table tbody tr {
+    transition: background .16s ease;
+}
+
+.organization-table tbody tr:hover {
+    background: rgba(255, 255, 255, .045);
+}
+
+.organization-name-cell {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    min-width: 0;
+}
+
+.organization-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    color: #bae6fd;
+    background:
+        linear-gradient(135deg, rgba(56, 189, 248, .18), rgba(139, 92, 246, .12)),
+        rgba(255, 255, 255, .075);
+    border: 1px solid rgba(255, 255, 255, .13);
+}
+
+.organization-name {
+    max-width: 380px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #f8fafc;
+    font-weight: 950;
+}
+
+.organization-id {
+    margin-top: .22rem;
+    color: rgba(148, 163, 184, .78);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .44rem .72rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.status-pill.active {
+    color: #bbf7d0;
+    background: rgba(52, 211, 153, .11);
+    border: 1px solid rgba(52, 211, 153, .22);
+}
+
+.status-pill.inactive {
+    color: #fecdd3;
+    background: rgba(248, 113, 113, .11);
+    border: 1px solid rgba(248, 113, 113, .22);
+}
+
+.created-cell {
+    color: rgba(203, 213, 225, .82);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.actions-th {
+    text-align: right !important;
+}
+
+.organization-actions-cell {
+    position: relative;
+    width: 90px;
+    text-align: right;
+}
+
+.organization-action-wrap {
+    position: relative;
+    display: inline-flex;
+    justify-content: flex-end;
+}
+
+.organization-dots-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .075);
+    color: rgba(226, 232, 240, .92);
+    cursor: pointer;
+    transition: background .16s ease, transform .16s ease, border-color .16s ease;
+}
+
+.organization-dots-btn:hover {
+    background: rgba(255, 255, 255, .13);
+    border-color: rgba(255, 255, 255, .22);
+    transform: translateY(-1px);
+}
+
+.organization-action-menu {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    z-index: 40;
+    width: 235px;
+    padding: .45rem;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(15, 23, 42, .97);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .46);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px) scale(.98);
+    transition: opacity .15s ease, transform .15s ease;
+    text-align: left;
+}
+
+.organization-action-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.organization-action-item {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .58rem .68rem;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: rgba(226, 232, 240, .88);
+    font-size: .86rem;
+    font-weight: 850;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.organization-action-item:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.organization-action-item i {
+    width: 18px;
+    text-align: center;
+}
+
+.organization-action-item.danger {
+    color: #fecdd3;
+}
+
+.organization-action-separator {
+    height: 1px;
+    margin: .35rem .25rem;
+    background: rgba(255, 255, 255, .10);
+}
+
+.empty-cell {
+    padding: 2.5rem 1.25rem !important;
+    text-align: center;
+    color: rgba(148, 163, 184, .90);
+}
+
+@media (max-width: 760px) {
+    .organization-hero-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .organization-hero .btn-liquid {
+        width: 100%;
+    }
+
+    .organization-table-header {
+        padding: 1rem;
+    }
+
+    .organization-table {
+        min-width: 680px;
+    }
+
+    .organization-name {
+        max-width: 270px;
+    }
+}
+
+@media (max-width: 520px) {
+    .organization-title {
+        font-size: 2.25rem;
+    }
+
+    .organization-subtitle {
+        font-size: .95rem;
+    }
+
+    .organization-table th,
+    .organization-table td {
+        padding: .9rem 1rem;
+    }
+}
