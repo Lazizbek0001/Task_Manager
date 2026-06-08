@@ -126,4 +126,4 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 
 TELEGRAM_BOT_TOKEN = "6134510543:AAHB4GTY-gLzDVgcOg_cLTuGtDWhfrLDjRE"
 SITE_URL = "http://127.0.0.1:8000"
-GROQ_API_KEY = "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"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
