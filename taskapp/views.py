@@ -290,12 +290,6 @@ def task_complete(request, pk):
                         "message": "You cannot complete tasks from another organization.",
                     }, status=403)
 
-    if not request.user.is_superuser:
-        return JsonResponse({
-            "success": False,
-            "message": "Only superuser can complete reviewed tasks.",
-        }, status=403)
-
     if task.status == "completed":
         return JsonResponse({
             "success": False,

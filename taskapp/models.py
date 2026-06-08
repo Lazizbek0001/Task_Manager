@@ -356,3 +356,47 @@ class TaskAttachment(models.Model):
 
     def __str__(self):
         return self.file.name
+    
+
+
+from django.db import models
+from django.utils import timezone
+
+
+class TaskAIReview(models.Model):
+    ACTION_CHOICES = (
+        ("complete", "Complete"),
+        ("reject", "Reject"),
+        ("needs_more_info", "Needs More Info"),
+        ("error", "Error"),
+    )
+
+    task = models.ForeignKey(
+        "taskapp.Task",
+        on_delete=models.CASCADE,
+        related_name="ai_reviews",
+    )
+
+    model_used = models.CharField(max_length=120)
+    recommended_action = models.CharField(
+        max_length=30,
+        choices=ACTION_CHOICES,
+        default="needs_more_info",
+    )
+
+    confidence = models.PositiveIntegerField(default=0)
+
+    summary = models.TextField(blank=True)
+    reasons = models.JSONField(default=list, blank=True)
+    risks = models.JSONField(default=list, blank=True)
+    suggested_admin_comment = models.TextField(blank=True)
+
+    raw_response = models.JSONField(default=dict, blank=True)
+
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.task_id} - {self.recommended_action} - {self.confidence}%"

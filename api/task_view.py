@@ -7,7 +7,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
 
-from taskapp.models import Task, TaskAssignment, TaskComment
+from taskapp.models import Task, TaskAIReview, TaskAssignment, TaskComment
+from taskapp.services.groq_task_review import call_groq_task_review
 
 
 def is_task_review_admin(request):
@@ -38,10 +39,16 @@ def get_task_review_queryset(request):
             "assignments",
             "assignments__profile",
             "assignments__profile__user",
+
             "attachments",
             "attachments__uploaded_by",
+            "attachments__uploaded_by__user",
+
             "comments",
             "comments__author",
+            "comments__author__user",
+
+            "ai_reviews",
         )
         .order_by("-updated", "-created")
     )
@@ -62,7 +69,6 @@ def get_task_review_queryset(request):
 
     return tasks.none()
 
-
 def review_date(value):
     if not value:
         return "-"
@@ -76,6 +82,14 @@ def review_datetime(value):
 
     return value.strftime("%Y-%m-%d %H:%M")
 
+def get_attachment_name(attachment):
+    if hasattr(attachment, "name") and attachment.name:
+        return attachment.name
+
+    if attachment.file:
+        return attachment.file.name.split("/")[-1]
+
+    return "Attachment"
 
 def get_task_effective_end_date(task):
     extended_date = getattr(task, "extended_date", None)
@@ -85,6 +99,26 @@ def get_task_effective_end_date(task):
 
     return task.due_date
 
+def get_comment_created(comment):
+    if hasattr(comment, "created") and comment.created:
+        return comment.created.strftime("%Y-%m-%d %H:%M")
+
+    if hasattr(comment, "created_at") and comment.created_at:
+        return comment.created_at.strftime("%Y-%m-%d %H:%M")
+
+    return "-"
+
+def get_attachment_created(attachment):
+    if hasattr(attachment, "created") and attachment.created:
+        return attachment.created.strftime("%Y-%m-%d %H:%M")
+
+    if hasattr(attachment, "uploaded_at") and attachment.uploaded_at:
+        return attachment.uploaded_at.strftime("%Y-%m-%d %H:%M")
+
+    if hasattr(attachment, "created_at") and attachment.created_at:
+        return attachment.created_at.strftime("%Y-%m-%d %H:%M")
+
+    return "-"
 
 def review_pagination_payload(page_obj, paginator):
     return {
@@ -101,6 +135,7 @@ def review_pagination_payload(page_obj, paginator):
 
 
 
+@login_required(login_url="login")
 def task_review_list_json(request):
     if not is_task_review_admin(request):
         return JsonResponse({
@@ -147,6 +182,12 @@ def task_review_list_json(request):
         assignments = task.assignments.all()
         end_date = get_task_effective_end_date(task)
 
+        latest_ai_review = (
+            task.ai_reviews
+            .order_by("-created_at")
+            .first()
+        )
+
         data.append({
             "id": task.id,
             "title": task.title,
@@ -167,7 +208,6 @@ def task_review_list_json(request):
             "assignees_count": assignments.count(),
             "accepted_count": assignments.filter(status__in=["accepted", "in_progress", "done"]).count(),
             "started_count": assignments.filter(status__in=["in_progress", "done"]).count(),
-            "done_count": assignments.filter(status="done").count(),
 
             "start_date": review_date(task.start_date),
             "due_date": review_date(task.due_date),
@@ -181,24 +221,21 @@ def task_review_list_json(request):
                 {
                     "id": assignment.id,
                     "profile_id": assignment.profile_id,
-                    "full_name": assignment.profile.full_name,
-                    "username": assignment.profile.user.username,
+                    "full_name": assignment.profile.full_name if assignment.profile else "-",
+                    "username": assignment.profile.user.username if assignment.profile and assignment.profile.user else "-",
                     "status": assignment.status,
                     "status_display": assignment.get_status_display(),
                 }
                 for assignment in assignments
             ],
 
-            # existing URLs
-            "complete_url": reverse("task_complete", args=[task.id]),
-            "reject_url": reverse("task_reject_review", args=[task.id]),
             "attachments": [
                 {
                     "id": attachment.id,
-                    "name": attachment.name if hasattr(attachment, "name") else attachment.file.name.split("/")[-1],
-                    "url": attachment.file.url,
+                    "name": get_attachment_name(attachment),
+                    "url": attachment.file.url if attachment.file else "#",
                     "uploaded_by": attachment.uploaded_by.full_name if attachment.uploaded_by else "-",
-                    "created": attachment.created.strftime("%Y-%m-%d %H:%M") if hasattr(attachment, "created") and attachment.created else "-",
+                    "created": get_attachment_created(attachment),
                 }
                 for attachment in task.attachments.all()
             ],
@@ -209,11 +246,27 @@ def task_review_list_json(request):
                     "author": comment.author.full_name if comment.author else "System",
                     "body": comment.body,
                     "kind": comment.kind if hasattr(comment, "kind") else "comment",
-                    "created": comment.created.strftime("%Y-%m-%d %H:%M") if hasattr(comment, "created") and comment.created else "-",
+                    "created": get_comment_created(comment),
                     "by_admin": getattr(comment, "by_admin", False),
                 }
                 for comment in task.comments.all().order_by("-created")[:20]
             ],
+
+            "complete_url": reverse("task_complete", args=[task.id]),
+            "reject_url": reverse("task_reject_review", args=[task.id]),
+            "ai_review_url": reverse("task_ai_review_check", args=[task.id]),
+
+            "latest_ai_review": {
+                "id": latest_ai_review.id,
+                "model_used": latest_ai_review.model_used,
+                "recommended_action": latest_ai_review.recommended_action,
+                "confidence": latest_ai_review.confidence,
+                "summary": latest_ai_review.summary,
+                "reasons": latest_ai_review.reasons,
+                "risks": latest_ai_review.risks,
+                "suggested_admin_comment": latest_ai_review.suggested_admin_comment,
+                "created_at": latest_ai_review.created_at.strftime("%Y-%m-%d %H:%M"),
+            } if latest_ai_review else None,
         })
 
     return JsonResponse({
@@ -221,3 +274,86 @@ def task_review_list_json(request):
         "tasks": data,
         "pagination": review_pagination_payload(page_obj, paginator),
     })
+
+
+
+@login_required(login_url="login")
+def task_ai_review_check(request, pk):
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid AI review request.",
+        }, status=400)
+
+    if not is_task_review_admin(request):
+        return JsonResponse({
+            "success": False,
+            "message": "Only admins can run AI review.",
+        }, status=403)
+
+    task = get_object_or_404(
+        get_task_review_queryset(request),
+        pk=pk,
+    )
+
+    try:
+        result = call_groq_task_review(task)
+
+        review = TaskAIReview.objects.create(
+            task=task,
+            model_used=result.get("model_used", "-"),
+            recommended_action=result.get("recommended_action", "needs_more_info"),
+            confidence=int(result.get("confidence", 0) or 0),
+            summary=result.get("summary", ""),
+            reasons=result.get("reasons", []),
+            risks=result.get("risks", []),
+            suggested_admin_comment=result.get("suggested_admin_comment", ""),
+            raw_response=result,
+        )
+
+        return JsonResponse({
+            "success": True,
+            "message": "AI review completed.",
+            "review": {
+                "id": review.id,
+                "model_used": review.model_used,
+                "recommended_action": review.recommended_action,
+                "confidence": review.confidence,
+                "summary": review.summary,
+                "reasons": review.reasons,
+                "risks": review.risks,
+                "suggested_admin_comment": review.suggested_admin_comment,
+                "created_at": review.created_at.strftime("%Y-%m-%d %H:%M"),
+            },
+        })
+
+    except Exception as error:
+        review = TaskAIReview.objects.create(
+            task=task,
+            model_used="-",
+            recommended_action="error",
+            confidence=0,
+            summary=str(error),
+            reasons=[],
+            risks=["AI review failed."],
+            suggested_admin_comment="Please review manually.",
+            raw_response={
+                "error": str(error),
+            },
+        )
+
+        return JsonResponse({
+            "success": False,
+            "message": str(error),
+            "review": {
+                "id": review.id,
+                "model_used": review.model_used,
+                "recommended_action": review.recommended_action,
+                "confidence": review.confidence,
+                "summary": review.summary,
+                "reasons": review.reasons,
+                "risks": review.risks,
+                "suggested_admin_comment": review.suggested_admin_comment,
+                "created_at": review.created_at.strftime("%Y-%m-%d %H:%M"),
+            },
+        }, status=500)

@@ -19,7 +19,7 @@
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Check submitted tasks, view comments and attachments, then approve or reject the review.
+                    Check submitted tasks, view comments and attachments, run AI analysis, then approve or reject the review.
                 </p>
             </div>
 
@@ -213,7 +213,7 @@
                                 Progress
                             </h3>
 
-                            <div class="grid grid-cols-2 gap-3">
+                            <div class="grid grid-cols-3 gap-3">
                                 <div class="rounded-2xl bg-white/5 p-3">
                                     <p class="text-slate-500 text-xs">Total</p>
                                     <p id="modalTotalCount" class="font-black text-2xl">0</p>
@@ -228,12 +228,11 @@
                                     <p class="text-slate-500 text-xs">Started</p>
                                     <p id="modalStartedCount" class="font-black text-2xl">0</p>
                                 </div>
-
-                                <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Done</p>
-                                    <p id="modalDoneCount" class="font-black text-2xl">0</p>
-                                </div>
                             </div>
+
+                            <p class="text-xs text-slate-500 mt-4">
+                                Review decision is based on submitted evidence: comments and attachments.
+                            </p>
                         </div>
 
                         <div class="glass rounded-3xl p-5">
@@ -262,6 +261,25 @@
                                     <span id="modalEndDate" class="font-black text-slate-100 text-right">-</span>
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="glass rounded-3xl p-5">
+                            <h3 class="text-xl font-black mb-4">
+                                AI Assistant
+                            </h3>
+
+                            <div class="space-y-3">
+                                <button id="aiCheckBtn" type="button" class="btn-soft w-full text-sky-200">
+                                    <i class="fa-solid fa-robot"></i>
+                                    AI Check
+                                </button>
+
+                                <div id="aiReviewBox" class="hidden rounded-3xl bg-white/5 border border-white/10 p-4 text-sm"></div>
+                            </div>
+
+                            <p class="text-xs text-slate-500 mt-4">
+                                AI checks task evidence and recommends a decision. Admin still makes the final choice.
+                            </p>
                         </div>
 
                         <div class="glass rounded-3xl p-5">
@@ -321,6 +339,8 @@
     const reviewModal = document.getElementById("reviewModal");
     const approveBtn = document.getElementById("approveBtn");
     const rejectBtn = document.getElementById("rejectBtn");
+    const aiCheckBtn = document.getElementById("aiCheckBtn");
+    const aiReviewBox = document.getElementById("aiReviewBox");
 
     function escapeHtml(value) {
         if (value === null || value === undefined) return "";
@@ -462,6 +482,138 @@
         }
     }
 
+    async function runAiCheck() {
+        if (!currentTask) return;
+
+        if (!currentTask.ai_review_url) {
+            showMiniMessage("AI review URL is missing from JSON response.", false);
+            return;
+        }
+
+        aiReviewBox.classList.remove("hidden");
+        aiReviewBox.innerHTML = `
+            <div class="flex items-center gap-3 text-slate-300">
+                <i class="fa-solid fa-spinner fa-spin text-sky-300"></i>
+                <span>AI is checking submitted evidence...</span>
+            </div>
+        `;
+
+        aiCheckBtn.disabled = true;
+        aiCheckBtn.classList.add("opacity-60", "cursor-not-allowed");
+
+        try {
+            const data = await postReviewAction(currentTask.ai_review_url);
+
+            if (!data.success) {
+                throw new Error(data.message || "AI review failed.");
+            }
+
+            currentTask.latest_ai_review = data.review;
+            renderAiReview(data.review);
+            showMiniMessage("AI review completed.", true);
+
+        } catch (error) {
+            aiReviewBox.innerHTML = `
+                <div class="text-red-300">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    ${escapeHtml(error.message)}
+                </div>
+            `;
+        } finally {
+            aiCheckBtn.disabled = false;
+            aiCheckBtn.classList.remove("opacity-60", "cursor-not-allowed");
+        }
+    }
+
+    function renderAiReview(review) {
+        if (!review) {
+            aiReviewBox.classList.add("hidden");
+            aiReviewBox.innerHTML = "";
+            return;
+        }
+
+        const action = review.recommended_action || "needs_more_info";
+
+        const actionClass = action === "complete"
+            ? "text-emerald-200 bg-emerald-400/10 border-emerald-300/20"
+            : action === "reject"
+                ? "text-red-200 bg-red-400/10 border-red-300/20"
+                : action === "error"
+                    ? "text-red-200 bg-red-400/10 border-red-300/20"
+                    : "text-yellow-200 bg-yellow-400/10 border-yellow-300/20";
+
+        const reasons = Array.isArray(review.reasons) ? review.reasons : [];
+        const risks = Array.isArray(review.risks) ? review.risks : [];
+
+        aiReviewBox.classList.remove("hidden");
+
+        aiReviewBox.innerHTML = `
+            <div class="space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <span class="badge ${actionClass}">
+                        <i class="fa-solid fa-robot"></i>
+                        ${escapeHtml(action)}
+                    </span>
+
+                    <span class="badge">
+                        ${escapeHtml(review.confidence || 0)}% confidence
+                    </span>
+                </div>
+
+                <div>
+                    <p class="text-slate-500 text-xs">Model</p>
+                    <p class="font-bold text-slate-200 break-words">
+                        ${escapeHtml(review.model_used || "-")}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-slate-500 text-xs">Summary</p>
+                    <p class="text-slate-300 mt-1">
+                        ${escapeHtml(review.summary || "-")}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-slate-500 text-xs mb-1">Reasons</p>
+                    ${
+                        reasons.length
+                            ? `<ul class="list-disc pl-5 text-slate-300 space-y-1">
+                                ${reasons.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+                               </ul>`
+                            : `<p class="text-slate-400">No reasons returned.</p>`
+                    }
+                </div>
+
+                <div>
+                    <p class="text-slate-500 text-xs mb-1">Risks</p>
+                    ${
+                        risks.length
+                            ? `<ul class="list-disc pl-5 text-slate-300 space-y-1">
+                                ${risks.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+                               </ul>`
+                            : `<p class="text-slate-400">No risks returned.</p>`
+                    }
+                </div>
+
+                <div>
+                    <p class="text-slate-500 text-xs">Suggested admin comment</p>
+                    <p class="text-slate-300 whitespace-pre-line mt-1">
+                        ${escapeHtml(review.suggested_admin_comment || "-")}
+                    </p>
+                </div>
+
+                ${
+                    review.created_at
+                        ? `<p class="text-xs text-slate-500 border-t border-white/10 pt-3">
+                            Checked at ${escapeHtml(review.created_at)}
+                           </p>`
+                        : ""
+                }
+            </div>
+        `;
+    }
+
     async function loadReviewTasks(page = 1) {
         currentPage = page;
 
@@ -516,6 +668,13 @@
         }
 
         reviewTaskList.innerHTML = tasks.map(task => {
+            const aiBadge = task.latest_ai_review
+                ? `<span class="badge text-sky-200 bg-sky-400/10">
+                    <i class="fa-solid fa-robot"></i>
+                    AI: ${escapeHtml(task.latest_ai_review.recommended_action)}
+                   </span>`
+                : "";
+
             return `
                 <article class="glass liquid-card p-5 hover:bg-white/[0.035] transition">
                     <div class="flex items-start justify-between gap-4">
@@ -532,6 +691,8 @@
                                 <span class="badge">
                                     ${escapeHtml(task.priority_display)}
                                 </span>
+
+                                ${aiBadge}
                             </div>
 
                             <p class="text-sm text-slate-400 mt-2 line-clamp-2">
@@ -623,7 +784,6 @@
         document.getElementById("modalTotalCount").textContent = currentTask.assignees_count || 0;
         document.getElementById("modalAcceptedCount").textContent = currentTask.accepted_count || 0;
         document.getElementById("modalStartedCount").textContent = currentTask.started_count || 0;
-        document.getElementById("modalDoneCount").textContent = currentTask.done_count || 0;
 
         document.getElementById("modalStartDate").textContent = currentTask.start_date || "-";
         document.getElementById("modalDueDate").textContent = currentTask.due_date || "-";
@@ -633,6 +793,13 @@
         renderPeople(currentTask.assignments || []);
         renderAttachments(attachments);
         renderComments(comments);
+
+        aiReviewBox.classList.add("hidden");
+        aiReviewBox.innerHTML = "";
+
+        if (currentTask.latest_ai_review) {
+            renderAiReview(currentTask.latest_ai_review);
+        }
 
         reviewModal.classList.remove("hidden");
     }
@@ -834,6 +1001,7 @@
 
     approveBtn.addEventListener("click", approveCurrentTask);
     rejectBtn.addEventListener("click", rejectCurrentTask);
+    aiCheckBtn.addEventListener("click", runAiCheck);
 
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
