@@ -27,7 +27,7 @@
             <a href="{% url 'home' %}" class="brand" aria-label="Task Manager home">
                 <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
                 <span class="brand-text">
-                    <span class="brand-title">Task Manager</span>
+                    <span class="brand-title">W-coin 2.0</span>
                     <span class="brand-subtitle">Organization workflow</span>
                 </span>
             </a>
@@ -65,6 +65,10 @@
                     <a href="{% url 'task_list' %}" class="sidebar-link">
                         <span class="nav-icon"><i class="fa-solid fa-list-check" style="color:#7dd3fc;"></i></span>
                         <span>Tasks</span>
+                    </a>
+                    <a href="{% url 'task_review_list' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-list-check" style="color:#7dd3fc;"></i></span>
+                        <span>Review Tasks</span>
                     </a>
                     {% endif %}
 
