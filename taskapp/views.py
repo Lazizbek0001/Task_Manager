@@ -31,10 +31,11 @@ def task_list(request):
 def task_create(request):
     organizations = Organization.objects.filter(is_active=True).order_by("name")
     access, sup = role_management(request)
-    if not access['org']:
-        return redirect('home')
-    else:
-        organizations = organizations.filter(id=access['org'])
+    if not sup:
+        if not access['org']:
+            return redirect('home')
+        else:
+            organizations = organizations.filter(id=access['org'])
 
     if request.method == "POST":
         title = request.POST.get("title", "").strip()
