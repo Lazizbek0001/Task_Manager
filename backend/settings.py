@@ -25,8 +25,11 @@ SECRET_KEY = 'django-insecure-tem)2@r_+jfw(sqz-m&e%y+&*zu5abn1^iju)yfgilmrakp+64
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://task.wcoin.uz",
+]
 
 # Application definition
 
