@@ -142,15 +142,16 @@ def task_assign(request, pk):
         pk=pk,
     )
     access, sup = role_management(request)
-    if not access['org']:
-        return redirect('home')
-    else:
-        if access['branch']:
-            if task.branch.id != access['branch']:
-                return redirect('home')
-        elif access['org']:
-            if task.organization.id != access['org']:
-                return redirect('home')
+    if not sup:
+        if not access['org']:
+            return redirect('home')
+        else:
+            if access['branch']:
+                if task.branch.id != access['branch']:
+                    return redirect('home')
+            elif access['org']:
+                if task.organization.id != access['org']:
+                    return redirect('home')
 
 
     if task.status == 'completed':
