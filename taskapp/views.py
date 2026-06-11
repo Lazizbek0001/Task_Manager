@@ -205,15 +205,16 @@ def task_assign(request, pk):
 def task_cancel(request, pk):
     task = get_object_or_404(Task, pk=pk)
     access, sup = role_management(request)
-    if not access['org']:
-        return redirect('home')
-    else:
-        if access['branch']:
-            if task.branch.id != access['branch']:
-                return redirect('home')
-        elif access['org']:
-            if task.organization.id != access['org']:
-                return redirect('home')
+    if not sup:
+        if not access['org']:
+            return redirect('home')
+        else:
+            if access['branch']:
+                if task.branch.id != access['branch']:
+                    return redirect('home')
+            elif access['org']:
+                if task.organization.id != access['org']:
+                    return redirect('home')
 
     if request.method != "POST":
         messages.error(request, "Invalid cancel request.")
@@ -396,15 +397,16 @@ def task_delete(request, pk):
 
     task = get_object_or_404(Task, pk=pk)
     access, sup = role_management(request)
-    if not access['org']:
-        return redirect('home')
-    else:
-        if access['branch']:
-            if task.branch.id != access['branch']:
-                return redirect('home')
-        elif access['org']:
-            if task.organization.id != access['org']:
-                return redirect('home')
+    if not sup:
+        if not access['org']:
+            return redirect('home')
+        else:
+            if access['branch']:
+                if task.branch.id != access['branch']:
+                    return redirect('home')
+            elif access['org']:
+                if task.organization.id != access['org']:
+                    return redirect('home')
     task.delete()
 
     return JsonResponse({
