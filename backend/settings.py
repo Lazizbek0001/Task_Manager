@@ -29,6 +29,7 @@ ALLOWED_HOSTS = ["*"]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://task.wcoin.uz",
+    "https://test3.mtutoshkent.uz"
 ]
 
 # Application definition
