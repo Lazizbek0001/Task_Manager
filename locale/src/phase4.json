@@ -1,0 +1,92 @@
+{
+  "Appeals due in 1 day": {
+    "uz": "Murojaat muddatiga 1 kun",
+    "ru": "Обращения: срок через 1 день",
+    "js": false
+  },
+  "Appeals due in 2 days": {
+    "uz": "Murojaat muddatiga 2 kun",
+    "ru": "Обращения: срок через 2 дня",
+    "js": false
+  },
+  "Appeals due in 3 days": {
+    "uz": "Murojaat muddatiga 3 kun",
+    "ru": "Обращения: срок через 3 дня",
+    "js": false
+  },
+  "Overdue appeals": {
+    "uz": "Muddati o‘tgan murojaatlar",
+    "ru": "Просроченные обращения",
+    "js": false
+  },
+  "Development stub": {
+    "uz": "Sinov rejimi",
+    "ru": "Тестовый режим",
+    "js": false
+  },
+  "The real OneID login is not connected yet. In development you can log in with an employee's PINFL.": {
+    "uz": "Haqiqiy OneID orqali kirish hali ulanmagan. Sinov rejimida xodimning JShShIR raqami bilan kirish mumkin.",
+    "ru": "Настоящий вход через OneID ещё не подключён. В режиме разработки можно войти по ПИНФЛ сотрудника.",
+    "js": false
+  },
+  "PINFL": {
+    "uz": "JShShIR",
+    "ru": "ПИНФЛ",
+    "js": false
+  },
+  "No active employee with this PINFL.": {
+    "uz": "Bu JShShIR bo‘yicha faol xodim topilmadi.",
+    "ru": "Нет активного сотрудника с таким ПИНФЛ.",
+    "js": false
+  },
+  "Login with OneID": {
+    "uz": "OneID orqali kirish",
+    "ru": "Войти через OneID",
+    "js": false
+  },
+  "External integrations": {
+    "uz": "Tashqi integratsiyalar",
+    "ru": "Внешние интеграции",
+    "js": false
+  },
+  "For approval": {
+    "uz": "Kelishish uchun",
+    "ru": "На согласовании",
+    "js": false
+  },
+  "For signing": {
+    "uz": "Imzolash uchun",
+    "ru": "На подписи",
+    "js": false
+  },
+  "Outgoing documents": {
+    "uz": "Chiquvchi hujjatlar",
+    "ru": "Исходящие документы",
+    "js": false
+  },
+  "Awaiting registration": {
+    "uz": "Ro‘yxatga olishni kutmoqda",
+    "ru": "Ожидают регистрации",
+    "js": false
+  },
+  "Files cannot be changed while the document is on approval or after signing.": {
+    "uz": "Hujjat kelishuvda yoki imzolangandan keyin fayllarni o‘zgartirib bo‘lmaydi.",
+    "ru": "Файлы нельзя менять, пока документ на согласовании, или после подписания.",
+    "js": false
+  },
+  "Sent for approval": {
+    "uz": "Kelishuvga yuborildi",
+    "ru": "Отправлено на согласование",
+    "js": false
+  },
+  "Approval cancelled": {
+    "uz": "Kelishuv bekor qilindi",
+    "ru": "Согласование отменено",
+    "js": false
+  },
+  "Delivered": {
+    "uz": "Yetkazildi",
+    "ru": "Доставлено",
+    "js": false
+  }
+}

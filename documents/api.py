@@ -17,6 +17,7 @@ from documents.services.distribution import acknowledge, send_document
 from documents.services.errors import ServiceError
 from documents.services.files import add_file
 from documents.services.registration import cancel_document, register_document
+from organizations.models import Organization
 from profiles.models import Profile
 
 
@@ -75,7 +76,18 @@ def document_list(request):
 
     items = []
     for row in page.object_list:
-        if box == "incoming":
+        if box in ("approvals", "signing"):
+            item = serialize_document(row.route.document)
+            item.update({
+                "step_status": row.status,
+                "step_status_display": row.get_status_display(),
+                "is_strict": row.is_strict,
+                "order": row.order,
+                "activated_at": row.activated_at.strftime("%d.%m.%Y %H:%M") if row.activated_at else "",
+                "decided_at": row.decided_at.strftime("%d.%m.%Y %H:%M") if row.decided_at else "",
+                "unseen": row.status == "pending",
+            })
+        elif box == "incoming":
             item = serialize_document(row.document)
             item.update({
                 "purpose": row.purpose,
@@ -87,6 +99,14 @@ def document_list(request):
             })
         else:
             item = serialize_document(row)
+            if box == "appeals" and hasattr(row, "appeal"):
+                item.update({
+                    "applicant": row.appeal.applicant_full_name,
+                    "applicant_pin": row.appeal.masked_pin,
+                    "appeal_type_display": row.appeal.get_appeal_type_display(),
+                    "channel_display": row.appeal.get_channel_display(),
+                    "legal_due_date": _date(row.appeal.legal_due_date),
+                })
         items.append(item)
 
     return JsonResponse({
@@ -140,6 +160,8 @@ def document_add_files(request, pk):
     from django.db import transaction
 
     document = _managed_document(request, pk)
+    if document.status in ("on_approval", "on_signing", "sent") or document.files.filter(is_locked=True).exists():
+        raise ServiceError(_("Files cannot be changed while the document is on approval or after signing."))
     uploads = request.FILES.getlist("files")
     if not uploads:
         raise ServiceError(_("Choose a file."))
@@ -175,10 +197,12 @@ def document_cancel(request, pk):
 @require_GET
 @json_endpoint
 def lookups(request):
+    from approvals.services import can_sign_documents
+
     profile = get_profile(request.user)
     org_id = profile.organization_id if profile else None
     org_q = Q(organization__isnull=True) | Q(organization_id=org_id)
-    employees = Profile.objects.filter(organization_id=org_id).select_related("branch", "user") if org_id else []
+    employees = Profile.objects.filter(organization_id=org_id).select_related("branch", "user", "edo") if org_id else []
     return JsonResponse({
         "success": True,
         "can_register": can_register(request.user),
@@ -189,8 +213,13 @@ def lookups(request):
         ] if org_id else [],
         "hashtags": [{"id": h.pk, "name": h.name, "color": h.color} for h in Hashtag.objects.filter(org_q)],
         "employees": [
-            {"id": p.pk, "name": p.full_name, "branch": p.branch.name if p.branch_id else ""}
+            {"id": p.pk, "name": p.full_name, "branch": p.branch.name if p.branch_id else "",
+             "can_sign": can_sign_documents(p)}
             for p in employees
+        ],
+        "organizations": [
+            {"id": o.pk, "name": o.name}
+            for o in Organization.objects.filter(is_active=True).exclude(pk=org_id).order_by("name")
         ],
     })
 
@@ -274,3 +303,16 @@ resolution_return = _resolution_action(_return, _lazy("Sent back for rework."))
 resolution_retake = _resolution_action(_retake, _lazy("Re-taken under control."))
 resolution_uncontrol = _resolution_action(_uncontrol, _lazy("Removed from control."))
 resolution_cancel = _resolution_action(_cancel, _lazy("Resolution cancelled."))
+
+
+@require_POST
+@json_endpoint
+def appeal_create(request):
+    from documents.services.appeals import register_appeal
+
+    document = register_appeal(request.user, request.POST, files=request.FILES.getlist("files"))
+    return JsonResponse({
+        "success": True,
+        "message": _("Appeal %(code)s registered.") % {"code": document.reg_code},
+        "url": reverse("edo_document_detail", args=[document.pk]),
+    })

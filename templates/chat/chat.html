@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Chat" %} | Task Manager{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/chat.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="chat" id="chat" data-open-profile="{{ open_profile }}"
+         data-url-conversations="{% url 'chat_api_conversations' %}"
+         data-url-direct="{% url 'chat_api_direct' %}"
+         data-url-people="{% url 'chat_api_people' %}"
+         data-url-unread="{% url 'chat_api_unread' %}"
+         data-url-messages="{% url 'chat_api_messages' 0 %}">
+    <aside class="chat-side" id="chatSide" aria-label="{% translate 'Chats' %}">
+        <div class="chat-side-head">
+            <h1 class="chat-title">{% translate "Chat" %}</h1>
+            <input type="search" id="chatSearch" class="input-liquid" autocomplete="off"
+                   placeholder="{% translate 'Search employee...' %}" aria-label="{% translate 'Search employee...' %}">
+        </div>
+        <div class="chat-people" id="chatPeople" hidden></div>
+        <div class="chat-list" id="chatList"></div>
+    </aside>
+
+    <div class="chat-main" id="chatMain">
+        <div class="chat-empty" id="chatEmpty">
+            <i class="fa-regular fa-comments"></i>
+            <p>{% translate "Select a chat" %}</p>
+        </div>
+
+        <div class="chat-pane" id="chatPane" hidden>
+            <header class="chat-pane-head">
+                <button type="button" class="icon-btn chat-back" id="chatBack" aria-label="{% translate 'Back' %}">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="chat-avatar" id="chatHeadAvatar"></div>
+                <div class="chat-head-text">
+                    <div class="chat-head-name" id="chatHeadName"></div>
+                    <div class="chat-head-sub" id="chatHeadSub"></div>
+                </div>
+            </header>
+
+            <div class="chat-messages" id="chatMessages">
+                <button type="button" class="btn-soft chat-more" id="chatMore" hidden>{% translate "Load earlier messages" %}</button>
+                <div id="chatMessageList"></div>
+            </div>
+
+            <form class="chat-composer" id="chatForm" novalidate>
+                <div class="chat-error" id="chatError" role="alert" hidden></div>
+                <div class="chat-file" id="chatFile" hidden>
+                    <i class="fa-solid fa-paperclip"></i>
+                    <span class="chat-file-name" id="chatFileName"></span>
+                    <button type="button" class="icon-btn" id="chatFileRemove" aria-label="{% translate 'Remove file' %}">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="chat-composer-row">
+                    <input type="file" id="chatFileInput" hidden
+                           accept=".pdf,.doc,.docx,.xls,.xlsx,.odt,.ods,.rtf,.txt,.jpg,.jpeg,.png">
+                    <button type="button" class="icon-btn" id="chatAttach" aria-label="{% translate 'Attach file' %}">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <textarea id="chatInput" class="input-liquid" rows="1" maxlength="5000"
+                              placeholder="{% translate 'Write a message...' %}"
+                              aria-label="{% translate 'Write a message...' %}"></textarea>
+                    <button type="submit" class="btn-liquid" id="chatSend">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span class="chat-send-text">{% translate "Send" %}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

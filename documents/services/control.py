@@ -46,7 +46,8 @@ def recompute_document(document):
 
     if not live:
         status = "awaiting_resolution" if document.direction in ("incoming", "appeal") else "none"
-        due = None
+        appeal = getattr(document, "appeal", None) if document.direction == "appeal" else None
+        due = appeal.legal_due_date if appeal else None
     else:
         open_ = [r for r in live if r.status in ("active", "rework")]
         if open_:
@@ -59,7 +60,7 @@ def recompute_document(document):
         ends = [r.end_date for r in controlled_open if r.end_date]
         due = min(ends) if ends else None
 
-    is_controlled = any(r.is_controlled for r in live)
+    is_controlled = any(r.is_controlled for r in live) or (not live and document.direction == "appeal")
     if (document.execution_status, document.control_due_date, document.is_controlled) != (status, due, is_controlled):
         Document.objects.filter(pk=document.pk).update(
             execution_status=status, control_due_date=due, is_controlled=is_controlled,

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Register appeal" %} | Task Manager{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/edo_detail.css' %}">
+<style>
+    .ap-deadline { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(109, 114, 246, .12); font-size: 14px; }
+    .ap-deadline i { color: #8b90ff; }
+    .ap-privacy { font-size: 12px; opacity: .6; display: flex; align-items: center; gap: 6px; margin: 12px 0 0; }
+    .ap-form-wrap, .ap-form-wrap .ed-card { min-width: 0; max-width: 100%; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ed-page ap-form-wrap" id="edoForm"
+     data-create-url="{% url 'edo_api_appeal_create' %}"
+     data-due-days="{{ due_days }}"
+     data-max-mb="20">
+
+    <div>
+        <h1 class="ed-page-title">{% translate "Register appeal" %}</h1>
+        <p class="ed-page-sub">{% translate "Record a citizen appeal, attach files and start the legal answer period." %}</p>
+    </div>
+
+    <form class="ed-form" id="edoAppealForm" novalidate>
+        <div class="ed-error" id="edoFormError" role="alert"><i class="fa-solid fa-circle-exclamation"></i><span id="edoFormErrorText"></span></div>
+
+        <div class="ap-deadline" id="apDeadline"><i class="fa-solid fa-hourglass-half"></i><span>{% translate "Answer deadline:" %} <strong id="apDeadlineDate"></strong></span></div>
+
+        <section class="ed-card" aria-labelledby="apSecApplicant">
+            <h2 class="ed-card-title" id="apSecApplicant"><i class="fa-solid fa-user"></i>{% translate "Applicant" %}</h2>
+            <div class="ed-grid">
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="apName">{% translate "Full name" %}<span class="ed-req">*</span></label>
+                    <input class="input-liquid" type="text" id="apName" name="applicant_full_name" maxlength="255" autocomplete="off" required>
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="apPin">{% translate "PINFL" %}</label>
+                    <input class="input-liquid" type="text" id="apPin" name="applicant_pin" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="{% translate '14 digits' %}">
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="apPhone">{% translate "Phone" %}</label>
+                    <input class="input-liquid" type="tel" id="apPhone" name="phone" maxlength="40" autocomplete="off">
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="apEmail">{% translate "E-mail" %}</label>
+                    <input class="input-liquid" type="email" id="apEmail" name="email" maxlength="254" autocomplete="off">
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="apAddress">{% translate "Address" %}</label>
+                    <input class="input-liquid" type="text" id="apAddress" name="address" maxlength="255" autocomplete="off">
+                </div>
+            </div>
+            <p class="ap-privacy"><i class="fa-solid fa-lock"></i>{% translate "Personal data is visible only to people working on this appeal." %}</p>
+        </section>
+
+        <section class="ed-card" aria-labelledby="apSecAppeal">
+            <h2 class="ed-card-title" id="apSecAppeal"><i class="fa-solid fa-envelope-open-text"></i>{% translate "Appeal" %}</h2>
+            <div class="ed-grid">
+                <div class="ed-field">
+                    <label class="ed-label" for="apType">{% translate "Appeal type" %}<span class="ed-req">*</span></label>
+                    <select class="input-liquid" id="apType" name="appeal_type" required>
+                        {% for value, label in appeal_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="apChannel">{% translate "Channel" %}<span class="ed-req">*</span></label>
+                    <select class="input-liquid" id="apChannel" name="channel" required>
+                        {% for value, label in channels %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="apSummary">{% translate "Summary" %}<span class="ed-req">*</span></label>
+                    <textarea class="input-liquid" id="apSummary" name="summary" maxlength="1000" rows="3" required></textarea>
+                </div>
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="apBody">{% translate "Content" %}</label>
+                    <textarea class="input-liquid" id="apBody" name="body" rows="5"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section class="ed-card" aria-labelledby="edSecFiles">
+            <h2 class="ed-card-title" id="edSecFiles"><i class="fa-solid fa-paperclip"></i>{% translate "Files" %}<span class="ed-count" style="margin-left:auto">{% translate "Optional" %}</span></h2>
+            <div class="ed-drop" id="edDrop" role="button" tabindex="0" aria-label="{% translate 'Choose files' %}">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <strong>{% translate "Drop files here or click to choose" %}</strong>
+                <span>{% translate "The first file becomes the main file. Up to 20 MB each." %}</span>
+            </div>
+            <input type="file" id="edFiles" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.odt,.ods,.rtf,.txt,.jpg,.jpeg,.png">
+            <ul class="ed-filelist" id="edFileList"></ul>
+        </section>
+
+        <div class="ed-actions">
+            <a class="btn-soft" href="{% url 'edo_my' %}">{% translate "Cancel" %}</a>
+            <button type="submit" class="btn-liquid" id="edSubmit"><i class="fa-solid fa-check"></i><span>{% translate "Register appeal" %}</span></button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/edo_appeal_form.js' %}"></script>
+{% endblock %}

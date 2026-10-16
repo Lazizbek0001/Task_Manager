@@ -30,6 +30,8 @@ urlpatterns = [
     path("calendar/", include("taskapp.calendar_urls")),
     path("statistics/", include("taskapp.stats_urls")),
     path("edo/", include("documents.urls")),
+    path("chat/", include("chat.urls")),
+    path("auth/", include("integrations.urls")),
 ]
 
 if settings.DEBUG:

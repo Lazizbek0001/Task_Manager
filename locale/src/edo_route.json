@@ -1,0 +1,295 @@
+{
+  "Approval route": {
+    "uz": "Kelishish yo‘nalishi",
+    "ru": "Маршрут согласования",
+    "js": false
+  },
+  "Approve": {
+    "uz": "Kelishish",
+    "ru": "Согласовать",
+    "js": false
+  },
+  "Approve document": {
+    "uz": "Hujjatni kelishish",
+    "ru": "Согласовать документ",
+    "js": false
+  },
+  "Approve with remarks": {
+    "uz": "Izoh bilan kelishish",
+    "ru": "Согласовать с замечаниями",
+    "js": false
+  },
+  "Reject document": {
+    "uz": "Hujjatni rad etish",
+    "ru": "Отклонить документ",
+    "js": false
+  },
+  "Sign": {
+    "uz": "Imzolash",
+    "ru": "Подписать",
+    "js": false
+  },
+  "Sign document": {
+    "uz": "Hujjatni imzolash",
+    "ru": "Подписание документа",
+    "js": false
+  },
+  "Refuse to sign": {
+    "uz": "Imzolashdan bosh tortish",
+    "ru": "Отказаться от подписи",
+    "js": false
+  },
+  "Edit route": {
+    "uz": "Yo‘nalishni tahrirlash",
+    "ru": "Изменить маршрут",
+    "js": false
+  },
+  "Send for approval": {
+    "uz": "Kelishuvga yuborish",
+    "ru": "Отправить на согласование",
+    "js": false
+  },
+  "Send the document for approval? The route cannot be edited afterwards.": {
+    "uz": "Hujjat kelishuvga yuborilsinmi? Keyin yo‘nalishni o‘zgartirib bo‘lmaydi.",
+    "ru": "Отправить документ на согласование? После этого маршрут нельзя изменить.",
+    "js": true
+  },
+  "Cancel approval": {
+    "uz": "Kelishuvni bekor qilish",
+    "ru": "Отменить согласование",
+    "js": false
+  },
+  "Cancel the approval? The document will return to draft.": {
+    "uz": "Kelishuv bekor qilinsinmi? Hujjat qoralamaga qaytadi.",
+    "ru": "Отменить согласование? Документ вернётся в черновик.",
+    "js": true
+  },
+  "Register this document?": {
+    "uz": "Ushbu hujjat ro‘yxatga olinsinmi?",
+    "ru": "Зарегистрировать этот документ?",
+    "js": true
+  },
+  "Received electronically from": {
+    "uz": "Elektron tarzda olingan, yuboruvchi:",
+    "ru": "Получено электронно от",
+    "js": false
+  },
+  "Round": {
+    "uz": "Davra",
+    "ru": "Круг",
+    "js": false
+  },
+  "Finished": {
+    "uz": "Yakunlangan",
+    "ru": "Завершено",
+    "js": false
+  },
+  "Stage": {
+    "uz": "Bosqich",
+    "ru": "Этап",
+    "js": true
+  },
+  "Signing": {
+    "uz": "Imzolash",
+    "ru": "Подписание",
+    "js": true
+  },
+  "Approver": {
+    "uz": "Kelishuvchi",
+    "ru": "Согласующий",
+    "js": true
+  },
+  "Approvers": {
+    "uz": "Kelishuvchilar",
+    "ru": "Согласующие",
+    "js": false
+  },
+  "Signer": {
+    "uz": "Imzolovchi",
+    "ru": "Подписант",
+    "js": true
+  },
+  "Signers": {
+    "uz": "Imzolovchilar",
+    "ru": "Подписанты",
+    "js": false
+  },
+  "No route steps yet.": {
+    "uz": "Yo‘nalish bosqichlari hali yo‘q.",
+    "ru": "Шагов маршрута пока нет.",
+    "js": true
+  },
+  "Planned recipients": {
+    "uz": "Rejalashtirilgan qabul qiluvchilar",
+    "ru": "Планируемые получатели",
+    "js": false
+  },
+  "No planned recipients.": {
+    "uz": "Rejalashtirilgan qabul qiluvchilar yo‘q.",
+    "ru": "Планируемых получателей нет.",
+    "js": true
+  },
+  "Not a legal signature": {
+    "uz": "Yuridik kuchga ega imzo emas",
+    "ru": "Не является юридически значимой подписью",
+    "js": false
+  },
+  "File": {
+    "uz": "Fayl",
+    "ru": "Файл",
+    "js": false
+  },
+  "Development signature: it only confirms your password and is not a legally valid electronic signature.": {
+    "uz": "Ishlab chiqish imzosi: u faqat parolingizni tasdiqlaydi va yuridik kuchga ega elektron imzo emas.",
+    "ru": "Тестовая подпись: она лишь подтверждает ваш пароль и не является юридически значимой электронной подписью.",
+    "js": false
+  },
+  "This is a strict step: rejecting it stops the route and returns the document to the author.": {
+    "uz": "Bu qat’iy bosqich: rad etish yo‘nalishni to‘xtatadi va hujjatni muallifga qaytaradi.",
+    "ru": "Это строгий шаг: отклонение остановит маршрут и вернёт документ автору.",
+    "js": false
+  },
+  "Approvers decide first, stage by stage. Employees in the same stage approve in parallel. Signers sign after all approvals.": {
+    "uz": "Avval kelishuvchilar bosqichma-bosqich qaror qiladi. Bir bosqichdagi xodimlar parallel kelishadi. Imzolovchilar barcha kelishuvlardan keyin imzolaydi.",
+    "ru": "Сначала решают согласующие, этап за этапом. Сотрудники одного этапа согласуют параллельно. Подписанты подписывают после всех согласований.",
+    "js": false
+  },
+  "Add approver": {
+    "uz": "Kelishuvchi qo‘shish",
+    "ru": "Добавить согласующего",
+    "js": false
+  },
+  "Add signer": {
+    "uz": "Imzolovchi qo‘shish",
+    "ru": "Добавить подписанта",
+    "js": false
+  },
+  "Add recipient": {
+    "uz": "Qabul qiluvchi qo‘shish",
+    "ru": "Добавить получателя",
+    "js": false
+  },
+  "They receive the document after it is signed.": {
+    "uz": "Ular hujjatni imzolangandan keyin oladi.",
+    "ru": "Они получат документ после подписания.",
+    "js": false
+  },
+  "Route preview": {
+    "uz": "Yo‘nalish ko‘rinishi",
+    "ru": "Предпросмотр маршрута",
+    "js": false
+  },
+  "Save route": {
+    "uz": "Yo‘nalishni saqlash",
+    "ru": "Сохранить маршрут",
+    "js": false
+  },
+  "Applicant": {
+    "uz": "Murojaatchi",
+    "ru": "Заявитель",
+    "js": false
+  },
+  "Full name": {
+    "uz": "F.I.Sh.",
+    "ru": "ФИО",
+    "js": false
+  },
+  "Appeal type": {
+    "uz": "Murojaat turi",
+    "ru": "Тип обращения",
+    "js": false
+  },
+  "Channel": {
+    "uz": "Kanal",
+    "ru": "Канал",
+    "js": false
+  },
+  "Legal deadline": {
+    "uz": "Qonuniy muddat",
+    "ru": "Законный срок",
+    "js": false
+  },
+  "Answered": {
+    "uz": "Javob berilgan",
+    "ru": "Дан ответ",
+    "js": false
+  },
+  "Personal data. Viewing is logged.": {
+    "uz": "Shaxsiy ma’lumotlar. Ko‘rish qayd etiladi.",
+    "ru": "Персональные данные. Просмотр фиксируется.",
+    "js": false
+  },
+  "Purpose": {
+    "js": true
+  },
+  "A comment is required.": {
+    "uz": "Izoh majburiy.",
+    "ru": "Комментарий обязателен.",
+    "js": true
+  },
+  "A rejection on a strict step stops the whole route.": {
+    "uz": "Qat’iy bosqichdagi rad etish butun yo‘nalishni to‘xtatadi.",
+    "ru": "Отклонение на строгом шаге останавливает весь маршрут.",
+    "js": true
+  },
+  "Add at least one signer to the route.": {
+    "uz": "Yo‘nalishga kamida bitta imzolovchi qo‘shing.",
+    "ru": "Добавьте в маршрут хотя бы одного подписанта.",
+    "js": true
+  },
+  "Choose an employee in every row or remove empty rows.": {
+    "uz": "Har bir qatorda xodimni tanlang yoki bo‘sh qatorlarni olib tashlang.",
+    "ru": "Выберите сотрудника в каждой строке или удалите пустые строки.",
+    "js": true
+  },
+  "Choose employee": {
+    "uz": "Xodimni tanlang",
+    "ru": "Выберите сотрудника",
+    "js": true
+  },
+  "Enter your password.": {
+    "uz": "Parolingizni kiriting.",
+    "ru": "Введите ваш пароль.",
+    "js": true
+  },
+  "In parallel with previous": {
+    "uz": "Oldingisi bilan parallel",
+    "ru": "Параллельно с предыдущим",
+    "js": true
+  },
+  "Move down": {
+    "uz": "Pastga siljitish",
+    "ru": "Переместить вниз",
+    "js": true
+  },
+  "Move up": {
+    "uz": "Yuqoriga siljitish",
+    "ru": "Переместить вверх",
+    "js": true
+  },
+  "No approvers. The document will go straight to signing.": {
+    "uz": "Kelishuvchilar yo‘q. Hujjat to‘g‘ridan-to‘g‘ri imzolashga o‘tadi.",
+    "ru": "Согласующих нет. Документ сразу пойдёт на подписание.",
+    "js": true
+  },
+  "No signers yet.": {
+    "uz": "Imzolovchilar hali yo‘q.",
+    "ru": "Подписантов пока нет.",
+    "js": true
+  },
+  "Recipient": {
+    "uz": "Qabul qiluvchi",
+    "ru": "Получатель",
+    "js": true
+  },
+  "Signing is not available.": {
+    "uz": "Imzolash mavjud emas.",
+    "ru": "Подписание недоступно.",
+    "js": true
+  },
+  "Your account password": {
+    "uz": "Hisobingiz paroli",
+    "ru": "Пароль вашей учётной записи",
+    "js": true
+  }
+}

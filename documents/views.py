@@ -1,4 +1,5 @@
 """Document pages. Lists and actions talk to documents.api via fetch."""
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, render
@@ -15,12 +16,17 @@ BOX_TITLES = {
     "my": gettext_lazy("My documents"),
     "registry": gettext_lazy("Document registry"),
     "control": gettext_lazy("Under my control"),
+    "approvals": gettext_lazy("For approval"),
+    "signing": gettext_lazy("For signing"),
+    "outgoing": gettext_lazy("Outgoing documents"),
+    "awaiting": gettext_lazy("Awaiting registration"),
+    "appeals": gettext_lazy("Citizen appeals"),
 }
 
 
 @login_required(login_url="login")
 def document_list(request, box):
-    if box == "registry" and not can_see_registry(request.user):
+    if box in ("registry", "awaiting") and not can_see_registry(request.user):
         return render(request, "edo/no_access.html", status=403)
     return render(request, "edo/document_list.html", {
         "box": box,
@@ -40,6 +46,54 @@ def document_new(request):
 
 
 @login_required(login_url="login")
+def appeal_new(request):
+    from documents.models import AppealDetails
+
+    if not can_register(request.user):
+        return render(request, "edo/no_access.html", status=403)
+    return render(request, "edo/appeal_form.html", {
+        "appeal_types": AppealDetails.TYPE_CHOICES,
+        "channels": AppealDetails.CHANNEL_CHOICES,
+        "due_days": settings.EDO_APPEAL_DUE_DAYS,
+    })
+
+
+@login_required(login_url="login")
+def draft_new(request):
+    if get_profile(request.user) is None:
+        return render(request, "edo/no_access.html", status=403)
+    return render(request, "edo/draft_form.html", {
+        "directions": [d for d in DIRECTION_CHOICES if d[0] in ("outgoing", "internal")],
+    })
+
+
+def _route_context(request, document):
+    """Approval route data for the document card (empty when there is no route)."""
+    from approvals.models import ApprovalRoute
+    from approvals.services import can_sign_documents, is_author
+    from approvals.signing import get_backend
+
+    try:
+        route = document.approval_route
+    except ApprovalRoute.DoesNotExist:
+        return {"route": None}
+    profile = get_profile(request.user)
+    steps = list(route.steps.select_related("profile", "profile__branch").prefetch_related("signature"))
+    mine = next((s for s in steps if profile and s.profile_id == profile.id and s.status == "pending"), None)
+    author = is_author(request.user, document)
+    return {
+        "route": route,
+        "route_steps": steps,
+        "my_step": mine,
+        "is_author": author,
+        "can_edit_route": author and document.status == "draft",
+        "can_cancel_route": author and document.status in ("on_approval", "on_signing"),
+        "planned_deliveries": document.planned_deliveries.select_related("profile"),
+        "signing_backend": get_backend(),
+    }
+
+
+@login_required(login_url="login")
 def document_detail(request, pk):
     document = get_object_or_404(
         document_scope(request.user).select_related(
@@ -49,6 +103,12 @@ def document_detail(request, pk):
     )
     profile = get_profile(request.user)
     mark_seen(document, profile)
+
+    appeal = getattr(document, "appeal", None) if document.direction == "appeal" else None
+    if appeal is not None:
+        from documents.services.appeals import log_personal_data_view
+
+        log_personal_data_view(request.user, document)
 
     my_rows = list(document.recipients.filter(profile=profile)) if profile else []
 
@@ -76,6 +136,13 @@ def document_detail(request, pk):
         "can_acknowledge": any(r.acknowledged_at is None for r in my_rows),
         "resolutions": resolutions,
         "can_write_resolution": can_write_resolution(request.user, document),
+        "can_accept_arrival": (
+            document.direction == "incoming" and document.status == "draft" and bool(document.source_document_id)
+            and can_register(request.user) and profile is not None
+            and profile.organization_id == document.organization_id
+        ),
+        "appeal": appeal,
+        **_route_context(request, document),
     })
 
 

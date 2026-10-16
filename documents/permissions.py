@@ -53,14 +53,21 @@ def document_scope(user):
     if not profile:
         return docs.none()
 
-    personal = Q(recipients__profile=profile) | Q(created_by=profile) | Q(registered_by=profile)
+    from approvals.models import ApprovalStep
+
+    reached = ApprovalStep.objects.filter(profile=profile).exclude(status="waiting").values("route__document_id")
+    personal = (
+        Q(recipients__profile=profile) | Q(created_by=profile) | Q(registered_by=profile)
+        | Q(pk__in=reached)  # approvers and signers, once their step is reached
+    )
+    # Drafts of outgoing/internal documents stay private to their author and route.
+    org_wide = Q(organization_id=profile.organization_id) & ~Q(status="draft", direction__in=["outgoing", "internal"])
     if is_org_admin(profile):
-        return docs.filter(Q(organization_id=profile.organization_id) | personal).distinct()
+        return docs.filter(org_wide | personal).distinct()
     if is_branch_admin(profile) or capability(profile).is_registrar:
-        branch_q = Q(organization_id=profile.organization_id)
-        if not is_org_admin(profile) and profile.branch_id:
-            branch_q &= Q(branch_id=profile.branch_id) | Q(branch__isnull=True)
-        return docs.filter(branch_q | personal).distinct()
+        if profile.branch_id:
+            org_wide &= Q(branch_id=profile.branch_id) | Q(branch__isnull=True)
+        return docs.filter(org_wide | personal).distinct()
     return docs.filter(personal).distinct()
 
 

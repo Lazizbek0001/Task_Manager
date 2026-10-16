@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}OneID | Task Manager{% endblock %}
+
+{% block content %}
+<section class="oneid-stub">
+    <span class="badge"><i class="fa-solid fa-flask"></i>{% translate "Development stub" %}</span>
+    <h1><i class="fa-solid fa-id-card"></i> OneID</h1>
+    <p>{% translate "The real OneID login is not connected yet. In development you can log in with an employee's PINFL." %}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="oneidPin">{% translate "PINFL" %}</label>
+        <input id="oneidPin" name="pin" class="input-liquid" inputmode="numeric" maxlength="14" autocomplete="off" required autofocus>
+        {% if error %}<p class="oneid-error" role="alert">{{ error }}</p>{% endif %}
+        <button type="submit" class="btn-liquid">{% translate "Continue" %}</button>
+    </form>
+</section>
+
+<style>
+    .oneid-stub { max-width: 420px; margin: 8vh auto 0; padding: 1.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); }
+    .oneid-stub h1 { margin: 1rem 0 .4rem; font-size: 1.4rem; font-weight: 700; }
+    .oneid-stub > p { margin: 0 0 1.25rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .oneid-stub form { display: grid; gap: .5rem; }
+    .oneid-stub label { color: var(--muted); font-size: .85rem; }
+    .oneid-stub .btn-liquid { margin-top: .5rem; min-height: 40px; }
+    .oneid-error { margin: 0; color: #fda4af; font-size: .85rem; }
+</style>
+{% endblock %}

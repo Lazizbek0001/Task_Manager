@@ -15,7 +15,15 @@
      data-ack-url="{% url 'edo_api_document_acknowledge' document.pk %}"
      data-cancel-url="{% url 'edo_api_document_cancel' document.pk %}"
      data-resolution-create-url="{% url 'edo_api_resolution_create' document.pk %}"
-     data-resolution-action-url="{% url 'edo_api_resolution_accept' 0 %}">
+     data-resolution-action-url="{% url 'edo_api_resolution_accept' 0 %}"
+     data-route-set-url="{% url 'edo_api_route_set' document.pk %}"
+     data-route-start-url="{% url 'edo_api_route_start' document.pk %}"
+     data-route-cancel-url="{% url 'edo_api_route_cancel' document.pk %}"
+     data-decide-url="{% url 'edo_api_decide' document.pk %}"
+     data-sign-challenge-url="{% url 'edo_api_sign_challenge' document.pk %}"
+     data-sign-url="{% url 'edo_api_sign' document.pk %}"
+     data-refuse-sign-url="{% url 'edo_api_refuse_sign' document.pk %}"
+     data-accept-arrival-url="{% url 'edo_api_accept_arrival' document.pk %}">
 
     <div class="ed-toast" id="edToast" role="alert"></div>
 
@@ -45,6 +53,25 @@
 
             {% if document.status != "cancelled" %}
             <div class="ed-buttons">
+                {% if route and my_step and my_step.kind == "approve" %}
+                <button type="button" class="btn-liquid" data-route-decide="approved" data-title="{% translate 'Approve document' %}" data-submit="{% translate 'Approve' %}"><i class="fa-solid fa-check"></i>{% translate "Approve" %}</button>
+                <button type="button" class="btn-soft" data-route-decide="approved_with_remarks" data-title="{% translate 'Approve with remarks' %}" data-submit="{% translate 'Approve with remarks' %}"><i class="fa-solid fa-comment-dots"></i>{% translate "Approve with remarks" %}</button>
+                <button type="button" class="btn-danger" data-route-decide="rejected" data-title="{% translate 'Reject document' %}" data-submit="{% translate 'Reject' %}"><i class="fa-solid fa-xmark"></i>{% translate "Reject" %}</button>
+                {% endif %}
+                {% if route and my_step and my_step.kind == "sign" %}
+                <button type="button" class="btn-liquid" id="edSignBtn"><i class="fa-solid fa-signature"></i>{% translate "Sign" %}</button>
+                <button type="button" class="btn-danger" data-open-modal="edRefuseModal"><i class="fa-solid fa-ban"></i>{% translate "Refuse to sign" %}</button>
+                {% endif %}
+                {% if route and can_edit_route %}
+                <button type="button" class="btn-soft" data-open-modal="edRouteModal"><i class="fa-solid fa-route"></i>{% translate "Edit route" %}</button>
+                <button type="button" class="btn-liquid" id="edRouteStartBtn" data-confirm="{% translate 'Send the document for approval? The route cannot be edited afterwards.' %}"><i class="fa-solid fa-paper-plane"></i>{% translate "Send for approval" %}</button>
+                {% endif %}
+                {% if route and can_cancel_route %}
+                <button type="button" class="btn-danger" id="edRouteCancelBtn" data-confirm="{% translate 'Cancel the approval? The document will return to draft.' %}"><i class="fa-solid fa-rotate-left"></i>{% translate "Cancel approval" %}</button>
+                {% endif %}
+                {% if can_accept_arrival %}
+                <button type="button" class="btn-liquid" id="edArrivalBtn" data-confirm="{% translate 'Register this document?' %}"><i class="fa-solid fa-file-circle-check"></i>{% translate "Register" %}</button>
+                {% endif %}
                 {% if can_acknowledge %}
                 <button type="button" class="btn-liquid" id="edAckBtn"><i class="fa-solid fa-check-double"></i>{% translate "Acknowledge" %}</button>
                 {% endif %}
@@ -63,6 +90,26 @@
 
     <div class="ed-cols">
         <div class="ed-col">
+            {% if appeal %}
+            {% now "Y-m-d" as today_str %}
+            <section class="ed-card ed-appeal" id="edAppeal">
+                <h2 class="ed-card-title"><i class="fa-solid fa-user"></i>{% translate "Applicant" %}</h2>
+                <dl class="ed-dl">
+                    <dt>{% translate "Full name" %}</dt><dd>{{ appeal.applicant_full_name }}</dd>
+                    {% if appeal.applicant_pin %}<dt>{% translate "PINFL" %}</dt><dd>{{ appeal.applicant_pin }}</dd>{% endif %}
+                    {% if appeal.phone %}<dt>{% translate "Phone" %}</dt><dd>{{ appeal.phone }}</dd>{% endif %}
+                    {% if appeal.email %}<dt>{% translate "E-mail" %}</dt><dd>{{ appeal.email }}</dd>{% endif %}
+                    {% if appeal.address %}<dt>{% translate "Address" %}</dt><dd>{{ appeal.address }}</dd>{% endif %}
+                    <dt>{% translate "Appeal type" %}</dt><dd>{{ appeal.get_appeal_type_display }}</dd>
+                    <dt>{% translate "Channel" %}</dt><dd>{{ appeal.get_channel_display }}</dd>
+                    <dt>{% translate "Legal deadline" %}</dt>
+                    <dd>{% if appeal.legal_due_date|date:"Y-m-d" < today_str and document.execution_status != "completed" and document.execution_status != "completed_late" %}<span class="ed-overdue">{{ appeal.legal_due_date|date:"d.m.Y" }} &middot; {% translate "Overdue" %}</span>{% else %}{{ appeal.legal_due_date|date:"d.m.Y" }}{% endif %}</dd>
+                    {% if appeal.answered_at %}<dt>{% translate "Answered" %}</dt><dd>{{ appeal.answered_at|date:"d.m.Y H:i" }}</dd>{% endif %}
+                </dl>
+                <p class="ed-hint"><i class="fa-solid fa-shield-halved"></i> {% translate "Personal data. Viewing is logged." %}</p>
+            </section>
+            {% endif %}
+
             <section class="ed-card">
                 <h2 class="ed-card-title"><i class="fa-solid fa-file-lines"></i>{% translate "Information" %}</h2>
                 <p class="ed-summary">{{ document.summary }}</p>
@@ -93,6 +140,63 @@
                     <dd>{{ document.registered_by.full_name|default:"—" }}{% if document.created %} · {{ document.created|date:"d.m.Y H:i" }}{% endif %}</dd>
                 </dl>
             </section>
+
+            {% if document.source_document_id %}
+            <section class="ed-card ed-route-note">
+                <p><i class="fa-solid fa-envelope-circle-check"></i>{% translate "Received electronically from" %} <b>{{ document.source_document.organization.name }}</b></p>
+            </section>
+            {% endif %}
+
+            {% if route %}
+            <section class="ed-card ed-route" id="edRoute">
+                <h2 class="ed-card-title"><i class="fa-solid fa-route"></i>{% translate "Approval route" %}<span class="ed-count">{{ route_steps|length }}</span></h2>
+                <div class="ed-route-head">
+                    <span class="badge {% if route.status == 'approved' %}is-ok{% elif route.status == 'rejected' or route.status == 'cancelled' %}is-bad{% elif route.status == 'partially_approved' %}is-warn{% elif route.status == 'in_progress' %}is-accent{% endif %}">{{ route.get_status_display }}</span>
+                    {% if route.round > 1 %}<span class="ed-route-round">{% translate "Round" %} {{ route.round }}</span>{% endif %}
+                    {% if route.started_at %}<span class="ed-route-round">{% translate "Started" %}: {{ route.started_at|date:"d.m.Y H:i" }}</span>{% endif %}
+                    {% if route.finished_at %}<span class="ed-route-round">{% translate "Finished" %}: {{ route.finished_at|date:"d.m.Y H:i" }}</span>{% endif %}
+                </div>
+                {% if route_steps %}
+                <ol class="ed-steps" id="edRouteSteps">
+                    {% for step in route_steps %}
+                    {% ifchanged step.kind step.order %}<li class="ed-stage-label">{% if step.kind == "sign" %}{% translate "Signing" %}{% else %}{% translate "Stage" %} {{ step.order }}{% endif %}</li>{% endifchanged %}
+                    <li class="ed-step is-{{ step.status }}" data-step-profile="{{ step.profile_id }}" data-step-name="{{ step.profile.full_name }}" data-step-order="{{ step.order }}" data-step-kind="{{ step.kind }}" data-step-strict="{{ step.is_strict|yesno:'1,0' }}">
+                        <div class="ed-step-top">
+                            <div class="ed-step-who">
+                                <span class="ed-step-name">{{ step.profile.full_name }}</span>
+                                <span class="ed-step-sub">{% if step.profile.branch %}{{ step.profile.branch.name }} &middot; {% endif %}{% if step.kind == "sign" %}<i class="fa-solid fa-signature"></i>{% translate "Signer" %}{% else %}<i class="fa-solid fa-user-check"></i>{% translate "Approver" %}{% endif %}{% if step.is_strict %} &middot; <span class="ed-step-strict"><i class="fa-solid fa-lock"></i>{% translate "Strict" %}</span>{% endif %}</span>
+                            </div>
+                            <span class="badge {% if step.status == 'approved' or step.status == 'signed' %}is-ok{% elif step.status == 'approved_with_remarks' %}is-warn{% elif step.status == 'rejected' %}is-bad{% elif step.status == 'pending' %}is-accent{% endif %}">{{ step.get_status_display }}</span>
+                        </div>
+                        {% if step.decided_at %}<div class="ed-step-time">{{ step.decided_at|date:"d.m.Y H:i" }}</div>{% endif %}
+                        {% if step.comment %}<p class="ed-step-comment">{{ step.comment }}</p>{% endif %}
+                        {% with sig=step.signature %}{% if sig %}
+                        <div class="ed-sign-line">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <span>{% translate "Signed" %} &middot; {{ sig.backend }} &middot; {{ sig.signed_at|date:"d.m.Y H:i" }}</span>
+                            {% if not sig.is_legal %}<span class="ed-sign-warn"><i class="fa-solid fa-triangle-exclamation"></i>{% translate "Not a legal signature" %}</span>{% endif %}
+                        </div>
+                        {% endif %}{% endwith %}
+                    </li>
+                    {% endfor %}
+                </ol>
+                {% else %}
+                <p class="ed-empty">{% translate "No route steps yet." %}</p>
+                {% endif %}
+                {% if document.direction == "internal" %}
+                <div class="ed-route-plan">
+                    <h3>{% translate "Planned recipients" %}</h3>
+                    <ul id="edRouteDeliveries">
+                        {% for d in planned_deliveries %}
+                        <li data-delivery-profile="{{ d.profile_id }}" data-delivery-name="{{ d.profile.full_name }}" data-delivery-purpose="{{ d.purpose }}"><span>{{ d.profile.full_name }}</span><span class="badge">{% if d.purpose == "execution" %}{% translate "For execution" %}{% else %}{% translate "For information" %}{% endif %}</span></li>
+                        {% empty %}
+                        <li class="ed-empty">{% translate "No planned recipients." %}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </section>
+            {% endif %}
 
             {% if resolutions or can_write_resolution %}
             <section class="ed-card" id="edResolutions">
@@ -220,7 +324,7 @@
                 <ol class="ed-timeline">
                     {% for ev in events %}
                     <li class="ed-tl">
-                        <span class="ed-tl-icon k-{{ ev.kind }}"><i class="fa-solid {% if ev.kind == 'registered' %}fa-file-circle-plus{% elif ev.kind == 'updated' %}fa-pen{% elif ev.kind == 'file_added' %}fa-paperclip{% elif ev.kind == 'sent' %}fa-paper-plane{% elif ev.kind == 'seen' %}fa-eye{% elif ev.kind == 'acknowledged' %}fa-check-double{% elif ev.kind == 'cancelled' %}fa-ban{% else %}fa-circle{% endif %}"></i></span>
+                        <span class="ed-tl-icon k-{{ ev.kind }}"><i class="fa-solid {% if ev.kind == 'registered' %}fa-file-circle-plus{% elif ev.kind == 'updated' %}fa-pen{% elif ev.kind == 'file_added' %}fa-paperclip{% elif ev.kind == 'sent' %}fa-paper-plane{% elif ev.kind == 'seen' %}fa-eye{% elif ev.kind == 'acknowledged' %}fa-check-double{% elif ev.kind == 'cancelled' or ev.kind == 'route_cancelled' %}fa-ban{% elif ev.kind == 'route_started' %}fa-route{% elif ev.kind == 'approved' %}fa-check{% elif ev.kind == 'approved_with_remarks' %}fa-comment-dots{% elif ev.kind == 'rejected' %}fa-xmark{% elif ev.kind == 'signed' %}fa-file-signature{% elif ev.kind == 'delivered' %}fa-envelope-circle-check{% elif ev.kind == 'personal_data_viewed' %}fa-user-shield{% else %}fa-circle{% endif %}"></i></span>
                         <div class="ed-tl-body">
                             <div><span class="ed-tl-title">{{ ev.get_kind_display }}</span>{% if ev.actor %} · {{ ev.actor.full_name }}{% endif %}</div>
                             {% if ev.kind == "registered" and ev.payload.reg_code %}
@@ -378,9 +482,99 @@
     </form>
 </div>
 {% endif %}
+{% if route and document.status != "cancelled" %}
+{% if my_step and my_step.kind == "approve" %}
+<div class="ed-modal" id="edDecisionModal" role="dialog" aria-modal="true" aria-labelledby="edDecisionTitle" data-strict="{{ my_step.is_strict|yesno:'1,0' }}" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edDecisionTitle"><i class="fa-solid fa-clipboard-check"></i><span data-decision-title></span><button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <div class="ed-sign-devnote" data-strict-warning hidden><i class="fa-solid fa-triangle-exclamation"></i><span>{% translate "This is a strict step: rejecting it stops the route and returns the document to the author." %}</span></div>
+        <div class="ed-field">
+            <label class="ed-label" for="edDecisionComment">{% translate "Comment" %}<span class="ed-req" data-comment-req hidden>*</span></label>
+            <textarea class="input-liquid" id="edDecisionComment" rows="3" maxlength="4000"></textarea>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Back" %}</button>
+            <button type="submit" class="btn-liquid" id="edDecisionSubmit"></button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% if my_step and my_step.kind == "sign" %}
+<div class="ed-modal" id="edSignModal" role="dialog" aria-modal="true" aria-labelledby="edSignTitle" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edSignTitle"><i class="fa-solid fa-signature"></i>{% translate "Sign document" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <dl class="ed-dl ed-sign-info">
+            <dt>{% translate "File" %}</dt><dd data-sign-file>&mdash;</dd>
+            <dt>SHA-256</dt><dd class="ed-sign-hash" data-sign-hash>&mdash;</dd>
+        </dl>
+        {% if not signing_backend.is_legal %}
+        <div class="ed-sign-devnote" role="note"><i class="fa-solid fa-triangle-exclamation"></i><span>{% translate "Development signature: it only confirms your password and is not a legally valid electronic signature." %}</span></div>
+        {% endif %}
+        <div class="ed-sign-slot" data-sign-slot></div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Back" %}</button>
+            <button type="submit" class="btn-liquid" id="edSignSubmit"><i class="fa-solid fa-signature"></i>{% translate "Sign" %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="ed-modal" id="edRefuseModal" role="dialog" aria-modal="true" aria-labelledby="edRefuseTitle" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edRefuseTitle"><i class="fa-solid fa-ban"></i>{% translate "Refuse to sign" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <div class="ed-field">
+            <label class="ed-label" for="edRefuseComment">{% translate "Comment" %}<span class="ed-req">*</span></label>
+            <textarea class="input-liquid" id="edRefuseComment" rows="3" maxlength="4000" required></textarea>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Back" %}</button>
+            <button type="submit" class="btn-danger" id="edRefuseSubmit">{% translate "Refuse to sign" %}</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% if can_edit_route %}
+<div class="ed-modal" id="edRouteModal" role="dialog" aria-modal="true" aria-labelledby="edRouteTitle" hidden>
+    <form class="ed-dialog ed-dialog-wide ed-route-editor" data-modal-form>
+        <h2 id="edRouteTitle"><i class="fa-solid fa-route"></i>{% translate "Edit route" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <p class="ed-hint">{% translate "Approvers decide first, stage by stage. Employees in the same stage approve in parallel. Signers sign after all approvals." %}</p>
+
+        <section class="ed-route-sec">
+            <div class="ed-route-sec-head"><h3>{% translate "Approvers" %}</h3><button type="button" class="btn-soft" id="edRouteAddApprover"><i class="fa-solid fa-plus"></i>{% translate "Add approver" %}</button></div>
+            <div class="ed-route-rows" id="edRouteApprovers"></div>
+        </section>
+        <section class="ed-route-sec">
+            <div class="ed-route-sec-head"><h3>{% translate "Signers" %}</h3><button type="button" class="btn-soft" id="edRouteAddSigner"><i class="fa-solid fa-plus"></i>{% translate "Add signer" %}</button></div>
+            <div class="ed-route-rows" id="edRouteSigners"></div>
+        </section>
+        {% if document.direction == "internal" %}
+        <section class="ed-route-sec">
+            <div class="ed-route-sec-head"><h3>{% translate "Planned recipients" %}</h3><button type="button" class="btn-soft" id="edRouteAddRecipient"><i class="fa-solid fa-plus"></i>{% translate "Add recipient" %}</button></div>
+            <p class="ed-hint">{% translate "They receive the document after it is signed." %}</p>
+            <div class="ed-route-rows" id="edRouteRecipients"></div>
+        </section>
+        {% endif %}
+        <section class="ed-route-sec">
+            <div class="ed-route-sec-head"><h3>{% translate "Route preview" %}</h3></div>
+            <ol class="ed-route-preview" id="edRoutePreview" aria-live="polite"></ol>
+        </section>
+
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Close" %}</button>
+            <button type="submit" class="btn-liquid" id="edRouteSubmit">{% translate "Save route" %}</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/edo_document_detail.js' %}"></script>
 <script src="{% static 'js/edo_resolutions.js' %}"></script>
+{% if route and my_step and my_step.kind == "sign" %}<script src="{% static 'js/signing/stub.js' %}"></script>{% endif %}
+<script src="{% static 'js/edo_approvals.js' %}"></script>
 {% endblock %}

@@ -71,6 +71,8 @@ def create_resolution(user, document, text, responsible_id, co_executor_ids=(), 
     info = _profiles(document, info_ids)
     controller = _profiles(document, [controller_id])[0] if str(controller_id or "").isdigit() else None
     due = _date(due_date) if isinstance(due_date, str) else due_date
+    if due is None and document.direction == "appeal" and hasattr(document, "appeal"):
+        due = document.appeal.legal_due_date
     if due and due < timezone.localdate():
         raise ServiceError(_("Deadline cannot be in the past."))
 

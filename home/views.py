@@ -160,7 +160,9 @@ def login_page(request):
         messages.success(request, _("You logged in successfully."))
         return redirect("dashboard")
 
-    return render(request, "login.html")
+    from integrations.oneid.backend import stub_enabled
+
+    return render(request, "login.html", {"oneid_login_enabled": stub_enabled()})
 
 @login_required(login_url='login')
 def logout_page(request):

@@ -32,10 +32,33 @@
         outgoing: { label: t('Outgoing') },
         internal: { label: t('Internal') },
         awaiting_resolution: { label: t('Awaiting resolution'), tone: 'warning' },
+        pending: { label: t('Pending'), tone: 'warning' },
+        approved: { label: t('Approved'), tone: 'success' },
+        approved_with_remarks: { label: t('Approved with remarks'), tone: 'warning' },
+        rejected: { label: t('Rejected'), tone: 'danger' },
+        strict: { label: t('Strict') },
+        signed: { label: t('Signed'), tone: 'success' },
+        draft: { label: t('Draft') },
+        on_approval: { label: t('On approval'), tone: 'warning' },
+        on_signing: { label: t('On signing'), tone: 'warning' },
+        sent: { label: t('Sent'), tone: 'success' },
+        due_1: { label: t('Due in 1 day'), tone: 'danger' },
+        due_2: { label: t('Due in 2 days'), tone: 'warning' },
+        due_3: { label: t('Due in 3 days'), tone: 'warning' },
     };
+    const STEP_TONES = {
+        pending: 'is-warning', approved: 'is-success', signed: 'is-success',
+        approved_with_remarks: 'is-warning', rejected: 'is-danger', cancelled: '',
+    };
+    const DEFAULT_TAB = { approvals: 'pending', signing: 'pending' };
     const TAB_KEYS = {
         incoming: ['all', 'unseen', 'in_progress', 'overdue', 'on_review', 'completed', 'completed_late', 'rework', 'execution', 'co_execution', 'info', 'acknowledged', 'cancelled'],
         control: ['all', 'in_progress', 'overdue', 'on_review', 'completed', 'completed_late', 'rework'],
+        approvals: ['pending', 'approved', 'approved_with_remarks', 'rejected', 'strict', 'cancelled', 'all'],
+        signing: ['pending', 'signed', 'rejected', 'all'],
+        outgoing: ['all', 'draft', 'on_approval', 'on_signing', 'sent', 'cancelled'],
+        awaiting: ['all'],
+        appeals: ['all', 'awaiting_resolution', 'due_1', 'due_2', 'due_3', 'in_progress', 'overdue', 'on_review', 'completed', 'completed_late', 'rework'],
         documents: ['all', 'incoming', 'outgoing', 'internal', 'awaiting_resolution', 'in_progress', 'overdue', 'on_review', 'completed', 'completed_late', 'rework', 'cancelled'],
     };
     const tabs = build(TAB_KEYS[box] || TAB_KEYS.documents, EXTRA);
@@ -53,7 +76,8 @@
     const panel = document.getElementById('edoSearchPanel');
     const toggle = document.getElementById('edoSearchToggle');
 
-    const state = { tab: 'all', page: 1, perPage: '20', filters: {} };
+    const defaultTab = DEFAULT_TAB[box] || 'all';
+    const state = { tab: defaultTab, page: 1, perPage: '20', filters: {} };
     let counts = {};
     let requestId = 0;
 
@@ -74,7 +98,7 @@
 
     function writeUrl() {
         const p = new URLSearchParams();
-        if (state.tab !== 'all') p.set('tab', state.tab);
+        if (state.tab !== defaultTab) p.set('tab', state.tab);
         if (state.page > 1) p.set('page', state.page);
         if (state.perPage !== '20') p.set('per_page', state.perPage);
         Object.keys(state.filters).forEach(function (k) { if (state.filters[k]) p.set(k, state.filters[k]); });
@@ -124,22 +148,51 @@
         if (item.execution_status && item.execution_status !== 'none') {
             badges.push('<span class="badge is-warning">' + esc(item.execution_display) + '</span>');
         }
-        if (cancelled) badges.push('<span class="badge">' + esc(item.status_display) + '</span>');
+        const stepBox = box === 'approvals' || box === 'signing';
+        if (stepBox && item.step_status) {
+            badges.unshift('<span class="badge ' + (STEP_TONES[item.step_status] || '') + '">' + esc(item.step_status_display) + '</span>');
+            if (item.is_strict) {
+                badges.push('<span class="badge is-danger"><i class="fa-solid fa-lock"></i> ' + esc(t('Strict')) + '</span>');
+            }
+        }
+        if ((box === 'outgoing' && item.reg_code) || (cancelled && !stepBox)) {
+            const tone = { on_approval: 'is-warning', on_signing: 'is-warning', sent: 'is-success', registered: 'is-success' }[item.status] || '';
+            badges.push('<span class="badge ' + tone + '">' + esc(item.status_display) + '</span>');
+        }
         if (item.control_due_date) {
             badges.push('<span class="edo-deadline"><i class="fa-regular fa-clock"></i> ' +
                 esc(t('Deadline')) + ': ' + esc(item.control_due_date) + '</span>');
         }
 
+        const isAppeal = box === 'appeals' && item.applicant !== undefined;
+        if (isAppeal) {
+            if (item.appeal_type_display) badges.unshift('<span class="badge">' + esc(item.appeal_type_display) + '</span>');
+            if (item.channel_display) badges.splice(1, 0, '<span class="badge">' + esc(item.channel_display) + '</span>');
+            if (item.legal_due_date) {
+                badges.push('<span class="edo-deadline"><i class="fa-regular fa-clock"></i> ' +
+                    esc(t('Answer due')) + ': ' + esc(item.legal_due_date) + '</span>');
+            }
+        }
+        const dates = [];
+        if (stepBox && item.activated_at) dates.push('<span class="edo-deadline">' + esc(t('Received')) + ': ' + esc(item.activated_at) + '</span>');
+        if (stepBox && item.decided_at) dates.push('<span class="edo-deadline">' + esc(t('Decided')) + ': ' + esc(item.decided_at) + '</span>');
+        const regLabel = item.reg_code
+            ? esc(item.reg_code)
+            : '<span class="edo-draft">' + esc(item.status_display || t('Draft')) + '</span>';
+
         return '<a class="' + classes.join(' ') + '" href="' + esc(item.url) + '">' +
             '<div class="edo-card-top">' +
                 '<span class="edo-reg">' + (item.unseen ? '<span class="edo-dot"></span>' : '') +
-                    esc(item.reg_code) +
+                    regLabel +
                     (item.acknowledged ? ' <i class="fa-solid fa-check edo-ack"></i>' : '') + '</span>' +
                 '<span class="edo-date">' + esc(item.reg_date) + '</span>' +
             '</div>' +
-            '<div class="edo-who">' + esc(item.correspondent || item.direction_display) + '</div>' +
+            (isAppeal
+                ? '<div class="edo-applicant">' + esc(item.applicant) +
+                    (item.applicant_pin ? ' <span class="edo-pin">' + esc(item.applicant_pin) + '</span>' : '') + '</div>'
+                : '<div class="edo-who">' + esc(item.correspondent || item.direction_display) + '</div>') +
             (item.summary ? '<p class="edo-summary">' + esc(item.summary) + '</p>' : '') +
-            '<div class="edo-meta">' + badges.join('') + '</div>' +
+            '<div class="edo-meta">' + badges.join('') + dates.join('') + '</div>' +
         '</a>';
     }
 

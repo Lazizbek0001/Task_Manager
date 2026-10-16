@@ -283,6 +283,66 @@ msgstr "Shanba"
 msgid "Sunday"
 msgstr "Yakshanba"
 
+msgid "Chats"
+msgstr "Suhbatlar"
+
+msgid "Search employee..."
+msgstr "Xodimni qidirish..."
+
+msgid "Select a chat"
+msgstr "Suhbatni tanlang"
+
+msgid "Load earlier messages"
+msgstr "Oldingi xabarlarni yuklash"
+
+msgid "Remove file"
+msgstr "Faylni olib tashlash"
+
+msgid "Attach file"
+msgstr "Fayl biriktirish"
+
+msgid "Write a message..."
+msgstr "Xabar yozing..."
+
+msgid "No chats yet — search for an employee above to start"
+msgstr "Hali suhbatlar yo‘q — boshlash uchun yuqorida xodimni qidiring"
+
+msgid "You: "
+msgstr "Siz: "
+
+msgid "Could not load chats."
+msgstr "Suhbatlarni yuklab bo‘lmadi."
+
+msgid "No employees found."
+msgstr "Xodimlar topilmadi."
+
+msgid "Yesterday"
+msgstr "Kecha"
+
+msgid "Could not send the message."
+msgstr "Xabarni yuborib bo‘lmadi."
+
+msgid "Direct"
+msgstr "Shaxsiy"
+
+msgid "Group"
+msgstr "Guruh"
+
+msgid "Chat not found."
+msgstr "Suhbat topilmadi."
+
+msgid "Message is too long."
+msgstr "Xabar juda uzun."
+
+msgid "Write a message or attach a file."
+msgstr "Xabar yozing yoki fayl biriktiring."
+
+msgid "You cannot start a chat with yourself."
+msgstr "O‘zingiz bilan suhbat boshlay olmaysiz."
+
+msgid "New message from %(name)s"
+msgstr "%(name)s dan yangi xabar"
+
 msgid "Invalid username or password."
 msgstr "Login yoki parol noto‘g‘ri."
 
@@ -1116,6 +1176,89 @@ msgstr "Barcha muddatlar"
 msgid "Due within 10 days"
 msgstr "Ijro muddati 10 kun"
 
+msgid "Register appeal"
+msgstr "Murojaatni ro‘yxatga olish"
+
+msgid ""
+"Record a citizen appeal, attach files and start the legal answer period."
+msgstr ""
+"Fuqaro murojaatini qayd eting, fayllarni biriktiring va qonuniy javob "
+"muddatini boshlang."
+
+msgid "Answer deadline:"
+msgstr "Javob muddati:"
+
+msgid "Applicant"
+msgstr "Murojaatchi"
+
+msgid "Full name"
+msgstr "F.I.Sh."
+
+msgid "PINFL"
+msgstr "JShShIR"
+
+msgid "14 digits"
+msgstr "14 ta raqam"
+
+msgid "Personal data is visible only to people working on this appeal."
+msgstr ""
+"Shaxsiy ma’lumotlarni faqat shu murojaat bilan ishlayotgan xodimlar ko‘ra "
+"oladi."
+
+msgid "Appeal"
+msgstr "Murojaat"
+
+msgid "Appeal type"
+msgstr "Murojaat turi"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Applicant name is required."
+msgstr "Murojaatchining F.I.Sh. kiritilishi shart."
+
+msgid "PINFL must contain 14 digits."
+msgstr "JShShIR 14 ta raqamdan iborat bo‘lishi kerak."
+
+msgid "Invalid e-mail."
+msgstr "E-mail noto‘g‘ri."
+
+msgid "Invalid appeal type."
+msgstr "Murojaat turi noto‘g‘ri."
+
+msgid "Invalid channel."
+msgstr "Qabul kanali noto‘g‘ri."
+
+msgid "Appeal %(code)s registered."
+msgstr "%(code)s murojaati ro‘yxatga olindi."
+
+msgid "Application"
+msgstr "Ariza"
+
+msgid "Proposal"
+msgstr "Taklif"
+
+msgid "Complaint"
+msgstr "Shikoyat"
+
+msgid "Online portal"
+msgstr "Onlayn portal"
+
+msgid "Written"
+msgstr "Yozma"
+
+msgid "Oral reception"
+msgstr "Og‘zaki qabul"
+
+msgid "Virtual reception"
+msgstr "Virtual qabulxona"
+
+msgid "Personal data viewed"
+msgstr "Shaxsiy ma’lumotlar ko‘rildi"
+
+msgid "Citizen appeals"
+msgstr "Fuqarolar murojaatlari"
+
 msgid "Please log in."
 msgstr "Iltimos, tizimga kiring."
 
@@ -1145,9 +1288,6 @@ msgstr "Hujjat bekor qilindi."
 
 msgid "Resolution created."
 msgstr "Rezolyutsiya yaratildi."
-
-msgid "Appeal"
-msgstr "Murojaat"
 
 msgid "Draft"
 msgstr "Qoralama"
@@ -1388,9 +1528,6 @@ msgstr "Tashkilotni qidirish..."
 msgid "Choose files"
 msgstr "Fayllarni tanlash"
 
-msgid "Search employee..."
-msgstr "Xodimni qidirish..."
-
 msgid "This document is cancelled."
 msgstr "Bu hujjat bekor qilingan."
 
@@ -1490,6 +1627,184 @@ msgstr "Olib tashlash"
 msgid "Something went wrong."
 msgstr "Xatolik yuz berdi."
 
+msgid "New document"
+msgstr "Yangi hujjat"
+
+msgid ""
+"Prepare an outgoing or internal document, build the approval route and send "
+"it for approval."
+msgstr ""
+"Chiquvchi yoki ichki hujjatni tayyorlang, kelishuv yo‘nalishini tuzing va "
+"kelishuvga yuboring."
+
+msgid "Recipient"
+msgstr "Qabul qiluvchi"
+
+msgid "Organization in the system"
+msgstr "Tizimdagi tashkilot"
+
+msgid "External organization"
+msgstr "Tashqi tashkilot"
+
+msgid "Recipient organization"
+msgstr "Qabul qiluvchi tashkilot"
+
+msgid "The letter will be delivered to this organization electronically."
+msgstr "Xat ushbu tashkilotga elektron tarzda yetkaziladi."
+
+msgid "Saved organization"
+msgstr "Saqlangan tashkilot"
+
+msgid "Approval route"
+msgstr "Kelishish yo‘nalishi"
+
+msgid ""
+"Approvers go first, in stages. Employees marked as parallel decide at the "
+"same time. Signers always come after all approvals."
+msgstr ""
+"Avval kelishuvchilar bosqichma-bosqich ko‘rib chiqadi. Parallel deb "
+"belgilangan xodimlar bir vaqtda qaror qabul qiladi. Imzolovchilar doim "
+"barcha kelishuvlardan keyin keladi."
+
+msgid "Add approver"
+msgstr "Kelishuvchi qo‘shish"
+
+msgid "Add signer"
+msgstr "Imzolovchi qo‘shish"
+
+msgid "These employees receive the document after it is signed."
+msgstr "Bu xodimlar hujjat imzolangandan keyin uni oladi."
+
+msgid "Save draft"
+msgstr "Qoralamani saqlash"
+
+msgid "Send for approval"
+msgstr "Kelishuvga yuborish"
+
+msgid "Parallel with previous"
+msgstr "Oldingisi bilan parallel"
+
+msgid "Move up"
+msgstr "Yuqoriga siljitish"
+
+msgid "Move down"
+msgstr "Pastga siljitish"
+
+msgid "Stage"
+msgstr "Bosqich"
+
+msgid "Signing"
+msgstr "Imzolash"
+
+msgid "Choose an employee for every step."
+msgstr "Har bir qadam uchun xodimni tanlang."
+
+msgid "An employee is listed twice in the same role."
+msgstr "Xodim bir xil rolda ikki marta ko‘rsatilgan."
+
+msgid "Draft saved."
+msgstr "Qoralama saqlandi."
+
+msgid "Route saved."
+msgstr "Yo‘nalish saqlandi."
+
+msgid "Sent for approval."
+msgstr "Kelishuvga yuborildi."
+
+msgid "Approval cancelled."
+msgstr "Kelishuv bekor qilindi."
+
+msgid "Decision saved."
+msgstr "Qaror saqlandi."
+
+msgid "Document signed."
+msgstr "Hujjat imzolandi."
+
+msgid "Signing refused."
+msgstr "Imzolashdan bosh tortildi."
+
+msgid "Partially approved"
+msgstr "Qisman kelishilgan"
+
+msgid "Waiting"
+msgstr "Kutilmoqda"
+
+msgid "Pending decision"
+msgstr "Qaror kutilmoqda"
+
+msgid "Only the author can change the route."
+msgstr "Yo‘nalishni faqat muallif o‘zgartira oladi."
+
+msgid "The route can be changed only while the document is a draft."
+msgstr "Yo‘nalishni faqat hujjat qoralama bo‘lganda o‘zgartirish mumkin."
+
+msgid "Add at least one signer."
+msgstr "Kamida bitta imzolovchi qo‘shing."
+
+msgid "Document to sign"
+msgstr "Imzolash uchun hujjat"
+
+msgid "Document for approval"
+msgstr "Kelishuv uchun hujjat"
+
+msgid "Only the author can send the document for approval."
+msgstr "Hujjatni kelishuvga faqat muallif yubora oladi."
+
+msgid "This document is already on approval."
+msgstr "Bu hujjat allaqachon kelishuvda."
+
+msgid "Only the author can cancel the approval."
+msgstr "Kelishuvni faqat muallif bekor qila oladi."
+
+msgid "This document is not on approval."
+msgstr "Bu hujjat kelishuvda emas."
+
+msgid "You have no pending decision on this document."
+msgstr "Bu hujjat bo‘yicha sizda kutilayotgan qaror yo‘q."
+
+msgid "Invalid decision."
+msgstr "Noto‘g‘ri qaror."
+
+msgid "Please write a comment."
+msgstr "Iltimos, izoh yozing."
+
+msgid "This document is not awaiting registration."
+msgstr "Bu hujjat ro‘yxatga olishni kutmayapti."
+
+msgid "Recipient organization is required for outgoing documents."
+msgstr "Chiquvchi hujjatlar uchun qabul qiluvchi tashkilot majburiy."
+
+msgid "Signing refused"
+msgstr "Imzolashdan bosh tortildi"
+
+msgid "Document %(code)s is signed"
+msgstr "%(code)s hujjat imzolandi"
+
+msgid "Unknown recipient organization."
+msgstr "Noma’lum qabul qiluvchi tashkilot."
+
+msgid "%(name)s cannot sign documents."
+msgstr "%(name)s hujjatlarni imzolay olmaydi."
+
+msgid "Approval decision: %(decision)s"
+msgstr "Kelishuv qarori: %(decision)s"
+
+msgid "Too many wrong passwords. Log in again to sign."
+msgstr ""
+"Parol juda ko‘p marta noto‘g‘ri kiritildi. Imzolash uchun qaytadan kiring."
+
+msgid "Wrong password."
+msgstr "Parol noto‘g‘ri."
+
+msgid "Approval"
+msgstr "Kelishuv"
+
+msgid "Employee"
+msgstr "Xodim"
+
+msgid "Role"
+msgstr "Rol"
+
 msgid "All"
 msgstr "Barchasi"
 
@@ -1570,6 +1885,185 @@ msgstr "Qayta ishlashga qaytarilgan"
 
 msgid "Co-execution"
 msgstr "Hamijro"
+
+msgid "Due in 1 day"
+msgstr "Muddatiga 1 kun"
+
+msgid "Due in 2 days"
+msgstr "Muddatiga 2 kun"
+
+msgid "Due in 3 days"
+msgstr "Muddatiga 3 kun"
+
+msgid "Answer due"
+msgstr "Javob muddati"
+
+msgid "Approved with remarks"
+msgstr "Izoh bilan kelishilgan"
+
+msgid "Signed"
+msgstr "Imzolangan"
+
+msgid "Strict"
+msgstr "Majburiy"
+
+msgid "Received"
+msgstr "Kelib tushgan"
+
+msgid "Decided"
+msgstr "Qaror qabul qilingan"
+
+msgid "New outgoing document"
+msgstr "Yangi chiquvchi hujjat"
+
+msgid "Approve"
+msgstr "Kelishish"
+
+msgid "Approve document"
+msgstr "Hujjatni kelishish"
+
+msgid "Approve with remarks"
+msgstr "Izoh bilan kelishish"
+
+msgid "Reject document"
+msgstr "Hujjatni rad etish"
+
+msgid "Sign"
+msgstr "Imzolash"
+
+msgid "Sign document"
+msgstr "Hujjatni imzolash"
+
+msgid "Refuse to sign"
+msgstr "Imzolashdan bosh tortish"
+
+msgid "Edit route"
+msgstr "Yo‘nalishni tahrirlash"
+
+msgid "Send the document for approval? The route cannot be edited afterwards."
+msgstr ""
+"Hujjat kelishuvga yuborilsinmi? Keyin yo‘nalishni o‘zgartirib bo‘lmaydi."
+
+msgid "Cancel approval"
+msgstr "Kelishuvni bekor qilish"
+
+msgid "Cancel the approval? The document will return to draft."
+msgstr "Kelishuv bekor qilinsinmi? Hujjat qoralamaga qaytadi."
+
+msgid "Register this document?"
+msgstr "Ushbu hujjat ro‘yxatga olinsinmi?"
+
+msgid "Received electronically from"
+msgstr "Elektron tarzda olingan, yuboruvchi:"
+
+msgid "Round"
+msgstr "Davra"
+
+msgid "Finished"
+msgstr "Yakunlangan"
+
+msgid "Approver"
+msgstr "Kelishuvchi"
+
+msgid "Approvers"
+msgstr "Kelishuvchilar"
+
+msgid "Signer"
+msgstr "Imzolovchi"
+
+msgid "Signers"
+msgstr "Imzolovchilar"
+
+msgid "No route steps yet."
+msgstr "Yo‘nalish bosqichlari hali yo‘q."
+
+msgid "Planned recipients"
+msgstr "Rejalashtirilgan qabul qiluvchilar"
+
+msgid "No planned recipients."
+msgstr "Rejalashtirilgan qabul qiluvchilar yo‘q."
+
+msgid "Not a legal signature"
+msgstr "Yuridik kuchga ega imzo emas"
+
+msgid "File"
+msgstr "Fayl"
+
+msgid ""
+"Development signature: it only confirms your password and is not a legally "
+"valid electronic signature."
+msgstr ""
+"Ishlab chiqish imzosi: u faqat parolingizni tasdiqlaydi va yuridik kuchga "
+"ega elektron imzo emas."
+
+msgid ""
+"This is a strict step: rejecting it stops the route and returns the document"
+" to the author."
+msgstr ""
+"Bu qat’iy bosqich: rad etish yo‘nalishni to‘xtatadi va hujjatni muallifga "
+"qaytaradi."
+
+msgid ""
+"Approvers decide first, stage by stage. Employees in the same stage approve "
+"in parallel. Signers sign after all approvals."
+msgstr ""
+"Avval kelishuvchilar bosqichma-bosqich qaror qiladi. Bir bosqichdagi "
+"xodimlar parallel kelishadi. Imzolovchilar barcha kelishuvlardan keyin "
+"imzolaydi."
+
+msgid "Add recipient"
+msgstr "Qabul qiluvchi qo‘shish"
+
+msgid "They receive the document after it is signed."
+msgstr "Ular hujjatni imzolangandan keyin oladi."
+
+msgid "Route preview"
+msgstr "Yo‘nalish ko‘rinishi"
+
+msgid "Save route"
+msgstr "Yo‘nalishni saqlash"
+
+msgid "Legal deadline"
+msgstr "Qonuniy muddat"
+
+msgid "Answered"
+msgstr "Javob berilgan"
+
+msgid "Personal data. Viewing is logged."
+msgstr "Shaxsiy ma’lumotlar. Ko‘rish qayd etiladi."
+
+msgid "A comment is required."
+msgstr "Izoh majburiy."
+
+msgid "A rejection on a strict step stops the whole route."
+msgstr "Qat’iy bosqichdagi rad etish butun yo‘nalishni to‘xtatadi."
+
+msgid "Add at least one signer to the route."
+msgstr "Yo‘nalishga kamida bitta imzolovchi qo‘shing."
+
+msgid "Choose an employee in every row or remove empty rows."
+msgstr "Har bir qatorda xodimni tanlang yoki bo‘sh qatorlarni olib tashlang."
+
+msgid "Choose employee"
+msgstr "Xodimni tanlang"
+
+msgid "Enter your password."
+msgstr "Parolingizni kiriting."
+
+msgid "In parallel with previous"
+msgstr "Oldingisi bilan parallel"
+
+msgid "No approvers. The document will go straight to signing."
+msgstr "Kelishuvchilar yo‘q. Hujjat to‘g‘ridan-to‘g‘ri imzolashga o‘tadi."
+
+msgid "No signers yet."
+msgstr "Imzolovchilar hali yo‘q."
+
+msgid "Signing is not available."
+msgstr "Imzolash mavjud emas."
+
+msgid "Your account password"
+msgstr "Hisobingiz paroli"
 
 msgid "Choose counters"
 msgstr "Hisoblagichlarni tanlash"
@@ -1662,15 +2156,6 @@ msgstr "Muddatli vazifalar yo‘q."
 
 msgid "No unread notifications."
 msgstr "O‘qilmagan bildirishnomalar yo‘q."
-
-msgid "Due in 1 day"
-msgstr "Muddatiga 1 kun"
-
-msgid "Due in 2 days"
-msgstr "Muddatiga 2 kun"
-
-msgid "Due in 3 days"
-msgstr "Muddatiga 3 kun"
 
 msgid "All tasks"
 msgstr "Barcha vazifalar"
@@ -1954,9 +2439,6 @@ msgstr "Profillar ro‘yxati"
 
 msgid "Profile photo"
 msgstr "Profil rasmi"
-
-msgid "Role"
-msgstr "Rol"
 
 msgid "Role meaning"
 msgstr "Rollarning ma’nosi"
@@ -2292,6 +2774,63 @@ msgstr "Parolni ko‘rsatish"
 msgid "Hide password"
 msgstr "Parolni yashirish"
 
+msgid "Appeals due in 1 day"
+msgstr "Murojaat muddatiga 1 kun"
+
+msgid "Appeals due in 2 days"
+msgstr "Murojaat muddatiga 2 kun"
+
+msgid "Appeals due in 3 days"
+msgstr "Murojaat muddatiga 3 kun"
+
+msgid "Overdue appeals"
+msgstr "Muddati o‘tgan murojaatlar"
+
+msgid "Development stub"
+msgstr "Sinov rejimi"
+
+msgid ""
+"The real OneID login is not connected yet. In development you can log in "
+"with an employee's PINFL."
+msgstr ""
+"Haqiqiy OneID orqali kirish hali ulanmagan. Sinov rejimida xodimning JShShIR"
+" raqami bilan kirish mumkin."
+
+msgid "No active employee with this PINFL."
+msgstr "Bu JShShIR bo‘yicha faol xodim topilmadi."
+
+msgid "Login with OneID"
+msgstr "OneID orqali kirish"
+
+msgid "External integrations"
+msgstr "Tashqi integratsiyalar"
+
+msgid "For approval"
+msgstr "Kelishish uchun"
+
+msgid "For signing"
+msgstr "Imzolash uchun"
+
+msgid "Outgoing documents"
+msgstr "Chiquvchi hujjatlar"
+
+msgid "Awaiting registration"
+msgstr "Ro‘yxatga olishni kutmoqda"
+
+msgid ""
+"Files cannot be changed while the document is on approval or after signing."
+msgstr ""
+"Hujjat kelishuvda yoki imzolangandan keyin fayllarni o‘zgartirib bo‘lmaydi."
+
+msgid "Sent for approval"
+msgstr "Kelishuvga yuborildi"
+
+msgid "Approval cancelled"
+msgstr "Kelishuv bekor qilindi"
+
+msgid "Delivered"
+msgstr "Yetkazildi"
+
 msgid "Reminder!"
 msgstr "Eslatma!"
 
@@ -2382,9 +2921,6 @@ msgstr "Mening qabulimni kutmoqda"
 
 msgid "Overdue under my control"
 msgstr "Nazoratimdagi muddati o‘tganlar"
-
-msgid "Approval"
-msgstr "Kelishuv"
 
 msgid "Chat"
 msgstr "Muloqot"
@@ -2720,14 +3256,8 @@ msgstr "Gacha"
 msgid "Name or username"
 msgstr "Ism yoki foydalanuvchi nomi"
 
-msgid "Employee"
-msgstr "Xodim"
-
 msgid "Not accepted"
 msgstr "Qabul qilinmagan"
-
-msgid "No employees found."
-msgstr "Xodimlar topilmadi."
 
 msgid "Failed to load data."
 msgstr "Ma’lumotlarni yuklab bo‘lmadi."

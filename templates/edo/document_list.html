@@ -17,7 +17,17 @@
                 <i class="fa-solid fa-magnifying-glass"></i>
                 {% translate "Search" %}
             </button>
-            {% if can_register %}
+            {% if box == "outgoing" %}
+            <a href="{% url 'edo_draft_new' %}" class="btn-liquid">
+                <i class="fa-solid fa-plus"></i>
+                {% translate "New outgoing document" %}
+            </a>
+            {% elif can_register and box == "appeals" %}
+            <a href="{% url 'edo_appeal_new' %}" class="btn-liquid">
+                <i class="fa-solid fa-plus"></i>
+                {% translate "Register appeal" %}
+            </a>
+            {% elif can_register %}
             <a href="{% url 'edo_document_new' %}" class="btn-liquid">
                 <i class="fa-solid fa-plus"></i>
                 {% translate "Register document" %}

@@ -56,6 +56,14 @@
                     </a>
                     {% endif %}
 
+                    {% if can_see_chat %}
+                    <a href="{% url 'chat' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-comments"></i></span>
+                        <span>{% translate "Chat" %}</span>
+                        {% if chat_unread_count %}<span class="nav-count">{{ chat_unread_count }}</span>{% endif %}
+                    </a>
+                    {% endif %}
+
                     <a href="{% url 'task_calendar' %}" class="sidebar-link">
                         <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
                         <span>{% translate "Calendar" %}</span>
@@ -74,10 +82,37 @@
                     </a>
                     {% endif %}
 
+                    <a href="{% url 'edo_draft_new' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                        <span>{% translate "New outgoing document" %}</span>
+                    </a>
+
                     <a href="{% url 'edo_incoming' %}" class="sidebar-link">
                         <span class="nav-icon"><i class="fa-solid fa-inbox"></i></span>
                         <span>{% translate "Incoming documents" %}</span>
                         {% if edo_unseen_count %}<span class="nav-count">{{ edo_unseen_count }}</span>{% endif %}
+                    </a>
+
+                    <a href="{% url 'edo_appeals' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-user-pen"></i></span>
+                        <span>{% translate "Citizen appeals" %}</span>
+                    </a>
+
+                    <a href="{% url 'edo_approvals' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-handshake"></i></span>
+                        <span>{% translate "For approval" %}</span>
+                        {% if edo_pending_approvals %}<span class="nav-count">{{ edo_pending_approvals }}</span>{% endif %}
+                    </a>
+
+                    <a href="{% url 'edo_signing' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-signature"></i></span>
+                        <span>{% translate "For signing" %}</span>
+                        {% if edo_pending_signing %}<span class="nav-count">{{ edo_pending_signing }}</span>{% endif %}
+                    </a>
+
+                    <a href="{% url 'edo_outgoing' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                        <span>{% translate "Outgoing documents" %}</span>
                     </a>
 
                     <a href="{% url 'edo_my' %}" class="sidebar-link">
@@ -89,6 +124,14 @@
                     <a href="{% url 'edo_control' %}" class="sidebar-link">
                         <span class="nav-icon"><i class="fa-solid fa-user-check"></i></span>
                         <span>{% translate "Under my control" %}</span>
+                    </a>
+                    {% endif %}
+
+                    {% if can_register_documents %}
+                    <a href="{% url 'edo_awaiting' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-hourglass-half"></i></span>
+                        <span>{% translate "Awaiting registration" %}</span>
+                        {% if edo_awaiting_count %}<span class="nav-count">{{ edo_awaiting_count }}</span>{% endif %}
                     </a>
                     {% endif %}
 

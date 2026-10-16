@@ -1,0 +1,21 @@
+{
+  "Pending": {"js": true},
+  "Due in 1 day": {"js": true},
+  "Due in 2 days": {"js": true},
+  "Due in 3 days": {"js": true},
+  "Answer due": {"uz": "Javob muddati", "ru": "Срок ответа", "js": true},
+  "Register appeal": {"uz": "Murojaatni ro‘yxatga olish", "ru": "Зарегистрировать обращение", "js": false},
+  "Approved": {"js": true},
+  "Rejected": {"js": true},
+  "Draft": {"js": true},
+  "On approval": {"js": true},
+  "On signing": {"js": true},
+  "Sent": {"js": true},
+  "Cancelled": {"js": true},
+  "Approved with remarks": {"uz": "Izoh bilan kelishilgan", "ru": "Согласовано с замечаниями", "js": true},
+  "Signed": {"uz": "Imzolangan", "ru": "Подписано", "js": true},
+  "Strict": {"uz": "Majburiy", "ru": "Строгое", "js": true},
+  "Received": {"uz": "Kelib tushgan", "ru": "Получено", "js": true},
+  "Decided": {"uz": "Qaror qabul qilingan", "ru": "Решение принято", "js": true},
+  "New outgoing document": {"uz": "Yangi chiquvchi hujjat", "ru": "Новый исходящий документ", "js": false}
+}

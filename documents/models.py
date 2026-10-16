@@ -153,6 +153,14 @@ class Document(models.Model):
     is_special_control = models.BooleanField(default=False)
 
     reply_to = models.ForeignKey("self", on_delete=models.SET_NULL, null=True, blank=True, related_name="replies")
+    target_organization = models.ForeignKey(
+        "organizations.Organization", on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
+        help_text="Outgoing: recipient organization inside the system.",
+    )
+    source_document = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, blank=True, related_name="delivered_copies",
+        help_text="Incoming copy: the outgoing document it was delivered from.",
+    )
     hashtags = models.ManyToManyField(Hashtag, blank=True, related_name="documents")
     search_text = models.TextField(blank=True, editable=False)
 
@@ -276,6 +284,14 @@ class DocumentEvent(models.Model):
         ("rework", _("Sent for rework")),
         ("retaken", _("Re-taken under control")),
         ("uncontrolled", _("Removed from control")),
+        ("route_started", _("Sent for approval")),
+        ("approved", _("Approved")),
+        ("approved_with_remarks", _("Approved with remarks")),
+        ("rejected", _("Rejected")),
+        ("signed", _("Signed")),
+        ("route_cancelled", _("Approval cancelled")),
+        ("delivered", _("Delivered")),
+        ("personal_data_viewed", _("Personal data viewed")),
     )
 
     document = models.ForeignKey(Document, on_delete=models.CASCADE, related_name="events")
@@ -345,3 +361,47 @@ class Resolution(models.Model):
         if self.task_id and self.task.extended_date:
             return self.task.extended_date
         return self.task.due_date if self.task_id else self.due_date
+
+
+class AppealDetails(models.Model):
+    """Citizen appeal data attached to a document with direction "appeal"."""
+
+    TYPE_CHOICES = (
+        ("application", _("Application")),
+        ("proposal", _("Proposal")),
+        ("complaint", _("Complaint")),
+    )
+    CHANNEL_CHOICES = (
+        ("portal", _("Online portal")),
+        ("written", _("Written")),
+        ("oral", _("Oral reception")),
+        ("phone", _("Phone")),
+        ("virtual", _("Virtual reception")),
+    )
+
+    document = models.OneToOneField(Document, on_delete=models.CASCADE, related_name="appeal")
+    applicant_full_name = models.CharField(max_length=255)
+    applicant_pin = models.CharField(max_length=14, blank=True)
+    phone = models.CharField(max_length=30, blank=True)
+    email = models.EmailField(blank=True)
+    address = models.CharField(max_length=500, blank=True)
+    appeal_type = models.CharField(max_length=20, choices=TYPE_CHOICES, default="application")
+    channel = models.CharField(max_length=20, choices=CHANNEL_CHOICES, default="written")
+    legal_due_date = models.DateField()
+    answered_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.document} · {self.applicant_full_name}"
+
+    @staticmethod
+    def mask(value, keep=3):
+        value = value or ""
+        return value if len(value) <= keep else "•" * (len(value) - keep) + value[-keep:]
+
+    @property
+    def masked_pin(self):
+        return self.mask(self.applicant_pin, 4)
+
+    @property
+    def masked_phone(self):
+        return self.mask(self.phone, 2)

@@ -198,8 +198,12 @@ def _documents(request):
     control = selectors.box_queryset(request.user, "control")
     control_counts = selectors.tab_counts(control, "control")
 
+    appeals = selectors.box_queryset(request.user, "appeals")
+    appeal_counts = selectors.tab_counts(appeals, "appeals")
+
     inbox_url = reverse("edo_incoming")
     control_url = reverse("edo_control")
+    appeals_url = reverse("edo_appeals")
     return {
         "cards": [
             _card("doc-unseen", _("Unseen documents"), incoming_counts["unseen"], f"{inbox_url}?tab=unseen", "warning"),
@@ -208,6 +212,10 @@ def _documents(request):
             _card("doc-info", _("For information"), incoming_counts["info"], f"{inbox_url}?tab=info", hidden=True),
             _card("doc-review", _("Awaiting my acceptance"), control_counts["on_review"], f"{control_url}?tab=on_review", "warning"),
             _card("doc-control-overdue", _("Overdue under my control"), control_counts["overdue"], f"{control_url}?tab=overdue", "danger"),
+            _card("appeal-due-1", _("Appeals due in 1 day"), appeal_counts["due_1"], f"{appeals_url}?tab=due_1", "danger"),
+            _card("appeal-due-2", _("Appeals due in 2 days"), appeal_counts["due_2"], f"{appeals_url}?tab=due_2", "warning", hidden=True),
+            _card("appeal-due-3", _("Appeals due in 3 days"), appeal_counts["due_3"], f"{appeals_url}?tab=due_3", "warning", hidden=True),
+            _card("appeal-overdue", _("Overdue appeals"), appeal_counts["overdue"], f"{appeals_url}?tab=overdue", "danger"),
         ],
     }
 

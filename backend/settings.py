@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'home', 'profiles', 'organizations','taskapp','api','notifications', 'documents',
+    'home', 'profiles', 'organizations','taskapp','api','notifications', 'documents', 'approvals', 'chat', 'integrations',
 ]
 
 MIDDLEWARE = [
@@ -73,6 +73,7 @@ TEMPLATES = [
                 "home.context_processors.deadline_reminder",
                 "notifications.context_processors.notification_count",
                 "documents.context_processors.edo_flags",
+                "chat.context_processors.chat_unread",
             ],
         },
     },
@@ -162,5 +163,9 @@ EDO_ALLOWED_EXTENSIONS = {
 EDO_SIGNATURE_BACKEND = "approvals.signing.stub.StubPasswordBackend"
 EDO_APPEAL_DUE_DAYS = 15
 ONEID_ENABLED = False
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "integrations.oneid.backend.OneIDBackend",
+]
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 DATA_UPLOAD_MAX_MEMORY_SIZE = (EDO_MAX_UPLOAD_MB + 5) * 1024 * 1024

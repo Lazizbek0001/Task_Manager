@@ -10,7 +10,10 @@ from documents.models import Document, DocumentRecipient
 from documents.permissions import get_profile, registry_scope
 from documents.search import normalize
 
-BOXES = ("incoming", "my", "registry", "control")
+BOXES = ("incoming", "my", "registry", "control", "approvals", "signing", "outgoing", "awaiting", "appeals")
+
+# Boxes whose rows are not Document objects, and the path from the row to its document.
+ROW_DOCUMENT_PREFIX = {"incoming": "document__", "approvals": "route__document__", "signing": "route__document__"}
 
 OPEN_EXECUTION = ("awaiting_resolution", "in_progress", "rework", "on_review")
 
@@ -48,6 +51,42 @@ def tabs_for(box):
         )
     if box == "control":
         return [("all", Q())] + _execution_tabs()
+    if box == "approvals":
+        return [
+            ("pending", Q(status="pending")),
+            ("approved", Q(status="approved")),
+            ("approved_with_remarks", Q(status="approved_with_remarks")),
+            ("rejected", Q(status="rejected")),
+            ("strict", Q(is_strict=True, status="approved")),
+            ("cancelled", Q(status="cancelled")),
+            ("all", Q()),
+        ]
+    if box == "signing":
+        return [
+            ("pending", Q(status="pending")),
+            ("signed", Q(status="signed")),
+            ("rejected", Q(status="rejected")),
+            ("all", Q()),
+        ]
+    if box == "outgoing":
+        return [
+            ("all", Q()),
+            ("draft", Q(status="draft")),
+            ("on_approval", Q(status="on_approval")),
+            ("on_signing", Q(status="on_signing")),
+            ("sent", Q(status__in=["sent", "registered"])),
+            ("cancelled", Q(status="cancelled")),
+        ]
+    if box == "awaiting":
+        return [("all", Q())]
+    if box == "appeals":
+        today = timezone.localdate()
+        open_q = Q(execution_status__in=OPEN_EXECUTION)
+        return (
+            [("all", Q()), ("awaiting_resolution", Q(execution_status="awaiting_resolution"))]
+            + [(f"due_{n}", open_q & Q(control_due_date=today + timezone.timedelta(days=n))) for n in (1, 2, 3)]
+            + _execution_tabs()
+        )
     return (
         [
             ("all", Q()),
@@ -86,6 +125,40 @@ def box_queryset(user, box):
             Q(resolutions__controller=profile) | Q(resolutions__author=profile),
             resolutions__is_controlled=True,
         ).exclude(status="cancelled").distinct()
+    elif box in ("approvals", "signing"):
+        from approvals.models import ApprovalStep
+
+        if not profile:
+            return ApprovalStep.objects.none()
+        return (
+            ApprovalStep.objects.filter(profile=profile, kind="approve" if box == "approvals" else "sign")
+            .exclude(status="waiting")
+            .select_related("route", "route__document", "route__document__doc_type", "route__document__correspondent")
+            .order_by("-activated_at", "-id")
+        )
+    elif box == "outgoing":
+        if not profile:
+            return Document.objects.none()
+        docs = Document.objects.filter(direction__in=["outgoing", "internal"]).filter(
+            Q(created_by=profile)
+            | (Q(pk__in=registry_scope(user).values("pk")) & ~Q(status="draft"))
+        ).distinct()
+        return docs.select_related("doc_type", "correspondent", "branch").order_by("-created", "-id")
+    elif box == "appeals":
+        from documents.permissions import document_scope
+
+        docs = document_scope(user).filter(direction="appeal").select_related("appeal")
+        return docs.select_related("doc_type", "branch").order_by("control_due_date", "-reg_date", "-id")
+    elif box == "awaiting":
+        from documents.permissions import can_register
+
+        if not profile or not can_register(user):
+            return Document.objects.none()
+        docs = Document.objects.filter(
+            organization_id=profile.organization_id, direction="incoming", status="draft",
+            source_document__isnull=False,
+        )
+        return docs.select_related("doc_type", "correspondent").order_by("-created", "-id")
     else:
         return Document.objects.none()
     return docs.select_related("doc_type", "correspondent", "branch").order_by("-reg_date", "-id")
@@ -93,7 +166,7 @@ def box_queryset(user, box):
 
 def apply_search(rows, box, params):
     """Search panel filters. Field names are relative to Document."""
-    prefix = "document__" if box == "incoming" else ""
+    prefix = ROW_DOCUMENT_PREFIX.get(box, "")
 
     def f(name):
         return prefix + name

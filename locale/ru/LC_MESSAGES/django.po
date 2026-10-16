@@ -282,6 +282,66 @@ msgstr "Суббота"
 msgid "Sunday"
 msgstr "Воскресенье"
 
+msgid "Chats"
+msgstr "Чаты"
+
+msgid "Search employee..."
+msgstr "Поиск сотрудника..."
+
+msgid "Select a chat"
+msgstr "Выберите чат"
+
+msgid "Load earlier messages"
+msgstr "Загрузить более ранние сообщения"
+
+msgid "Remove file"
+msgstr "Убрать файл"
+
+msgid "Attach file"
+msgstr "Прикрепить файл"
+
+msgid "Write a message..."
+msgstr "Напишите сообщение..."
+
+msgid "No chats yet — search for an employee above to start"
+msgstr "Чатов пока нет — найдите сотрудника выше, чтобы начать"
+
+msgid "You: "
+msgstr "Вы: "
+
+msgid "Could not load chats."
+msgstr "Не удалось загрузить чаты."
+
+msgid "No employees found."
+msgstr "Сотрудники не найдены."
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Could not send the message."
+msgstr "Не удалось отправить сообщение."
+
+msgid "Direct"
+msgstr "Личный"
+
+msgid "Group"
+msgstr "Группа"
+
+msgid "Chat not found."
+msgstr "Чат не найден."
+
+msgid "Message is too long."
+msgstr "Сообщение слишком длинное."
+
+msgid "Write a message or attach a file."
+msgstr "Напишите сообщение или прикрепите файл."
+
+msgid "You cannot start a chat with yourself."
+msgstr "Нельзя начать чат с самим собой."
+
+msgid "New message from %(name)s"
+msgstr "Новое сообщение от %(name)s"
+
 msgid "Invalid username or password."
 msgstr "Неверное имя пользователя или пароль."
 
@@ -1118,6 +1178,88 @@ msgstr "Все сроки"
 msgid "Due within 10 days"
 msgstr "Срок в течение 10 дней"
 
+msgid "Register appeal"
+msgstr "Зарегистрировать обращение"
+
+msgid ""
+"Record a citizen appeal, attach files and start the legal answer period."
+msgstr ""
+"Зарегистрируйте обращение гражданина, прикрепите файлы и запустите "
+"установленный законом срок ответа."
+
+msgid "Answer deadline:"
+msgstr "Срок ответа:"
+
+msgid "Applicant"
+msgstr "Заявитель"
+
+msgid "Full name"
+msgstr "ФИО"
+
+msgid "PINFL"
+msgstr "ПИНФЛ"
+
+msgid "14 digits"
+msgstr "14 цифр"
+
+msgid "Personal data is visible only to people working on this appeal."
+msgstr ""
+"Персональные данные видны только сотрудникам, работающим с этим обращением."
+
+msgid "Appeal"
+msgstr "Обращение"
+
+msgid "Appeal type"
+msgstr "Тип обращения"
+
+msgid "Channel"
+msgstr "Канал"
+
+msgid "Applicant name is required."
+msgstr "Укажите ФИО заявителя."
+
+msgid "PINFL must contain 14 digits."
+msgstr "ПИНФЛ должен содержать 14 цифр."
+
+msgid "Invalid e-mail."
+msgstr "Некорректный e-mail."
+
+msgid "Invalid appeal type."
+msgstr "Некорректный тип обращения."
+
+msgid "Invalid channel."
+msgstr "Некорректный канал поступления."
+
+msgid "Appeal %(code)s registered."
+msgstr "Обращение %(code)s зарегистрировано."
+
+msgid "Application"
+msgstr "Заявление"
+
+msgid "Proposal"
+msgstr "Предложение"
+
+msgid "Complaint"
+msgstr "Жалоба"
+
+msgid "Online portal"
+msgstr "Онлайн-портал"
+
+msgid "Written"
+msgstr "Письменно"
+
+msgid "Oral reception"
+msgstr "Устный приём"
+
+msgid "Virtual reception"
+msgstr "Виртуальная приёмная"
+
+msgid "Personal data viewed"
+msgstr "Просмотр персональных данных"
+
+msgid "Citizen appeals"
+msgstr "Обращения граждан"
+
 msgid "Please log in."
 msgstr "Пожалуйста, войдите в систему."
 
@@ -1147,9 +1289,6 @@ msgstr "Документ отменён."
 
 msgid "Resolution created."
 msgstr "Резолюция создана."
-
-msgid "Appeal"
-msgstr "Обращение"
 
 msgid "Draft"
 msgstr "Черновик"
@@ -1389,9 +1528,6 @@ msgstr "Поиск организации..."
 msgid "Choose files"
 msgstr "Выбрать файлы"
 
-msgid "Search employee..."
-msgstr "Поиск сотрудника..."
-
 msgid "This document is cancelled."
 msgstr "Этот документ отменён."
 
@@ -1491,6 +1627,182 @@ msgstr "Удалить"
 msgid "Something went wrong."
 msgstr "Что-то пошло не так."
 
+msgid "New document"
+msgstr "Новый документ"
+
+msgid ""
+"Prepare an outgoing or internal document, build the approval route and send "
+"it for approval."
+msgstr ""
+"Подготовьте исходящий или внутренний документ, составьте маршрут "
+"согласования и отправьте на согласование."
+
+msgid "Recipient"
+msgstr "Получатель"
+
+msgid "Organization in the system"
+msgstr "Организация в системе"
+
+msgid "External organization"
+msgstr "Внешняя организация"
+
+msgid "Recipient organization"
+msgstr "Организация-получатель"
+
+msgid "The letter will be delivered to this organization electronically."
+msgstr "Письмо будет доставлено в эту организацию в электронном виде."
+
+msgid "Saved organization"
+msgstr "Сохранённая организация"
+
+msgid "Approval route"
+msgstr "Маршрут согласования"
+
+msgid ""
+"Approvers go first, in stages. Employees marked as parallel decide at the "
+"same time. Signers always come after all approvals."
+msgstr ""
+"Сначала согласующие по этапам. Сотрудники с отметкой «параллельно» принимают"
+" решение одновременно. Подписанты всегда идут после всех согласований."
+
+msgid "Add approver"
+msgstr "Добавить согласующего"
+
+msgid "Add signer"
+msgstr "Добавить подписанта"
+
+msgid "These employees receive the document after it is signed."
+msgstr "Эти сотрудники получат документ после подписания."
+
+msgid "Save draft"
+msgstr "Сохранить черновик"
+
+msgid "Send for approval"
+msgstr "Отправить на согласование"
+
+msgid "Parallel with previous"
+msgstr "Параллельно с предыдущим"
+
+msgid "Move up"
+msgstr "Переместить вверх"
+
+msgid "Move down"
+msgstr "Переместить вниз"
+
+msgid "Stage"
+msgstr "Этап"
+
+msgid "Signing"
+msgstr "Подписание"
+
+msgid "Choose an employee for every step."
+msgstr "Выберите сотрудника для каждого шага."
+
+msgid "An employee is listed twice in the same role."
+msgstr "Сотрудник указан дважды в одной и той же роли."
+
+msgid "Draft saved."
+msgstr "Черновик сохранён."
+
+msgid "Route saved."
+msgstr "Маршрут сохранён."
+
+msgid "Sent for approval."
+msgstr "Отправлено на согласование."
+
+msgid "Approval cancelled."
+msgstr "Согласование отменено."
+
+msgid "Decision saved."
+msgstr "Решение сохранено."
+
+msgid "Document signed."
+msgstr "Документ подписан."
+
+msgid "Signing refused."
+msgstr "В подписании отказано."
+
+msgid "Partially approved"
+msgstr "Частично согласовано"
+
+msgid "Waiting"
+msgstr "Ожидает"
+
+msgid "Pending decision"
+msgstr "Ожидает решения"
+
+msgid "Only the author can change the route."
+msgstr "Изменять маршрут может только автор."
+
+msgid "The route can be changed only while the document is a draft."
+msgstr "Маршрут можно изменить только пока документ является черновиком."
+
+msgid "Add at least one signer."
+msgstr "Добавьте хотя бы одного подписанта."
+
+msgid "Document to sign"
+msgstr "Документ на подпись"
+
+msgid "Document for approval"
+msgstr "Документ на согласование"
+
+msgid "Only the author can send the document for approval."
+msgstr "Отправить документ на согласование может только автор."
+
+msgid "This document is already on approval."
+msgstr "Этот документ уже на согласовании."
+
+msgid "Only the author can cancel the approval."
+msgstr "Отменить согласование может только автор."
+
+msgid "This document is not on approval."
+msgstr "Этот документ не на согласовании."
+
+msgid "You have no pending decision on this document."
+msgstr "По этому документу у вас нет ожидающего решения."
+
+msgid "Invalid decision."
+msgstr "Недопустимое решение."
+
+msgid "Please write a comment."
+msgstr "Пожалуйста, напишите комментарий."
+
+msgid "This document is not awaiting registration."
+msgstr "Этот документ не ожидает регистрации."
+
+msgid "Recipient organization is required for outgoing documents."
+msgstr "Для исходящих документов необходима организация-получатель."
+
+msgid "Signing refused"
+msgstr "В подписании отказано"
+
+msgid "Document %(code)s is signed"
+msgstr "Документ %(code)s подписан"
+
+msgid "Unknown recipient organization."
+msgstr "Неизвестная организация-получатель."
+
+msgid "%(name)s cannot sign documents."
+msgstr "%(name)s не может подписывать документы."
+
+msgid "Approval decision: %(decision)s"
+msgstr "Решение по согласованию: %(decision)s"
+
+msgid "Too many wrong passwords. Log in again to sign."
+msgstr "Слишком много неверных паролей. Войдите снова, чтобы подписать."
+
+msgid "Wrong password."
+msgstr "Неверный пароль."
+
+msgid "Approval"
+msgstr "Согласование"
+
+msgid "Employee"
+msgstr "Сотрудник"
+
+msgid "Role"
+msgstr "Роль"
+
 msgid "All"
 msgstr "Все"
 
@@ -1571,6 +1883,183 @@ msgstr "Возвращено на доработку"
 
 msgid "Co-execution"
 msgstr "Соисполнение"
+
+msgid "Due in 1 day"
+msgstr "Срок через 1 день"
+
+msgid "Due in 2 days"
+msgstr "Срок через 2 дня"
+
+msgid "Due in 3 days"
+msgstr "Срок через 3 дня"
+
+msgid "Answer due"
+msgstr "Срок ответа"
+
+msgid "Approved with remarks"
+msgstr "Согласовано с замечаниями"
+
+msgid "Signed"
+msgstr "Подписано"
+
+msgid "Strict"
+msgstr "Строгое"
+
+msgid "Received"
+msgstr "Получено"
+
+msgid "Decided"
+msgstr "Решение принято"
+
+msgid "New outgoing document"
+msgstr "Новый исходящий документ"
+
+msgid "Approve"
+msgstr "Согласовать"
+
+msgid "Approve document"
+msgstr "Согласовать документ"
+
+msgid "Approve with remarks"
+msgstr "Согласовать с замечаниями"
+
+msgid "Reject document"
+msgstr "Отклонить документ"
+
+msgid "Sign"
+msgstr "Подписать"
+
+msgid "Sign document"
+msgstr "Подписание документа"
+
+msgid "Refuse to sign"
+msgstr "Отказаться от подписи"
+
+msgid "Edit route"
+msgstr "Изменить маршрут"
+
+msgid "Send the document for approval? The route cannot be edited afterwards."
+msgstr ""
+"Отправить документ на согласование? После этого маршрут нельзя изменить."
+
+msgid "Cancel approval"
+msgstr "Отменить согласование"
+
+msgid "Cancel the approval? The document will return to draft."
+msgstr "Отменить согласование? Документ вернётся в черновик."
+
+msgid "Register this document?"
+msgstr "Зарегистрировать этот документ?"
+
+msgid "Received electronically from"
+msgstr "Получено электронно от"
+
+msgid "Round"
+msgstr "Круг"
+
+msgid "Finished"
+msgstr "Завершено"
+
+msgid "Approver"
+msgstr "Согласующий"
+
+msgid "Approvers"
+msgstr "Согласующие"
+
+msgid "Signer"
+msgstr "Подписант"
+
+msgid "Signers"
+msgstr "Подписанты"
+
+msgid "No route steps yet."
+msgstr "Шагов маршрута пока нет."
+
+msgid "Planned recipients"
+msgstr "Планируемые получатели"
+
+msgid "No planned recipients."
+msgstr "Планируемых получателей нет."
+
+msgid "Not a legal signature"
+msgstr "Не является юридически значимой подписью"
+
+msgid "File"
+msgstr "Файл"
+
+msgid ""
+"Development signature: it only confirms your password and is not a legally "
+"valid electronic signature."
+msgstr ""
+"Тестовая подпись: она лишь подтверждает ваш пароль и не является юридически "
+"значимой электронной подписью."
+
+msgid ""
+"This is a strict step: rejecting it stops the route and returns the document"
+" to the author."
+msgstr ""
+"Это строгий шаг: отклонение остановит маршрут и вернёт документ автору."
+
+msgid ""
+"Approvers decide first, stage by stage. Employees in the same stage approve "
+"in parallel. Signers sign after all approvals."
+msgstr ""
+"Сначала решают согласующие, этап за этапом. Сотрудники одного этапа "
+"согласуют параллельно. Подписанты подписывают после всех согласований."
+
+msgid "Add recipient"
+msgstr "Добавить получателя"
+
+msgid "They receive the document after it is signed."
+msgstr "Они получат документ после подписания."
+
+msgid "Route preview"
+msgstr "Предпросмотр маршрута"
+
+msgid "Save route"
+msgstr "Сохранить маршрут"
+
+msgid "Legal deadline"
+msgstr "Законный срок"
+
+msgid "Answered"
+msgstr "Дан ответ"
+
+msgid "Personal data. Viewing is logged."
+msgstr "Персональные данные. Просмотр фиксируется."
+
+msgid "A comment is required."
+msgstr "Комментарий обязателен."
+
+msgid "A rejection on a strict step stops the whole route."
+msgstr "Отклонение на строгом шаге останавливает весь маршрут."
+
+msgid "Add at least one signer to the route."
+msgstr "Добавьте в маршрут хотя бы одного подписанта."
+
+msgid "Choose an employee in every row or remove empty rows."
+msgstr "Выберите сотрудника в каждой строке или удалите пустые строки."
+
+msgid "Choose employee"
+msgstr "Выберите сотрудника"
+
+msgid "Enter your password."
+msgstr "Введите ваш пароль."
+
+msgid "In parallel with previous"
+msgstr "Параллельно с предыдущим"
+
+msgid "No approvers. The document will go straight to signing."
+msgstr "Согласующих нет. Документ сразу пойдёт на подписание."
+
+msgid "No signers yet."
+msgstr "Подписантов пока нет."
+
+msgid "Signing is not available."
+msgstr "Подписание недоступно."
+
+msgid "Your account password"
+msgstr "Пароль вашей учётной записи"
 
 msgid "Choose counters"
 msgstr "Выбрать счётчики"
@@ -1661,15 +2150,6 @@ msgstr "Нет задач со сроком."
 
 msgid "No unread notifications."
 msgstr "Нет непрочитанных уведомлений."
-
-msgid "Due in 1 day"
-msgstr "Срок через 1 день"
-
-msgid "Due in 2 days"
-msgstr "Срок через 2 дня"
-
-msgid "Due in 3 days"
-msgstr "Срок через 3 дня"
 
 msgid "All tasks"
 msgstr "Все задачи"
@@ -1953,9 +2433,6 @@ msgstr "Список профилей"
 
 msgid "Profile photo"
 msgstr "Фото профиля"
-
-msgid "Role"
-msgstr "Роль"
 
 msgid "Role meaning"
 msgstr "Значение ролей"
@@ -2290,6 +2767,63 @@ msgstr "Показать пароль"
 msgid "Hide password"
 msgstr "Скрыть пароль"
 
+msgid "Appeals due in 1 day"
+msgstr "Обращения: срок через 1 день"
+
+msgid "Appeals due in 2 days"
+msgstr "Обращения: срок через 2 дня"
+
+msgid "Appeals due in 3 days"
+msgstr "Обращения: срок через 3 дня"
+
+msgid "Overdue appeals"
+msgstr "Просроченные обращения"
+
+msgid "Development stub"
+msgstr "Тестовый режим"
+
+msgid ""
+"The real OneID login is not connected yet. In development you can log in "
+"with an employee's PINFL."
+msgstr ""
+"Настоящий вход через OneID ещё не подключён. В режиме разработки можно войти"
+" по ПИНФЛ сотрудника."
+
+msgid "No active employee with this PINFL."
+msgstr "Нет активного сотрудника с таким ПИНФЛ."
+
+msgid "Login with OneID"
+msgstr "Войти через OneID"
+
+msgid "External integrations"
+msgstr "Внешние интеграции"
+
+msgid "For approval"
+msgstr "На согласовании"
+
+msgid "For signing"
+msgstr "На подписи"
+
+msgid "Outgoing documents"
+msgstr "Исходящие документы"
+
+msgid "Awaiting registration"
+msgstr "Ожидают регистрации"
+
+msgid ""
+"Files cannot be changed while the document is on approval or after signing."
+msgstr ""
+"Файлы нельзя менять, пока документ на согласовании, или после подписания."
+
+msgid "Sent for approval"
+msgstr "Отправлено на согласование"
+
+msgid "Approval cancelled"
+msgstr "Согласование отменено"
+
+msgid "Delivered"
+msgstr "Доставлено"
+
 msgid "Reminder!"
 msgstr "Напоминание!"
 
@@ -2380,9 +2914,6 @@ msgstr "Ждут моего принятия"
 
 msgid "Overdue under my control"
 msgstr "Просрочено на моём контроле"
-
-msgid "Approval"
-msgstr "Согласование"
 
 msgid "Chat"
 msgstr "Чат"
@@ -2718,14 +3249,8 @@ msgstr "По"
 msgid "Name or username"
 msgstr "Имя или логин"
 
-msgid "Employee"
-msgstr "Сотрудник"
-
 msgid "Not accepted"
 msgstr "Не принято"
-
-msgid "No employees found."
-msgstr "Сотрудники не найдены."
 
 msgid "Failed to load data."
 msgstr "Не удалось загрузить данные."

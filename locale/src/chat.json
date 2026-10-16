@@ -1,0 +1,22 @@
+{
+  "Chats": {"uz": "Suhbatlar", "ru": "Чаты", "js": false},
+  "Search employee...": {"uz": "Xodimni qidirish...", "ru": "Поиск сотрудника...", "js": false},
+  "Select a chat": {"uz": "Suhbatni tanlang", "ru": "Выберите чат", "js": false},
+  "Load earlier messages": {"uz": "Oldingi xabarlarni yuklash", "ru": "Загрузить более ранние сообщения", "js": false},
+  "Remove file": {"uz": "Faylni olib tashlash", "ru": "Убрать файл", "js": false},
+  "Attach file": {"uz": "Fayl biriktirish", "ru": "Прикрепить файл", "js": false},
+  "Write a message...": {"uz": "Xabar yozing...", "ru": "Напишите сообщение...", "js": false},
+  "No chats yet — search for an employee above to start": {"uz": "Hali suhbatlar yo‘q — boshlash uchun yuqorida xodimni qidiring", "ru": "Чатов пока нет — найдите сотрудника выше, чтобы начать", "js": true},
+  "You: ": {"uz": "Siz: ", "ru": "Вы: ", "js": true},
+  "Could not load chats.": {"uz": "Suhbatlarni yuklab bo‘lmadi.", "ru": "Не удалось загрузить чаты.", "js": true},
+  "No employees found.": {"uz": "Xodimlar topilmadi.", "ru": "Сотрудники не найдены.", "js": true},
+  "Yesterday": {"uz": "Kecha", "ru": "Вчера", "js": true},
+  "Could not send the message.": {"uz": "Xabarni yuborib bo‘lmadi.", "ru": "Не удалось отправить сообщение.", "js": true},
+  "Direct": {"uz": "Shaxsiy", "ru": "Личный", "js": false},
+  "Group": {"uz": "Guruh", "ru": "Группа", "js": false},
+  "Chat not found.": {"uz": "Suhbat topilmadi.", "ru": "Чат не найден.", "js": false},
+  "Message is too long.": {"uz": "Xabar juda uzun.", "ru": "Сообщение слишком длинное.", "js": false},
+  "Write a message or attach a file.": {"uz": "Xabar yozing yoki fayl biriktiring.", "ru": "Напишите сообщение или прикрепите файл.", "js": false},
+  "You cannot start a chat with yourself.": {"uz": "O‘zingiz bilan suhbat boshlay olmaysiz.", "ru": "Нельзя начать чат с самим собой.", "js": false},
+  "New message from %(name)s": {"uz": "%(name)s dan yangi xabar", "ru": "Новое сообщение от %(name)s", "js": false}
+}

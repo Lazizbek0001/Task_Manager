@@ -56,6 +56,13 @@
                 {% translate "Login" %}
             </button>
         </form>
+
+        {% if oneid_login_enabled %}
+        <a href="{% url 'oneid_start' %}" class="btn-soft login-oneid">
+            <i class="fa-solid fa-id-card"></i>
+            {% translate "Login with OneID" %}
+        </a>
+        {% endif %}
     </div>
 </section>
 
@@ -151,6 +158,7 @@
 
     .login-card label:first-of-type { margin-top: 0; }
     .login-card .btn-liquid { width: 100%; margin-top: 1rem; min-height: 40px; }
+    .login-oneid { width: 100%; margin-top: .6rem; min-height: 40px; }
 
     @media (max-width: 900px) {
         .login-wrap { grid-template-columns: 1fr; }
