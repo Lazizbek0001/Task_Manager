@@ -1036,43 +1036,40 @@ msgstr "Вазифаларни кўриш"
 msgid "Wed"
 msgstr "Чор"
 
-msgid "Task statistics"
+msgid "Task Statistics"
 msgstr "Вазифалар статистикаси"
 
-msgid "Add new profile"
+msgid "Add new Profile"
 msgstr "Янги профил қўшиш"
 
-msgid "Edit profile"
+msgid "Edit Profile"
 msgstr "Профилни таҳрирлаш"
 
-msgid "My prize history"
+msgid "My Prize History"
 msgstr "Менинг совғаларим тарихи"
 
-msgid "Rewards & prizes"
+msgid "Rewards & Prizes"
 msgstr "Мукофотлар ва совғалар"
 
-msgid "Prize redemptions"
+msgid "Prize Redemptions"
 msgstr "Совға сўровлари"
 
-msgid "Assign task"
-msgstr "Вазифа бириктириш"
+msgid "Assign Task"
+msgstr "Вазифани тайинлаш"
 
-msgid "Edit task"
+msgid "Edit Task"
 msgstr "Вазифани таҳрирлаш"
 
-msgid "Create task"
+msgid "Create Task"
 msgstr "Вазифа яратиш"
 
-msgid "Task reviews"
-msgstr "Вазифаларни текшириш"
+msgid "Task Reviews"
+msgstr "Вазифа текширувлари"
 
-msgid "Change password"
+msgid "Change Password"
 msgstr "Паролни ўзгартириш"
 
-msgid "My profile"
-msgstr "Менинг профилим"
-
-msgid "My notifications"
+msgid "My Notifications"
 msgstr "Менинг билдиришномаларим"
 
 msgid "Link Telegram"
@@ -1200,9 +1197,6 @@ msgstr "Динамик филиаллар"
 
 msgid "Edit"
 msgstr "Таҳрирлаш"
-
-msgid "Edit Profile"
-msgstr "Профилни таҳрирлаш"
 
 msgid "Edit organization"
 msgstr "Ташкилотни таҳрирлаш"
@@ -1456,6 +1450,9 @@ msgstr ""
 msgid "Edit branch"
 msgstr "Филиални таҳрирлаш"
 
+msgid "Edit profile"
+msgstr "Профилни таҳрирлаш"
+
 msgid "Error loading branches."
 msgstr "Филиалларни юклашда хатолик."
 
@@ -1485,6 +1482,201 @@ msgstr "та филиал топилди"
 
 msgid "profiles found"
 msgstr "та профил топилди"
+
+msgid "Organization workflow"
+msgstr "Ташкилот иш жараёни"
+
+msgid "Home"
+msgstr "Бош саҳифа"
+
+msgid "Current balance"
+msgstr "Жорий баланс"
+
+msgid "Welcome back"
+msgstr "Хуш келибсиз"
+
+msgid "Guest"
+msgstr "Меҳмон"
+
+msgid "Login"
+msgstr "Кириш"
+
+msgid "All rights reserved."
+msgstr "Барча ҳуқуқлар ҳимояланган."
+
+msgid "Organization-ready task platform"
+msgstr "Ташкилотлар учун вазифалар платформаси"
+
+msgid "Smart task management"
+msgstr "Ақлли вазифа бошқаруви"
+
+msgid "AI review assistant"
+msgstr "AI текширув ёрдамчиси"
+
+msgid "Manage tasks across"
+msgstr "Вазифаларни"
+
+msgid "organizations"
+msgstr "ташкилотлар"
+
+msgid "and branches."
+msgstr "ва филиаллар бўйлаб бошқаринг."
+
+msgid ""
+"A role-based task management system for superusers, organization admins, "
+"branch admins, task leaders and assigned members. Track work, review "
+"evidence, approve results and reward users from one clean dashboard."
+msgstr ""
+"Суперфойдаланувчилар, ташкилот админлари, филиал админлари, вазифа "
+"раҳбарлари ва бириктирилган аъзолар учун ролга асосланган вазифаларни "
+"бошқариш тизими. Ишни кузатинг, далилларни текширинг, натижаларни тасдиқланг"
+" ва фойдаланувчиларни ягона қулай панелдан рағбатлантиринг."
+
+msgid "Open Dashboard"
+msgstr "Панелни очиш"
+
+msgid "Get Started"
+msgstr "Бошлаш"
+
+msgid "View Features"
+msgstr "Имкониятларни кўриш"
+
+msgid "User roles"
+msgstr "Фойдаланувчи роллари"
+
+msgid "Review help"
+msgstr "Текширувда ёрдам"
+
+msgid "Coin rewards"
+msgstr "Танга мукофотлари"
+
+msgid "Tracking"
+msgstr "Кузатув"
+
+msgid "Live workflow preview"
+msgstr "Иш жараёни намунаси"
+
+msgid "Review Board"
+msgstr "Текширув панели"
+
+msgid "Branch monthly report"
+msgstr "Филиалнинг ойлик ҳисоботи"
+
+msgid "Submitted with comments and attachments."
+msgstr "Изоҳлар ва иловалар билан юборилган."
+
+msgid "AI evidence check"
+msgstr "AI далилларни текшириши"
+
+msgid "AI recommends complete, reject or needs more info."
+msgstr "AI тасдиқлаш, рад этиш ёки қўшимча маълумот сўрашни тавсия қилади."
+
+msgid "Admin approval"
+msgstr "Админ тасдиғи"
+
+msgid "Admin approves and coins are awarded."
+msgstr "Админ тасдиқлайди ва тангалар берилади."
+
+msgid "Platform modules"
+msgstr "Платформа модуллари"
+
+msgid "Everything needed for controlled task flow."
+msgstr "Назорат қилинадиган вазифа жараёни учун ҳамма нарса."
+
+msgid ""
+"Assign work, accept tasks, start progress, submit evidence, review with AI, "
+"approve or reject, send notifications and reward members."
+msgstr ""
+"Вазифа беринг, вазифаларни қабул қилинг, ишни бошланг, далилларни юборинг, "
+"AI билан текширинг, тасдиқланг ёки рад этинг, билдиришномалар юборинг ва "
+"аъзоларни рағбатлантиринг."
+
+msgid "Go to system"
+msgstr "Тизимга ўтиш"
+
+msgid ""
+"Superusers, organization admins, branch admins, leaders and members only see"
+" the parts of the system they are allowed to use."
+msgstr ""
+"Суперфойдаланувчилар, ташкилот админлари, филиал админлари, раҳбарлар ва "
+"аъзолар тизимнинг фақат ўзларига рухсат берилган қисмларини кўради."
+
+msgid "Task workflow"
+msgstr "Вазифа жараёни"
+
+msgid ""
+"Tasks move through clear statuses: new, in progress, review, completed or "
+"cancelled."
+msgstr ""
+"Вазифалар аниқ ҳолатлардан ўтади: янги, жараёнда, текширувда, бажарилган ёки"
+" бекор қилинган."
+
+msgid ""
+"Admins can analyze comments and attachments faster before approving or "
+"rejecting reviewed tasks."
+msgstr ""
+"Админлар текширувдаги вазифаларни тасдиқлаш ёки рад этишдан олдин изоҳ ва "
+"иловаларни тезроқ таҳлил қила олади."
+
+msgid ""
+"Users receive updates when tasks are assigned, rejected, completed, rewarded"
+" or changed."
+msgstr ""
+"Вазифа берилганда, рад этилганда, бажарилганда, мукофотланганда ёки "
+"ўзгартирилганда фойдаланувчилар хабар олади."
+
+msgid "Motivation system"
+msgstr "Рағбатлантириш тизими"
+
+msgid "Reward completed work with coins and prizes."
+msgstr "Бажарилган ишни тангалар ва совғалар билан рағбатлантиринг."
+
+msgid ""
+"Members can earn coins after approved work. Leaders can receive extra "
+"rewards, and users can request prizes from the system."
+msgstr ""
+"Аъзолар тасдиқланган иш учун тангалар олади. Раҳбарлар қўшимча мукофот "
+"олиши, фойдаланувчилар эса тизимдан совға сўраши мумкин."
+
+msgid "Start task"
+msgstr "Вазифани бошлаш"
+
+msgid "Approved work"
+msgstr "Тасдиқланган иш"
+
+msgid "Leader reward"
+msgstr "Раҳбар мукофоти"
+
+msgid "Secure access"
+msgstr "Хавфсиз кириш"
+
+msgid "Welcome back to your"
+msgstr "Бошқарув марказингизга"
+
+msgid "control center."
+msgstr "хуш келибсиз."
+
+msgid ""
+"Login to access your task dashboard, organization workspace and branch "
+"management pages."
+msgstr ""
+"Вазифалар панели, ташкилот иш майдони ва филиалларни бошқариш саҳифаларига "
+"кириш учун тизимга киринг."
+
+msgid "Protected"
+msgstr "Ҳимояланган"
+
+msgid "Role-based access."
+msgstr "Ролга асосланган кириш."
+
+msgid "User control."
+msgstr "Фойдаланувчиларни бошқариш."
+
+msgid "Clean workflow."
+msgstr "Тартибли жараён."
+
+msgid "Enter username"
+msgstr "Фойдаланувчи номини киритинг"
 
 msgid "Active prize"
 msgstr "Фаол совға"
@@ -1636,9 +1828,6 @@ msgstr "Изоҳ"
 
 msgid "Out of stock"
 msgstr "Захирада ёъқ"
-
-msgid "Prize Redemptions"
-msgstr "Совға сўровлари"
 
 msgid "Prize Shop"
 msgstr "Совғалар дўкони"
@@ -1931,9 +2120,6 @@ msgstr "Бошланиш"
 msgid "Suggested admin comment"
 msgstr "Тавсия этилган админ изоҳи"
 
-msgid "Task Reviews"
-msgstr "Вазифа текширувлари"
-
 msgid "Task approved and completed."
 msgstr "Вазифа тасдиқланди ва якунланди."
 
@@ -1977,9 +2163,6 @@ msgstr "Барча устуворликлар"
 
 msgid "Assign"
 msgstr "Тайинлаш"
-
-msgid "Assign Task"
-msgstr "Вазифани тайинлаш"
 
 msgid "Assign users"
 msgstr "Фойдаланувчиларни тайинлаш"
@@ -2028,12 +2211,12 @@ msgstr "Тақризни рад этиб бўлмади."
 msgid "Create"
 msgstr "Яратиш"
 
-msgid "Create Task"
-msgstr "Вазифа яратиш"
-
 msgid "Create a task, select a leader and assign profiles dynamically."
 msgstr ""
 "Вазифа яратинг, раҳбарни танланг ва профилларни динамик тарзда тайинланг."
+
+msgid "Create task"
+msgstr "Вазифа яратиш"
 
 msgid "Current status"
 msgstr "Жорий ҳолат"
@@ -2043,9 +2226,6 @@ msgstr "Бу вазифа бутунлай ўчирилсинми?"
 
 msgid "Due date"
 msgstr "Муддат"
-
-msgid "Edit Task"
-msgstr "Вазифани таҳрирлаш"
 
 msgid "Error loading tasks."
 msgstr "Вазифаларни юклашда хатолик."
@@ -2196,9 +2376,6 @@ msgstr "Иш жараёни амаллари блокланган. Фақат в
 
 msgid "tasks found"
 msgstr "та вазифа топилди"
-
-msgid "Change Password"
-msgstr "Паролни ўзгартириш"
 
 msgid "Change"
 msgstr "Ўзгартириш"

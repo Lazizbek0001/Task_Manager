@@ -1039,43 +1039,40 @@ msgstr "Vazifalarni ko‘rish"
 msgid "Wed"
 msgstr "Chor"
 
-msgid "Task statistics"
+msgid "Task Statistics"
 msgstr "Vazifalar statistikasi"
 
-msgid "Add new profile"
+msgid "Add new Profile"
 msgstr "Yangi profil qo‘shish"
 
-msgid "Edit profile"
+msgid "Edit Profile"
 msgstr "Profilni tahrirlash"
 
-msgid "My prize history"
+msgid "My Prize History"
 msgstr "Mening sovg‘alarim tarixi"
 
-msgid "Rewards & prizes"
+msgid "Rewards & Prizes"
 msgstr "Mukofotlar va sovg‘alar"
 
-msgid "Prize redemptions"
+msgid "Prize Redemptions"
 msgstr "Sovg‘a so‘rovlari"
 
-msgid "Assign task"
-msgstr "Vazifa biriktirish"
+msgid "Assign Task"
+msgstr "Vazifani tayinlash"
 
-msgid "Edit task"
+msgid "Edit Task"
 msgstr "Vazifani tahrirlash"
 
-msgid "Create task"
+msgid "Create Task"
 msgstr "Vazifa yaratish"
 
-msgid "Task reviews"
-msgstr "Vazifalarni tekshirish"
+msgid "Task Reviews"
+msgstr "Vazifa tekshiruvlari"
 
-msgid "Change password"
+msgid "Change Password"
 msgstr "Parolni o‘zgartirish"
 
-msgid "My profile"
-msgstr "Mening profilim"
-
-msgid "My notifications"
+msgid "My Notifications"
 msgstr "Mening bildirishnomalarim"
 
 msgid "Link Telegram"
@@ -1204,9 +1201,6 @@ msgstr "Dinamik filiallar"
 
 msgid "Edit"
 msgstr "Tahrirlash"
-
-msgid "Edit Profile"
-msgstr "Profilni tahrirlash"
 
 msgid "Edit organization"
 msgstr "Tashkilotni tahrirlash"
@@ -1460,6 +1454,9 @@ msgstr ""
 msgid "Edit branch"
 msgstr "Filialni tahrirlash"
 
+msgid "Edit profile"
+msgstr "Profilni tahrirlash"
+
 msgid "Error loading branches."
 msgstr "Filiallarni yuklashda xatolik."
 
@@ -1489,6 +1486,202 @@ msgstr "ta filial topildi"
 
 msgid "profiles found"
 msgstr "ta profil topildi"
+
+msgid "Organization workflow"
+msgstr "Tashkilot ish jarayoni"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Current balance"
+msgstr "Joriy balans"
+
+msgid "Welcome back"
+msgstr "Xush kelibsiz"
+
+msgid "Guest"
+msgstr "Mehmon"
+
+msgid "Login"
+msgstr "Kirish"
+
+msgid "All rights reserved."
+msgstr "Barcha huquqlar himoyalangan."
+
+msgid "Organization-ready task platform"
+msgstr "Tashkilotlar uchun vazifalar platformasi"
+
+msgid "Smart task management"
+msgstr "Aqlli vazifa boshqaruvi"
+
+msgid "AI review assistant"
+msgstr "AI tekshiruv yordamchisi"
+
+msgid "Manage tasks across"
+msgstr "Vazifalarni"
+
+msgid "organizations"
+msgstr "tashkilotlar"
+
+msgid "and branches."
+msgstr "va filiallar bo‘ylab boshqaring."
+
+msgid ""
+"A role-based task management system for superusers, organization admins, "
+"branch admins, task leaders and assigned members. Track work, review "
+"evidence, approve results and reward users from one clean dashboard."
+msgstr ""
+"Superfoydalanuvchilar, tashkilot adminlari, filial adminlari, vazifa "
+"rahbarlari va biriktirilgan a’zolar uchun rolga asoslangan vazifalarni "
+"boshqarish tizimi. Ishni kuzating, dalillarni tekshiring, natijalarni "
+"tasdiqlang va foydalanuvchilarni yagona qulay paneldan rag‘batlantiring."
+
+msgid "Open Dashboard"
+msgstr "Panelni ochish"
+
+msgid "Get Started"
+msgstr "Boshlash"
+
+msgid "View Features"
+msgstr "Imkoniyatlarni ko‘rish"
+
+msgid "User roles"
+msgstr "Foydalanuvchi rollari"
+
+msgid "Review help"
+msgstr "Tekshiruvda yordam"
+
+msgid "Coin rewards"
+msgstr "Tanga mukofotlari"
+
+msgid "Tracking"
+msgstr "Kuzatuv"
+
+msgid "Live workflow preview"
+msgstr "Ish jarayoni namunasi"
+
+msgid "Review Board"
+msgstr "Tekshiruv paneli"
+
+msgid "Branch monthly report"
+msgstr "Filialning oylik hisoboti"
+
+msgid "Submitted with comments and attachments."
+msgstr "Izohlar va ilovalar bilan yuborilgan."
+
+msgid "AI evidence check"
+msgstr "AI dalillarni tekshirishi"
+
+msgid "AI recommends complete, reject or needs more info."
+msgstr ""
+"AI tasdiqlash, rad etish yoki qo‘shimcha ma’lumot so‘rashni tavsiya qiladi."
+
+msgid "Admin approval"
+msgstr "Admin tasdig‘i"
+
+msgid "Admin approves and coins are awarded."
+msgstr "Admin tasdiqlaydi va tangalar beriladi."
+
+msgid "Platform modules"
+msgstr "Platforma modullari"
+
+msgid "Everything needed for controlled task flow."
+msgstr "Nazorat qilinadigan vazifa jarayoni uchun hamma narsa."
+
+msgid ""
+"Assign work, accept tasks, start progress, submit evidence, review with AI, "
+"approve or reject, send notifications and reward members."
+msgstr ""
+"Vazifa bering, vazifalarni qabul qiling, ishni boshlang, dalillarni "
+"yuboring, AI bilan tekshiring, tasdiqlang yoki rad eting, bildirishnomalar "
+"yuboring va a’zolarni rag‘batlantiring."
+
+msgid "Go to system"
+msgstr "Tizimga o‘tish"
+
+msgid ""
+"Superusers, organization admins, branch admins, leaders and members only see"
+" the parts of the system they are allowed to use."
+msgstr ""
+"Superfoydalanuvchilar, tashkilot adminlari, filial adminlari, rahbarlar va "
+"a’zolar tizimning faqat o‘zlariga ruxsat berilgan qismlarini ko‘radi."
+
+msgid "Task workflow"
+msgstr "Vazifa jarayoni"
+
+msgid ""
+"Tasks move through clear statuses: new, in progress, review, completed or "
+"cancelled."
+msgstr ""
+"Vazifalar aniq holatlardan o‘tadi: yangi, jarayonda, tekshiruvda, bajarilgan"
+" yoki bekor qilingan."
+
+msgid ""
+"Admins can analyze comments and attachments faster before approving or "
+"rejecting reviewed tasks."
+msgstr ""
+"Adminlar tekshiruvdagi vazifalarni tasdiqlash yoki rad etishdan oldin izoh "
+"va ilovalarni tezroq tahlil qila oladi."
+
+msgid ""
+"Users receive updates when tasks are assigned, rejected, completed, rewarded"
+" or changed."
+msgstr ""
+"Vazifa berilganda, rad etilganda, bajarilganda, mukofotlanganda yoki "
+"o‘zgartirilganda foydalanuvchilar xabar oladi."
+
+msgid "Motivation system"
+msgstr "Rag‘batlantirish tizimi"
+
+msgid "Reward completed work with coins and prizes."
+msgstr "Bajarilgan ishni tangalar va sovg‘alar bilan rag‘batlantiring."
+
+msgid ""
+"Members can earn coins after approved work. Leaders can receive extra "
+"rewards, and users can request prizes from the system."
+msgstr ""
+"A’zolar tasdiqlangan ish uchun tangalar oladi. Rahbarlar qo‘shimcha mukofot "
+"olishi, foydalanuvchilar esa tizimdan sovg‘a so‘rashi mumkin."
+
+msgid "Start task"
+msgstr "Vazifani boshlash"
+
+msgid "Approved work"
+msgstr "Tasdiqlangan ish"
+
+msgid "Leader reward"
+msgstr "Rahbar mukofoti"
+
+msgid "Secure access"
+msgstr "Xavfsiz kirish"
+
+msgid "Welcome back to your"
+msgstr "Boshqaruv markazingizga"
+
+msgid "control center."
+msgstr "xush kelibsiz."
+
+msgid ""
+"Login to access your task dashboard, organization workspace and branch "
+"management pages."
+msgstr ""
+"Vazifalar paneli, tashkilot ish maydoni va filiallarni boshqarish "
+"sahifalariga kirish uchun tizimga kiring."
+
+msgid "Protected"
+msgstr "Himoyalangan"
+
+msgid "Role-based access."
+msgstr "Rolga asoslangan kirish."
+
+msgid "User control."
+msgstr "Foydalanuvchilarni boshqarish."
+
+msgid "Clean workflow."
+msgstr "Tartibli jarayon."
+
+msgid "Enter username"
+msgstr "Foydalanuvchi nomini kiriting"
 
 msgid "Active prize"
 msgstr "Faol sovg‘a"
@@ -1640,9 +1833,6 @@ msgstr "Izoh"
 
 msgid "Out of stock"
 msgstr "Zaxirada yo‘q"
-
-msgid "Prize Redemptions"
-msgstr "Sovg‘a so‘rovlari"
 
 msgid "Prize Shop"
 msgstr "Sovg‘alar do‘koni"
@@ -1937,9 +2127,6 @@ msgstr "Boshlanish"
 msgid "Suggested admin comment"
 msgstr "Tavsiya etilgan admin izohi"
 
-msgid "Task Reviews"
-msgstr "Vazifa tekshiruvlari"
-
 msgid "Task approved and completed."
 msgstr "Vazifa tasdiqlandi va yakunlandi."
 
@@ -1983,9 +2170,6 @@ msgstr "Barcha ustuvorliklar"
 
 msgid "Assign"
 msgstr "Tayinlash"
-
-msgid "Assign Task"
-msgstr "Vazifani tayinlash"
 
 msgid "Assign users"
 msgstr "Foydalanuvchilarni tayinlash"
@@ -2034,12 +2218,12 @@ msgstr "Taqrizni rad etib bo‘lmadi."
 msgid "Create"
 msgstr "Yaratish"
 
-msgid "Create Task"
-msgstr "Vazifa yaratish"
-
 msgid "Create a task, select a leader and assign profiles dynamically."
 msgstr ""
 "Vazifa yarating, rahbarni tanlang va profillarni dinamik tarzda tayinlang."
+
+msgid "Create task"
+msgstr "Vazifa yaratish"
 
 msgid "Current status"
 msgstr "Joriy holat"
@@ -2049,9 +2233,6 @@ msgstr "Bu vazifa butunlay o‘chirilsinmi?"
 
 msgid "Due date"
 msgstr "Muddat"
-
-msgid "Edit Task"
-msgstr "Vazifani tahrirlash"
 
 msgid "Error loading tasks."
 msgstr "Vazifalarni yuklashda xatolik."
@@ -2208,9 +2389,6 @@ msgstr ""
 
 msgid "tasks found"
 msgstr "ta vazifa topildi"
-
-msgid "Change Password"
-msgstr "Parolni o‘zgartirish"
 
 msgid "Change"
 msgstr "O‘zgartirish"

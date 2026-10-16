@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}W-coin{% endblock %}</title>
+    <title>{% block title %}Task Manager{% endblock %}</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -18,18 +18,18 @@
 
     {% block extra_css %}{% endblock %}
 </head>
-<body class="{% if not user.is_authenticated %}is-guest{% endif %}">
+<body>
 
 <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
 
 <div class="app-shell">
-    {% if user.is_authenticated %}
     <aside class="sidebar" id="sidebar" aria-label="{% translate 'Navigation' %}">
         <div class="sidebar-inner">
-            <a href="{% url 'home' %}" class="brand" aria-label="W-coin home">
+            <a href="{% url 'home' %}" class="brand" aria-label="Task Manager home">
                 <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
                 <span class="brand-text">
-                    <span class="brand-title">W-coin</span>
+                    <span class="brand-title">W-coin 2.0</span>
+                    <span class="brand-subtitle">{% translate "Organization workflow" %}</span>
                 </span>
             </a>
 
@@ -37,6 +37,12 @@
                 <nav class="nav-section" aria-label="{% translate 'Main' %}">
                     <div class="nav-label">{% translate "Main" %}</div>
 
+                    <a href="{% url 'home' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+                        <span>{% translate "Home" %}</span>
+                    </a>
+
+                    {% if user.is_authenticated %}
                     <a href="{% url 'dashboard' %}" class="sidebar-link">
                         <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
                         <span>{% translate "Dashboard" %}</span>
@@ -48,8 +54,10 @@
                         <span>{% translate "My Tasks" %}</span>
                     </a>
                     {% endif %}
+                    {% endif %}
                 </nav>
 
+                {% if user.is_authenticated %}
                 {% if can_see_task_list or can_see_profiles or can_see_organizations or can_see_branches %}
                 <nav class="nav-section" aria-label="{% translate 'Management' %}">
                     <div class="nav-label">{% translate "Management" %}</div>
@@ -114,14 +122,25 @@
                     {% endif %}
                 </nav>
                 {% endif %}
+                {% endif %}
             </div>
+
+            {% if user.is_authenticated %}
+            <div class="sidebar-footer">
+                <div class="coin-card">
+                    <i class="fa-solid fa-coins"></i>
+                    <div>
+                        <strong>{{ coin_balance|default:0 }} {% translate "coins" %}</strong>
+                        <span>{% translate "Current balance" %}</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
         </div>
     </aside>
-    {% endif %}
 
     <div class="main-wrap" id="mainWrap">
         <header class="topbar" id="topbar">
-            {% if user.is_authenticated %}
             <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="{% translate 'Open menu' %}" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
@@ -129,14 +148,19 @@
             <button class="icon-btn collapse-btn" id="collapseBtn" type="button" aria-label="{% translate 'Collapse sidebar' %}">
                 <i class="fa-solid fa-table-columns"></i>
             </button>
-            {% else %}
-            <a href="{% url 'home' %}" class="brand brand-inline" aria-label="W-coin home">
-                <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
-                <span class="brand-title">W-coin</span>
-            </a>
-            {% endif %}
 
-            <div class="topbar-spacer"></div>
+            <div class="topbar-title">
+                <div class="topbar-kicker">{% translate "Welcome back" %}</div>
+                <div class="topbar-name">
+                    {% if user.is_authenticated %}
+                        {% if is_superuser %}{{ user.username }}
+                        {% elif nav_profile and nav_profile.full_name %}{{ nav_profile.full_name }}
+                        {% else %}{{ user.username }}{% endif %}
+                    {% else %}
+                        {% translate "Guest" %}
+                    {% endif %}
+                </div>
+            </div>
 
             <div class="topbar-actions">
                 {% get_current_language as CURRENT_LANG %}
@@ -225,12 +249,27 @@
                             </a>
                             {% endif %}
 
+                            {% if can_see_notifications %}
+                            <a href="{% url 'notification_list' %}" class="dropdown-link" role="menuitem">
+                                <i class="fa-solid fa-bell"></i>
+                                {% translate "Notifications" %}
+                                {% if notification_unread_count %}
+                                    <span class="notification-dot">{{ notification_unread_count }}</span>
+                                {% endif %}
+                            </a>
+                            {% endif %}
+
                             {% if can_see_telegram %}
                             <a href="{% url 'telegram_link_page' %}" class="dropdown-link" role="menuitem">
                                 <i class="fa-brands fa-telegram"></i>
                                 {% translate "Telegram" %}
                             </a>
                             {% endif %}
+
+                            <div class="dropdown-static">
+                                <i class="fa-solid fa-coins"></i>
+                                {{ coin_balance|default:0 }} {% translate "coins" %}
+                            </div>
 
                             <div class="dropdown-sep"></div>
 
@@ -241,7 +280,10 @@
                         </div>
                     </div>
                 {% else %}
-                    <a href="{% url 'login' %}" class="login-btn">{% translate "Log in" %}</a>
+                    <a href="{% url 'login' %}" class="login-btn">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        {% translate "Login" %}
+                    </a>
                 {% endif %}
             </div>
         </header>
@@ -272,7 +314,13 @@
         </main>
 
         <footer class="footer-outer">
-            <div class="footer-inner">&copy; 2026 W-coin</div>
+            <div class="footer-inner">
+                <span>&copy; 2026 Task Manager. {% translate "All rights reserved." %}</span>
+                <span class="footer-status">
+                    <i class="fa-solid fa-circle"></i>
+                    {% translate "Organization-ready task platform" %}
+                </span>
+            </div>
         </footer>
     </div>
 </div>

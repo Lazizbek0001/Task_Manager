@@ -152,12 +152,10 @@ h6,
 }
 
 .brand-subtitle {
-    display: none;
-}
-
-.brand-inline {
-    min-height: auto;
-    padding: 0;
+    margin-top: .1rem;
+    color: var(--muted-2);
+    font-size: .72rem;
+    font-weight: 500;
 }
 
 .sidebar-scroll {
@@ -225,6 +223,32 @@ h6,
     border-top: 1px solid var(--border);
 }
 
+.coin-card {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .6rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.coin-card i {
+    color: #fbbf24;
+}
+
+.coin-card strong {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.coin-card span {
+    display: block;
+    color: var(--muted-2);
+    font-size: .72rem;
+}
+
 .mobile-backdrop {
     position: fixed;
     inset: 0;
@@ -250,9 +274,6 @@ h6,
     transition: margin-left .2s ease;
 }
 
-body.is-guest .main-wrap {
-    margin-left: 0;
-}
 
 /* =========================
    TOPBAR
@@ -276,9 +297,6 @@ body.is-guest .main-wrap {
     transition: left .2s ease;
 }
 
-body.is-guest .topbar {
-    left: 0;
-}
 
 .icon-btn {
     position: relative;
@@ -307,10 +325,25 @@ body.is-guest .topbar {
     display: none;
 }
 
-.topbar-spacer,
 .topbar-title {
     flex: 1;
     min-width: 0;
+    margin-left: .25rem;
+    line-height: 1.2;
+}
+
+.topbar-kicker {
+    color: var(--muted-2);
+    font-size: .72rem;
+}
+
+.topbar-name {
+    max-width: min(50vw, 560px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .92rem;
+    font-weight: 600;
 }
 
 .topbar-actions {
@@ -426,7 +459,9 @@ body.is-guest .topbar {
 }
 
 .user-text span {
-    display: none;
+    display: block;
+    color: var(--muted-2);
+    font-size: .7rem;
 }
 
 .dropdown-menu {
@@ -517,6 +552,7 @@ body.is-guest .topbar {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: .45rem;
     height: 34px;
     padding: 0 .9rem;
     border-radius: var(--radius-sm);
@@ -590,10 +626,26 @@ body.is-guest .topbar {
 }
 
 .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
     color: var(--muted-2);
     font-size: .8rem;
+}
+
+.footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.footer-status i {
+    font-size: 6px;
+    color: var(--accent-3);
 }
 
 /* =========================
@@ -746,7 +798,8 @@ body.is-guest .topbar {
     }
 
     body.sidebar-collapsed .brand-text,
-    body.sidebar-collapsed .nav-label {
+    body.sidebar-collapsed .nav-label,
+    body.sidebar-collapsed .coin-card div {
         display: none;
     }
 
@@ -762,6 +815,10 @@ body.is-guest .topbar {
 
     body.sidebar-collapsed .sidebar-link > span:not(.nav-icon) {
         display: none;
+    }
+
+    body.sidebar-collapsed .coin-card {
+        justify-content: center;
     }
 
     body.sidebar-collapsed .main-wrap {
@@ -805,6 +862,7 @@ body.is-guest .topbar {
 }
 
 @media (max-width: 760px) {
+    .topbar-kicker,
     .desktop-pill,
     .user-text,
     .user-btn .fa-chevron-down {

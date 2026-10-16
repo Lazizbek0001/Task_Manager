@@ -1041,43 +1041,40 @@ msgstr "Показать задачи"
 msgid "Wed"
 msgstr "Ср"
 
-msgid "Task statistics"
+msgid "Task Statistics"
 msgstr "Статистика задач"
 
-msgid "Add new profile"
+msgid "Add new Profile"
 msgstr "Новый профиль"
 
-msgid "Edit profile"
-msgstr "Редактировать профиль"
+msgid "Edit Profile"
+msgstr "Редактирование профиля"
 
-msgid "My prize history"
+msgid "My Prize History"
 msgstr "Моя история призов"
 
-msgid "Rewards & prizes"
+msgid "Rewards & Prizes"
 msgstr "Награды и призы"
 
-msgid "Prize redemptions"
+msgid "Prize Redemptions"
 msgstr "Запросы на призы"
 
-msgid "Assign task"
-msgstr "Назначить задачу"
+msgid "Assign Task"
+msgstr "Назначение задачи"
 
-msgid "Edit task"
+msgid "Edit Task"
 msgstr "Редактирование задачи"
 
-msgid "Create task"
-msgstr "Создание задачи"
+msgid "Create Task"
+msgstr "Создать задачу"
 
-msgid "Task reviews"
+msgid "Task Reviews"
 msgstr "Проверка задач"
 
-msgid "Change password"
-msgstr "Смена пароля"
+msgid "Change Password"
+msgstr "Изменить пароль"
 
-msgid "My profile"
-msgstr "Мой профиль"
-
-msgid "My notifications"
+msgid "My Notifications"
 msgstr "Мои уведомления"
 
 msgid "Link Telegram"
@@ -1206,9 +1203,6 @@ msgstr "Динамические филиалы"
 
 msgid "Edit"
 msgstr "Редактировать"
-
-msgid "Edit Profile"
-msgstr "Редактирование профиля"
 
 msgid "Edit organization"
 msgstr "Редактировать организацию"
@@ -1462,6 +1456,9 @@ msgstr ""
 msgid "Edit branch"
 msgstr "Редактировать филиал"
 
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
 msgid "Error loading branches."
 msgstr "Ошибка загрузки филиалов."
 
@@ -1491,6 +1488,201 @@ msgstr "филиалов найдено"
 
 msgid "profiles found"
 msgstr "профилей найдено"
+
+msgid "Organization workflow"
+msgstr "Рабочие процессы организации"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Current balance"
+msgstr "Текущий баланс"
+
+msgid "Welcome back"
+msgstr "С возвращением"
+
+msgid "Guest"
+msgstr "Гость"
+
+msgid "Login"
+msgstr "Войти"
+
+msgid "All rights reserved."
+msgstr "Все права защищены."
+
+msgid "Organization-ready task platform"
+msgstr "Платформа задач для организаций"
+
+msgid "Smart task management"
+msgstr "Умное управление задачами"
+
+msgid "AI review assistant"
+msgstr "ИИ-помощник проверки"
+
+msgid "Manage tasks across"
+msgstr "Управляйте задачами в"
+
+msgid "organizations"
+msgstr "организациях"
+
+msgid "and branches."
+msgstr "и филиалах."
+
+msgid ""
+"A role-based task management system for superusers, organization admins, "
+"branch admins, task leaders and assigned members. Track work, review "
+"evidence, approve results and reward users from one clean dashboard."
+msgstr ""
+"Система управления задачами с ролями для суперпользователей, администраторов"
+" организаций и филиалов, руководителей задач и назначенных участников. "
+"Отслеживайте работу, проверяйте подтверждения, утверждайте результаты и "
+"награждайте пользователей с одной удобной панели."
+
+msgid "Open Dashboard"
+msgstr "Открыть панель"
+
+msgid "Get Started"
+msgstr "Начать"
+
+msgid "View Features"
+msgstr "Возможности"
+
+msgid "User roles"
+msgstr "Роли пользователей"
+
+msgid "Review help"
+msgstr "Помощь в проверке"
+
+msgid "Coin rewards"
+msgstr "Награды монетами"
+
+msgid "Tracking"
+msgstr "Отслеживание"
+
+msgid "Live workflow preview"
+msgstr "Пример рабочего процесса"
+
+msgid "Review Board"
+msgstr "Доска проверки"
+
+msgid "Branch monthly report"
+msgstr "Ежемесячный отчёт филиала"
+
+msgid "Submitted with comments and attachments."
+msgstr "Отправлено с комментариями и вложениями."
+
+msgid "AI evidence check"
+msgstr "Проверка подтверждений ИИ"
+
+msgid "AI recommends complete, reject or needs more info."
+msgstr "ИИ рекомендует принять, отклонить или запросить больше информации."
+
+msgid "Admin approval"
+msgstr "Утверждение администратором"
+
+msgid "Admin approves and coins are awarded."
+msgstr "Администратор утверждает, и начисляются монеты."
+
+msgid "Platform modules"
+msgstr "Модули платформы"
+
+msgid "Everything needed for controlled task flow."
+msgstr "Всё необходимое для контролируемой работы с задачами."
+
+msgid ""
+"Assign work, accept tasks, start progress, submit evidence, review with AI, "
+"approve or reject, send notifications and reward members."
+msgstr ""
+"Назначайте работу, принимайте задачи, начинайте выполнение, отправляйте "
+"подтверждения, проверяйте с ИИ, утверждайте или отклоняйте, отправляйте "
+"уведомления и награждайте участников."
+
+msgid "Go to system"
+msgstr "Перейти в систему"
+
+msgid ""
+"Superusers, organization admins, branch admins, leaders and members only see"
+" the parts of the system they are allowed to use."
+msgstr ""
+"Суперпользователи, администраторы организаций и филиалов, руководители и "
+"участники видят только те разделы системы, которые им разрешены."
+
+msgid "Task workflow"
+msgstr "Процесс работы с задачами"
+
+msgid ""
+"Tasks move through clear statuses: new, in progress, review, completed or "
+"cancelled."
+msgstr ""
+"Задачи проходят понятные статусы: новая, в работе, на проверке, выполнена "
+"или отменена."
+
+msgid ""
+"Admins can analyze comments and attachments faster before approving or "
+"rejecting reviewed tasks."
+msgstr ""
+"Администраторы быстрее анализируют комментарии и вложения, прежде чем "
+"принять или отклонить задачу на проверке."
+
+msgid ""
+"Users receive updates when tasks are assigned, rejected, completed, rewarded"
+" or changed."
+msgstr ""
+"Пользователи получают уведомления, когда задачи назначены, отклонены, "
+"выполнены, награждены или изменены."
+
+msgid "Motivation system"
+msgstr "Система мотивации"
+
+msgid "Reward completed work with coins and prizes."
+msgstr "Награждайте за выполненную работу монетами и призами."
+
+msgid ""
+"Members can earn coins after approved work. Leaders can receive extra "
+"rewards, and users can request prizes from the system."
+msgstr ""
+"Участники получают монеты за принятую работу. Руководители могут получать "
+"дополнительные награды, а пользователи — запрашивать призы в системе."
+
+msgid "Start task"
+msgstr "Начало задачи"
+
+msgid "Approved work"
+msgstr "Принятая работа"
+
+msgid "Leader reward"
+msgstr "Награда руководителю"
+
+msgid "Secure access"
+msgstr "Безопасный доступ"
+
+msgid "Welcome back to your"
+msgstr "С возвращением в ваш"
+
+msgid "control center."
+msgstr "центр управления."
+
+msgid ""
+"Login to access your task dashboard, organization workspace and branch "
+"management pages."
+msgstr ""
+"Войдите, чтобы открыть панель задач, рабочее пространство организации и "
+"страницы управления филиалами."
+
+msgid "Protected"
+msgstr "Защищено"
+
+msgid "Role-based access."
+msgstr "Доступ по ролям."
+
+msgid "User control."
+msgstr "Управление пользователями."
+
+msgid "Clean workflow."
+msgstr "Понятный процесс."
+
+msgid "Enter username"
+msgstr "Введите имя пользователя"
 
 msgid "Active prize"
 msgstr "Активный приз"
@@ -1642,9 +1834,6 @@ msgstr "Примечание"
 
 msgid "Out of stock"
 msgstr "Нет в наличии"
-
-msgid "Prize Redemptions"
-msgstr "Запросы на призы"
 
 msgid "Prize Shop"
 msgstr "Магазин призов"
@@ -1940,9 +2129,6 @@ msgstr "Начало"
 msgid "Suggested admin comment"
 msgstr "Предлагаемый комментарий администратора"
 
-msgid "Task Reviews"
-msgstr "Проверка задач"
-
 msgid "Task approved and completed."
 msgstr "Задача одобрена и завершена."
 
@@ -1985,9 +2171,6 @@ msgstr "Все приоритеты"
 
 msgid "Assign"
 msgstr "Назначить"
-
-msgid "Assign Task"
-msgstr "Назначение задачи"
 
 msgid "Assign users"
 msgstr "Назначение пользователей"
@@ -2035,12 +2218,12 @@ msgstr "Не удалось отклонить проверку."
 msgid "Create"
 msgstr "Создать"
 
-msgid "Create Task"
-msgstr "Создать задачу"
-
 msgid "Create a task, select a leader and assign profiles dynamically."
 msgstr ""
 "Создайте задачу, выберите руководителя и динамически назначьте профили."
+
+msgid "Create task"
+msgstr "Создание задачи"
 
 msgid "Current status"
 msgstr "Текущий статус"
@@ -2050,9 +2233,6 @@ msgstr "Удалить эту задачу навсегда?"
 
 msgid "Due date"
 msgstr "Срок"
-
-msgid "Edit Task"
-msgstr "Редактирование задачи"
 
 msgid "Error loading tasks."
 msgstr "Ошибка загрузки задач."
@@ -2206,9 +2386,6 @@ msgstr ""
 
 msgid "tasks found"
 msgstr "задач найдено"
-
-msgid "Change Password"
-msgstr "Изменить пароль"
 
 msgid "Change"
 msgstr "Изменить"

@@ -1,79 +1,196 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}W-coin — {% translate "task management" %}{% endblock %}
+{% block title %}{% translate "Home" %} | Task Manager{% endblock %}
 
 {% block content %}
 <section class="home-hero">
-    <button type="button" class="badge assistant-badge" data-assistant-open>
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
-        {% translate "Ask the AI assistant" %}
-        <i class="fa-solid fa-arrow-right"></i>
-    </button>
+    <div class="home-hero-left">
+        <div class="home-badge-row">
+            <span class="badge">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                {% translate "Smart task management" %}
+            </span>
 
-    <h1 class="home-title">
-        {% translate "Tasks, reviews and rewards" %}<br>
-        <span class="home-title-muted">{% translate "for every branch of your organization." %}</span>
-    </h1>
-
-    <p class="home-subtitle">
-        {% translate "Assign work, collect evidence, approve results and reward people with coins — all in one place." %}
-    </p>
-
-    <div class="home-actions">
-        {% if user.is_authenticated %}
-            <a href="{% url 'dashboard' %}" class="btn-liquid">
-                {% translate "Open dashboard" %}
+            <button type="button" class="badge assistant-badge" data-assistant-open>
+                <i class="fa-solid fa-robot"></i>
+                {% translate "AI review assistant" %}
                 <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            {% if can_see_my_tasks %}
-            <a href="{% url 'user_tasks' %}" class="btn-soft">{% translate "My tasks" %}</a>
+            </button>
+        </div>
+
+        <h1 class="home-title">
+            {% translate "Manage tasks across" %}
+            <span class="home-title-accent">{% translate "organizations" %}</span>
+            {% translate "and branches." %}
+        </h1>
+
+        <p class="home-subtitle">
+            {% translate "A role-based task management system for superusers, organization admins, branch admins, task leaders and assigned members. Track work, review evidence, approve results and reward users from one clean dashboard." %}
+        </p>
+
+        <div class="home-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn-liquid">
+                    <i class="fa-solid fa-chart-line"></i>
+                    {% translate "Open Dashboard" %}
+                </a>
+                <a href="{% url 'user_tasks' %}" class="btn-soft">
+                    <i class="fa-solid fa-list-check"></i>
+                    {% translate "My Tasks" %}
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-liquid">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    {% translate "Get Started" %}
+                </a>
+                <a href="#features" class="btn-soft">
+                    <i class="fa-solid fa-layer-group"></i>
+                    {% translate "View Features" %}
+                </a>
             {% endif %}
-        {% else %}
-            <a href="{% url 'login' %}" class="btn-liquid">
-                {% translate "Get started" %}
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a href="#features" class="btn-soft">{% translate "Learn more" %}</a>
-        {% endif %}
+        </div>
+
+        <div class="home-stats">
+            <div class="home-stat">
+                <strong>5</strong>
+                <span>{% translate "User roles" %}</span>
+            </div>
+            <div class="home-stat">
+                <strong>AI</strong>
+                <span>{% translate "Review help" %}</span>
+            </div>
+            <div class="home-stat">
+                <strong><i class="fa-solid fa-coins"></i></strong>
+                <span>{% translate "Coin rewards" %}</span>
+            </div>
+            <div class="home-stat">
+                <strong>24/7</strong>
+                <span>{% translate "Tracking" %}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-preview">
+        <div class="home-preview-head">
+            <div>
+                <p>{% translate "Live workflow preview" %}</p>
+                <h2>{% translate "Review Board" %}</h2>
+            </div>
+            <span class="home-preview-icon"><i class="fa-solid fa-list-check"></i></span>
+        </div>
+
+        <div class="home-workflow">
+            <div class="home-workflow-item">
+                <span class="home-dot" style="--dot:#fbbf24;"></span>
+                <div class="home-workflow-text">
+                    <strong>{% translate "Branch monthly report" %}</strong>
+                    <span>{% translate "Submitted with comments and attachments." %}</span>
+                </div>
+                <span class="badge">{% translate "Review" %}</span>
+            </div>
+
+            <div class="home-workflow-item">
+                <span class="home-dot" style="--dot:#38bdf8;"></span>
+                <div class="home-workflow-text">
+                    <strong>{% translate "AI evidence check" %}</strong>
+                    <span>{% translate "AI recommends complete, reject or needs more info." %}</span>
+                </div>
+                <span class="badge">{% translate "AI Check" %}</span>
+            </div>
+
+            <div class="home-workflow-item">
+                <span class="home-dot" style="--dot:#34d399;"></span>
+                <div class="home-workflow-text">
+                    <strong>{% translate "Admin approval" %}</strong>
+                    <span>{% translate "Admin approves and coins are awarded." %}</span>
+                </div>
+                <span class="badge">{% translate "Complete" %}</span>
+            </div>
+        </div>
+
+        <div class="home-mini">
+            <div><span>{% translate "New" %}</span><strong>12</strong></div>
+            <div><span>{% translate "Review" %}</span><strong>4</strong></div>
+            <div><span>{% translate "Done" %}</span><strong>28</strong></div>
+        </div>
     </div>
 </section>
 
-<section id="features" class="home-features">
-    <div class="home-feature">
-        <i class="fa-solid fa-shield-halved"></i>
-        <h3>{% translate "Role-based access" %}</h3>
-        <p>{% translate "Superusers, organization and branch admins, leaders and members see only what they need." %}</p>
+<section id="features" class="home-section">
+    <div class="home-section-head">
+        <div>
+            <span class="badge">
+                <i class="fa-solid fa-layer-group"></i>
+                {% translate "Platform modules" %}
+            </span>
+            <h2>{% translate "Everything needed for controlled task flow." %}</h2>
+            <p>{% translate "Assign work, accept tasks, start progress, submit evidence, review with AI, approve or reject, send notifications and reward members." %}</p>
+        </div>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="btn-soft">
+                <i class="fa-solid fa-arrow-right"></i>
+                {% translate "Go to system" %}
+            </a>
+        {% endif %}
     </div>
 
-    <div class="home-feature">
-        <i class="fa-solid fa-diagram-project"></i>
-        <h3>{% translate "Clear workflow" %}</h3>
-        <p>{% translate "New → in progress → review → completed. Every task has one obvious status." %}</p>
-    </div>
+    <div class="home-features">
+        <div class="home-feature">
+            <i class="fa-solid fa-crown"></i>
+            <h3>{% translate "Role-based access" %}</h3>
+            <p>{% translate "Superusers, organization admins, branch admins, leaders and members only see the parts of the system they are allowed to use." %}</p>
+        </div>
 
-    <div class="home-feature">
-        <i class="fa-solid fa-robot"></i>
-        <h3>{% translate "AI review" %}</h3>
-        <p>{% translate "AI checks comments and attachments and suggests: approve, reject or ask for more." %}</p>
-    </div>
+        <div class="home-feature">
+            <i class="fa-solid fa-diagram-project"></i>
+            <h3>{% translate "Task workflow" %}</h3>
+            <p>{% translate "Tasks move through clear statuses: new, in progress, review, completed or cancelled." %}</p>
+        </div>
 
-    <div class="home-feature">
-        <i class="fa-solid fa-sitemap"></i>
-        <h3>{% translate "Organizations & branches" %}</h3>
-        <p>{% translate "Run many organizations and branches from a single workspace." %}</p>
-    </div>
+        <div class="home-feature">
+            <i class="fa-solid fa-robot"></i>
+            <h3>{% translate "AI review assistant" %}</h3>
+            <p>{% translate "Admins can analyze comments and attachments faster before approving or rejecting reviewed tasks." %}</p>
+        </div>
 
-    <div class="home-feature">
-        <i class="fa-solid fa-bell"></i>
-        <h3>{% translate "Notifications" %}</h3>
-        <p>{% translate "In-app and Telegram updates when tasks are assigned, reviewed or rewarded." %}</p>
+        <div class="home-feature">
+            <i class="fa-solid fa-bell"></i>
+            <h3>{% translate "Notifications" %}</h3>
+            <p>{% translate "Users receive updates when tasks are assigned, rejected, completed, rewarded or changed." %}</p>
+        </div>
     </div>
+</section>
 
-    <div class="home-feature">
-        <i class="fa-solid fa-coins"></i>
-        <h3>{% translate "Coins & prizes" %}</h3>
-        <p>{% translate "Approved work earns coins that members exchange for prizes." %}</p>
+<section class="home-section">
+    <div class="home-reward">
+        <div class="home-reward-text">
+            <span class="badge">
+                <i class="fa-solid fa-coins"></i>
+                {% translate "Motivation system" %}
+            </span>
+            <h2>{% translate "Reward completed work with coins and prizes." %}</h2>
+            <p>{% translate "Members can earn coins after approved work. Leaders can receive extra rewards, and users can request prizes from the system." %}</p>
+        </div>
+
+        <div class="home-reward-grid">
+            <div class="home-reward-item">
+                <i class="fa-solid fa-play"></i>
+                <strong>+10</strong>
+                <span>{% translate "Start task" %}</span>
+            </div>
+            <div class="home-reward-item">
+                <i class="fa-solid fa-check"></i>
+                <strong>+20</strong>
+                <span>{% translate "Approved work" %}</span>
+            </div>
+            <div class="home-reward-item">
+                <i class="fa-solid fa-crown"></i>
+                <strong>+25</strong>
+                <span>{% translate "Leader reward" %}</span>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -93,42 +210,50 @@
     .assistant-badge:hover { background: rgba(109, 114, 246, .18); }
 
     .home-hero {
-        max-width: 760px;
-        margin: 0 auto;
-        padding: clamp(3rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 5rem);
-        text-align: center;
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: center;
+        padding: clamp(1.5rem, 6vh, 4rem) 0 clamp(2rem, 6vh, 3.5rem);
+    }
+
+    .home-hero-left {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         gap: 1.4rem;
     }
 
+    .home-badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    .home-badge-row .badge i { color: var(--accent-hover); }
+
     .home-title {
         margin: 0;
-        font-size: clamp(2rem, 4.6vw, 3.2rem);
-        line-height: 1.08;
+        font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+        line-height: 1.04;
         font-weight: 700;
-        letter-spacing: -.035em;
+        letter-spacing: -.04em;
     }
 
-    .home-title-muted {
-        color: var(--muted-2);
-    }
+    .home-title-accent { color: var(--accent-hover); }
 
     .home-subtitle {
-        max-width: 560px;
+        max-width: 620px;
         margin: 0;
         color: var(--muted);
-        font-size: 1.05rem;
-        line-height: 1.6;
+        font-size: 1.02rem;
+        line-height: 1.65;
     }
 
     .home-actions {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
         gap: .6rem;
-        margin-top: .4rem;
     }
 
     .home-actions .btn-liquid,
@@ -137,30 +262,160 @@
         padding-inline: 1.1rem;
     }
 
-    .home-features {
+    .home-stats {
+        width: 100%;
+        max-width: 620px;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         border: 1px solid var(--border);
         border-radius: var(--radius-lg);
         overflow: hidden;
-        margin-bottom: 3rem;
+    }
+
+    .home-stat {
+        padding: .9rem 1rem;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+    }
+
+    .home-stat:last-child { border-right: 0; }
+
+    .home-stat strong {
+        display: block;
+        font-family: "Inter Tight", Inter, sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .home-stat strong i { color: #fbbf24; font-size: 1.1rem; }
+
+    .home-stat span {
+        display: block;
+        margin-top: .25rem;
+        color: var(--muted-2);
+        font-size: .78rem;
+    }
+
+    .home-preview {
+        padding: 1.25rem;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+    }
+
+    .home-preview-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .home-preview-head p { margin: 0; color: var(--muted-2); font-size: .78rem; }
+    .home-preview-head h2 { margin: .15rem 0 0; font-size: 1.25rem; font-weight: 600; }
+
+    .home-preview-icon {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        background: rgba(109, 114, 246, .14);
+        color: var(--accent-hover);
+    }
+
+    .home-workflow { display: grid; gap: .5rem; }
+
+    .home-workflow-item {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        padding: .8rem .9rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--bg-2);
+    }
+
+    .home-dot {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: var(--dot);
+    }
+
+    .home-workflow-text { flex: 1; min-width: 0; }
+    .home-workflow-text strong { display: block; font-size: .875rem; font-weight: 600; }
+    .home-workflow-text span { display: block; margin-top: .15rem; color: var(--muted-2); font-size: .78rem; line-height: 1.4; }
+    .home-workflow-item .badge { flex: 0 0 auto; }
+
+    .home-mini {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .5rem;
+        margin-top: .75rem;
+    }
+
+    .home-mini div {
+        padding: .7rem .8rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+    }
+
+    .home-mini span { display: block; color: var(--muted-2); font-size: .74rem; }
+    .home-mini strong { display: block; margin-top: .1rem; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .home-section {
+        padding-block: clamp(1.5rem, 4vw, 2.75rem);
         scroll-margin-top: calc(var(--topbar-h) + 1rem);
     }
 
+    .home-section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .home-section-head h2,
+    .home-reward-text h2 {
+        max-width: 640px;
+        margin: .9rem 0 0;
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        line-height: 1.12;
+        font-weight: 700;
+    }
+
+    .home-section-head p,
+    .home-reward-text p {
+        max-width: 640px;
+        margin: .7rem 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
+    .home-section-head .badge i,
+    .home-reward-text .badge i { color: var(--accent-hover); }
+
+    .home-features {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+
     .home-feature {
-        padding: 1.6rem;
+        padding: 1.4rem;
         background: var(--surface);
         border-right: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
     }
 
-    .home-feature:nth-child(3n) { border-right: 0; }
-    .home-feature:nth-last-child(-n+3) { border-bottom: 0; }
-
-    .home-feature i {
-        color: var(--accent-hover);
-        font-size: 1rem;
-    }
+    .home-feature:last-child { border-right: 0; }
+    .home-feature i { color: var(--accent-hover); }
 
     .home-feature h3 {
         margin: .9rem 0 .35rem;
@@ -176,18 +431,68 @@
         line-height: 1.55;
     }
 
-    @media (max-width: 900px) {
-        .home-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .home-feature { border-right: 1px solid var(--border) !important; border-bottom: 1px solid var(--border) !important; }
-        .home-feature:nth-child(2n) { border-right: 0 !important; }
-        .home-feature:nth-last-child(-n+2) { border-bottom: 0 !important; }
+    .home-reward {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        align-items: center;
+        padding: clamp(1.25rem, 3vw, 2rem);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
     }
 
-    @media (max-width: 600px) {
-        .home-features { grid-template-columns: 1fr; }
-        .home-feature { border-right: 0 !important; border-bottom: 1px solid var(--border) !important; }
-        .home-feature:last-child { border-bottom: 0 !important; }
+    .home-reward-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .6rem;
+    }
+
+    .home-reward-item {
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--bg-2);
+    }
+
+    .home-reward-item i { color: var(--accent-hover); }
+
+    .home-reward-item strong {
+        display: block;
+        margin-top: .8rem;
+        font-family: "Inter Tight", Inter, sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fbbf24;
+    }
+
+    .home-reward-item span { display: block; margin-top: .2rem; color: var(--muted-2); font-size: .8rem; }
+
+    @media (max-width: 1100px) {
+        .home-hero,
+        .home-reward { grid-template-columns: 1fr; }
+
+        .home-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .home-feature:nth-child(2n) { border-right: 0; }
+        .home-feature:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    }
+
+    @media (max-width: 640px) {
+        .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .home-stat:nth-child(2n) { border-right: 0; }
+        .home-stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+
         .home-actions { width: 100%; flex-direction: column; }
+
+        .home-workflow-item { flex-wrap: wrap; }
+
+        .home-section-head { flex-direction: column; align-items: flex-start; }
+
+        .home-features { grid-template-columns: 1fr; }
+        .home-feature { border-right: 0 !important; border-bottom: 1px solid var(--border); }
+        .home-feature:last-child { border-bottom: 0; }
+
+        .home-reward-grid { grid-template-columns: 1fr; }
     }
 </style>
 {% endblock %}
