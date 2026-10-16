@@ -8,6 +8,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "without issues"
+msgstr "muammosiz"
+
+msgid "Branches without overdue tasks"
+msgstr "Muddati o‘tgan topshiriqlari yo‘q filiallar"
+
+msgid "Priorities without overdue tasks"
+msgstr "Muddati o‘tgan topshiriqlari yo‘q muhimlik darajalari"
+
+msgid "Every group has overdue tasks."
+msgstr "Barcha guruhlarda muddati o‘tgan topshiriqlar bor."
+
+msgid "Open tasks"
+msgstr "Ochiq topshiriqlar"
+
+msgid "Without branch"
+msgstr "Filialsiz"
+
+msgid "Calendar"
+msgstr "Taqvim"
+
 msgid "Navigation"
 msgstr "Navigatsiya"
 
@@ -174,6 +195,93 @@ msgstr "Parol"
 
 msgid "Continue"
 msgstr "Davom etish"
+
+msgid "Deadline calendar"
+msgstr "Muddatlar taqvimi"
+
+msgid "Previous month"
+msgstr "Oldingi oy"
+
+msgid "Next month"
+msgstr "Keyingi oy"
+
+msgid "Today"
+msgstr "Bugun"
+
+msgid "Only tasks I lead"
+msgstr "Faqat men rahbar bo‘lgan topshiriqlar"
+
+msgid "You have no personal tasks."
+msgstr "Sizda shaxsiy topshiriqlar yo‘q."
+
+msgid "No tasks on this day"
+msgstr "Bu kunda topshiriqlar yo‘q"
+
+msgid "Nearest day:"
+msgstr "Eng yaqin kun:"
+
+msgid "Tasks:"
+msgstr "Topshiriqlar:"
+
+msgid "Could not load data."
+msgstr "Ma’lumotlarni yuklab bo‘lmadi."
+
+msgid "January"
+msgstr "Yanvar"
+
+msgid "February"
+msgstr "Fevral"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "April"
+msgstr "Aprel"
+
+msgid "May"
+msgstr "May"
+
+msgid "June"
+msgstr "Iyun"
+
+msgid "July"
+msgstr "Iyul"
+
+msgid "August"
+msgstr "Avgust"
+
+msgid "September"
+msgstr "Sentabr"
+
+msgid "October"
+msgstr "Oktabr"
+
+msgid "November"
+msgstr "Noyabr"
+
+msgid "December"
+msgstr "Dekabr"
+
+msgid "Monday"
+msgstr "Dushanba"
+
+msgid "Tuesday"
+msgstr "Seshanba"
+
+msgid "Wednesday"
+msgstr "Chorshanba"
+
+msgid "Thursday"
+msgstr "Payshanba"
+
+msgid "Friday"
+msgstr "Juma"
+
+msgid "Saturday"
+msgstr "Shanba"
+
+msgid "Sunday"
+msgstr "Yakshanba"
 
 msgid "Invalid username or password."
 msgstr "Login yoki parol noto‘g‘ri."
@@ -2036,6 +2144,57 @@ msgstr "ta so‘rov topildi"
 
 msgid "requests found"
 msgstr "ta so‘rov topildi"
+
+msgid "Employee statistics"
+msgstr "Xodimlar statistikasi"
+
+msgid "You don't have access to this report."
+msgstr "Sizda ushbu hisobotni ko‘rish huquqi yo‘q."
+
+msgid "Export CSV"
+msgstr "CSV yuklab olish"
+
+msgid "Period"
+msgstr "Davr"
+
+msgid "This month"
+msgstr "Joriy oy"
+
+msgid "Last month"
+msgstr "O‘tgan oy"
+
+msgid "This year"
+msgstr "Joriy yil"
+
+msgid "All time"
+msgstr "Butun davr"
+
+msgid "Custom period"
+msgstr "Boshqa davr"
+
+msgid "From"
+msgstr "Dan"
+
+msgid "To"
+msgstr "Gacha"
+
+msgid "Name or username"
+msgstr "Ism yoki foydalanuvchi nomi"
+
+msgid "Employee"
+msgstr "Xodim"
+
+msgid "Completed late"
+msgstr "Kechikib bajarilgan"
+
+msgid "Not accepted"
+msgstr "Qabul qilinmagan"
+
+msgid "No employees found."
+msgstr "Xodimlar topilmadi."
+
+msgid "Failed to load data."
+msgstr "Ma’lumotlarni yuklab bo‘lmadi."
 
 msgid "AI"
 msgstr "AI"

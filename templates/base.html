@@ -55,6 +55,11 @@
                         <span>{% translate "My Tasks" %}</span>
                     </a>
                     {% endif %}
+
+                    <a href="{% url 'task_calendar' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+                        <span>{% translate "Calendar" %}</span>
+                    </a>
                     {% endif %}
                 </nav>
 
@@ -94,6 +99,17 @@
                         <span>{% translate "Branches" %}</span>
                     </a>
                     {% endif %}
+                </nav>
+                {% endif %}
+
+                {% if can_see_task_list %}
+                <nav class="nav-section" aria-label="{% translate 'Statistics' %}">
+                    <div class="nav-label">{% translate "Statistics" %}</div>
+
+                    <a href="{% url 'employee_stats' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                        <span>{% translate "Employee statistics" %}</span>
+                    </a>
                 </nav>
                 {% endif %}
 

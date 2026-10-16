@@ -39,6 +39,8 @@
         </div>
     </div>
 
+    <div class="status-tabs" id="taskTabs" role="tablist" aria-label="{% translate 'Task status' %}"></div>
+
     <div class="glass liquid-card p-5">
         <div class="task-filter-grid">
             <div class="filter-search">
@@ -104,6 +106,7 @@
                     <option value="3">{% translate "Due in 3 days" %}</option>
                     <option value="10">{% translate "Due within 10 days" %}</option>
                     <option value="none">{% translate "Without deadline" %}</option>
+                    <option value="late">{% translate "Completed late" %}</option>
                 </select>
             </div>
 

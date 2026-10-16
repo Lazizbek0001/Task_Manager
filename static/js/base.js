@@ -154,6 +154,34 @@
         });
     });
 
+    /**
+     * Status tabs with counters above a list.
+     * tabs: [{key, label, tone?}], counts: {key: number}; onSelect(key) is called on click.
+     */
+    window.renderStatusTabs = function (container, tabs, counts, activeKey, onSelect) {
+        if (!container) return;
+        container.innerHTML = '';
+        tabs.forEach(function (tab) {
+            const count = counts && counts[tab.key] !== undefined ? counts[tab.key] : 0;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'status-tab' + (tab.tone && count ? ' is-' + tab.tone : '');
+            button.setAttribute('role', 'tab');
+            button.setAttribute('aria-selected', tab.key === activeKey ? 'true' : 'false');
+
+            const label = document.createElement('span');
+            label.textContent = tab.label;
+            const badge = document.createElement('span');
+            badge.className = 'status-tab-count';
+            badge.textContent = count;
+
+            button.appendChild(label);
+            button.appendChild(badge);
+            button.addEventListener('click', function () { onSelect(tab.key); });
+            container.appendChild(button);
+        });
+    };
+
     applyStoredSidebarState();
 
     window.addEventListener('resize', function () {

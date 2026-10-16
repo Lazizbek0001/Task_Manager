@@ -8,6 +8,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "without issues"
+msgstr "без проблем"
+
+msgid "Branches without overdue tasks"
+msgstr "Филиалы без просроченных задач"
+
+msgid "Priorities without overdue tasks"
+msgstr "Приоритеты без просроченных задач"
+
+msgid "Every group has overdue tasks."
+msgstr "Во всех группах есть просроченные задачи."
+
+msgid "Open tasks"
+msgstr "Открытые задачи"
+
+msgid "Without branch"
+msgstr "Без филиала"
+
+msgid "Calendar"
+msgstr "Календарь"
+
 msgid "Navigation"
 msgstr "Навигация"
 
@@ -173,6 +194,93 @@ msgstr "Пароль"
 
 msgid "Continue"
 msgstr "Продолжить"
+
+msgid "Deadline calendar"
+msgstr "Календарь сроков"
+
+msgid "Previous month"
+msgstr "Предыдущий месяц"
+
+msgid "Next month"
+msgstr "Следующий месяц"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Only tasks I lead"
+msgstr "Только задачи, где я руководитель"
+
+msgid "You have no personal tasks."
+msgstr "У вас нет личных задач."
+
+msgid "No tasks on this day"
+msgstr "На этот день задач нет"
+
+msgid "Nearest day:"
+msgstr "Ближайший день:"
+
+msgid "Tasks:"
+msgstr "Задачи:"
+
+msgid "Could not load data."
+msgstr "Не удалось загрузить данные."
+
+msgid "January"
+msgstr "Январь"
+
+msgid "February"
+msgstr "Февраль"
+
+msgid "March"
+msgstr "Март"
+
+msgid "April"
+msgstr "Апрель"
+
+msgid "May"
+msgstr "Май"
+
+msgid "June"
+msgstr "Июнь"
+
+msgid "July"
+msgstr "Июль"
+
+msgid "August"
+msgstr "Август"
+
+msgid "September"
+msgstr "Сентябрь"
+
+msgid "October"
+msgstr "Октябрь"
+
+msgid "November"
+msgstr "Ноябрь"
+
+msgid "December"
+msgstr "Декабрь"
+
+msgid "Monday"
+msgstr "Понедельник"
+
+msgid "Tuesday"
+msgstr "Вторник"
+
+msgid "Wednesday"
+msgstr "Среда"
+
+msgid "Thursday"
+msgstr "Четверг"
+
+msgid "Friday"
+msgstr "Пятница"
+
+msgid "Saturday"
+msgstr "Суббота"
+
+msgid "Sunday"
+msgstr "Воскресенье"
 
 msgid "Invalid username or password."
 msgstr "Неверное имя пользователя или пароль."
@@ -586,7 +694,7 @@ msgid "New"
 msgstr "Новая"
 
 msgid "In Progress"
-msgstr "В процессе"
+msgstr "В работе"
 
 msgid "Review"
 msgstr "На проверке"
@@ -2035,6 +2143,57 @@ msgstr "запросов найдено"
 
 msgid "requests found"
 msgstr "запросов найдено"
+
+msgid "Employee statistics"
+msgstr "Статистика сотрудников"
+
+msgid "You don't have access to this report."
+msgstr "У вас нет доступа к этому отчёту."
+
+msgid "Export CSV"
+msgstr "Экспорт CSV"
+
+msgid "Period"
+msgstr "Период"
+
+msgid "This month"
+msgstr "Этот месяц"
+
+msgid "Last month"
+msgstr "Прошлый месяц"
+
+msgid "This year"
+msgstr "Этот год"
+
+msgid "All time"
+msgstr "За всё время"
+
+msgid "Custom period"
+msgstr "Произвольный период"
+
+msgid "From"
+msgstr "С"
+
+msgid "To"
+msgstr "По"
+
+msgid "Name or username"
+msgstr "Имя или логин"
+
+msgid "Employee"
+msgstr "Сотрудник"
+
+msgid "Completed late"
+msgstr "Выполнено с опозданием"
+
+msgid "Not accepted"
+msgstr "Не принято"
+
+msgid "No employees found."
+msgstr "Сотрудники не найдены."
+
+msgid "Failed to load data."
+msgstr "Не удалось загрузить данные."
 
 msgid "AI"
 msgstr "ИИ"

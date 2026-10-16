@@ -279,6 +279,33 @@ async function rejectReview(rejectUrl, taskId) {
     }
 }
 
+const TASK_TABS = [
+    { key: "all", label: t("All"), status: "", due: "" },
+    { key: "new", label: t("New"), status: "new", due: "" },
+    { key: "in_progress", label: t("In Progress"), status: "in_progress", due: "" },
+    { key: "overdue", label: t("Overdue"), status: "", due: "overdue", tone: "danger" },
+    { key: "review", label: t("Review"), status: "review", due: "", tone: "warning" },
+    { key: "completed", label: t("Completed"), status: "completed", due: "", tone: "success" },
+    { key: "late", label: t("Completed late"), status: "", due: "late", tone: "warning" },
+    { key: "cancelled", label: t("Cancelled"), status: "cancelled", due: "" },
+];
+
+function activeTaskTab() {
+    const status = statusFilter ? statusFilter.value : "";
+    const due = dueFilter ? dueFilter.value : "";
+    const match = TASK_TABS.find(tab => tab.status === status && tab.due === due);
+    return match ? match.key : null;
+}
+
+function renderTaskTabs(counts) {
+    window.renderStatusTabs(document.getElementById("taskTabs"), TASK_TABS, counts, activeTaskTab(), function (key) {
+        const tab = TASK_TABS.find(item => item.key === key);
+        if (statusFilter) statusFilter.value = tab.status;
+        if (dueFilter) dueFilter.value = tab.due;
+        loadTasks(1);
+    });
+}
+
 async function loadTasks(page = 1) {
     currentPage = page;
 
@@ -304,6 +331,7 @@ async function loadTasks(page = 1) {
 
         loadedTasks = data.tasks || [];
 
+        renderTaskTabs(data.tab_counts || {});
         renderTasks(loadedTasks);
         renderPagination(data.pagination);
 

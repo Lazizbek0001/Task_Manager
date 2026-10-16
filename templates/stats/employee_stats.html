@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Employee statistics" %} | Task Manager{% endblock %}
+
+{% block content %}
+{% if denied %}
+<div class="es-denied">
+    <i class="fa-solid fa-lock"></i>
+    <div>
+        <h1>{% translate "Employee statistics" %}</h1>
+        <p>{{ denied_message }}</p>
+    </div>
+</div>
+{% else %}
+<div class="es" data-es
+     data-url="{% url 'employee_stats_json' %}"
+     data-export-url="{% url 'employee_stats_export' %}">
+
+    <section class="es-head">
+        <div>
+            <h1>{% translate "Employee statistics" %}</h1>
+            <p data-es-scope></p>
+        </div>
+        <a href="{% url 'employee_stats_export' %}" class="btn-soft" data-es-export>
+            <i class="fa-solid fa-file-csv"></i> {% translate "Export CSV" %}
+        </a>
+    </section>
+
+    <form class="es-filters" data-es-form autocomplete="off">
+        <label class="es-field">
+            <span>{% translate "Period" %}</span>
+            <select name="period" class="input-liquid">
+                <option value="this_month">{% translate "This month" %}</option>
+                <option value="last_month">{% translate "Last month" %}</option>
+                <option value="this_year">{% translate "This year" %}</option>
+                <option value="all">{% translate "All time" %}</option>
+                <option value="custom">{% translate "Custom period" %}</option>
+            </select>
+        </label>
+        <label class="es-field" data-es-custom hidden>
+            <span>{% translate "From" %}</span>
+            <input type="date" name="date_from" class="input-liquid">
+        </label>
+        <label class="es-field" data-es-custom hidden>
+            <span>{% translate "To" %}</span>
+            <input type="date" name="date_to" class="input-liquid">
+        </label>
+        <label class="es-field es-search">
+            <span>{% translate "Search" %}</span>
+            <input type="search" name="search" class="input-liquid" placeholder="{% translate 'Name or username' %}">
+        </label>
+    </form>
+
+    <section class="es-card">
+        <div class="es-scroll">
+            <table class="es-table">
+                <thead>
+                    <tr>
+                        <th class="es-col-name"><button type="button" data-sort="name">{% translate "Employee" %}<i></i></button></th>
+                        <th><button type="button" data-sort="total">{% translate "Total" %}<i></i></button></th>
+                        <th><button type="button" data-sort="in_progress">{% translate "In Progress" %}<i></i></button></th>
+                        <th><button type="button" data-sort="overdue">{% translate "Overdue" %}<i></i></button></th>
+                        <th><button type="button" data-sort="completed">{% translate "Completed" %}<i></i></button></th>
+                        <th><button type="button" data-sort="late">{% translate "Completed late" %}<i></i></button></th>
+                        <th><button type="button" data-sort="review">{% translate "On review" %}<i></i></button></th>
+                        <th><button type="button" data-sort="rejected">{% translate "Rejected" %}<i></i></button></th>
+                        <th><button type="button" data-sort="not_accepted">{% translate "Not accepted" %}<i></i></button></th>
+                    </tr>
+                </thead>
+                <tbody data-es-body></tbody>
+                <tfoot data-es-foot hidden>
+                    <tr>
+                        <th class="es-col-name" scope="row">{% translate "Total" %}</th>
+                        <td data-total="total"></td>
+                        <td data-total="in_progress"></td>
+                        <td data-total="overdue"></td>
+                        <td data-total="completed"></td>
+                        <td data-total="late"></td>
+                        <td data-total="review"></td>
+                        <td data-total="rejected"></td>
+                        <td data-total="not_accepted"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <p class="es-state" data-es-state></p>
+    </section>
+
+    <nav class="es-pager" data-es-pager hidden>
+        <span data-es-range></span>
+        <div>
+            <button type="button" class="btn-soft" data-es-prev><i class="fa-solid fa-chevron-left"></i> {% translate "Prev" %}</button>
+            <button type="button" class="btn-soft" data-es-next>{% translate "Next" %} <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </nav>
+</div>
+{% endif %}
+
+<style>
+    .es { display: grid; gap: 1rem; min-width: 0; }
+
+    .es-head,
+    .es-denied {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1.25rem 1.4rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+    }
+
+    .es-head h1,
+    .es-denied h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+    .es-head p,
+    .es-denied p { margin: .2rem 0 0; color: var(--muted-2); font-size: .82rem; }
+
+    .es-denied { justify-content: flex-start; }
+    .es-denied > i { font-size: 1.4rem; color: #fb7185; }
+    .es-denied p { color: var(--muted); font-size: .9rem; }
+
+    .es-filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: .75rem;
+    }
+
+    .es-field { display: grid; gap: .3rem; min-width: 150px; }
+    .es-field[hidden] { display: none; }
+    .es-field > span { color: var(--muted-2); font-size: .75rem; }
+    .es-search { flex: 1 1 220px; }
+
+    .es-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .es-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .es-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .85rem;
+    }
+
+    .es-table th,
+    .es-table td {
+        padding: .7rem .85rem;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .es-table .es-col-name { text-align: left; min-width: 200px; white-space: normal; }
+
+    .es-table thead th {
+        padding: 0;
+        background: var(--surface-strong);
+        color: var(--muted);
+        font-size: .75rem;
+        font-weight: 500;
+    }
+
+    .es-table thead button {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: .35rem;
+        padding: .7rem .85rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .es-table thead .es-col-name button { justify-content: flex-start; }
+    .es-table thead button:hover,
+    .es-table thead button:focus-visible { color: var(--text); background: var(--hover); outline: none; }
+    .es-table thead button i { width: .6rem; font-style: normal; font-size: .7rem; color: var(--accent-hover); }
+    .es-table thead th[aria-sort] button { color: var(--text); }
+
+    .es-table tbody tr { transition: background .15s ease; }
+    .es-table tbody tr:hover { background: var(--hover); }
+
+    .es-name { display: block; font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+    .es-meta { display: block; margin-top: .15rem; color: var(--muted-2); font-size: .74rem; }
+
+    .es-num.is-zero { color: var(--muted-2); }
+    .es-num.is-danger { color: #fb7185; font-weight: 600; }
+    .es-num.is-warning { color: #fbbf24; font-weight: 600; }
+
+    .es-table tfoot th,
+    .es-table tfoot td {
+        border-bottom: 0;
+        border-top: 1px solid var(--border-strong);
+        background: var(--surface-strong);
+        font-weight: 600;
+    }
+
+    .es-state { margin: 0; padding: 1.5rem 1rem; color: var(--muted-2); font-size: .85rem; text-align: center; }
+    .es-state:empty { display: none; }
+    .es-state.is-error { color: #fb7185; }
+
+    .es-pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .75rem;
+        color: var(--muted-2);
+        font-size: .82rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .es-pager[hidden] { display: none; }
+    .es-pager div { display: flex; gap: .5rem; }
+    .es-pager button:disabled { opacity: .4; cursor: default; background: transparent; }
+
+    @media (max-width: 600px) {
+        .es-head { padding: 1rem; }
+        .es-head .btn-soft { width: 100%; }
+        .es-field { flex: 1 1 100%; min-width: 0; }
+        .es-table .es-col-name { min-width: 160px; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+{% if not denied %}
+<script>
+    (function () {
+        const root = document.querySelector('[data-es]');
+        if (!root) return;
+
+        const form = root.querySelector('[data-es-form]');
+        const body = root.querySelector('[data-es-body]');
+        const foot = root.querySelector('[data-es-foot]');
+        const state = root.querySelector('[data-es-state]');
+        const scopeEl = root.querySelector('[data-es-scope]');
+        const pager = root.querySelector('[data-es-pager]');
+        const range = root.querySelector('[data-es-range]');
+        const prev = root.querySelector('[data-es-prev]');
+        const next = root.querySelector('[data-es-next]');
+        const exportLink = root.querySelector('[data-es-export]');
+        const customFields = root.querySelectorAll('[data-es-custom]');
+        const sortHeads = root.querySelectorAll('[data-sort]');
+        const COUNT_KEYS = ['total', 'in_progress', 'overdue', 'completed', 'late', 'review', 'rejected', 'not_accepted'];
+
+        const initial = new URLSearchParams(window.location.search);
+        const query = {
+            period: initial.get('period') || 'this_month',
+            date_from: initial.get('date_from') || '',
+            date_to: initial.get('date_to') || '',
+            search: initial.get('search') || '',
+            sort: initial.get('sort') || 'total',
+            dir: initial.get('dir') || 'desc',
+            page: parseInt(initial.get('page'), 10) || 1,
+        };
+
+        form.period.value = query.period;
+        if (!form.period.value) { form.period.value = 'this_month'; query.period = 'this_month'; }
+        form.date_from.value = query.date_from;
+        form.date_to.value = query.date_to;
+        form.search.value = query.search;
+
+        let requestId = 0;
+        let searchTimer = null;
+
+        function esc(value) {
+            const div = document.createElement('div');
+            div.textContent = value == null ? '' : String(value);
+            return div.innerHTML;
+        }
+
+        function params(withPage) {
+            const p = new URLSearchParams();
+            p.set('period', query.period);
+            if (query.period === 'custom') {
+                if (query.date_from) p.set('date_from', query.date_from);
+                if (query.date_to) p.set('date_to', query.date_to);
+            }
+            if (query.search) p.set('search', query.search);
+            p.set('sort', query.sort);
+            p.set('dir', query.dir);
+            if (withPage && query.page > 1) p.set('page', query.page);
+            return p;
+        }
+
+        function numCell(key, value) {
+            let cls = 'es-num';
+            if (!value) cls += ' is-zero';
+            else if (key === 'overdue') cls += ' is-danger';
+            else if (key === 'late') cls += ' is-warning';
+            return '<td class="' + cls + '">' + Number(value || 0) + '</td>';
+        }
+
+        function syncControls() {
+            customFields.forEach(function (el) { el.hidden = query.period !== 'custom'; });
+            sortHeads.forEach(function (btn) {
+                const th = btn.parentElement;
+                const icon = btn.querySelector('i');
+                if (btn.dataset.sort === query.sort) {
+                    th.setAttribute('aria-sort', query.dir === 'asc' ? 'ascending' : 'descending');
+                    icon.textContent = query.dir === 'asc' ? '↑' : '↓';
+                } else {
+                    th.removeAttribute('aria-sort');
+                    icon.textContent = '';
+                }
+            });
+            exportLink.href = root.dataset.exportUrl + '?' + params(false).toString();
+            const qs = params(true).toString();
+            history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+        }
+
+        function render(data) {
+            scopeEl.textContent = data.scope_title || '';
+            body.innerHTML = data.rows.map(function (row) {
+                const meta = [row.role_display, row.branch].filter(Boolean).map(esc).join(' · ');
+                return '<tr>' +
+                    '<td class="es-col-name"><span class="es-name">' + esc(row.name) + '</span>' +
+                    (meta ? '<span class="es-meta">' + meta + '</span>' : '') + '</td>' +
+                    COUNT_KEYS.map(function (key) { return numCell(key, row[key]); }).join('') +
+                    '</tr>';
+            }).join('');
+
+            const pg = data.pagination;
+            const empty = pg.total_items === 0;
+            foot.hidden = empty;
+            foot.querySelectorAll('[data-total]').forEach(function (cell) {
+                const key = cell.dataset.total;
+                const value = data.totals[key] || 0;
+                cell.className = 'es-num' + (!value ? ' is-zero' : key === 'overdue' ? ' is-danger' : key === 'late' ? ' is-warning' : '');
+                cell.textContent = value;
+            });
+            state.classList.remove('is-error');
+            state.textContent = empty ? t('No employees found.') : '';
+
+            query.page = pg.page;
+            pager.hidden = empty;
+            range.textContent = t('Showing') + ' ' + pg.start + '–' + pg.end + ' ' + t('of') + ' ' + pg.total_items;
+            prev.disabled = !pg.has_prev;
+            next.disabled = !pg.has_next;
+            prev.hidden = next.hidden = pg.total_pages <= 1;
+        }
+
+        function load() {
+            syncControls();
+            const id = ++requestId;
+            state.classList.remove('is-error');
+            if (!body.children.length) state.textContent = t('Loading...');
+            root.setAttribute('aria-busy', 'true');
+
+            fetch(root.dataset.url + '?' + params(true).toString(), {
+                headers: { 'Accept': 'application/json' },
+                credentials: 'same-origin',
+            })
+                .then(function (res) {
+                    return res.json().catch(function () { return {}; }).then(function (data) {
+                        if (!res.ok || !data.success) throw new Error(data.message || t('Failed to load data.'));
+                        return data;
+                    });
+                })
+                .then(function (data) {
+                    if (id !== requestId) return;
+                    render(data);
+                })
+                .catch(function (err) {
+                    if (id !== requestId) return;
+                    body.innerHTML = '';
+                    foot.hidden = true;
+                    pager.hidden = true;
+                    state.classList.add('is-error');
+                    state.textContent = err.message || t('Failed to load data.');
+                })
+                .finally(function () {
+                    if (id === requestId) root.removeAttribute('aria-busy');
+                });
+        }
+
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        form.period.addEventListener('change', function () {
+            query.period = form.period.value;
+            query.page = 1;
+            load();
+        });
+
+        [form.date_from, form.date_to].forEach(function (input) {
+            input.addEventListener('change', function () {
+                query[input.name] = input.value;
+                query.page = 1;
+                load();
+            });
+        });
+
+        form.search.addEventListener('input', function () {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(function () {
+                const value = form.search.value.trim();
+                if (value === query.search) return;
+                query.search = value;
+                query.page = 1;
+                load();
+            }, 300);
+        });
+
+        sortHeads.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const key = btn.dataset.sort;
+                if (query.sort === key) {
+                    query.dir = query.dir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    query.sort = key;
+                    query.dir = key === 'name' ? 'asc' : 'desc';
+                }
+                query.page = 1;
+                load();
+            });
+        });
+
+        prev.addEventListener('click', function () { if (query.page > 1) { query.page -= 1; load(); } });
+        next.addEventListener('click', function () { query.page += 1; load(); });
+
+        load();
+    })();
+</script>
+{% endif %}
+{% endblock %}

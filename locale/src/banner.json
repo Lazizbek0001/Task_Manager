@@ -1,0 +1,37 @@
+{
+  "without issues": {
+    "uz": "muammosiz",
+    "ru": "без проблем",
+    "js": false
+  },
+  "Branches without overdue tasks": {
+    "uz": "Muddati o‘tgan topshiriqlari yo‘q filiallar",
+    "ru": "Филиалы без просроченных задач",
+    "js": false
+  },
+  "Priorities without overdue tasks": {
+    "uz": "Muddati o‘tgan topshiriqlari yo‘q muhimlik darajalari",
+    "ru": "Приоритеты без просроченных задач",
+    "js": false
+  },
+  "Every group has overdue tasks.": {
+    "uz": "Barcha guruhlarda muddati o‘tgan topshiriqlar bor.",
+    "ru": "Во всех группах есть просроченные задачи.",
+    "js": false
+  },
+  "Open tasks": {
+    "uz": "Ochiq topshiriqlar",
+    "ru": "Открытые задачи",
+    "js": false
+  },
+  "Without branch": {
+    "uz": "Filialsiz",
+    "ru": "Без филиала",
+    "js": false
+  },
+  "Calendar": {
+    "uz": "Taqvim",
+    "ru": "Календарь",
+    "js": false
+  }
+}

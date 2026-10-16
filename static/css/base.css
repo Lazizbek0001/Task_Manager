@@ -1015,3 +1015,79 @@ body.is-guest .topbar {
         display: none;
     }
 }
+
+/* =========================
+   STATUS TABS
+========================= */
+
+.status-tabs {
+    display: flex;
+    gap: .25rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+
+.status-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.status-tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .6rem .75rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+}
+
+.status-tab:hover {
+    color: var(--text);
+}
+
+.status-tab[aria-selected="true"] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+
+.status-tab-count {
+    min-width: 22px;
+    padding: .05rem .4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-tab[aria-selected="true"] .status-tab-count {
+    background: var(--accent);
+    color: #fff;
+}
+
+.status-tab.is-danger .status-tab-count {
+    background: rgba(244, 63, 94, .18);
+    color: #fda4af;
+}
+
+.status-tab.is-warning .status-tab-count {
+    background: rgba(245, 158, 11, .18);
+    color: #fcd34d;
+}
+
+.status-tab.is-success .status-tab-count {
+    background: rgba(52, 211, 153, .16);
+    color: #6ee7b7;
+}

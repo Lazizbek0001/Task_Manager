@@ -15,7 +15,12 @@ from django.core.paginator import Paginator
 from django.db.models import Q, Count, Sum
 from django.utils import timezone
 from taskapp.models import Task, TaskAssignment
-from taskapp.deadlines import filter_assignments_by_due, filter_tasks_by_due
+from taskapp.deadlines import (
+    assignment_tab_counts,
+    filter_assignments_by_due,
+    filter_tasks_by_due,
+    task_tab_counts,
+)
 from home.helpers import role_management
 
 from django.http import JsonResponse
@@ -255,14 +260,8 @@ def task_list_json(request):
     if branch_id:
         tasks = tasks.filter(branch_id=branch_id)
 
-    if status:
-        tasks = tasks.filter(status=status)
-
     if priority:
         tasks = tasks.filter(priority=priority)
-
-    if due:
-        tasks = filter_tasks_by_due(tasks, due)
 
     if search:
         tasks = tasks.filter(
@@ -277,6 +276,15 @@ def task_list_json(request):
             | Q(created_by__middle_name__icontains=search)
             | Q(created_by__user__username__icontains=search)
         ).distinct()
+
+    # Tab counters ignore the status/deadline filters, like the tabs themselves.
+    tab_counts = task_tab_counts(tasks)
+
+    if status:
+        tasks = tasks.filter(status=status)
+
+    if due:
+        tasks = filter_tasks_by_due(tasks, due)
 
     paginator = Paginator(tasks, per_page)
     page_obj = paginator.get_page(page_number)
@@ -340,6 +348,7 @@ def task_list_json(request):
 
     return JsonResponse({
         "tasks": data,
+        "tab_counts": tab_counts,
         "pagination": {
             "current_page": page_obj.number,
             "total_pages": paginator.num_pages,
@@ -1374,13 +1383,6 @@ def user_task_assignments_json(request):
         .order_by("-assigned_at")
     )
 
-    if status:
-        assignments = assignments.filter(status=status)
-
-    due = request.GET.get("due", "").strip()
-    if due:
-        assignments = filter_assignments_by_due(assignments, due)
-
     if search:
         assignments = assignments.filter(
             Q(task__title__icontains=search)
@@ -1391,6 +1393,16 @@ def user_task_assignments_json(request):
             | Q(task__task_leader__surname__icontains=search)
             | Q(task__task_leader__middle_name__icontains=search)
         )
+
+    # Tab counters ignore the status/deadline filters, like the tabs themselves.
+    tab_counts = assignment_tab_counts(assignments)
+
+    if status:
+        assignments = assignments.filter(status=status)
+
+    due = request.GET.get("due", "").strip()
+    if due:
+        assignments = filter_assignments_by_due(assignments, due)
 
     paginator, page_obj = paginate_queryset(assignments, request)
 
@@ -1424,6 +1436,7 @@ def user_task_assignments_json(request):
     return JsonResponse({
         "success": True,
         "assignments": data,
+        "tab_counts": tab_counts,
         "pagination": pagination_payload(page_obj, paginator),
     })
 

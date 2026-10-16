@@ -114,6 +114,32 @@ function buildLeadingUrl(page = 1) {
     return `${leadingJsonUrl}?${params.toString()}`;
 }
 
+const ASSIGNMENT_TABS = [
+    { key: "all", label: t("All"), status: "", due: "" },
+    { key: "assigned", label: t("New"), status: "assigned", due: "" },
+    { key: "accepted", label: t("Accepted"), status: "accepted", due: "" },
+    { key: "in_progress", label: t("In Progress"), status: "in_progress", due: "" },
+    { key: "overdue", label: t("Overdue"), status: "", due: "overdue", tone: "danger" },
+    { key: "done", label: t("Done"), status: "done", due: "", tone: "success" },
+    { key: "late", label: t("Completed late"), status: "", due: "late", tone: "warning" },
+];
+
+function activeAssignmentTab() {
+    const status = assignmentStatusFilter ? assignmentStatusFilter.value : "";
+    const due = assignmentDueFilter ? assignmentDueFilter.value : "";
+    const match = ASSIGNMENT_TABS.find(tab => tab.status === status && tab.due === due);
+    return match ? match.key : null;
+}
+
+function renderAssignmentTabs(counts) {
+    window.renderStatusTabs(document.getElementById("assignmentTabs"), ASSIGNMENT_TABS, counts, activeAssignmentTab(), function (key) {
+        const tab = ASSIGNMENT_TABS.find(item => item.key === key);
+        if (assignmentStatusFilter) assignmentStatusFilter.value = tab.status;
+        if (assignmentDueFilter) assignmentDueFilter.value = tab.due;
+        loadAssignments(1);
+    });
+}
+
 async function loadAssignments(page = 1) {
     assignmentCurrentPage = page;
 
@@ -137,6 +163,7 @@ async function loadAssignments(page = 1) {
             throw new Error(data.message || t("Could not load assigned tasks."));
         }
 
+        renderAssignmentTabs(data.tab_counts || {});
         renderAssignments(data.assignments || []);
         renderAssignmentPagination(data.pagination);
 

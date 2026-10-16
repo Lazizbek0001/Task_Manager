@@ -62,6 +62,8 @@
                     </div>
                 </div>
 
+                <div class="status-tabs" id="assignmentTabs" role="tablist" aria-label="{% translate 'Task status' %}"></div>
+
                 <div class="panel-filters panel-filters-4">
                     <input
                         id="assignmentSearchInput"
@@ -87,6 +89,7 @@
                         <option value="3">{% translate "Due in 3 days" %}</option>
                         <option value="10">{% translate "Due within 10 days" %}</option>
                         <option value="none">{% translate "Without deadline" %}</option>
+                        <option value="late">{% translate "Completed late" %}</option>
                     </select>
 
                     <select id="assignmentPerPageSelect" class="input-liquid">

@@ -8,7 +8,14 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from notifications.models import Notification
-from taskapp.deadlines import ACTIVE_TASK_STATUSES, OPEN_TASK_STATUSES, due_q
+from taskapp.deadlines import (
+    ACTIVE_TASK_STATUSES,
+    OPEN_TASK_STATUSES,
+    annotate_completed_day,
+    annotate_end_date,
+    due_q,
+    late_q,
+)
 from taskapp.models import Task, TaskAssignment
 
 
@@ -51,6 +58,9 @@ def _incoming(profile, today):
         task__status__in=["completed", "cancelled"]
     ).count()
     completed = assignments.filter(task__status="completed").count()
+    completed_late = annotate_completed_day(
+        annotate_end_date(TaskAssignment.objects.filter(profile=profile), "task__"), "task__"
+    ).filter(late_q("task__")).count()
     leading = Task.objects.filter(task_leader=profile, status__in=ACTIVE_TASK_STATUSES).count()
 
     def url(status="", due=""):
@@ -68,6 +78,7 @@ def _incoming(profile, today):
         _card("due-within-10-days", _("Due within 10 days"), counts["due_10"], url(due="10"), hidden=True),
         _card("on-review", _("On review"), on_review, url("done")),
         _card("completed", _("Completed"), completed, url()),
+        _card("completed-late", _("Completed late"), completed_late, url(due="late"), "warning"),
         _card("leading-tasks", _("Leading tasks"), leading, url()),
     ]
 
@@ -99,7 +110,7 @@ def _incoming(profile, today):
 def _managed(scope_tasks, today):
     task_list_url = reverse("task_list")
 
-    tasks = scope_tasks.annotate(end_date=Coalesce("extended_date", "due_date"))
+    tasks = annotate_completed_day(annotate_end_date(scope_tasks))
     counts = tasks.aggregate(
         total=Count("id"),
         new=Count("id", filter=Q(status="new")),
@@ -108,6 +119,7 @@ def _managed(scope_tasks, today):
         overdue=Count("id", filter=Q(status__in=OPEN_TASK_STATUSES) & due_q("overdue", today)),
         due_10=Count("id", filter=Q(status__in=OPEN_TASK_STATUSES) & due_q("10", today)),
         completed=Count("id", filter=Q(status="completed")),
+        completed_late=Count("id", filter=late_q()),
         cancelled=Count("id", filter=Q(status="cancelled")),
         no_deadline=Count("id", filter=Q(status__in=ACTIVE_TASK_STATUSES) & due_q("none", today)),
         on_time=Count("id", filter=Q(status__in=OPEN_TASK_STATUSES) & (Q(end_date__gte=today) | Q(end_date__isnull=True))),
@@ -124,12 +136,56 @@ def _managed(scope_tasks, today):
             _card("overdue", _("Overdue"), counts["overdue"], url(due="overdue"), "danger"),
             _card("awaiting-review", _("Awaiting review"), counts["review"], reverse("task_review_list"), "warning"),
             _card("completed", _("Completed"), counts["completed"], url("completed")),
+            _card("completed-late", _("Completed late"), counts["completed_late"], url(due="late"), "warning"),
             _card("cancelled", _("Cancelled"), counts["cancelled"], url("cancelled")),
             _card("without-deadline", _("Without deadline"), counts["no_deadline"], url(due="none")),
             _card("due-within-10-days", _("Due within 10 days"), counts["due_10"], url(due="10"), hidden=True),
         ],
         "overdue": counts["overdue"],
         "on_time": counts["on_time"],
+    }
+
+
+def _status_groups(request, profile, scope_tasks, today):
+    """Groups for the banner: branches for wide scopes, otherwise priorities.
+
+    A group "has issues" when it contains open tasks past their deadline.
+    """
+    from organizations.models import Branch
+    from taskapp.models import TASK_PRIORITY_CHOICES
+
+    tasks = annotate_end_date(scope_tasks.order_by()).filter(status__in=OPEN_TASK_STATUSES)
+    wide = request.user.is_superuser or (profile and profile.role == "organization_admin")
+
+    if wide:
+        field = "branch_id"
+        branches = Branch.objects.filter(is_active=True)
+        if not request.user.is_superuser:
+            branches = branches.filter(organization=profile.organization)
+        names = {branch.id: branch.name for branch in branches}
+    else:
+        field = "priority"
+        names = {key: str(label) for key, label in TASK_PRIORITY_CHOICES}
+
+    stats = {
+        row[field]: row
+        for row in tasks.values(field).annotate(
+            open=Count("id"),
+            overdue=Count("id", filter=due_q("overdue", today)),
+        )
+    }
+    if wide and None in stats:
+        names[None] = _("Without branch")
+
+    groups = []
+    for key, name in names.items():
+        row = stats.get(key, {})
+        groups.append({"name": name, "open": row.get("open", 0), "overdue": row.get("overdue", 0)})
+    groups.sort(key=lambda g: (-g["overdue"], g["name"].lower()))
+    return {
+        "kind": "branch" if wide else "priority",
+        "items": groups,
+        "ok_count": sum(1 for g in groups if not g["overdue"]),
     }
 
 
@@ -146,6 +202,8 @@ def build_home_dashboard(request, profile, scope):
     if scope["is_admin_scope"]:
         data["managed"] = _managed(scope["tasks"], today)
         data["scope_title"] = scope["scope_title"]
+
+    data["groups"] = _status_groups(request, profile, scope["tasks"], today)
 
     summary = data["managed"] or data["incoming"] or {}
     data["overdue_total"] = summary.get("overdue", 0)

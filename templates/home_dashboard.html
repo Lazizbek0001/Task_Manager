@@ -6,10 +6,18 @@
 {% block content %}
 <div class="hd">
     <div class="hd-main">
-        <section class="hd-banner">
-            <div>
-                <h1>{% translate "Task execution status" %}</h1>
-                {% if board.scope_title %}<p>{{ board.scope_title }}</p>{% endif %}
+        <section class="hd-banner" data-hd-banner>
+            <div class="hd-banner-top">
+                <div>
+                    <h1>{% translate "Task execution status" %}</h1>
+                    {% if board.scope_title %}<p>{{ board.scope_title }}</p>{% endif %}
+                </div>
+                {% if board.groups.items %}
+                <button type="button" class="hd-banner-all" data-groups-mode="all" aria-expanded="false" aria-controls="hdGroups">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    {% translate "View all" %}
+                </button>
+                {% endif %}
             </div>
 
             <div class="hd-banner-stats">
@@ -17,11 +25,34 @@
                     <strong>{{ board.overdue_total }}</strong>
                     <span>{% translate "Overdue tasks" %}</span>
                 </div>
-                <span class="hd-pill">
+                {% if board.groups.items %}
+                <button type="button" class="hd-pill" data-groups-mode="ok" aria-expanded="false" aria-controls="hdGroups">
                     <i class="fa-solid fa-circle"></i>
-                    +{{ board.on_time }} {% translate "on schedule" %}
-                </span>
+                    +{{ board.groups.ok_count }} {% translate "without issues" %}
+                </button>
+                {% endif %}
             </div>
+
+            {% if board.groups.items %}
+            <div class="hd-groups" id="hdGroups" hidden>
+                <p class="hd-groups-title" data-groups-title-ok hidden>
+                    {% if board.groups.kind == "branch" %}{% translate "Branches without overdue tasks" %}{% else %}{% translate "Priorities without overdue tasks" %}{% endif %}
+                </p>
+                <p class="hd-groups-title" data-groups-title-all hidden>
+                    {% if board.groups.kind == "branch" %}{% translate "All branches" %}{% else %}{% translate "All priorities" %}{% endif %}
+                </p>
+                <div class="hd-chips">
+                    {% for group in board.groups.items %}
+                    <span class="hd-chip {% if group.overdue %}is-danger{% endif %}" data-group-ok="{% if group.overdue %}0{% else %}1{% endif %}"
+                          title="{% translate 'Open tasks' %}: {{ group.open }}{% if group.overdue %} · {% translate 'Overdue' %}: {{ group.overdue }}{% endif %}">
+                        {{ group.name }}
+                        {% if group.overdue %}<b>{{ group.overdue }}</b>{% endif %}
+                    </span>
+                    {% endfor %}
+                </div>
+                <p class="hd-empty" data-groups-empty hidden>{% translate "Every group has overdue tasks." %}</p>
+            </div>
+            {% endif %}
         </section>
 
         {% if board.incoming %}
@@ -114,10 +145,7 @@
     .hd-main { display: grid; gap: 1.5rem; min-width: 0; }
 
     .hd-banner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
+        display: grid;
         gap: 1rem;
         padding: 1.25rem 1.4rem;
         border: 1px solid var(--border);
@@ -125,10 +153,41 @@
         background: var(--surface);
     }
 
+    .hd-banner-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
     .hd-banner h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
     .hd-banner p { margin: .2rem 0 0; color: var(--muted-2); font-size: .82rem; }
 
-    .hd-banner-stats { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .hd-banner-all {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        padding: .35rem .6rem;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        font-size: .8rem;
+        cursor: pointer;
+        transition: color .15s ease, background .15s ease;
+    }
+
+    .hd-banner-all:hover,
+    .hd-banner-all[aria-expanded="true"] { color: var(--text); background: var(--hover); }
+
+    .hd-banner-stats {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
 
     .hd-banner-stat { display: flex; align-items: baseline; gap: .55rem; }
     .hd-banner-stat strong { font-size: 1.8rem; font-weight: 700; line-height: 1; color: var(--accent-3); font-variant-numeric: tabular-nums; }
@@ -139,14 +198,49 @@
         display: inline-flex;
         align-items: center;
         gap: .45rem;
-        padding: .35rem .75rem;
+        padding: .4rem .8rem;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--muted);
+        font-size: .82rem;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .hd-pill:hover,
+    .hd-pill[aria-expanded="true"] { color: var(--text); background: var(--hover); border-style: solid; }
+
+    .hd-pill i { font-size: 6px; color: var(--accent-3); }
+
+    .hd-groups { display: grid; gap: .55rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+    .hd-groups[hidden] { display: none; }
+    .hd-groups-title { margin: 0; color: var(--muted-2); font-size: .75rem; }
+    .hd-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+    .hd-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        padding: .3rem .7rem;
         border: 1px solid var(--border-strong);
         border-radius: 999px;
         color: var(--muted);
-        font-size: .8rem;
+        font-size: .78rem;
     }
 
-    .hd-pill i { font-size: 6px; color: var(--accent-3); }
+    .hd-chip[hidden] { display: none; }
+    .hd-chip.is-danger { border-color: rgba(244, 63, 94, .4); color: #fda4af; }
+
+    .hd-chip b {
+        min-width: 18px;
+        padding: 0 .3rem;
+        border-radius: 999px;
+        background: rgba(244, 63, 94, .2);
+        font-size: .7rem;
+        font-weight: 600;
+        text-align: center;
+    }
 
     .hd-section-head {
         display: flex;
@@ -555,6 +649,37 @@
                 writeHidden(id, null);
                 apply(defaults);
             });
+        });
+    })();
+</script>
+<script>
+    (function () {
+        const banner = document.querySelector('[data-hd-banner]');
+        const panel = banner && banner.querySelector('#hdGroups');
+        if (!panel) return;
+
+        const buttons = banner.querySelectorAll('[data-groups-mode]');
+        const chips = panel.querySelectorAll('[data-group-ok]');
+        let mode = null;
+
+        function show(next) {
+            mode = mode === next ? null : next;
+            panel.hidden = mode === null;
+            buttons.forEach(function (button) {
+                button.setAttribute('aria-expanded', button.dataset.groupsMode === mode ? 'true' : 'false');
+            });
+            let visible = 0;
+            chips.forEach(function (chip) {
+                chip.hidden = mode === 'ok' && chip.dataset.groupOk !== '1';
+                if (!chip.hidden) visible += 1;
+            });
+            panel.querySelector('[data-groups-title-ok]').hidden = mode !== 'ok';
+            panel.querySelector('[data-groups-title-all]').hidden = mode !== 'all';
+            panel.querySelector('[data-groups-empty]').hidden = !(mode === 'ok' && visible === 0);
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () { show(button.dataset.groupsMode); });
         });
     })();
 </script>

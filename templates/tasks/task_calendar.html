@@ -1,0 +1,560 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Deadline calendar" %} | Task Manager{% endblock %}
+
+{% block content %}
+<div class="tc">
+    <header class="tc-head">
+        <h1>{% translate "Deadline calendar" %}</h1>
+    </header>
+
+    {% if not has_profile %}
+    <div class="tc-empty-block">
+        <i class="fa-regular fa-calendar-xmark"></i>
+        {% translate "You have no personal tasks." %}
+    </div>
+    {% else %}
+    <div class="tc-layout" id="taskCalendar"
+         data-url="{% url 'task_calendar_json' %}"
+         data-year="{{ initial_year }}"
+         data-month="{{ initial_month }}"
+         data-today="{{ today|date:'Y-m-d' }}"
+         data-txt-overdue-days="{% translate 'Overdue, days:' %}"
+         data-txt-due-today="{% translate 'Due today' %}"
+         data-txt-days-left="{% translate 'Days left:' %}"
+         data-txt-open-task="{% translate 'Open task' %}">
+        <section class="tc-main">
+            <div class="tc-toolbar">
+                <div class="tc-nav">
+                    <button type="button" class="icon-btn" data-cal-prev aria-label="{% translate 'Previous month' %}" title="{% translate 'Previous month' %}">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <h2 class="tc-title" id="tcTitle" aria-live="polite">&nbsp;</h2>
+                    <button type="button" class="icon-btn" data-cal-next aria-label="{% translate 'Next month' %}" title="{% translate 'Next month' %}">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button type="button" class="btn-soft tc-today-btn" data-cal-today>{% translate "Today" %}</button>
+                </div>
+
+                <label class="tc-toggle">
+                    <input type="checkbox" data-cal-leading>
+                    <span class="tc-switch" aria-hidden="true"></span>
+                    <span>{% translate "Only tasks I lead" %}</span>
+                </label>
+            </div>
+
+            <ul class="tc-legend">
+                <li><span class="tc-dot is-overdue"></span>{% translate "Overdue" %}</li>
+                <li><span class="tc-dot is-review"></span>{% translate "On review" %}</li>
+                <li><span class="tc-dot is-progress"></span>{% translate "In progress" %}</li>
+                <li><span class="tc-dot is-completed"></span>{% translate "Completed" %}</li>
+            </ul>
+
+            <div class="tc-board">
+                <div class="tc-weekdays" aria-hidden="true">
+                    <span>{% translate "Mon" %}</span>
+                    <span>{% translate "Tue" %}</span>
+                    <span>{% translate "Wed" %}</span>
+                    <span>{% translate "Thu" %}</span>
+                    <span>{% translate "Fri" %}</span>
+                    <span>{% translate "Sat" %}</span>
+                    <span>{% translate "Sun" %}</span>
+                </div>
+                <div class="tc-grid" id="tcGrid" aria-labelledby="tcTitle"></div>
+                <p class="tc-error" id="tcError" hidden></p>
+            </div>
+        </section>
+
+        <aside class="tc-side" aria-live="polite">
+            <div class="tc-side-head">
+                <h3 id="tcDayTitle">&nbsp;</h3>
+                <span class="tc-chip" id="tcTodayChip" hidden></span>
+            </div>
+            <div id="tcDayList"></div>
+        </aside>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .tc { display: grid; gap: 1.25rem; min-width: 0; }
+
+    .tc-head h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+    .tc-empty-block {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        padding: 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        color: var(--muted);
+    }
+
+    .tc-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .tc-main {
+        display: grid;
+        gap: 1rem;
+        min-width: 0;
+        padding: 1.1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+    }
+
+    .tc-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .75rem;
+    }
+
+    .tc-nav { display: flex; align-items: center; gap: .35rem; min-width: 0; }
+
+    .tc-title {
+        min-width: 9.5rem;
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .tc-today-btn { margin-left: .4rem; min-height: 34px; padding: .35rem .8rem; }
+
+    .tc-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        color: var(--muted);
+        font-size: .84rem;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .tc-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+    .tc-switch {
+        position: relative;
+        flex: 0 0 auto;
+        width: 34px;
+        height: 20px;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--surface-strong);
+        transition: background .15s ease, border-color .15s ease;
+    }
+
+    .tc-switch::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--muted);
+        transition: transform .15s ease, background .15s ease;
+    }
+
+    .tc-toggle input:checked + .tc-switch { background: var(--accent); border-color: var(--accent); }
+    .tc-toggle input:checked + .tc-switch::after { transform: translateX(14px); background: #fff; }
+    .tc-toggle input:focus-visible + .tc-switch { box-shadow: var(--ring); }
+    .tc-toggle input:checked ~ span:last-child { color: var(--text); }
+
+    .tc-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: .78rem;
+    }
+
+    .tc-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+
+    .tc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted-2); }
+    .tc-dot.is-overdue { background: #fb7185; }
+    .tc-dot.is-review { background: #fbbf24; }
+    .tc-dot.is-progress { background: var(--accent-hover); }
+    .tc-dot.is-completed { background: #34d399; }
+
+    .tc-board { display: grid; gap: .4rem; }
+
+    .tc-weekdays,
+    .tc-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: .4rem;
+    }
+
+    .tc-weekdays span {
+        padding: .2rem 0;
+        color: var(--muted-2);
+        font-size: .72rem;
+        font-weight: 500;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+    }
+
+    .tc-grid.is-loading { opacity: .55; }
+
+    .tc-cell {
+        position: relative;
+        min-width: 0;
+        min-height: 76px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: .3rem;
+        padding: .45rem .5rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--text);
+        font-size: .85rem;
+        text-align: left;
+        cursor: pointer;
+        transition: background .15s ease, border-color .15s ease;
+    }
+
+    .tc-cell:hover { background: var(--hover); }
+    .tc-cell:focus-visible { outline: none; box-shadow: var(--ring); }
+    .tc-cell.is-weekend .tc-num { color: var(--muted); }
+    .tc-cell.is-past .tc-num { color: var(--muted-2); }
+    .tc-cell.is-today { border-color: var(--accent); }
+    .tc-cell.is-today .tc-num { color: var(--accent-hover); font-weight: 700; }
+    .tc-cell[aria-pressed="true"] { background: rgba(109, 114, 246, .14); border-color: var(--accent-hover); }
+
+    .tc-blank { min-height: 76px; }
+
+    .tc-num { font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; }
+
+    .tc-count {
+        min-width: 22px;
+        padding: .1rem .45rem;
+        border-radius: 999px;
+        font-size: .72rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .tc-count.is-overdue { background: rgba(244, 63, 94, .16); color: #fda4af; }
+    .tc-count.is-review { background: rgba(245, 158, 11, .16); color: #fcd34d; }
+    .tc-count.is-progress { background: rgba(109, 114, 246, .2); color: #c7c9ff; }
+    .tc-count.is-completed { background: rgba(52, 211, 153, .1); color: #6ee7b7; }
+
+    .tc-error { margin: .5rem 0 0; color: #fda4af; font-size: .82rem; }
+
+    .tc-side {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    .tc-side-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: .9rem 1rem;
+        border-top: 2px solid var(--accent);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .tc-side-head h3 { margin: 0; font-size: .92rem; font-weight: 600; line-height: 1.4; }
+
+    .tc-chip {
+        flex: 0 0 auto;
+        padding: .1rem .55rem;
+        border-radius: 999px;
+        background: rgba(109, 114, 246, .18);
+        color: var(--accent-hover);
+        font-size: .72rem;
+        font-weight: 600;
+    }
+
+    .tc-chip[hidden] { display: none; }
+
+    .tc-item {
+        display: grid;
+        gap: .35rem;
+        padding: .8rem 1rem;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+        transition: background .15s ease;
+    }
+
+    .tc-item:last-child { border-bottom: 0; }
+    .tc-item:hover,
+    .tc-item:focus-visible { background: var(--hover); }
+
+    .tc-item-top { display: flex; justify-content: space-between; gap: .5rem; color: var(--muted-2); font-size: .74rem; }
+    .tc-item strong { font-size: .85rem; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+    .tc-item-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+    .tc-item-tags .badge { padding: .1rem .5rem; font-size: .72rem; }
+
+    .tc-tag {
+        padding: .1rem .5rem;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, .12);
+        color: #6ee7b7;
+        font-size: .72rem;
+        font-weight: 500;
+    }
+
+    .tc-tag.is-warning { background: rgba(245, 158, 11, .14); color: #fcd34d; }
+    .tc-tag.is-danger { background: rgba(244, 63, 94, .14); color: #fda4af; }
+
+    .tc-empty {
+        display: grid;
+        justify-items: center;
+        gap: .85rem;
+        padding: 1.75rem 1rem;
+        color: var(--muted-2);
+        font-size: .82rem;
+        text-align: center;
+    }
+
+    .tc-empty p { margin: 0; }
+    .tc-empty .btn-soft { min-height: 34px; font-size: .8rem; font-weight: 500; }
+
+    @media (max-width: 900px) {
+        .tc-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+        .tc-main { padding: .75rem; }
+        .tc-weekdays, .tc-grid { gap: .25rem; }
+        .tc-weekdays span { font-size: .64rem; letter-spacing: 0; }
+        .tc-cell, .tc-blank { min-height: 44px; }
+        .tc-cell { align-items: center; justify-content: center; gap: .25rem; padding: .3rem 0; border-radius: var(--radius-sm); }
+        .tc-count { min-width: 0; width: 6px; height: 6px; padding: 0; font-size: 0; }
+        .tc-count.is-overdue { background: #fb7185; }
+        .tc-count.is-review { background: #fbbf24; }
+        .tc-count.is-progress { background: var(--accent-hover); }
+        .tc-count.is-completed { background: #34d399; }
+        .tc-title { min-width: 0; font-size: .98rem; }
+        .tc-today-btn { margin-left: .15rem; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+{% if has_profile %}
+<script>
+    (function () {
+        const root = document.getElementById('taskCalendar');
+        if (!root) return;
+
+        const gridEl = document.getElementById('tcGrid');
+        const titleEl = document.getElementById('tcTitle');
+        const errorEl = document.getElementById('tcError');
+        const dayTitleEl = document.getElementById('tcDayTitle');
+        const chipEl = document.getElementById('tcTodayChip');
+        const listEl = document.getElementById('tcDayList');
+        const leadingEl = root.querySelector('[data-cal-leading]');
+        const txt = root.dataset;
+        const today = txt.today;
+
+        const state = {
+            year: Number(txt.year),
+            month: Number(txt.month),
+            selected: null,
+            data: null,
+            request: 0,
+        };
+
+        function iso(year, month, day) {
+            return year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+        }
+
+        function parts(value) {
+            const p = value.split('-').map(Number);
+            return { year: p[0], month: p[1], day: p[2] };
+        }
+
+        function shortDate(value) {
+            const p = value.split('-');
+            return p[2] + '.' + p[1] + '.' + p[0];
+        }
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function defaultSelection() {
+            const t = parts(today);
+            return t.year === state.year && t.month === state.month ? today : iso(state.year, state.month, 1);
+        }
+
+        function load(selected) {
+            const id = ++state.request;
+            const params = new URLSearchParams({ year: state.year, month: state.month });
+            if (leadingEl.checked) params.set('only_leading', '1');
+            gridEl.classList.add('is-loading');
+            errorEl.hidden = true;
+
+            fetch(txt.url + '?' + params.toString(), { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+                .then(function (response) {
+                    if (!response.ok) throw new Error(response.status);
+                    return response.json();
+                })
+                .then(function (data) {
+                    if (id !== state.request) return;
+                    state.data = data;
+                    state.year = data.year;
+                    state.month = data.month;
+                    state.selected = selected && data.labels[selected] ? selected : defaultSelection();
+                    renderGrid();
+                    renderDay();
+                })
+                .catch(function () {
+                    if (id !== state.request) return;
+                    errorEl.textContent = t('Could not load data.');
+                    errorEl.hidden = false;
+                })
+                .finally(function () {
+                    if (id === state.request) gridEl.classList.remove('is-loading');
+                });
+        }
+
+        function renderGrid() {
+            const data = state.data;
+            titleEl.textContent = data.title;
+            gridEl.replaceChildren();
+
+            const lead = (new Date(data.year, data.month - 1, 1).getDay() + 6) % 7;
+            for (let i = 0; i < lead; i++) gridEl.appendChild(el('span', 'tc-blank'));
+
+            const total = Object.keys(data.labels).length;
+            for (let d = 1; d <= total; d++) {
+                const key = iso(data.year, data.month, d);
+                const info = data.days[key];
+                const weekday = (lead + d - 1) % 7;
+                const cell = el('button', 'tc-cell');
+                cell.type = 'button';
+                cell.dataset.date = key;
+                if (weekday >= 5) cell.classList.add('is-weekend');
+                if (key < today) cell.classList.add('is-past');
+                if (key === today) {
+                    cell.classList.add('is-today');
+                    cell.setAttribute('aria-current', 'date');
+                }
+                cell.setAttribute('aria-pressed', key === state.selected ? 'true' : 'false');
+                cell.setAttribute('aria-label', data.labels[key] + (info ? ', ' + t('Tasks:') + ' ' + info.count : ''));
+                cell.appendChild(el('span', 'tc-num', String(d)));
+                if (info) cell.appendChild(el('span', 'tc-count is-' + info.state, String(info.count)));
+                gridEl.appendChild(cell);
+            }
+        }
+
+        function deadlineTag(task) {
+            if (task.days_left === null) return null;
+            if (task.days_left < 0) return el('span', 'tc-tag is-danger', txt.txtOverdueDays + ' ' + Math.abs(task.days_left));
+            if (task.days_left === 0) return el('span', 'tc-tag is-warning', txt.txtDueToday);
+            return el('span', 'tc-tag', txt.txtDaysLeft + ' ' + task.days_left);
+        }
+
+        function renderDay() {
+            const data = state.data;
+            const key = state.selected;
+            dayTitleEl.textContent = data.labels[key] || shortDate(key);
+            chipEl.hidden = key !== today;
+            chipEl.textContent = t('Today');
+            listEl.replaceChildren();
+
+            const tasks = data.tasks[key] || [];
+            tasks.forEach(function (task) {
+                const item = el('a', 'tc-item');
+                item.href = task.url;
+                item.title = txt.txtOpenTask;
+                const top = el('div', 'tc-item-top');
+                top.appendChild(el('span', '', '#' + task.id));
+                top.appendChild(el('span', '', shortDate(key)));
+                item.appendChild(top);
+                item.appendChild(el('strong', '', task.title));
+                const tags = el('div', 'tc-item-tags');
+                tags.appendChild(el('span', 'badge', task.status_display));
+                const tag = deadlineTag(task);
+                if (tag) tags.appendChild(tag);
+                item.appendChild(tags);
+                listEl.appendChild(item);
+            });
+
+            if (!tasks.length) {
+                const empty = el('div', 'tc-empty');
+                empty.appendChild(el('p', '', t('No tasks on this day')));
+                const nearest = data.nearest_day;
+                if (nearest && nearest.date !== key) {
+                    const button = el('button', 'btn-soft', t('Nearest day:') + ' ' + shortDate(nearest.date) + ' (' + nearest.count + ')');
+                    button.type = 'button';
+                    button.addEventListener('click', function () { goTo(nearest.date); });
+                    empty.appendChild(button);
+                }
+                listEl.appendChild(empty);
+            }
+        }
+
+        function select(key) {
+            state.selected = key;
+            gridEl.querySelectorAll('.tc-cell').forEach(function (cell) {
+                cell.setAttribute('aria-pressed', cell.dataset.date === key ? 'true' : 'false');
+            });
+            renderDay();
+        }
+
+        function goTo(key) {
+            const p = parts(key);
+            if (p.year === state.year && p.month === state.month && state.data) {
+                select(key);
+                return;
+            }
+            state.year = p.year;
+            state.month = p.month;
+            load(key);
+        }
+
+        function shift(delta) {
+            let month = state.month + delta;
+            let year = state.year;
+            if (month < 1) { month = 12; year -= 1; }
+            if (month > 12) { month = 1; year += 1; }
+            state.year = year;
+            state.month = month;
+            load(null);
+        }
+
+        gridEl.addEventListener('click', function (event) {
+            const cell = event.target.closest('.tc-cell');
+            if (cell) select(cell.dataset.date);
+        });
+        root.querySelector('[data-cal-prev]').addEventListener('click', function () { shift(-1); });
+        root.querySelector('[data-cal-next]').addEventListener('click', function () { shift(1); });
+        root.querySelector('[data-cal-today]').addEventListener('click', function () { goTo(today); });
+        leadingEl.addEventListener('change', function () { load(state.selected); });
+
+        load(null);
+    })();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{
+  "Employee statistics": {"uz": "Xodimlar statistikasi", "ru": "Статистика сотрудников", "js": false},
+  "You don't have access to this report.": {"uz": "Sizda ushbu hisobotni ko‘rish huquqi yo‘q.", "ru": "У вас нет доступа к этому отчёту.", "js": false},
+  "Export CSV": {"uz": "CSV yuklab olish", "ru": "Экспорт CSV", "js": false},
+  "Period": {"uz": "Davr", "ru": "Период", "js": false},
+  "This month": {"uz": "Joriy oy", "ru": "Этот месяц", "js": false},
+  "Last month": {"uz": "O‘tgan oy", "ru": "Прошлый месяц", "js": false},
+  "This year": {"uz": "Joriy yil", "ru": "Этот год", "js": false},
+  "All time": {"uz": "Butun davr", "ru": "За всё время", "js": false},
+  "Custom period": {"uz": "Boshqa davr", "ru": "Произвольный период", "js": false},
+  "From": {"uz": "Dan", "ru": "С", "js": false},
+  "To": {"uz": "Gacha", "ru": "По", "js": false},
+  "Name or username": {"uz": "Ism yoki foydalanuvchi nomi", "ru": "Имя или логин", "js": false},
+  "Employee": {"uz": "Xodim", "ru": "Сотрудник", "js": false},
+  "Completed late": {"uz": "Kechikib bajarilgan", "ru": "Выполнено с опозданием", "js": false},
+  "Not accepted": {"uz": "Qabul qilinmagan", "ru": "Не принято", "js": false},
+  "No employees found.": {"uz": "Xodimlar topilmadi.", "ru": "Сотрудники не найдены.", "js": true},
+  "Failed to load data.": {"uz": "Ma’lumotlarni yuklab bo‘lmadi.", "ru": "Не удалось загрузить данные.", "js": true}
+}

@@ -8,6 +8,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "without issues"
+msgstr "муаммосиз"
+
+msgid "Branches without overdue tasks"
+msgstr "Муддати ўтган топшириқлари ёъқ филиаллар"
+
+msgid "Priorities without overdue tasks"
+msgstr "Муддати ўтган топшириқлари ёъқ муҳимлик даражалари"
+
+msgid "Every group has overdue tasks."
+msgstr "Барча гуруҳларда муддати ўтган топшириқлар бор."
+
+msgid "Open tasks"
+msgstr "Очиқ топшириқлар"
+
+msgid "Without branch"
+msgstr "Филиалсиз"
+
+msgid "Calendar"
+msgstr "Тақвим"
+
 msgid "Navigation"
 msgstr "Навигатсия"
 
@@ -173,6 +194,93 @@ msgstr "Парол"
 
 msgid "Continue"
 msgstr "Давом этиш"
+
+msgid "Deadline calendar"
+msgstr "Муддатлар тақвими"
+
+msgid "Previous month"
+msgstr "Олдинги ой"
+
+msgid "Next month"
+msgstr "Кейинги ой"
+
+msgid "Today"
+msgstr "Бугун"
+
+msgid "Only tasks I lead"
+msgstr "Фақат мен раҳбар бўлган топшириқлар"
+
+msgid "You have no personal tasks."
+msgstr "Сизда шахсий топшириқлар ёъқ."
+
+msgid "No tasks on this day"
+msgstr "Бу кунда топшириқлар ёъқ"
+
+msgid "Nearest day:"
+msgstr "Энг яқин кун:"
+
+msgid "Tasks:"
+msgstr "Топшириқлар:"
+
+msgid "Could not load data."
+msgstr "Маълумотларни юклаб бўлмади."
+
+msgid "January"
+msgstr "Январ"
+
+msgid "February"
+msgstr "Феврал"
+
+msgid "March"
+msgstr "Март"
+
+msgid "April"
+msgstr "Апрел"
+
+msgid "May"
+msgstr "Май"
+
+msgid "June"
+msgstr "Июн"
+
+msgid "July"
+msgstr "Июл"
+
+msgid "August"
+msgstr "Август"
+
+msgid "September"
+msgstr "Сентябр"
+
+msgid "October"
+msgstr "Октябр"
+
+msgid "November"
+msgstr "Ноябр"
+
+msgid "December"
+msgstr "Декабр"
+
+msgid "Monday"
+msgstr "Душанба"
+
+msgid "Tuesday"
+msgstr "Сешанба"
+
+msgid "Wednesday"
+msgstr "Чоршанба"
+
+msgid "Thursday"
+msgstr "Пайшанба"
+
+msgid "Friday"
+msgstr "Жума"
+
+msgid "Saturday"
+msgstr "Шанба"
+
+msgid "Sunday"
+msgstr "Якшанба"
 
 msgid "Invalid username or password."
 msgstr "Логин ёки парол нотўғри."
@@ -2028,6 +2136,57 @@ msgstr "та сўров топилди"
 
 msgid "requests found"
 msgstr "та сўров топилди"
+
+msgid "Employee statistics"
+msgstr "Ходимлар статистикаси"
+
+msgid "You don't have access to this report."
+msgstr "Сизда ушбу ҳисоботни кўриш ҳуқуқи ёъқ."
+
+msgid "Export CSV"
+msgstr "CSV юклаб олиш"
+
+msgid "Period"
+msgstr "Давр"
+
+msgid "This month"
+msgstr "Жорий ой"
+
+msgid "Last month"
+msgstr "Ўтган ой"
+
+msgid "This year"
+msgstr "Жорий йил"
+
+msgid "All time"
+msgstr "Бутун давр"
+
+msgid "Custom period"
+msgstr "Бошқа давр"
+
+msgid "From"
+msgstr "Дан"
+
+msgid "To"
+msgstr "Гача"
+
+msgid "Name or username"
+msgstr "Исм ёки фойдаланувчи номи"
+
+msgid "Employee"
+msgstr "Ходим"
+
+msgid "Completed late"
+msgstr "Кечикиб бажарилган"
+
+msgid "Not accepted"
+msgstr "Қабул қилинмаган"
+
+msgid "No employees found."
+msgstr "Ходимлар топилмади."
+
+msgid "Failed to load data."
+msgstr "Маълумотларни юклаб бўлмади."
 
 msgid "AI"
 msgstr "AI"
