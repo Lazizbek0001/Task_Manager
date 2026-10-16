@@ -12,11 +12,10 @@
                 {% translate "Smart task management" %}
             </span>
 
-            <button type="button" class="badge assistant-badge" data-assistant-open>
+            <span class="badge">
                 <i class="fa-solid fa-robot"></i>
                 {% translate "AI review assistant" %}
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
+            </span>
         </div>
 
         <h1 class="home-title">
@@ -194,21 +193,7 @@
     </div>
 </section>
 
-{% include "includes/assistant.html" %}
-
 <style>
-    .assistant-badge {
-        cursor: pointer;
-        color: var(--text);
-        border-color: rgba(109, 114, 246, .45);
-        background: rgba(109, 114, 246, .1);
-        transition: background .15s ease;
-    }
-
-    .assistant-badge i { color: var(--accent-hover); }
-    .assistant-badge .fa-arrow-right { font-size: .65rem; }
-    .assistant-badge:hover { background: rgba(109, 114, 246, .18); }
-
     .home-hero {
         display: grid;
         grid-template-columns: 1.1fr .9fr;
