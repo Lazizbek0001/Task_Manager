@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}Prize Redemptions | Task Manager{% endblock %}
+{% block title %}{% translate "Prize Redemptions" %} | W-coin{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/prize_redemption_list.css' %}">
@@ -18,22 +19,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-ticket text-yellow-300"></i>
-                    Admin prize requests
+                    {% translate "Admin prize requests" %}
                 </div>
 
                 <h1 class="redemption-title">
-                    Prize
-                    <span class="gradient-text">Redemptions</span>
+                    {% translate "Prize redemptions" %}
                 </h1>
 
                 <p class="redemption-subtitle">
-                    Review prize requests, see full user and prize details, then approve or reject.
+                    {% translate "Review prize requests, see full user and prize details, then approve or reject." %}
                 </p>
             </div>
 
             <a href="{% url 'prize_list' %}" class="btn-soft">
                 <i class="fa-solid fa-gift"></i>
-                Prize Shop
+                {% translate "Prize Shop" %}
             </a>
         </div>
     </div>
@@ -42,33 +42,33 @@
         <div class="redemption-filter-grid">
             <div class="filter-search">
                 <label class="filter-label">
-                    Search
+                    {% translate "Search" %}
                 </label>
 
                 <input
                     id="searchInput"
                     type="text"
                     class="input-liquid"
-                    placeholder="Search user, PIN, phone, prize, branch..."
+                    placeholder="{% translate 'Search user, PIN, phone, prize, branch...' %}"
                 >
             </div>
 
             <div>
                 <label class="filter-label">
-                    Status
+                    {% translate "Status" %}
                 </label>
 
                 <select id="statusFilter" class="input-liquid">
-                    <option value="">All statuses</option>
-                    <option value="pending">Pending</option>
-                    <option value="approved">Approved</option>
-                    <option value="rejected">Rejected</option>
+                    <option value="">{% translate "All statuses" %}</option>
+                    <option value="pending">{% translate "Pending" %}</option>
+                    <option value="approved">{% translate "Approved" %}</option>
+                    <option value="rejected">{% translate "Rejected" %}</option>
                 </select>
             </div>
 
             <div>
                 <label class="filter-label">
-                    Per page
+                    {% translate "Per page" %}
                 </label>
 
                 <select id="perPageSelect" class="input-liquid">
@@ -82,7 +82,7 @@
             <div class="filter-refresh">
                 <button type="button" id="refreshBtn" class="btn-soft">
                     <i class="fa-solid fa-rotate"></i>
-                    Refresh
+                    {% translate "Refresh" %}
                 </button>
             </div>
         </div>
@@ -91,9 +91,9 @@
     <div class="glass liquid-card redemption-table-card">
         <div class="redemption-table-header">
             <div>
-                <h2>Requests</h2>
+                <h2>{% translate "Requests" %}</h2>
                 <p id="redemptionInfo">
-                    Loading redemptions...
+                    {% translate "Loading redemptions..." %}
                 </p>
             </div>
         </div>
@@ -102,21 +102,21 @@
             <table class="redemption-table">
                 <thead>
                     <tr>
-                        <th>User</th>
-                        <th>Prize</th>
-                        <th>Branch</th>
-                        <th>Cost</th>
-                        <th>Status</th>
-                        <th>Requested</th>
-                        <th>Reviewed</th>
-                        <th class="actions-th">Actions</th>
+                        <th>{% translate "User" %}</th>
+                        <th>{% translate "Prize" %}</th>
+                        <th>{% translate "Branch" %}</th>
+                        <th>{% translate "Cost" %}</th>
+                        <th>{% translate "Status" %}</th>
+                        <th>{% translate "Requested" %}</th>
+                        <th>{% translate "Reviewed" %}</th>
+                        <th class="actions-th">{% translate "Actions" %}</th>
                     </tr>
                 </thead>
 
                 <tbody id="redemptionTableBody">
                     <tr>
                         <td colspan="8" class="loading-cell">
-                            Loading redemptions...
+                            {% translate "Loading redemptions..." %}
                         </td>
                     </tr>
                 </tbody>
@@ -125,19 +125,19 @@
 
         <div class="redemption-pagination">
             <div id="paginationInfo" class="pagination-info">
-                Loading pagination...
+                {% translate "Loading pagination..." %}
             </div>
 
             <div class="pagination-buttons">
                 <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Prev
+                    {% translate "Prev" %}
                 </button>
 
                 <div id="pageNumbers" class="page-numbers"></div>
 
                 <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
@@ -153,17 +153,17 @@
                     <div class="min-w-0">
                         <div class="badge">
                             <i class="fa-solid fa-circle-info text-sky-300"></i>
-                            Redemption detail
+                            {% translate "Redemption detail" %}
                         </div>
 
                         <h2 id="modalTitle" class="redemption-modal-title">
-                            Redemption Detail
+                            {% translate "Redemption Detail" %}
                         </h2>
                     </div>
 
                     <button type="button" id="closeDetailModalBtn" class="btn-soft">
                         <i class="fa-solid fa-xmark"></i>
-                        Close
+                        {% translate "Close" %}
                     </button>
                 </div>
 

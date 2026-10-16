@@ -1,4 +1,5 @@
 # profiles/views.py
+from django.utils.translation import gettext as _
 from django.shortcuts import get_object_or_404, render, redirect
 from django.core.paginator import Paginator
 from django.db.models import Q
@@ -44,19 +45,19 @@ def profile_add(request):
         photo = request.FILES.get("photo")
 
         if not username:
-            messages.error(request, "Username is required.")
+            messages.error(request, _("Username is required."))
             return redirect("profile_add")
 
         if not password:
-            messages.error(request, "Password is required.")
+            messages.error(request, _("Password is required."))
             return redirect("profile_add")
 
         if User.objects.filter(username=username).exists():
-            messages.error(request, "This username already exists.")
+            messages.error(request, _("This username already exists."))
             return redirect("profile_add")
 
         if pin and Profile.objects.filter(pin=pin).exists():
-            messages.error(request, "This PIN already exists.")
+            messages.error(request, _("This PIN already exists."))
             return redirect("profile_add")
 
         organization = None
@@ -69,7 +70,7 @@ def profile_add(request):
             branch = Branch.objects.filter(id=branch_id).first()
 
         if branch and organization and branch.organization_id != organization.id:
-            messages.error(request, "Selected branch does not belong to selected organization.")
+            messages.error(request, _("Selected branch does not belong to selected organization."))
             return redirect("profile_add")
 
         user = User.objects.create(
@@ -93,7 +94,7 @@ def profile_add(request):
             role=role,
         )
 
-        messages.success(request, "Profile created successfully.")
+        messages.success(request, _("Profile created successfully."))
         return redirect("profile_list")
 
     context = {
@@ -131,13 +132,13 @@ def can_user_interact_with_task(task, profile):
     ).first()
 
     if not assignment:
-        return False, "You are not assigned to this task."
+        return False, _("You are not assigned to this task.")
 
     if assignment.status not in ["accepted", "in_progress"]:
-        return False, "Accept or start this task before adding comments or attachments."
+        return False, _("Accept or start this task before adding comments or attachments.")
 
     if task.status in ["review", "completed", "cancelled"]:
-        return False, "Comments and attachments are locked because this task is already in review, completed, or cancelled."
+        return False, _("Comments and attachments are locked because this task is already in review, completed, or cancelled.")
 
     return True, ""
 
@@ -175,10 +176,10 @@ def user_password_change(request):
             user = form.save()
             update_session_auth_hash(request, user)
 
-            messages.success(request, "Password changed successfully.")
+            messages.success(request, _("Password changed successfully."))
             return redirect("users_data")
 
-        messages.error(request, "Please correct the password errors below.")
+        messages.error(request, _("Please correct the password errors below."))
     else:
         form = PasswordChangeForm(request.user)
         if hasattr(request.user, "profile"):
@@ -199,7 +200,7 @@ def user_tasks(request):
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("dashboard")
 
     return render(request, "users/user_tasks.html", {
@@ -211,7 +212,7 @@ def user_task_detail(request, task_id):
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("user_tasks")
 
     task = get_object_or_404(
@@ -246,7 +247,7 @@ def user_task_detail(request, task_id):
     is_leader = task.task_leader_id == profile.id
 
     if not is_assigned and not is_leader:
-        messages.error(request, "You do not have access to this task.")
+        messages.error(request, _("You do not have access to this task."))
         return redirect("user_tasks")
 
     can_interact = False
@@ -294,13 +295,13 @@ def user_task_detail(request, task_id):
 @login_required(login_url='login')
 def user_task_accept(request, task_id):
     if request.method != "POST":
-        messages.error(request, "Invalid request.")
+        messages.error(request, _("Invalid request."))
         return redirect("user_task_detail", task_id=task_id)
 
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("user_tasks")
 
     assignment = get_object_or_404(
@@ -310,12 +311,12 @@ def user_task_accept(request, task_id):
     )
 
     if assignment.task.status in ["review", "completed", "cancelled"]:
-        messages.error(request, "You cannot accept this task because it is already locked.")
+        messages.error(request, _("You cannot accept this task because it is already locked."))
         return redirect("user_task_detail", task_id=task_id)
 
     try:
         assignment.accept()
-        messages.success(request, "Task accepted successfully.")
+        messages.success(request, _("Task accepted successfully."))
     except Exception as error:
         messages.error(request, str(error))
 
@@ -323,13 +324,13 @@ def user_task_accept(request, task_id):
 @login_required(login_url='login')
 def user_task_start(request, task_id):
     if request.method != "POST":
-        messages.error(request, "Invalid request.")
+        messages.error(request, _("Invalid request."))
         return redirect("user_task_detail", task_id=task_id)
 
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("user_tasks")
 
     assignment = get_object_or_404(
@@ -339,12 +340,12 @@ def user_task_start(request, task_id):
     )
 
     if assignment.task.status in ["review", "completed", "cancelled"]:
-        messages.error(request, "You cannot start this task because it is already locked.")
+        messages.error(request, _("You cannot start this task because it is already locked."))
         return redirect("user_task_detail", task_id=task_id)
 
     try:
         assignment.start()
-        messages.success(request, "Task started successfully.")
+        messages.success(request, _("Task started successfully."))
     except Exception as error:
         messages.error(request, str(error))
 
@@ -369,31 +370,31 @@ def user_task_start(request, task_id):
 @login_required(login_url='login')
 def user_task_review(request, task_id):
     if request.method != "POST":
-        messages.error(request, "Invalid request.")
+        messages.error(request, _("Invalid request."))
         return redirect("user_task_detail", task_id=task_id)
 
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("user_tasks")
 
     task = get_object_or_404(Task, id=task_id)
 
     if task.task_leader_id != profile.id:
-        messages.error(request, "Only task leader can move this task to review.")
+        messages.error(request, _("Only task leader can move this task to review."))
         return redirect("user_task_detail", task_id=task_id)
 
     if task.status == "cancelled":
-        messages.error(request, "Cancelled task cannot be moved to review.")
+        messages.error(request, _("Cancelled task cannot be moved to review."))
         return redirect("user_task_detail", task_id=task_id)
 
     if task.status == "completed":
-        messages.error(request, "Completed task cannot be moved to review.")
+        messages.error(request, _("Completed task cannot be moved to review."))
         return redirect("user_task_detail", task_id=task_id)
 
     if task.status == "review":
-        messages.error(request, "Task is already in review.")
+        messages.error(request, _("Task is already in review."))
         return redirect("user_task_detail", task_id=task_id)
 
     task.status = "review"
@@ -406,7 +407,7 @@ def user_task_review(request, task_id):
             kind="task",
         )
 
-    messages.success(request, "Task moved to review successfully.")
+    messages.success(request, _("Task moved to review successfully."))
     return redirect("user_task_detail", task_id=task_id)
 
 
@@ -414,12 +415,12 @@ def user_task_add_comment(request, task_id):
     if not request.user.is_authenticated:
         return JsonResponse({
             "success": False,
-            "message": "You are not logged in.",
+            "message": _("You are not logged in."),
         }, status=403)
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid request.",
+            "message": _("Invalid request."),
         }, status=400)
 
     profile = get_request_profile(request)
@@ -427,7 +428,7 @@ def user_task_add_comment(request, task_id):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     task = get_object_or_404(Task, id=task_id)
@@ -445,7 +446,7 @@ def user_task_add_comment(request, task_id):
     if not body:
         return JsonResponse({
             "success": False,
-            "message": "Comment cannot be empty.",
+            "message": _("Comment cannot be empty."),
         }, status=400)
 
     comment = TaskComment.objects.create(
@@ -456,7 +457,7 @@ def user_task_add_comment(request, task_id):
 
     return JsonResponse({
         "success": True,
-        "message": "Comment added successfully.",
+        "message": _("Comment added successfully."),
         "comment": {
             "id": comment.id,
             "author": profile.full_name,
@@ -470,7 +471,7 @@ def user_task_add_attachment(request, task_id):
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid request.",
+            "message": _("Invalid request."),
         }, status=400)
 
     profile = get_request_profile(request)
@@ -478,7 +479,7 @@ def user_task_add_attachment(request, task_id):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     task = get_object_or_404(Task, id=task_id)
@@ -496,7 +497,7 @@ def user_task_add_attachment(request, task_id):
     if not file:
         return JsonResponse({
             "success": False,
-            "message": "Please select a file.",
+            "message": _("Please select a file."),
         }, status=400)
 
     attachment = TaskAttachment.objects.create(
@@ -507,7 +508,7 @@ def user_task_add_attachment(request, task_id):
 
     return JsonResponse({
         "success": True,
-        "message": "Attachment uploaded successfully.",
+        "message": _("Attachment uploaded successfully."),
         "attachment": {
             "id": attachment.id,
             "name": attachment.file.name,
@@ -573,7 +574,7 @@ def profile_edit(request, pk):
 
     if not request.user.is_superuser:
         if not request_profile:
-            messages.error(request, "Your user does not have a profile.")
+            messages.error(request, _("Your user does not have a profile."))
             return redirect("profile_list")
 
         if request_profile.role in ["organization_admin", "branch_admin"]:
@@ -597,26 +598,26 @@ def profile_edit(request, pk):
         photo = request.FILES.get("photo")
 
         if not username:
-            messages.error(request, "Username is required.")
+            messages.error(request, _("Username is required."))
             return redirect("profile_edit", pk=profile.pk)
 
         username_exists = User.objects.filter(username=username).exclude(id=profile.user_id).exists()
 
         if username_exists:
-            messages.error(request, "This username is already used.")
+            messages.error(request, _("This username is already used."))
             return redirect("profile_edit", pk=profile.pk)
 
         if pin:
             pin_exists = Profile.objects.filter(pin=pin).exclude(id=profile.id).exists()
 
             if pin_exists:
-                messages.error(request, "This PIN is already used.")
+                messages.error(request, _("This PIN is already used."))
                 return redirect("profile_edit", pk=profile.pk)
 
         organization = organizations.filter(id=organization_id).first()
 
         if not organization:
-            messages.error(request, "Valid organization is required.")
+            messages.error(request, _("Valid organization is required."))
             return redirect("profile_edit", pk=profile.pk)
 
         branch = Branch.objects.filter(
@@ -626,12 +627,12 @@ def profile_edit(request, pk):
         ).first()
 
         if not branch:
-            messages.error(request, "Valid branch is required.")
+            messages.error(request, _("Valid branch is required."))
             return redirect("profile_edit", pk=profile.pk)
 
         if not request.user.is_superuser:
             if request_profile.role == "branch_admin" and branch.id != request_profile.branch_id:
-                messages.error(request, "You can edit profiles only inside your branch.")
+                messages.error(request, _("You can edit profiles only inside your branch."))
                 return redirect("profile_edit", pk=profile.pk)
 
         allowed_roles = ["organization_admin", "branch_admin", "leader", "member"]
@@ -641,11 +642,11 @@ def profile_edit(request, pk):
 
         if not request.user.is_superuser:
             if request_profile.role == "branch_admin" and role in ["organization_admin", "branch_admin"]:
-                messages.error(request, "Branch admin cannot create or edit admin roles.")
+                messages.error(request, _("Branch admin cannot create or edit admin roles."))
                 return redirect("profile_edit", pk=profile.pk)
 
             if request_profile.role == "organization_admin" and role == "organization_admin":
-                messages.error(request, "Organization admin cannot assign organization admin role.")
+                messages.error(request, _("Organization admin cannot assign organization admin role."))
                 return redirect("profile_edit", pk=profile.pk)
 
         user = profile.user
@@ -669,7 +670,7 @@ def profile_edit(request, pk):
 
         profile.save()
 
-        messages.success(request, "Profile updated successfully.")
+        messages.success(request, _("Profile updated successfully."))
         return redirect("profile_list")
 
     return render(request, "profiles/profile_edit.html", {
@@ -683,7 +684,7 @@ def profile_delete(request, pk):
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid delete request.",
+            "message": _("Invalid delete request."),
         }, status=400)
 
     profile = get_object_or_404(
@@ -694,13 +695,13 @@ def profile_delete(request, pk):
     if profile.user_id == request.user.id:
         return JsonResponse({
             "success": False,
-            "message": "You cannot delete your own profile.",
+            "message": _("You cannot delete your own profile."),
         }, status=400)
 
     if profile.user.is_superuser:
         return JsonResponse({
             "success": False,
-            "message": "Superuser profile cannot be deleted here.",
+            "message": _("Superuser profile cannot be deleted here."),
         }, status=400)
 
     username = profile.user.username
@@ -710,7 +711,7 @@ def profile_delete(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": f"Profile '{username}' deleted successfully.",
+        "message": _("Profile '%(username)s' deleted successfully.") % {"username": username},
     })
 
 
@@ -719,12 +720,12 @@ def profile_reset_password(request, pk):
     if not request.user.is_superuser:
         return JsonResponse({
             "success": False,
-            "message": "You are not logged in.",
+            "message": _("You are not logged in."),
         }, status=403)
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid reset password request.",
+            "message": _("Invalid reset password request."),
         }, status=400)
 
     profile = get_object_or_404(
@@ -735,7 +736,7 @@ def profile_reset_password(request, pk):
     if profile.user.is_superuser and not request.user.is_superuser:
         return JsonResponse({
             "success": False,
-            "message": "You cannot reset superuser password.",
+            "message": _("You cannot reset superuser password."),
         }, status=403)
 
     default_password = "12345678"
@@ -745,6 +746,6 @@ def profile_reset_password(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": f"Password reset successfully. New password: {default_password}",
+        "message": _("Password reset successfully. New password: %(password)s") % {"password": default_password},
         "default_password": default_password,
     })

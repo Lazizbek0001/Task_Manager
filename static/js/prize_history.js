@@ -91,7 +91,7 @@ async function loadHistory(page = 1) {
         <tr>
             <td colspan="8" class="loading-cell">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading history...
+                ${t('Loading history...')}
             </td>
         </tr>
     `;
@@ -106,14 +106,14 @@ async function loadHistory(page = 1) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Failed to load history.");
+            throw new Error(data.message || t("Failed to load history."));
         }
 
         renderHistory(data.redemptions || []);
         renderPagination(data.pagination);
 
     } catch (error) {
-        historyInfo.textContent = "Error loading history.";
+        historyInfo.textContent = t("Error loading history.");
 
         historyTableBody.innerHTML = `
             <tr>
@@ -128,13 +128,13 @@ async function loadHistory(page = 1) {
 
 function renderHistory(redemptions) {
     if (!redemptions.length) {
-        historyInfo.textContent = "0 requests found";
+        historyInfo.textContent = `0 ${t("requests found")}`;
 
         historyTableBody.innerHTML = `
             <tr>
                 <td colspan="8" class="empty-cell">
                     <i class="fa-solid fa-gift"></i>
-                    <p>No prize history found.</p>
+                    <p>${t('No prize history found.')}</p>
                 </td>
             </tr>
         `;
@@ -203,7 +203,7 @@ function renderHistory(redemptions) {
 
 function renderPagination(pagination) {
     if (!pagination) {
-        historyInfo.textContent = "0 requests found";
+        historyInfo.textContent = `0 ${t("requests found")}`;
         paginationInfo.textContent = "";
         pageNumbers.innerHTML = "";
         prevBtn.disabled = true;
@@ -214,8 +214,8 @@ function renderPagination(pagination) {
     currentPage = pagination.current_page;
     totalPages = pagination.total_pages;
 
-    historyInfo.textContent = `${pagination.total_items} requests found`;
-    paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    historyInfo.textContent = `${pagination.total_items} ${t('requests found')}`;
+    paginationInfo.textContent = `${t('Showing')} ${pagination.start_index}-${pagination.end_index} ${t('of')} ${pagination.total_items}`;
 
     prevBtn.disabled = !pagination.has_previous;
     nextBtn.disabled = !pagination.has_next;

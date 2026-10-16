@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Notifications | Task Manager{% endblock %}
+{% block title %}{% translate "Notifications" %} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,22 +11,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-bell text-yellow-300"></i>
-                    Notifications
+                    {% translate "Notifications" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    My
-                    <span class="gradient-text">Notifications</span>
+                    {% translate "My notifications" %}
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    View system, task, prize and coin notifications.
+                    {% translate "View system, task, prize and coin notifications." %}
                 </p>
             </div>
 
             <a href="{% url 'telegram_link_page' %}" class="btn-soft">
                 <i class="fa-brands fa-telegram"></i>
-                Telegram Link
+                {% translate "Telegram Link" %}
             </a>
         </div>
     </div>
@@ -34,19 +34,19 @@
         <div class="grid md:grid-cols-3 gap-4 items-end">
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Status
+                    {% translate "Status" %}
                 </label>
 
                 <select id="statusFilter" class="input-liquid">
-                    <option value="">All notifications</option>
-                    <option value="unread">Unread only</option>
-                    <option value="read">Read only</option>
+                    <option value="">{% translate "All notifications" %}</option>
+                    <option value="unread">{% translate "Unread only" %}</option>
+                    <option value="read">{% translate "Read only" %}</option>
                 </select>
             </div>
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Per page
+                    {% translate "Per page" %}
                 </label>
 
                 <select id="perPageSelect" class="input-liquid">
@@ -59,41 +59,41 @@
 
             <button type="button" onclick="loadNotifications(currentPage)" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
-                Refresh
+                {% translate "Refresh" %}
             </button>
         </div>
     </div>
 
     <div class="glass liquid-card overflow-hidden">
         <div class="p-5 border-b border-white/10">
-            <h2 class="text-2xl font-black">Notification list</h2>
+            <h2 class="text-2xl font-black">{% translate "Notification list" %}</h2>
             <p id="notificationInfo" class="text-sm text-slate-400 mt-1">
-                Loading notifications...
+                {% translate "Loading notifications..." %}
             </p>
         </div>
 
         <div id="notificationList" class="divide-y divide-white/10">
             <div class="px-5 py-10 text-center text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading notifications...
+                {% translate "Loading notifications..." %}
             </div>
         </div>
 
         <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div id="paginationInfo" class="text-sm text-slate-400">
-                Loading pagination...
+                {% translate "Loading pagination..." %}
             </div>
 
             <div class="flex items-center gap-2">
                 <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Prev
+                    {% translate "Prev" %}
                 </button>
 
                 <div id="pageNumbers" class="flex items-center gap-2"></div>
 
                 <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
@@ -199,7 +199,7 @@
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                throw new Error(data.message || "Could not mark notification as read.");
+                throw new Error(data.message || t('Could not mark notification as read.'));
             }
 
             const card = document.getElementById(`notification-${notificationId}`);
@@ -226,7 +226,7 @@
         notificationList.innerHTML = `
             <div class="px-5 py-10 text-center text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading notifications...
+                ${t('Loading notifications...')}
             </div>
         `;
 
@@ -240,14 +240,14 @@
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                throw new Error(data.message || "Failed to load notifications.");
+                throw new Error(data.message || t('Failed to load notifications.'));
             }
 
             renderNotifications(data.notifications || []);
             renderPagination(data.pagination);
 
         } catch (error) {
-            notificationInfo.textContent = "Error loading notifications.";
+            notificationInfo.textContent = t('Error loading notifications.');
 
             notificationList.innerHTML = `
                 <div class="px-5 py-10 text-center text-red-300">
@@ -260,12 +260,12 @@
 
     function renderNotifications(notifications) {
         if (!notifications.length) {
-            notificationInfo.textContent = "0 notifications found";
+            notificationInfo.textContent = "0 " + t('notifications found');
 
             notificationList.innerHTML = `
                 <div class="px-5 py-10 text-center text-slate-400">
                     <i class="fa-solid fa-bell text-4xl mb-4"></i>
-                    <p>No notifications found.</p>
+                    <p>${t('No notifications found.')}</p>
                 </div>
             `;
             return;
@@ -276,14 +276,14 @@
             const unreadClass = item.is_read ? "" : "bg-white/[0.045]";
             const unreadBadge = item.is_read ? "" : `
                 <span class="unread-badge badge text-red-200 bg-red-400/10">
-                    Unread
+                    ${t('Unread')}
                 </span>
             `;
 
             const openButton = item.url ? `
                 <a href="${escapeHtml(item.url)}" class="btn-soft">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    Open
+                    ${t('Open')}
                 </a>
             ` : "";
 
@@ -294,7 +294,7 @@
                     onclick="markNotificationRead('${escapeHtml(item.mark_read_url)}', '${escapeHtml(item.id)}')"
                 >
                     <i class="fa-solid fa-check"></i>
-                    Mark read
+                    ${t('Mark read')}
                 </button>
             `;
 
@@ -343,8 +343,8 @@
         currentPage = pagination.current_page;
         totalPages = pagination.total_pages;
 
-        notificationInfo.textContent = `${pagination.total_items} notifications found`;
-        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+        notificationInfo.textContent = `${pagination.total_items} ${t('notifications found')}`;
+        paginationInfo.textContent = `${t('Showing')} ${pagination.start_index}-${pagination.end_index} ${t('of')} ${pagination.total_items}`;
 
         prevBtn.disabled = !pagination.has_previous;
         nextBtn.disabled = !pagination.has_next;

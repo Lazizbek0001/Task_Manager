@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}{{ page_title }} | Task Manager{% endblock %}
+{% block title %}{{ page_title }} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,7 +11,7 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-gift text-yellow-300"></i>
-                    Prize management
+                    {% translate "Prize management" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
@@ -18,13 +19,13 @@
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Add a prize photo, coin price, stock amount and branch scope.
+                    {% translate "Add a prize photo, coin price, stock amount and branch scope." %}
                 </p>
             </div>
 
             <a href="{% url 'prize_list' %}" class="btn-soft">
                 <i class="fa-solid fa-arrow-left"></i>
-                Back to Prizes
+                {% translate "Back to Prizes" %}
             </a>
         </div>
     </div>
@@ -36,22 +37,22 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Prize details</h2>
+                    <h2 class="text-2xl font-black">{% translate "Prize details" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Main information users will see in the prize shop.
+                        {% translate "Main information users will see in the prize shop." %}
                     </p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Prize name <span class="text-red-300">*</span>
+                        {% translate "Prize name" %} <span class="text-red-300">*</span>
                     </label>
 
                     <input
                         type="text"
                         name="name"
                         class="input-liquid"
-                        placeholder="Example: Wireless mouse, Gift card, Headphones..."
+                        placeholder="{% translate 'Example: Wireless mouse, Gift card, Headphones...' %}"
                         value="{% if prize %}{{ prize.name }}{% endif %}"
                         required
                     >
@@ -59,21 +60,21 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Description
+                        {% translate "Description" %}
                     </label>
 
                     <textarea
                         name="description"
                         rows="6"
                         class="input-liquid"
-                        placeholder="Describe the prize, rules, conditions or pickup details..."
+                        placeholder="{% translate 'Describe the prize, rules, conditions or pickup details...' %}"
                     >{% if prize %}{{ prize.description }}{% endif %}</textarea>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Coin price <span class="text-red-300">*</span>
+                            {% translate "Coin price" %} <span class="text-red-300">*</span>
                         </label>
 
                         <input
@@ -81,7 +82,7 @@
                             name="cost"
                             min="1"
                             class="input-liquid"
-                            placeholder="Example: 100"
+                            placeholder="{% translate 'Example: 100' %}"
                             value="{% if prize %}{{ prize.cost }}{% endif %}"
                             required
                         >
@@ -89,7 +90,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Stock
+                            {% translate "Stock" %}
                         </label>
 
                         <input
@@ -97,7 +98,7 @@
                             name="stock"
                             min="0"
                             class="input-liquid"
-                            placeholder="Example: 10"
+                            placeholder="{% translate 'Example: 10' %}"
                             value="{% if prize %}{{ prize.stock }}{% else %}0{% endif %}"
                         >
                     </div>
@@ -106,15 +107,15 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Prize photo</h2>
+                    <h2 class="text-2xl font-black">{% translate "Prize photo" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Upload an image that will be shown on the prize card.
+                        {% translate "Upload an image that will be shown on the prize card." %}
                     </p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Photo
+                        {% translate "Photo" %}
                     </label>
 
                     <input
@@ -126,14 +127,14 @@
                     >
 
                     <p class="text-xs text-slate-500 mt-2">
-                        Recommended: square or landscape image, JPG/PNG/WebP.
+                        {% translate "Recommended: square or landscape image, JPG/PNG/WebP." %}
                     </p>
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div class="glass rounded-3xl p-4">
                         <p class="text-sm font-bold text-slate-300 mb-3">
-                            Current image
+                            {% translate "Current image" %}
                         </p>
 
                         <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
@@ -146,7 +147,7 @@
                             {% else %}
                                 <div class="text-center text-slate-400">
                                     <i class="fa-solid fa-image text-4xl mb-3"></i>
-                                    <p>No current image</p>
+                                    <p>{% translate "No current image" %}</p>
                                 </div>
                             {% endif %}
                         </div>
@@ -154,7 +155,7 @@
 
                     <div class="glass rounded-3xl p-4">
                         <p class="text-sm font-bold text-slate-300 mb-3">
-                            New preview
+                            {% translate "New preview" %}
                         </p>
 
                         <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
@@ -167,7 +168,7 @@
 
                             <div id="imagePreviewEmpty" class="text-center text-slate-400">
                                 <i class="fa-solid fa-eye text-4xl mb-3"></i>
-                                <p>Choose image to preview</p>
+                                <p>{% translate "Choose image to preview" %}</p>
                             </div>
                         </div>
                     </div>
@@ -180,19 +181,19 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Branch scope</h2>
+                    <h2 class="text-2xl font-black">{% translate "Branch scope" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Select organization first. Branches load from API.
+                        {% translate "Select organization first. Branches load from API." %}
                     </p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Organization <span class="text-red-300">*</span>
+                        {% translate "Organization" %} <span class="text-red-300">*</span>
                     </label>
 
                     <select id="organizationSelect" name="organization" class="input-liquid" required>
-                        <option value="">Select organization</option>
+                        <option value="">{% translate "Select organization" %}</option>
 
                         {% for organization in organizations %}
                             <option
@@ -207,7 +208,7 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Branch <span class="text-red-300">*</span>
+                        {% translate "Branch" %} <span class="text-red-300">*</span>
                     </label>
 
                     <select
@@ -218,15 +219,15 @@
                         disabled
                         required
                     >
-                        <option value="">Select organization first</option>
+                        <option value="">{% translate "Select organization first" %}</option>
                     </select>
                 </div>
 
                 <label class="glass rounded-3xl p-4 flex items-center justify-between gap-4 cursor-pointer">
                     <div>
-                        <p class="font-bold">Active prize</p>
+                        <p class="font-bold">{% translate "Active prize" %}</p>
                         <p class="text-sm text-slate-400 mt-1">
-                            Users can request only active prizes.
+                            {% translate "Users can request only active prizes." %}
                         </p>
                     </div>
 
@@ -245,9 +246,9 @@
                         </div>
 
                         <div>
-                            <p class="font-bold">Dynamic branches</p>
+                            <p class="font-bold">{% translate "Dynamic branches" %}</p>
                             <p class="text-sm text-slate-400 mt-1">
-                                Branch list loads through <b>branches_json</b> after selecting an organization.
+                                {% translate "Branch list loads through" %} <b>branches_json</b> {% translate "after selecting an organization." %}
                             </p>
                         </div>
                     </div>
@@ -255,17 +256,17 @@
             </div>
 
             <div class="glass liquid-card p-6 space-y-4">
-                <h2 class="text-2xl font-black">Summary</h2>
+                <h2 class="text-2xl font-black">{% translate "Summary" %}</h2>
 
                 <div class="glass rounded-3xl p-4">
-                    <p class="text-sm text-slate-400">Mode</p>
+                    <p class="text-sm text-slate-400">{% translate "Mode" %}</p>
                     <p class="font-bold mt-1">{{ page_title }}</p>
                 </div>
 
                 <div class="glass rounded-3xl p-4">
-                    <p class="text-sm text-slate-400">Important</p>
+                    <p class="text-sm text-slate-400">{% translate "Important" %}</p>
                     <p class="text-sm text-slate-300 mt-1">
-                        When users request a prize, coins are spent and a redemption request is created.
+                        {% translate "When users request a prize, coins are spent and a redemption request is created." %}
                     </p>
                 </div>
 
@@ -277,7 +278,7 @@
 
                     <a href="{% url 'prize_list' %}" class="btn-soft w-full">
                         <i class="fa-solid fa-xmark"></i>
-                        Cancel
+                        {% translate "Cancel" %}
                     </a>
                 </div>
             </div>
@@ -313,10 +314,10 @@
 
     function setBranchLoading() {
         branchSelect.disabled = true;
-        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+        branchSelect.innerHTML = `<option value="">${escapeHtml(t('Loading branches...'))}</option>`;
     }
 
-    function setBranchEmpty(message = "No branches found") {
+    function setBranchEmpty(message = t('No branches found')) {
         branchSelect.disabled = true;
         branchSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
     }
@@ -330,7 +331,7 @@
         }
 
         branchSelect.disabled = false;
-        branchSelect.innerHTML = `<option value="">Select branch</option>`;
+        branchSelect.innerHTML = `<option value="">${escapeHtml(t('Select branch'))}</option>`;
 
         branches.forEach(branch => {
             const option = document.createElement("option");
@@ -349,7 +350,7 @@
         const organizationId = organizationSelect.value;
 
         if (!organizationId) {
-            setBranchEmpty("Select organization first");
+            setBranchEmpty(t('Select organization first'));
             return;
         }
 
@@ -373,13 +374,13 @@
             }
 
             if (!response.ok || data.success === false || data.status === 403) {
-                throw new Error(data.message || data.data || "Failed to load branches");
+                throw new Error(data.message || data.data || t('Failed to load branches'));
             }
 
             setBranchOptions(data.branches || []);
 
         } catch (error) {
-            setBranchEmpty(error.message || "Could not load branches");
+            setBranchEmpty(error.message || t('Could not load branches'));
         }
     }
 

@@ -126,7 +126,7 @@ function buildBranchListUrl(page = 1) {
 async function deleteBranch(deleteUrl, branchId) {
     closeAllBranchMenus();
 
-    const confirmed = confirm("Delete this branch?");
+    const confirmed = confirm(t("Delete this branch?"));
 
     if (!confirmed) {
         return;
@@ -150,7 +150,7 @@ async function deleteBranch(deleteUrl, branchId) {
         }
 
         if (!response.ok || data.success === false) {
-            throw new Error(data.message || "Could not delete branch.");
+            throw new Error(data.message || t("Could not delete branch."));
         }
 
         const row = document.getElementById(`branch-row-${branchId}`);
@@ -159,7 +159,7 @@ async function deleteBranch(deleteUrl, branchId) {
             row.remove();
         }
 
-        showMiniMessage(data.message || "Branch deleted successfully.", true);
+        showMiniMessage(data.message || t("Branch deleted successfully."), true);
         loadBranches(currentPage);
 
     } catch (error) {
@@ -175,7 +175,7 @@ async function loadBranches(page = 1) {
         <tr>
             <td colspan="6" class="loading-cell">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading branches...
+                ${t("Loading branches...")}
             </td>
         </tr>
     `;
@@ -196,14 +196,14 @@ async function loadBranches(page = 1) {
         }
 
         if (!response.ok || data.success === false) {
-            throw new Error(data.message || data.data || "Failed to load branches.");
+            throw new Error(data.message || data.data || t("Failed to load branches."));
         }
 
         renderBranches(data.branches || []);
         renderPagination(data.pagination);
 
     } catch (error) {
-        branchInfo.textContent = "Error loading branches.";
+        branchInfo.textContent = t("Error loading branches.");
 
         branchTableBody.innerHTML = `
             <tr>
@@ -223,12 +223,12 @@ async function loadBranches(page = 1) {
 
 function renderBranches(branches) {
     if (!branches.length) {
-        branchInfo.textContent = "0 branches found";
+        branchInfo.textContent = `0 ${t("branches found")}`;
 
         branchTableBody.innerHTML = `
             <tr>
                 <td colspan="6" class="empty-cell">
-                    No branches found.
+                    ${t("No branches found.")}
                 </td>
             </tr>
         `;
@@ -243,13 +243,13 @@ function renderBranches(branches) {
             ? `
                 <span class="status-pill active">
                     <i class="fa-solid fa-circle-check"></i>
-                    Active
+                    ${t("Active")}
                 </span>
             `
             : `
                 <span class="status-pill inactive">
                     <i class="fa-solid fa-circle-xmark"></i>
-                    Inactive
+                    ${t("Inactive")}
                 </span>
             `;
 
@@ -295,7 +295,7 @@ function renderBranches(branches) {
                             type="button"
                             class="branch-dots-btn"
                             onclick="toggleBranchMenu('${menuId}', event)"
-                            aria-label="Branch actions"
+                            aria-label="${escapeHtml(t("Branch actions"))}"
                             aria-expanded="false"
                         >
                             <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -304,7 +304,7 @@ function renderBranches(branches) {
                         <div class="branch-action-menu" id="${menuId}">
                             <a href="${escapeHtml(branch.edit_url)}" class="branch-action-item">
                                 <i class="fa-solid fa-pen" style="color:#7dd3fc;"></i>
-                                Edit branch
+                                ${t("Edit branch")}
                             </a>
 
                             <div class="branch-action-separator"></div>
@@ -315,7 +315,7 @@ function renderBranches(branches) {
                                 onclick="deleteBranch('${escapeJsString(branch.delete_url)}', '${escapeJsString(branch.id)}')"
                             >
                                 <i class="fa-solid fa-trash" style="color:#fca5a5;"></i>
-                                Delete branch
+                                ${t("Delete branch")}
                             </button>
                         </div>
                     </div>
@@ -338,8 +338,8 @@ function renderPagination(pagination) {
     currentPage = pagination.current_page;
     totalPages = pagination.total_pages;
 
-    branchInfo.textContent = `${pagination.total_items} branches found`;
-    paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    branchInfo.textContent = `${pagination.total_items} ${t("branches found")}`;
+    paginationInfo.textContent = `${t("Showing")} ${pagination.start_index}-${pagination.end_index} ${t("of")} ${pagination.total_items}`;
 
     prevBtn.disabled = !pagination.has_previous;
     nextBtn.disabled = !pagination.has_next;

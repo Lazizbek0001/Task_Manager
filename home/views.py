@@ -1,4 +1,5 @@
 # core/views.py
+from django.utils.translation import gettext as _
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.utils import timezone
@@ -143,11 +144,11 @@ def login_page(request):
         user = authenticate(request, username=username, password=password)
 
         if user is None:
-            messages.error(request, "Invalid username or password.")
+            messages.error(request, _("Invalid username or password."))
             return redirect("login")
 
         login(request, user)
-        messages.success(request, "You logged in successfully.")
+        messages.success(request, _("You logged in successfully."))
         return redirect("dashboard")
 
     return render(request, "login.html")
@@ -155,7 +156,7 @@ def login_page(request):
 @login_required(login_url='login')
 def logout_page(request):
     logout(request)
-    messages.success(request, "You logged out successfully.")
+    messages.success(request, _("You logged out successfully."))
     return redirect("login")
 
 @login_required(login_url='login')
@@ -175,7 +176,7 @@ def prize_list(request):
 @login_required(login_url="login")
 def prize_create(request):
     if not can_manage_prizes(request):
-        messages.error(request, "You do not have permission to add prizes.")
+        messages.error(request, _("You do not have permission to add prizes."))
         return redirect("prize_list")
 
     profile = get_request_profile(request)
@@ -192,13 +193,13 @@ def prize_create(request):
         is_active = request.POST.get("is_active") == "on"
 
         if not name:
-            messages.error(request, "Prize name is required.")
+            messages.error(request, _("Prize name is required."))
             return redirect("prize_create")
 
         try:
             cost = int(cost)
         except (TypeError, ValueError):
-            messages.error(request, "Coin price must be a number.")
+            messages.error(request, _("Coin price must be a number."))
             return redirect("prize_create")
 
         try:
@@ -207,11 +208,11 @@ def prize_create(request):
             stock = 0
 
         if cost <= 0:
-            messages.error(request, "Coin price must be greater than zero.")
+            messages.error(request, _("Coin price must be greater than zero."))
             return redirect("prize_create")
 
         if stock < 0:
-            messages.error(request, "Stock cannot be negative.")
+            messages.error(request, _("Stock cannot be negative."))
             return redirect("prize_create")
 
         organization, branch = resolve_prize_scope(
@@ -221,15 +222,15 @@ def prize_create(request):
         )
 
         if not organization:
-            messages.error(request, "Organization is required.")
+            messages.error(request, _("Organization is required."))
             return redirect("prize_create")
 
         if not branch:
-            messages.error(request, "Branch is required.")
+            messages.error(request, _("Branch is required."))
             return redirect("prize_create")
 
         if branch.organization_id != organization.id:
-            messages.error(request, "Selected branch does not belong to selected organization.")
+            messages.error(request, _("Selected branch does not belong to selected organization."))
             return redirect("prize_create")
 
         Prize.objects.create(
@@ -244,7 +245,7 @@ def prize_create(request):
             is_active=is_active,
         )
 
-        messages.success(request, "Prize created successfully.")
+        messages.success(request, _("Prize created successfully."))
         return redirect("prize_list")
 
     return render(request, "rewards/prize_form.html", {
@@ -258,7 +259,7 @@ def prize_create(request):
 @login_required(login_url="login")
 def prize_edit(request, pk):
     if not can_manage_prizes(request):
-        messages.error(request, "You do not have permission to edit prizes.")
+        messages.error(request, _("You do not have permission to edit prizes."))
         return redirect("prize_list")
 
     prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
@@ -275,13 +276,13 @@ def prize_edit(request, pk):
         is_active = request.POST.get("is_active") == "on"
 
         if not name:
-            messages.error(request, "Prize name is required.")
+            messages.error(request, _("Prize name is required."))
             return redirect("prize_edit", pk=prize.pk)
 
         try:
             cost = int(cost)
         except (TypeError, ValueError):
-            messages.error(request, "Coin price must be a number.")
+            messages.error(request, _("Coin price must be a number."))
             return redirect("prize_edit", pk=prize.pk)
 
         try:
@@ -290,11 +291,11 @@ def prize_edit(request, pk):
             stock = 0
 
         if cost <= 0:
-            messages.error(request, "Coin price must be greater than zero.")
+            messages.error(request, _("Coin price must be greater than zero."))
             return redirect("prize_edit", pk=prize.pk)
 
         if stock < 0:
-            messages.error(request, "Stock cannot be negative.")
+            messages.error(request, _("Stock cannot be negative."))
             return redirect("prize_edit", pk=prize.pk)
 
         organization, branch = resolve_prize_scope(
@@ -304,15 +305,15 @@ def prize_edit(request, pk):
         )
 
         if not organization:
-            messages.error(request, "Organization is required.")
+            messages.error(request, _("Organization is required."))
             return redirect("prize_edit", pk=prize.pk)
 
         if not branch:
-            messages.error(request, "Branch is required.")
+            messages.error(request, _("Branch is required."))
             return redirect("prize_edit", pk=prize.pk)
 
         if branch.organization_id != organization.id:
-            messages.error(request, "Selected branch does not belong to selected organization.")
+            messages.error(request, _("Selected branch does not belong to selected organization."))
             return redirect("prize_edit", pk=prize.pk)
 
         prize.organization = organization
@@ -328,7 +329,7 @@ def prize_edit(request, pk):
 
         prize.save()
 
-        messages.success(request, "Prize updated successfully.")
+        messages.success(request, _("Prize updated successfully."))
         return redirect("prize_list")
 
     return render(request, "rewards/prize_form.html", {
@@ -344,12 +345,12 @@ def prize_delete(request, pk):
     prize = get_object_or_404(get_manageable_prize_queryset(request), pk=pk)
 
     if request.method != "POST":
-        messages.error(request, "Invalid delete request.")
+        messages.error(request, _("Invalid delete request."))
         return redirect("prize_list")
 
     prize.delete()
 
-    messages.success(request, "Prize deleted successfully.")
+    messages.success(request, _("Prize deleted successfully."))
     return redirect("prize_list")
 
 @login_required(login_url='login')
@@ -357,11 +358,11 @@ def prize_redeem(request, pk):
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("prize_list")
 
     if request.method != "POST":
-        messages.error(request, "Invalid redeem request.")
+        messages.error(request, _("Invalid redeem request."))
         return redirect("prize_list")
 
     prize = get_object_or_404(
@@ -373,13 +374,13 @@ def prize_redeem(request, pk):
     )
 
     if prize.stock <= 0:
-        messages.error(request, "This prize is out of stock.")
+        messages.error(request, _("This prize is out of stock."))
         return redirect("prize_list")
 
     wallet = get_wallet(profile)
 
     if wallet.balance < prize.cost:
-        messages.error(request, "You do not have enough coins.")
+        messages.error(request, _("You do not have enough coins."))
         return redirect("prize_list")
 
     spend_coins(
@@ -404,7 +405,7 @@ def prize_redeem(request, pk):
         kind="prize",
     )
 
-    messages.success(request, "Prize request sent successfully.")
+    messages.success(request, _("Prize request sent successfully."))
     return redirect("prize_list")
 
 
@@ -414,7 +415,7 @@ def prize_history(request):
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("prize_list")
 
     return render(request, "rewards/prize_history.html")
@@ -453,11 +454,11 @@ def get_manageable_redemption_queryset(request):
 @transaction.atomic
 def prize_redemption_approve(request, pk):
     if not request.user.is_authenticated:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
+        return JsonResponse({"data": _("Forbidden"), 'status': 403})
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid approve request.",
+            "message": _("Invalid approve request."),
         }, status=400)
 
     redemption = get_object_or_404(
@@ -468,7 +469,7 @@ def prize_redemption_approve(request, pk):
     if redemption.status != "pending":
         return JsonResponse({
             "success": False,
-            "message": "Only pending prize requests can be approved.",
+            "message": _("Only pending prize requests can be approved."),
         }, status=400)
 
     admin_profile = get_request_profile(request)
@@ -477,7 +478,7 @@ def prize_redemption_approve(request, pk):
     elif admin_profile.role == 'member':
         return JsonResponse({
             "success": False,
-            "message": "You cant approve it because you are not admin.",
+            "message": _("You cant approve it because you are not admin."),
         }, status=400)
     
     note = request.POST.get("note", "").strip()
@@ -504,7 +505,7 @@ def prize_redemption_approve(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": "Prize request approved successfully.",
+        "message": _("Prize request approved successfully."),
         "redemption": {
             "id": redemption.id,
             "status": redemption.status,
@@ -520,11 +521,11 @@ def prize_redemption_approve(request, pk):
 @transaction.atomic
 def prize_redemption_reject(request, pk):
     if not request.user.is_authenticated:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
+        return JsonResponse({"data": _("Forbidden"), 'status': 403})
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid reject request.",
+            "message": _("Invalid reject request."),
         }, status=400)
 
     redemption = get_object_or_404(
@@ -535,7 +536,7 @@ def prize_redemption_reject(request, pk):
     if redemption.status != "pending":
         return JsonResponse({
             "success": False,
-            "message": "Only pending prize requests can be rejected.",
+            "message": _("Only pending prize requests can be rejected."),
         }, status=400)
 
     note = request.POST.get("note", "").strip()
@@ -543,7 +544,7 @@ def prize_redemption_reject(request, pk):
     if not note:
         return JsonResponse({
             "success": False,
-            "message": "Reject note is required.",
+            "message": _("Reject note is required."),
         }, status=400)
 
     admin_profile = get_request_profile(request)
@@ -552,7 +553,7 @@ def prize_redemption_reject(request, pk):
     elif admin_profile.role == 'member':
         return JsonResponse({
             "success": False,
-            "message": "You cant approve it because you are not admin.",
+            "message": _("You cant approve it because you are not admin."),
         }, status=400)
 
     prize = redemption.prize
@@ -585,7 +586,7 @@ def prize_redemption_reject(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": "Prize request rejected. Coins were refunded.",
+        "message": _("Prize request rejected. Coins were refunded."),
         "redemption": {
             "id": redemption.id,
             "status": redemption.status,
@@ -600,7 +601,7 @@ def prize_redemption_reject(request, pk):
 @login_required(login_url='login')
 def prize_redemption_list(request):
     if not can_manage_prizes(request):
-        messages.error(request, "You do not have permission to view prize redemptions.")
+        messages.error(request, _("You do not have permission to view prize redemptions."))
         return redirect("prize_list")
 
     return render(request, "rewards/prize_redemption_list.html")

@@ -1,5 +1,6 @@
 import calendar
 from datetime import date
+from django.utils.translation import gettext as _
 from django.db.models.functions import TruncMonth
 
 from django.shortcuts import render
@@ -26,7 +27,7 @@ def branches_json(request):
     if not request.user.is_authenticated:
         return JsonResponse({
             "success": False,
-            "message": "Forbidden",
+            "message": _("Forbidden"),
         }, status=403)
 
     access, sup = role_management(request)
@@ -40,7 +41,7 @@ def branches_json(request):
     except (TypeError, ValueError):
         return JsonResponse({
             "success": False,
-            "message": "Invalid organization id.",
+            "message": _("Invalid organization id."),
         }, status=400)
 
     branches = (
@@ -58,7 +59,7 @@ def branches_json(request):
             if access['org'] != int(organization_id):
                 return JsonResponse({
                 "success": False,
-                "message": "Forbidden",
+                "message": _("Forbidden"),
             }, status=403)
         branch_id = access.get("branch")
             
@@ -70,7 +71,7 @@ def branches_json(request):
     else:
         return JsonResponse({
             "success": False,
-            "message": "Forbidden",
+            "message": _("Forbidden"),
         }, status=403)
 
     data = [
@@ -96,7 +97,7 @@ def branches_json(request):
 
 def profile_list_json(request):
     if not request.user.is_authenticated:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
+        return JsonResponse({"data": _("Forbidden"), 'status': 403})
     access, sup = role_management(request)
 
     search = request.GET.get("search", "").strip()
@@ -129,7 +130,7 @@ def profile_list_json(request):
         else:
             profiles = profiles.filter(organization__id=access['org'])
     else:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
+        return JsonResponse({"data": _("Forbidden"), 'status': 403})
 
     if organization_id:
         profiles = profiles.filter(organization_id=organization_id)
@@ -195,7 +196,7 @@ def profile_list_json(request):
 
 def task_list_json(request):
     if not request.user.is_authenticated:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
+        return JsonResponse({"data": _("Forbidden"), 'status': 403})
     access, sup = role_management(request)
     organization_id = request.GET.get("organization_id")
     branch_id = request.GET.get("branch_id")
@@ -244,7 +245,7 @@ def task_list_json(request):
         else:
             tasks = tasks.filter(organization__id=access['org'])
     else:
-        return JsonResponse({"data": "Forbidden", 'status': 403})
+        return JsonResponse({"data": _("Forbidden"), 'status': 403})
 
     if organization_id:
         tasks = tasks.filter(organization_id=organization_id)
@@ -440,7 +441,7 @@ def prize_list_json(request):
         data.append({
             "id": prize.id,
             "name": prize.name,
-            "description": prize.description or "No description.",
+            "description": prize.description or _("No description."),
             "cost": prize.cost,
             "stock": prize.stock,
             "is_active": prize.is_active,
@@ -485,7 +486,7 @@ def prize_history_json(request):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     status = request.GET.get("status", "").strip()
@@ -568,7 +569,7 @@ def prize_redemption_list_json(request):
     if not can_manage_prizes(request):
         return JsonResponse({
             "success": False,
-            "message": "You do not have permission to view prize redemptions.",
+            "message": _("You do not have permission to view prize redemptions."),
         }, status=403)
 
     status = request.GET.get("status", "").strip()
@@ -631,7 +632,7 @@ def prize_redemption_list_json(request):
 
             "prize_id": prize.id,
             "prize_name": prize.name,
-            "prize_description": prize.description or "No description.",
+            "prize_description": prize.description or _("No description."),
             "prize_image": prize.image.url if prize.image else None,
             "prize_organization": prize.organization.name if prize.organization else "-",
             "prize_branch": prize.branch.name if prize.branch else "-",
@@ -715,7 +716,7 @@ def get_dashboard_scope(request):
     if request.user.is_superuser:
         return {
             "profile": profile,
-            "scope_title": "All system",
+            "scope_title": _("All system"),
             "tasks": tasks,
             "profiles": profiles,
             "wallets": wallets,
@@ -726,7 +727,7 @@ def get_dashboard_scope(request):
     if not profile:
         return {
             "profile": None,
-            "scope_title": "No profile",
+            "scope_title": _("No profile"),
             "tasks": Task.objects.none(),
             "profiles": Profile.objects.none(),
             "wallets": CoinWallet.objects.none(),
@@ -737,7 +738,7 @@ def get_dashboard_scope(request):
     if profile.role == "organization_admin":
         return {
             "profile": profile,
-            "scope_title": profile.organization.name if profile.organization else "Organization",
+            "scope_title": profile.organization.name if profile.organization else _("Organization"),
             "tasks": tasks.filter(organization=profile.organization),
             "profiles": profiles.filter(organization=profile.organization),
             "wallets": wallets.filter(profile__organization=profile.organization),
@@ -748,7 +749,7 @@ def get_dashboard_scope(request):
     if profile.role == "branch_admin":
         return {
             "profile": profile,
-            "scope_title": profile.branch.name if profile.branch else "Branch",
+            "scope_title": profile.branch.name if profile.branch else _("Branch"),
             "tasks": tasks.filter(branch=profile.branch),
             "profiles": profiles.filter(branch=profile.branch),
             "wallets": wallets.filter(profile__branch=profile.branch),
@@ -762,7 +763,7 @@ def get_dashboard_scope(request):
 
     return {
         "profile": profile,
-        "scope_title": "My workspace",
+        "scope_title": _("My workspace"),
         "tasks": user_tasks,
         "profiles": profiles.filter(id=profile.id),
         "wallets": wallets.filter(profile=profile),
@@ -867,7 +868,7 @@ def dashboard_summary_json(request):
     year = start_month.year
     month = start_month.month
 
-    for _ in range(6):
+    for _index in range(6):
         months.append(date(year, month, 1))
 
         month -= 1
@@ -1107,11 +1108,11 @@ def dashboard_calendar_json(request):
         month = today.month
 
     try:
-        _, last_day = calendar.monthrange(year, month)
+        _weekday, last_day = calendar.monthrange(year, month)
     except calendar.IllegalMonthError:
         year = today.year
         month = today.month
-        _, last_day = calendar.monthrange(year, month)
+        _weekday, last_day = calendar.monthrange(year, month)
 
     start_date = date(year, month, 1)
     end_date = date(year, month, last_day)
@@ -1182,7 +1183,7 @@ def dashboard_calendar_tasks_json(request):
     except ValueError:
         return JsonResponse({
             "success": False,
-            "message": "Invalid date.",
+            "message": _("Invalid date."),
         }, status=400)
 
     tasks = scope["tasks"]
@@ -1349,7 +1350,7 @@ def user_task_assignments_json(request):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     status = request.GET.get("status", "").strip()
@@ -1425,7 +1426,7 @@ def user_leading_tasks_json(request):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     status = request.GET.get("status", "").strip()

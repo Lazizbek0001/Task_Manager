@@ -169,7 +169,7 @@ async function loadRedemptions(page = 1) {
         <tr>
             <td colspan="8" class="loading-cell">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading redemptions...
+                ${t('Loading redemptions...')}
             </td>
         </tr>
     `;
@@ -184,7 +184,7 @@ async function loadRedemptions(page = 1) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Failed to load redemptions.");
+            throw new Error(data.message || t("Failed to load redemptions."));
         }
 
         redemptionCache = {};
@@ -197,7 +197,7 @@ async function loadRedemptions(page = 1) {
         renderPagination(data.pagination);
 
     } catch (error) {
-        redemptionInfo.textContent = "Error loading redemptions.";
+        redemptionInfo.textContent = t("Error loading redemptions.");
 
         redemptionTableBody.innerHTML = `
             <tr>
@@ -212,12 +212,12 @@ async function loadRedemptions(page = 1) {
 
 function renderRedemptions(redemptions) {
     if (!redemptions.length) {
-        redemptionInfo.textContent = "0 redemptions found";
+        redemptionInfo.textContent = `0 ${t("redemptions found")}`;
 
         redemptionTableBody.innerHTML = `
             <tr>
                 <td colspan="8" class="empty-cell">
-                    No redemptions found.
+                    ${t('No redemptions found.')}
                 </td>
             </tr>
         `;
@@ -243,7 +243,7 @@ function renderRedemptions(redemptions) {
                 onclick="approveRedemption('${escapeJsString(item.approve_url)}', '${escapeJsString(item.id)}')"
             >
                 <i class="fa-solid fa-check" style="color:#86efac;"></i>
-                Approve request
+                ${t('Approve request')}
             </button>
         ` : "";
 
@@ -254,7 +254,7 @@ function renderRedemptions(redemptions) {
                 onclick="rejectRedemption('${escapeJsString(item.reject_url)}', '${escapeJsString(item.id)}')"
             >
                 <i class="fa-solid fa-xmark" style="color:#fca5a5;"></i>
-                Reject request
+                ${t('Reject request')}
             </button>
         ` : "";
 
@@ -274,7 +274,7 @@ function renderRedemptions(redemptions) {
                                 @${escapeHtml(item.profile_username)}
                             </div>
                             <div class="entity-meta">
-                                PIN: ${escapeHtml(item.profile_pin)}
+                                ${t('PIN')}: ${escapeHtml(item.profile_pin)}
                             </div>
                         </div>
                     </div>
@@ -327,7 +327,7 @@ function renderRedemptions(redemptions) {
                             type="button"
                             class="redemption-dots-btn"
                             onclick="toggleRedemptionMenu('${menuId}', event)"
-                            aria-label="Redemption actions"
+                            aria-label="${escapeHtml(t('Redemption actions'))}"
                             aria-expanded="false"
                         >
                             <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -340,7 +340,7 @@ function renderRedemptions(redemptions) {
                                 onclick="openDetailModal('${escapeJsString(item.id)}')"
                             >
                                 <i class="fa-solid fa-eye" style="color:#7dd3fc;"></i>
-                                View details
+                                ${t('View details')}
                             </button>
 
                             ${
@@ -362,11 +362,11 @@ function openDetailModal(redemptionId) {
     const item = redemptionCache[String(redemptionId)];
 
     if (!item) {
-        showMiniMessage("Redemption detail not found.", false);
+        showMiniMessage(t("Redemption detail not found."), false);
         return;
     }
 
-    modalTitle.textContent = `Request #${item.id} — ${item.prize_name}`;
+    modalTitle.textContent = `${t('Request')} #${item.id} — ${item.prize_name}`;
 
     const userPhoto = item.profile_photo
         ? `<img src="${escapeHtml(item.profile_photo)}" alt="">`
@@ -379,7 +379,7 @@ function openDetailModal(redemptionId) {
     modalContent.innerHTML = `
         <div class="detail-grid">
             <div class="glass detail-card">
-                <h3>User detail</h3>
+                <h3>${t('User detail')}</h3>
 
                 <div class="detail-profile-head">
                     <div class="detail-avatar">
@@ -395,29 +395,29 @@ function openDetailModal(redemptionId) {
 
                 <div class="detail-info-grid">
                     <div class="detail-info-box">
-                        <p>Phone</p>
+                        <p>${t('Phone')}</p>
                         <strong>${escapeHtml(item.profile_phone)}</strong>
                     </div>
 
                     <div class="detail-info-box">
-                        <p>PIN</p>
+                        <p>${t('PIN')}</p>
                         <strong>${escapeHtml(item.profile_pin)}</strong>
                     </div>
 
                     <div class="detail-info-box">
-                        <p>Organization</p>
+                        <p>${t('Organization')}</p>
                         <strong>${escapeHtml(item.profile_organization)}</strong>
                     </div>
 
                     <div class="detail-info-box">
-                        <p>Branch</p>
+                        <p>${t('Branch')}</p>
                         <strong>${escapeHtml(item.profile_branch)}</strong>
                     </div>
                 </div>
             </div>
 
             <div class="glass detail-card">
-                <h3>Prize detail</h3>
+                <h3>${t('Prize detail')}</h3>
 
                 <div class="detail-prize-image">
                     ${prizeImage}
@@ -425,23 +425,23 @@ function openDetailModal(redemptionId) {
 
                 <div class="detail-stack">
                     <div class="detail-info-box">
-                        <p>Prize</p>
+                        <p>${t('Prize')}</p>
                         <strong>${escapeHtml(item.prize_name)}</strong>
                     </div>
 
                     <div class="detail-info-box">
-                        <p>Description</p>
+                        <p>${t('Description')}</p>
                         <span>${escapeHtml(item.prize_description)}</span>
                     </div>
 
                     <div class="detail-info-grid">
                         <div class="detail-info-box">
-                            <p>Organization</p>
+                            <p>${t('Organization')}</p>
                             <strong>${escapeHtml(item.prize_organization)}</strong>
                         </div>
 
                         <div class="detail-info-box">
-                            <p>Branch</p>
+                            <p>${t('Branch')}</p>
                             <strong>${escapeHtml(item.prize_branch)}</strong>
                         </div>
                     </div>
@@ -450,36 +450,36 @@ function openDetailModal(redemptionId) {
         </div>
 
         <div class="glass detail-redemption-card">
-            <h3>Redemption detail</h3>
+            <h3>${t('Redemption detail')}</h3>
 
             <div class="detail-redemption-grid">
                 <div class="detail-info-box">
-                    <p>Cost</p>
-                    <strong>${escapeHtml(item.cost)} coins</strong>
+                    <p>${t('Cost')}</p>
+                    <strong>${escapeHtml(item.cost)} ${t('coins')}</strong>
                 </div>
 
                 <div class="detail-info-box">
-                    <p>Status</p>
+                    <p>${t('Status')}</p>
                     <div style="margin-top:.35rem;">${getStatusBadge(item.status, item.status_display)}</div>
                 </div>
 
                 <div class="detail-info-box">
-                    <p>Requested</p>
+                    <p>${t('Requested')}</p>
                     <strong>${escapeHtml(item.created)}</strong>
                 </div>
 
                 <div class="detail-info-box">
-                    <p>Reviewed by</p>
+                    <p>${t('Reviewed by')}</p>
                     <strong>${escapeHtml(item.reviewed_by)}</strong>
                 </div>
 
                 <div class="detail-info-box">
-                    <p>Reviewed at</p>
+                    <p>${t('Reviewed at')}</p>
                     <strong>${escapeHtml(item.reviewed_at)}</strong>
                 </div>
 
                 <div class="detail-info-box">
-                    <p>Note</p>
+                    <p>${t('Note')}</p>
                     <strong>${escapeHtml(item.note)}</strong>
                 </div>
             </div>
@@ -498,7 +498,7 @@ function closeDetailModal() {
 async function approveRedemption(approveUrl, redemptionId) {
     closeAllRedemptionMenus();
 
-    const note = prompt("Approval note optional:");
+    const note = prompt(t("Approval note optional:"));
 
     if (note === null) {
         return;
@@ -520,7 +520,7 @@ async function approveRedemption(approveUrl, redemptionId) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not approve request.");
+            throw new Error(data.message || t("Could not approve request."));
         }
 
         showMiniMessage(data.message, true);
@@ -534,14 +534,14 @@ async function approveRedemption(approveUrl, redemptionId) {
 async function rejectRedemption(rejectUrl, redemptionId) {
     closeAllRedemptionMenus();
 
-    const note = prompt("Why are you rejecting this prize request?");
+    const note = prompt(t("Why are you rejecting this prize request?"));
 
     if (note === null) {
         return;
     }
 
     if (!note.trim()) {
-        showMiniMessage("Reject note is required.", false);
+        showMiniMessage(t("Reject note is required."), false);
         return;
     }
 
@@ -561,7 +561,7 @@ async function rejectRedemption(rejectUrl, redemptionId) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not reject request.");
+            throw new Error(data.message || t("Could not reject request."));
         }
 
         showMiniMessage(data.message, true);
@@ -574,7 +574,7 @@ async function rejectRedemption(rejectUrl, redemptionId) {
 
 function renderPagination(pagination) {
     if (!pagination) {
-        redemptionInfo.textContent = "0 redemptions found";
+        redemptionInfo.textContent = `0 ${t("redemptions found")}`;
         paginationInfo.textContent = "";
         pageNumbers.innerHTML = "";
         prevBtn.disabled = true;
@@ -585,8 +585,8 @@ function renderPagination(pagination) {
     currentPage = pagination.current_page;
     totalPages = pagination.total_pages;
 
-    redemptionInfo.textContent = `${pagination.total_items} redemptions found`;
-    paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    redemptionInfo.textContent = `${pagination.total_items} ${t('redemptions found')}`;
+    paginationInfo.textContent = `${t('Showing')} ${pagination.start_index}-${pagination.end_index} ${t('of')} ${pagination.total_items}`;
 
     prevBtn.disabled = !pagination.has_previous;
     nextBtn.disabled = !pagination.has_next;

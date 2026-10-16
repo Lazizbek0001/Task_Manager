@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}{{ page_title }} | Task Manager{% endblock %}
+{% block title %}{{ page_title }} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,7 +11,7 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-building text-sky-300"></i>
-                    Organization form
+                    {% translate "Organization form" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
@@ -18,13 +19,13 @@
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Fill in organization details.
+                    {% translate "Fill in organization details." %}
                 </p>
             </div>
 
             <a href="{% url 'organization_list' %}" class="btn-soft">
                 <i class="fa-solid fa-arrow-left"></i>
-                Back
+                {% translate "Back" %}
             </a>
         </div>
     </div>
@@ -35,14 +36,14 @@
         <div class="space-y-5">
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Organization name <span class="text-red-300">*</span>
+                    {% translate "Organization name" %} <span class="text-red-300">*</span>
                 </label>
 
                 <input
                     type="text"
                     name="name"
                     class="input-liquid"
-                    placeholder="Enter organization name"
+                    placeholder="{% translate 'Enter organization name' %}"
                     value="{% if organization %}{{ organization.name }}{% endif %}"
                     required
                 >
@@ -50,22 +51,22 @@
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Description
+                    {% translate "Description" %}
                 </label>
 
                 <textarea
                     name="description"
                     rows="5"
                     class="input-liquid"
-                    placeholder="Short description"
+                    placeholder="{% translate 'Short description' %}"
                 >{% if organization %}{{ organization.description }}{% endif %}</textarea>
             </div>
 
             <label class="glass rounded-3xl p-4 flex items-center justify-between gap-4 cursor-pointer">
                 <div>
-                    <p class="font-bold">Active organization</p>
+                    <p class="font-bold">{% translate "Active organization" %}</p>
                     <p class="text-sm text-slate-400 mt-1">
-                        Inactive organizations can be hidden from creation forms.
+                        {% translate "Inactive organizations can be hidden from creation forms." %}
                     </p>
                 </div>
 
@@ -85,7 +86,7 @@
 
                 <a href="{% url 'organization_list' %}" class="btn-soft">
                     <i class="fa-solid fa-xmark"></i>
-                    Cancel
+                    {% translate "Cancel" %}
                 </a>
             </div>
         </div>

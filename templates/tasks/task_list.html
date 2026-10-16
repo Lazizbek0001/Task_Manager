@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}Tasks | Task Manager{% endblock %}
+{% block title %}{% translate "Tasks" %} | W-coin{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/task_list.css' %}">
@@ -19,21 +20,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-list-check text-sky-300"></i>
-                    Task control
+                    {% translate "Task control" %}
                 </div>
 
                 <h1 class="task-title">
-                    Tasks
+                    {% translate "Tasks" %}
                 </h1>
 
                 <p class="task-subtitle">
-                    Manage tasks by organization, branch, status and priority.
+                    {% translate "Manage tasks by organization, branch, status and priority." %}
                 </p>
             </div>
 
             <a href="{% url 'task_create' %}" class="btn-liquid">
                 <i class="fa-solid fa-plus"></i>
-                Create Task
+                {% translate "Create Task" %}
             </a>
         </div>
     </div>
@@ -41,19 +42,19 @@
     <div class="glass liquid-card p-5">
         <div class="task-filter-grid">
             <div class="filter-search">
-                <label class="filter-label">Search</label>
+                <label class="filter-label">{% translate "Search" %}</label>
                 <input
                     id="searchInput"
                     type="text"
                     class="input-liquid"
-                    placeholder="Search title, description, leader..."
+                    placeholder="{% translate 'Search title, description, leader...' %}"
                 >
             </div>
 
             <div>
-                <label class="filter-label">Organization</label>
+                <label class="filter-label">{% translate "Organization" %}</label>
                 <select id="organizationFilter" class="input-liquid">
-                    <option value="">All organizations</option>
+                    <option value="">{% translate "All organizations" %}</option>
                     {% for organization in organizations %}
                         <option value="{{ organization.id }}">
                             {{ organization.name }}
@@ -63,37 +64,37 @@
             </div>
 
             <div>
-                <label class="filter-label">Branch</label>
+                <label class="filter-label">{% translate "Branch" %}</label>
                 <select id="branchFilter" class="input-liquid" disabled>
-                    <option value="">All branches</option>
+                    <option value="">{% translate "All branches" %}</option>
                 </select>
             </div>
 
             <div>
-                <label class="filter-label">Status</label>
+                <label class="filter-label">{% translate "Status" %}</label>
                 <select id="statusFilter" class="input-liquid">
-                    <option value="">All statuses</option>
-                    <option value="new">New</option>
-                    <option value="in_progress">In Progress</option>
-                    <option value="review">Review</option>
-                    <option value="completed">Completed</option>
-                    <option value="cancelled">Cancelled</option>
+                    <option value="">{% translate "All statuses" %}</option>
+                    <option value="new">{% translate "New" %}</option>
+                    <option value="in_progress">{% translate "In Progress" %}</option>
+                    <option value="review">{% translate "Review" %}</option>
+                    <option value="completed">{% translate "Completed" %}</option>
+                    <option value="cancelled">{% translate "Cancelled" %}</option>
                 </select>
             </div>
 
             <div>
-                <label class="filter-label">Priority</label>
+                <label class="filter-label">{% translate "Priority" %}</label>
                 <select id="priorityFilter" class="input-liquid">
-                    <option value="">All priorities</option>
-                    <option value="low">Low</option>
-                    <option value="normal">Normal</option>
-                    <option value="high">High</option>
-                    <option value="urgent">Urgent</option>
+                    <option value="">{% translate "All priorities" %}</option>
+                    <option value="low">{% translate "Low" %}</option>
+                    <option value="normal">{% translate "Normal" %}</option>
+                    <option value="high">{% translate "High" %}</option>
+                    <option value="urgent">{% translate "Urgent" %}</option>
                 </select>
             </div>
 
             <div>
-                <label class="filter-label">Per page</label>
+                <label class="filter-label">{% translate "Per page" %}</label>
                 <select id="perPageSelect" class="input-liquid">
                     <option value="5">5</option>
                     <option value="10" selected>10</option>
@@ -105,12 +106,12 @@
 
         <div class="task-filter-footer">
             <p>
-                Open a task to see full details, assignees and actions.
+                {% translate "Open a task to see full details, assignees and actions." %}
             </p>
 
             <button type="button" id="refreshBtn" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
-                Refresh
+                {% translate "Refresh" %}
             </button>
         </div>
     </div>
@@ -118,9 +119,9 @@
     <div>
         <div class="task-list-header">
             <div>
-                <h2>Task list</h2>
+                <h2>{% translate "Task list" %}</h2>
                 <p id="taskInfo">
-                    Loading tasks...
+                    {% translate "Loading tasks..." %}
                 </p>
             </div>
         </div>
@@ -128,25 +129,25 @@
         <div id="taskList" class="task-grid">
             <div class="glass task-state-card">
                 <i class="fa-solid fa-spinner fa-spin"></i>
-                <p>Loading tasks...</p>
+                <p>{% translate "Loading tasks..." %}</p>
             </div>
         </div>
 
         <div class="task-pagination glass">
             <div id="paginationInfo" class="pagination-info">
-                Loading pagination...
+                {% translate "Loading pagination..." %}
             </div>
 
             <div class="pagination-buttons">
                 <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Prev
+                    {% translate "Prev" %}
                 </button>
 
                 <div id="pageNumbers" class="page-numbers"></div>
 
                 <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
@@ -163,7 +164,7 @@
                         <div id="modalTaskBadges" class="task-modal-badges"></div>
 
                         <h2 id="modalTaskTitle" class="task-modal-title">
-                            Task
+                            {% translate "Task" %}
                         </h2>
 
                         <p id="modalTaskDescription" class="task-modal-description">
@@ -173,7 +174,7 @@
 
                     <button type="button" id="closeTaskModalBtn" class="btn-soft shrink-0">
                         <i class="fa-solid fa-xmark"></i>
-                        Close
+                        {% translate "Close" %}
                     </button>
                 </div>
 
@@ -181,37 +182,37 @@
                     <div class="task-modal-main">
                         <div class="task-info-grid">
                             <div class="task-info-box">
-                                <p>Organization</p>
+                                <p>{% translate "Organization" %}</p>
                                 <strong id="modalOrganization">-</strong>
                             </div>
 
                             <div class="task-info-box">
-                                <p>Branch</p>
+                                <p>{% translate "Branch" %}</p>
                                 <strong id="modalBranch">-</strong>
                             </div>
 
                             <div class="task-info-box">
-                                <p>Leader</p>
+                                <p>{% translate "Leader" %}</p>
                                 <strong id="modalLeader">-</strong>
                             </div>
 
                             <div class="task-info-box">
-                                <p>Created by</p>
+                                <p>{% translate "Created by" %}</p>
                                 <strong id="modalCreatedBy">-</strong>
                             </div>
                         </div>
 
                         <div class="glass task-panel">
                             <div class="task-panel-head">
-                                <h3>People in task</h3>
+                                <h3>{% translate "People in task" %}</h3>
                                 <span id="modalPeopleCount" class="badge">
-                                    0 people
+                                    0 {% translate "people" %}
                                 </span>
                             </div>
 
                             <div id="modalPeopleList" class="people-grid">
                                 <div class="task-muted-text">
-                                    No assignee data.
+                                    {% translate "No assignee data." %}
                                 </div>
                             </div>
                         </div>
@@ -219,59 +220,59 @@
 
                     <div class="task-modal-side">
                         <div class="glass task-panel">
-                            <h3>Progress</h3>
+                            <h3>{% translate "Progress" %}</h3>
 
                             <div class="progress-grid">
                                 <div>
-                                    <p>Total</p>
+                                    <p>{% translate "Total" %}</p>
                                     <strong id="modalTotalCount">0</strong>
                                 </div>
 
                                 <div>
-                                    <p>Accepted</p>
+                                    <p>{% translate "Accepted" %}</p>
                                     <strong id="modalAcceptedCount">0</strong>
                                 </div>
 
                                 <div>
-                                    <p>Started</p>
+                                    <p>{% translate "Started" %}</p>
                                     <strong id="modalStartedCount">0</strong>
                                 </div>
 
                                 <div>
-                                    <p>Done</p>
+                                    <p>{% translate "Done" %}</p>
                                     <strong id="modalDoneCount">0</strong>
                                 </div>
                             </div>
                         </div>
 
                         <div class="glass task-panel">
-                            <h3>Dates</h3>
+                            <h3>{% translate "Dates" %}</h3>
 
                             <div class="date-list">
                                 <div>
-                                    <span>Start</span>
+                                    <span>{% translate "Start" %}</span>
                                     <strong id="modalStartDate">-</strong>
                                 </div>
 
                                 <div>
-                                    <span>Due</span>
+                                    <span>{% translate "Due" %}</span>
                                     <strong id="modalDueDate">-</strong>
                                 </div>
 
                                 <div>
-                                    <span>Extended</span>
+                                    <span>{% translate "Extended" %}</span>
                                     <strong id="modalExtendedDate">-</strong>
                                 </div>
 
                                 <div class="date-list-end">
-                                    <span>End date</span>
+                                    <span>{% translate "End date" %}</span>
                                     <strong id="modalEndDate">-</strong>
                                 </div>
                             </div>
                         </div>
 
                         <div class="glass task-panel">
-                            <h3>Actions</h3>
+                            <h3>{% translate "Actions" %}</h3>
                             <div id="modalActions" class="modal-actions"></div>
                         </div>
                     </div>

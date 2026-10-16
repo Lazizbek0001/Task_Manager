@@ -129,7 +129,7 @@ function buildProfilesUrl(page = 1) {
 async function loadBranches() {
     const organizationId = organizationFilter.value;
 
-    branchFilter.innerHTML = `<option value="">All branches</option>`;
+    branchFilter.innerHTML = `<option value="">${t("All branches")}</option>`;
 
     if (!organizationId) {
         branchFilter.disabled = true;
@@ -146,12 +146,12 @@ async function loadBranches() {
         });
 
         if (!response.ok) {
-            throw new Error("Failed to load branches.");
+            throw new Error(t("Failed to load branches."));
         }
 
         const data = await response.json();
 
-        branchFilter.innerHTML = `<option value="">All branches</option>`;
+        branchFilter.innerHTML = `<option value="">${t("All branches")}</option>`;
 
         (data.branches || []).forEach(branch => {
             const option = document.createElement("option");
@@ -163,7 +163,7 @@ async function loadBranches() {
         branchFilter.disabled = false;
 
     } catch (error) {
-        branchFilter.innerHTML = `<option value="">Could not load branches</option>`;
+        branchFilter.innerHTML = `<option value="">${t("Could not load branches")}</option>`;
         branchFilter.disabled = true;
     }
 }
@@ -171,7 +171,7 @@ async function loadBranches() {
 async function deleteProfile(deleteUrl, profileId) {
     closeAllActionMenus();
 
-    const confirmed = confirm("Delete this profile permanently? This will also delete the linked user account.");
+    const confirmed = confirm(t("Delete this profile permanently? This will also delete the linked user account."));
 
     if (!confirmed) {
         return;
@@ -189,7 +189,7 @@ async function deleteProfile(deleteUrl, profileId) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not delete profile.");
+            throw new Error(data.message || t("Could not delete profile."));
         }
 
         const row = document.getElementById(`profile-row-${profileId}`);
@@ -209,7 +209,7 @@ async function deleteProfile(deleteUrl, profileId) {
 async function resetProfilePassword(resetUrl) {
     closeAllActionMenus();
 
-    const confirmed = confirm("Reset this user's password to 12345678?");
+    const confirmed = confirm(t("Reset this user's password to 12345678?"));
 
     if (!confirmed) {
         return;
@@ -227,7 +227,7 @@ async function resetProfilePassword(resetUrl) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not reset password.");
+            throw new Error(data.message || t("Could not reset password."));
         }
 
         showMiniMessage(data.message, true);
@@ -245,7 +245,7 @@ async function loadProfiles(page = 1) {
         <tr>
             <td colspan="7" class="loading-cell">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading profiles...
+                ${t("Loading profiles...")}
             </td>
         </tr>
     `;
@@ -258,7 +258,7 @@ async function loadProfiles(page = 1) {
         });
 
         if (!response.ok) {
-            throw new Error("Failed to load profiles.");
+            throw new Error(t("Failed to load profiles."));
         }
 
         const data = await response.json();
@@ -267,7 +267,7 @@ async function loadProfiles(page = 1) {
         renderPagination(data.pagination);
 
     } catch (error) {
-        profileInfo.textContent = "Error loading profiles.";
+        profileInfo.textContent = t("Error loading profiles.");
 
         profileTableBody.innerHTML = `
             <tr>
@@ -282,12 +282,12 @@ async function loadProfiles(page = 1) {
 
 function renderProfiles(profiles) {
     if (!profiles.length) {
-        profileInfo.textContent = "0 profiles found";
+        profileInfo.textContent = `0 ${t("profiles found")}`;
 
         profileTableBody.innerHTML = `
             <tr>
                 <td colspan="7" class="empty-cell">
-                    No profiles found.
+                    ${t("No profiles found.")}
                 </td>
             </tr>
         `;
@@ -301,7 +301,7 @@ function renderProfiles(profiles) {
         const photoHtml = profile.photo ? `
             <img
                 src="${escapeHtml(profile.photo)}"
-                alt="${escapeHtml(profile.full_name || profile.username || "Profile")}"
+                alt="${escapeHtml(profile.full_name || profile.username || t("Profile"))}"
             >
         ` : `
             <i class="fa-solid fa-user text-slate-300"></i>
@@ -356,7 +356,7 @@ function renderProfiles(profiles) {
                             type="button"
                             class="action-dots-btn"
                             onclick="toggleActionMenu('${menuId}', event)"
-                            aria-label="Profile actions"
+                            aria-label="${escapeHtml(t("Profile actions"))}"
                             aria-expanded="false"
                         >
                             <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -365,7 +365,7 @@ function renderProfiles(profiles) {
                         <div class="action-menu" id="${menuId}">
                             <a href="${escapeHtml(profile.edit_url)}" class="action-menu-item">
                                 <i class="fa-solid fa-pen" style="color:#7dd3fc;"></i>
-                                Edit profile
+                                ${t("Edit profile")}
                             </a>
 
                             <button
@@ -374,7 +374,7 @@ function renderProfiles(profiles) {
                                 onclick="resetProfilePassword('${escapeJsString(profile.reset_password_url)}')"
                             >
                                 <i class="fa-solid fa-key" style="color:#fde68a;"></i>
-                                Reset password
+                                ${t("Reset password")}
                             </button>
 
                             <div class="action-menu-separator"></div>
@@ -385,7 +385,7 @@ function renderProfiles(profiles) {
                                 onclick="deleteProfile('${escapeJsString(profile.delete_url)}', '${escapeJsString(profile.id)}')"
                             >
                                 <i class="fa-solid fa-trash" style="color:#fca5a5;"></i>
-                                Delete profile
+                                ${t("Delete profile")}
                             </button>
                         </div>
                     </div>
@@ -397,7 +397,7 @@ function renderProfiles(profiles) {
 
 function renderPagination(pagination) {
     if (!pagination) {
-        profileInfo.textContent = "Pagination data missing.";
+        profileInfo.textContent = t("Pagination data missing.");
         paginationInfo.textContent = "";
         pageNumbers.innerHTML = "";
         prevBtn.disabled = true;
@@ -408,8 +408,8 @@ function renderPagination(pagination) {
     currentPage = pagination.current_page;
     totalPages = pagination.total_pages;
 
-    profileInfo.textContent = `${pagination.total_items} profiles found`;
-    paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    profileInfo.textContent = `${pagination.total_items} ${t("profiles found")}`;
+    paginationInfo.textContent = `${t("Showing")} ${pagination.start_index}-${pagination.end_index} ${t("of")} ${pagination.total_items}`;
 
     prevBtn.disabled = !pagination.has_previous;
     nextBtn.disabled = !pagination.has_next;

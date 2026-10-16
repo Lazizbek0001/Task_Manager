@@ -46,7 +46,7 @@ document.querySelectorAll("[data-menu]").forEach(menu => {
 
 document.querySelectorAll(".organization-delete-form").forEach(form => {
     form.addEventListener("submit", function (event) {
-        const confirmed = confirm("Delete this organization?");
+        const confirmed = confirm(t("Delete this organization?"));
 
         if (!confirmed) {
             event.preventDefault();

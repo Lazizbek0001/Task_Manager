@@ -1,5 +1,6 @@
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 
 from organizations.models import Organization, Branch
@@ -7,25 +8,25 @@ from profiles.models import Profile
 
 
 TASK_STATUS_CHOICES = (
-    ("new", "New"),
-    ("in_progress", "In Progress"),
-    ("review", "Review"),
-    ("completed", "Completed"),
-    ("cancelled", "Cancelled"),
+    ("new", _("New")),
+    ("in_progress", _("In Progress")),
+    ("review", _("Review")),
+    ("completed", _("Completed")),
+    ("cancelled", _("Cancelled")),
 )
 
 TASK_PRIORITY_CHOICES = (
-    ("low", "Low"),
-    ("normal", "Normal"),
-    ("high", "High"),
-    ("urgent", "Urgent"),
+    ("low", _("Low")),
+    ("normal", _("Normal")),
+    ("high", _("High")),
+    ("urgent", _("Urgent")),
 )
 
 ASSIGNMENT_STATUS_CHOICES = (
-    ("assigned", "Assigned"),
-    ("accepted", "Accepted"),
-    ("in_progress", "In Progress"),
-    ("done", "Done"),
+    ("assigned", _("Assigned")),
+    ("accepted", _("Accepted")),
+    ("in_progress", _("In Progress")),
+    ("done", _("Done")),
 )
 
 
@@ -365,10 +366,10 @@ from django.utils import timezone
 
 class TaskAIReview(models.Model):
     ACTION_CHOICES = (
-        ("complete", "Complete"),
-        ("reject", "Reject"),
-        ("needs_more_info", "Needs More Info"),
-        ("error", "Error"),
+        ("complete", _("Complete")),
+        ("reject", _("Reject")),
+        ("needs_more_info", _("Needs More Info")),
+        ("error", _("Error")),
     )
 
     task = models.ForeignKey(

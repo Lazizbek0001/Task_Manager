@@ -1,0 +1,672 @@
+{
+  "Actions": {
+    "uz": "Amallar",
+    "ru": "Действия",
+    "js": false
+  },
+  "Active": {
+    "uz": "Faol",
+    "ru": "Активен",
+    "js": true
+  },
+  "Active prize": {
+    "uz": "Faol sovg‘a",
+    "ru": "Активный приз",
+    "js": false
+  },
+  "Add Prize": {
+    "uz": "Sovg‘a qo‘shish",
+    "ru": "Добавить приз",
+    "js": false
+  },
+  "Add a prize photo, coin price, stock amount and branch scope.": {
+    "uz": "Sovg‘a rasmi, tanga narxi, zaxira miqdori va filial doirasini kiriting.",
+    "ru": "Добавьте фото приза, цену в монетах, количество на складе и область филиала.",
+    "js": false
+  },
+  "Admin prize requests": {
+    "uz": "Administrator sovg‘a so‘rovlari",
+    "ru": "Запросы призов для администратора",
+    "js": false
+  },
+  "All": {
+    "uz": "Barchasi",
+    "ru": "Все",
+    "js": false
+  },
+  "All statuses": {
+    "uz": "Barcha holatlar",
+    "ru": "Все статусы",
+    "js": false
+  },
+  "Approval note optional:": {
+    "uz": "Tasdiqlash izohi (ixtiyoriy):",
+    "ru": "Примечание к одобрению (необязательно):",
+    "js": true
+  },
+  "Approve request": {
+    "uz": "So‘rovni tasdiqlash",
+    "ru": "Одобрить запрос",
+    "js": true
+  },
+  "Approved": {
+    "uz": "Tasdiqlangan",
+    "ru": "Одобрено",
+    "js": false
+  },
+  "Available": {
+    "uz": "Mavjud",
+    "ru": "Доступно",
+    "js": false
+  },
+  "Back to Prizes": {
+    "uz": "Sovg‘alarga qaytish",
+    "ru": "Назад к призам",
+    "js": false
+  },
+  "Branch": {
+    "uz": "Filial",
+    "ru": "Филиал",
+    "js": true
+  },
+  "Branch list loads through": {
+    "uz": "Filiallar ro‘yxati",
+    "ru": "Список филиалов загружается через",
+    "js": false
+  },
+  "Branch scope": {
+    "uz": "Filial doirasi",
+    "ru": "Область филиала",
+    "js": false
+  },
+  "Buy Prize": {
+    "uz": "Sovg‘ani sotib olish",
+    "ru": "Купить приз",
+    "js": true
+  },
+  "Buy this prize for": {
+    "uz": "Bu sovg‘ani",
+    "ru": "Купить этот приз за",
+    "js": true
+  },
+  "Buying unavailable for this account": {
+    "uz": "Bu hisob uchun sotib olish mavjud emas",
+    "ru": "Покупка недоступна для этой учётной записи",
+    "js": true
+  },
+  "Cancel": {
+    "uz": "Bekor qilish",
+    "ru": "Отмена",
+    "js": false
+  },
+  "Cancelled": {
+    "uz": "Bekor qilingan",
+    "ru": "Отменено",
+    "js": false
+  },
+  "Check stock, active status, or your coin balance.": {
+    "uz": "Zaxira, faollik holati yoki tanga balansingizni tekshiring.",
+    "ru": "Проверьте наличие, статус активности или баланс монет.",
+    "js": true
+  },
+  "Choose image to preview": {
+    "uz": "Ko‘rish uchun rasm tanlang",
+    "ru": "Выберите изображение для предпросмотра",
+    "js": false
+  },
+  "Close": {
+    "uz": "Yopish",
+    "ru": "Закрыть",
+    "js": false
+  },
+  "Coin price": {
+    "uz": "Tanga narxi",
+    "ru": "Цена в монетах",
+    "js": false
+  },
+  "Cost": {
+    "uz": "Narxi",
+    "ru": "Стоимость",
+    "js": true
+  },
+  "Could not approve request.": {
+    "uz": "So‘rovni tasdiqlab bo‘lmadi.",
+    "ru": "Не удалось одобрить запрос.",
+    "js": true
+  },
+  "Could not load branches": {
+    "uz": "Filiallarni yuklab bo‘lmadi",
+    "ru": "Не удалось загрузить филиалы",
+    "js": true
+  },
+  "Could not load prizes.": {
+    "uz": "Sovg‘alarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить призы.",
+    "js": true
+  },
+  "Could not reject request.": {
+    "uz": "So‘rovni rad etib bo‘lmadi.",
+    "ru": "Не удалось отклонить запрос.",
+    "js": true
+  },
+  "Current image": {
+    "uz": "Joriy rasm",
+    "ru": "Текущее изображение",
+    "js": false
+  },
+  "Delete": {
+    "uz": "O‘chirish",
+    "ru": "Удалить",
+    "js": true
+  },
+  "Delete this prize?": {
+    "uz": "Bu sovg‘a o‘chirilsinmi?",
+    "ru": "Удалить этот приз?",
+    "js": true
+  },
+  "Describe the prize, rules, conditions or pickup details...": {
+    "uz": "Sovg‘a, qoidalar, shartlar yoki olib ketish tafsilotlarini yozing...",
+    "ru": "Опишите приз, правила, условия или детали получения...",
+    "js": false
+  },
+  "Description": {
+    "uz": "Tavsif",
+    "ru": "Описание",
+    "js": true
+  },
+  "Dynamic branches": {
+    "uz": "Dinamik filiallar",
+    "ru": "Динамические филиалы",
+    "js": false
+  },
+  "Edit": {
+    "uz": "Tahrirlash",
+    "ru": "Изменить",
+    "js": true
+  },
+  "Error loading history.": {
+    "uz": "Tarixni yuklashda xatolik.",
+    "ru": "Ошибка загрузки истории.",
+    "js": true
+  },
+  "Error loading prizes.": {
+    "uz": "Sovg‘alarni yuklashda xatolik.",
+    "ru": "Ошибка загрузки призов.",
+    "js": true
+  },
+  "Error loading redemptions.": {
+    "uz": "So‘rovlarni yuklashda xatolik.",
+    "ru": "Ошибка загрузки запросов.",
+    "js": true
+  },
+  "Example: 10": {
+    "uz": "Masalan: 10",
+    "ru": "Например: 10",
+    "js": false
+  },
+  "Example: 100": {
+    "uz": "Masalan: 100",
+    "ru": "Например: 100",
+    "js": false
+  },
+  "Example: Wireless mouse, Gift card, Headphones...": {
+    "uz": "Masalan: Simsiz sichqoncha, Sovg‘a kartasi, Quloqchin...",
+    "ru": "Например: Беспроводная мышь, Подарочная карта, Наушники...",
+    "js": false
+  },
+  "Failed to load branches": {
+    "uz": "Filiallarni yuklashda xatolik",
+    "ru": "Не удалось загрузить филиалы",
+    "js": true
+  },
+  "Failed to load history.": {
+    "uz": "Tarixni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить историю.",
+    "js": true
+  },
+  "Failed to load prizes": {
+    "uz": "Sovg‘alarni yuklab bo‘lmadi",
+    "ru": "Не удалось загрузить призы",
+    "js": true
+  },
+  "Failed to load redemptions.": {
+    "uz": "So‘rovlarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить запросы.",
+    "js": true
+  },
+  "Important": {
+    "uz": "Muhim",
+    "ru": "Важно",
+    "js": false
+  },
+  "Inactive": {
+    "uz": "Nofaol",
+    "ru": "Неактивен",
+    "js": true
+  },
+  "Loading branches...": {
+    "uz": "Filiallar yuklanmoqda...",
+    "ru": "Загрузка филиалов...",
+    "js": true
+  },
+  "Loading history...": {
+    "uz": "Tarix yuklanmoqda...",
+    "ru": "Загрузка истории...",
+    "js": true
+  },
+  "Loading pagination...": {
+    "uz": "Sahifalar yuklanmoqda...",
+    "ru": "Загрузка страниц...",
+    "js": false
+  },
+  "Loading prizes...": {
+    "uz": "Sovg‘alar yuklanmoqda...",
+    "ru": "Загрузка призов...",
+    "js": true
+  },
+  "Loading redemptions...": {
+    "uz": "So‘rovlar yuklanmoqda...",
+    "ru": "Загрузка запросов...",
+    "js": true
+  },
+  "Main information users will see in the prize shop.": {
+    "uz": "Foydalanuvchilar sovg‘alar do‘konida ko‘radigan asosiy ma’lumotlar.",
+    "ru": "Основная информация, которую пользователи увидят в магазине призов.",
+    "js": false
+  },
+  "Mode": {
+    "uz": "Rejim",
+    "ru": "Режим",
+    "js": false
+  },
+  "New preview": {
+    "uz": "Yangi ko‘rinish",
+    "ru": "Новый предпросмотр",
+    "js": false
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее",
+    "js": false
+  },
+  "No branches found": {
+    "uz": "Filiallar topilmadi",
+    "ru": "Филиалы не найдены",
+    "js": true
+  },
+  "No current image": {
+    "uz": "Joriy rasm yo‘q",
+    "ru": "Нет текущего изображения",
+    "js": false
+  },
+  "No image": {
+    "uz": "Rasm yo‘q",
+    "ru": "Нет изображения",
+    "js": true
+  },
+  "No prize history found.": {
+    "uz": "Sovg‘alar tarixi topilmadi.",
+    "ru": "История призов не найдена.",
+    "js": true
+  },
+  "No prizes found.": {
+    "uz": "Sovg‘alar topilmadi.",
+    "ru": "Призы не найдены.",
+    "js": true
+  },
+  "No redemptions found.": {
+    "uz": "So‘rovlar topilmadi.",
+    "ru": "Запросы не найдены.",
+    "js": true
+  },
+  "Not available": {
+    "uz": "Mavjud emas",
+    "ru": "Недоступно",
+    "js": true
+  },
+  "Not enough coins": {
+    "uz": "Tangalar yetarli emas",
+    "ru": "Недостаточно монет",
+    "js": true
+  },
+  "Note": {
+    "uz": "Izoh",
+    "ru": "Примечание",
+    "js": true
+  },
+  "Organization": {
+    "uz": "Tashkilot",
+    "ru": "Организация",
+    "js": true
+  },
+  "Out of stock": {
+    "uz": "Zaxirada yo‘q",
+    "ru": "Нет в наличии",
+    "js": true
+  },
+  "PIN": {
+    "uz": "PIN",
+    "ru": "PIN",
+    "js": true
+  },
+  "Pending": {
+    "uz": "Kutilmoqda",
+    "ru": "В ожидании",
+    "js": false
+  },
+  "Per page": {
+    "uz": "Sahifada",
+    "ru": "На странице",
+    "js": false
+  },
+  "Phone": {
+    "uz": "Telefon",
+    "ru": "Телефон",
+    "js": true
+  },
+  "Photo": {
+    "uz": "Rasm",
+    "ru": "Фото",
+    "js": false
+  },
+  "Prev": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Prize": {
+    "uz": "Sovg‘a",
+    "ru": "Приз",
+    "js": true
+  },
+  "Prize History": {
+    "uz": "Sovg‘alar tarixi",
+    "ru": "История призов",
+    "js": false
+  },
+  "Prize Redemptions": {
+    "uz": "Sovg‘a so‘rovlari",
+    "ru": "Запросы на призы",
+    "js": false
+  },
+  "Prize Shop": {
+    "uz": "Sovg‘alar do‘koni",
+    "ru": "Магазин призов",
+    "js": false
+  },
+  "Prize detail": {
+    "uz": "Sovg‘a tafsilotlari",
+    "ru": "Сведения о призе",
+    "js": true
+  },
+  "Prize details": {
+    "uz": "Sovg‘a tafsilotlari",
+    "ru": "Сведения о призе",
+    "js": false
+  },
+  "Prize history": {
+    "uz": "Sovg‘alar tarixi",
+    "ru": "История призов",
+    "js": false
+  },
+  "Prize is inactive": {
+    "uz": "Sovg‘a nofaol",
+    "ru": "Приз неактивен",
+    "js": true
+  },
+  "Prize management": {
+    "uz": "Sovg‘alarni boshqarish",
+    "ru": "Управление призами",
+    "js": false
+  },
+  "Prize name": {
+    "uz": "Sovg‘a nomi",
+    "ru": "Название приза",
+    "js": false
+  },
+  "Prize photo": {
+    "uz": "Sovg‘a rasmi",
+    "ru": "Фото приза",
+    "js": false
+  },
+  "Prize shop": {
+    "uz": "Sovg‘alar do‘koni",
+    "ru": "Магазин призов",
+    "js": false
+  },
+  "Prizes": {
+    "uz": "Sovg‘alar",
+    "ru": "Призы",
+    "js": false
+  },
+  "Recommended: square or landscape image, JPG/PNG/WebP.": {
+    "uz": "Tavsiya: kvadrat yoki gorizontal rasm, JPG/PNG/WebP.",
+    "ru": "Рекомендуется: квадратное или горизонтальное изображение, JPG/PNG/WebP.",
+    "js": false
+  },
+  "Redemption Detail": {
+    "uz": "So‘rov tafsilotlari",
+    "ru": "Сведения о запросе",
+    "js": false
+  },
+  "Redemption actions": {
+    "uz": "So‘rov amallari",
+    "ru": "Действия с запросом",
+    "js": true
+  },
+  "Redemption detail": {
+    "uz": "So‘rov tafsilotlari",
+    "ru": "Сведения о запросе",
+    "js": true
+  },
+  "Redemption detail not found.": {
+    "uz": "So‘rov tafsilotlari topilmadi.",
+    "ru": "Сведения о запросе не найдены.",
+    "js": true
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить",
+    "js": false
+  },
+  "Reject note is required.": {
+    "uz": "Rad etish izohi majburiy.",
+    "ru": "Укажите причину отклонения.",
+    "js": true
+  },
+  "Reject request": {
+    "uz": "So‘rovni rad etish",
+    "ru": "Отклонить запрос",
+    "js": true
+  },
+  "Rejected": {
+    "uz": "Rad etilgan",
+    "ru": "Отклонено",
+    "js": false
+  },
+  "Request": {
+    "uz": "So‘rov",
+    "ru": "Запрос",
+    "js": true
+  },
+  "Requested": {
+    "uz": "So‘ralgan",
+    "ru": "Запрошено",
+    "js": true
+  },
+  "Requests": {
+    "uz": "So‘rovlar",
+    "ru": "Запросы",
+    "js": false
+  },
+  "Review prize requests, see full user and prize details, then approve or reject.": {
+    "uz": "Sovg‘a so‘rovlarini ko‘rib chiqing, foydalanuvchi va sovg‘a haqidagi to‘liq ma’lumotni ko‘ring, so‘ng tasdiqlang yoki rad eting.",
+    "ru": "Просматривайте запросы на призы, изучайте полные данные пользователя и приза, затем одобряйте или отклоняйте.",
+    "js": false
+  },
+  "Reviewed": {
+    "uz": "Ko‘rib chiqilgan",
+    "ru": "Рассмотрено",
+    "js": false
+  },
+  "Reviewed at": {
+    "uz": "Ko‘rib chiqilgan vaqt",
+    "ru": "Время рассмотрения",
+    "js": true
+  },
+  "Reviewed by": {
+    "uz": "Ko‘rib chiqqan",
+    "ru": "Рассмотрел",
+    "js": true
+  },
+  "Search": {
+    "uz": "Qidirish",
+    "ru": "Поиск",
+    "js": false
+  },
+  "Search prize, description, branch...": {
+    "uz": "Sovg‘a, tavsif, filial bo‘yicha qidirish...",
+    "ru": "Поиск по призу, описанию, филиалу...",
+    "js": false
+  },
+  "Search user, PIN, phone, prize, branch...": {
+    "uz": "Foydalanuvchi, PIN, telefon, sovg‘a, filial bo‘yicha qidirish...",
+    "ru": "Поиск по пользователю, PIN, телефону, призу, филиалу...",
+    "js": false
+  },
+  "Select branch": {
+    "uz": "Filialni tanlang",
+    "ru": "Выберите филиал",
+    "js": true
+  },
+  "Select organization": {
+    "uz": "Tashkilotni tanlang",
+    "ru": "Выберите организацию",
+    "js": false
+  },
+  "Select organization first": {
+    "uz": "Avval tashkilotni tanlang",
+    "ru": "Сначала выберите организацию",
+    "js": true
+  },
+  "Select organization first. Branches load from API.": {
+    "uz": "Avval tashkilotni tanlang. Filiallar API orqali yuklanadi.",
+    "ru": "Сначала выберите организацию. Филиалы загружаются через API.",
+    "js": false
+  },
+  "Showing": {
+    "uz": "Ko‘rsatilmoqda",
+    "ru": "Показано",
+    "js": true
+  },
+  "Status": {
+    "uz": "Holat",
+    "ru": "Статус",
+    "js": true
+  },
+  "Stock": {
+    "uz": "Zaxira",
+    "ru": "Склад",
+    "js": true
+  },
+  "Summary": {
+    "uz": "Xulosa",
+    "ru": "Сводка",
+    "js": false
+  },
+  "Tip: admins can manage prizes and buy them if their profile has enough coins.": {
+    "uz": "Maslahat: administratorlar sovg‘alarni boshqarishi va profilida tangalar yetarli bo‘lsa, ularni sotib olishi mumkin.",
+    "ru": "Подсказка: администраторы могут управлять призами и покупать их, если на профиле достаточно монет.",
+    "js": false
+  },
+  "Track all prize requests loaded through JSON with pagination.": {
+    "uz": "Barcha sovg‘a so‘rovlarini sahifalab kuzating.",
+    "ru": "Отслеживайте все запросы на призы с постраничной навигацией.",
+    "js": false
+  },
+  "Upload an image that will be shown on the prize card.": {
+    "uz": "Sovg‘a kartasida ko‘rsatiladigan rasmni yuklang.",
+    "ru": "Загрузите изображение, которое будет показано на карточке приза.",
+    "js": false
+  },
+  "Use earned coins to buy prizes from your branch.": {
+    "uz": "Ishlab topilgan tangalar bilan filialingizdagi sovg‘alarni sotib oling.",
+    "ru": "Тратьте заработанные монеты на призы вашего филиала.",
+    "js": false
+  },
+  "User": {
+    "uz": "Foydalanuvchi",
+    "ru": "Пользователь",
+    "js": false
+  },
+  "User detail": {
+    "uz": "Foydalanuvchi tafsilotlari",
+    "ru": "Сведения о пользователе",
+    "js": true
+  },
+  "Users can request only active prizes.": {
+    "uz": "Foydalanuvchilar faqat faol sovg‘alarni so‘ray oladi.",
+    "ru": "Пользователи могут запрашивать только активные призы.",
+    "js": false
+  },
+  "View details": {
+    "uz": "Tafsilotlarni ko‘rish",
+    "ru": "Подробнее",
+    "js": true
+  },
+  "When users request a prize, coins are spent and a redemption request is created.": {
+    "uz": "Foydalanuvchi sovg‘a so‘raganda tangalar sarflanadi va so‘rov yaratiladi.",
+    "ru": "Когда пользователь запрашивает приз, монеты списываются и создаётся запрос.",
+    "js": false
+  },
+  "Why are you rejecting this prize request?": {
+    "uz": "Nima uchun bu sovg‘a so‘rovini rad etyapsiz?",
+    "ru": "Почему вы отклоняете этот запрос на приз?",
+    "js": true
+  },
+  "You can still edit or delete this prize.": {
+    "uz": "Bu sovg‘ani hali ham tahrirlash yoki o‘chirish mumkin.",
+    "ru": "Вы всё ещё можете изменить или удалить этот приз.",
+    "js": true
+  },
+  "after selecting an organization.": {
+    "uz": "tashkilot tanlangandan keyin yuklanadi.",
+    "ru": "после выбора организации.",
+    "js": false
+  },
+  "coins": {
+    "uz": "tanga",
+    "ru": "монет",
+    "js": true
+  },
+  "coins available": {
+    "uz": "tanga mavjud",
+    "ru": "монет доступно",
+    "js": false
+  },
+  "coins?": {
+    "uz": "tangaga sotib olasizmi?",
+    "ru": "монет?",
+    "js": true
+  },
+  "of": {
+    "uz": "dan",
+    "ru": "из",
+    "js": true
+  },
+  "prizes found": {
+    "uz": "ta sovg‘a topildi",
+    "ru": "призов найдено",
+    "js": true
+  },
+  "redemptions found": {
+    "uz": "ta so‘rov topildi",
+    "ru": "запросов найдено",
+    "js": true
+  },
+  "requests found": {
+    "uz": "ta so‘rov topildi",
+    "ru": "запросов найдено",
+    "js": true
+  }
+}

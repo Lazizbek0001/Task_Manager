@@ -90,7 +90,7 @@ async function loadPrizes(page = 1) {
     prizeGrid.innerHTML = `
         <div class="glass prize-state-card">
             <i class="fa-solid fa-spinner fa-spin"></i>
-            <p>Loading prizes...</p>
+            <p>${t('Loading prizes...')}</p>
         </div>
     `;
 
@@ -104,7 +104,7 @@ async function loadPrizes(page = 1) {
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
-            throw new Error(data.message || "Failed to load prizes");
+            throw new Error(data.message || t("Failed to load prizes"));
         }
 
         if (walletBalance && data.wallet) {
@@ -115,12 +115,12 @@ async function loadPrizes(page = 1) {
         renderPagination(data.pagination);
 
     } catch (error) {
-        prizeInfo.textContent = "Error loading prizes.";
+        prizeInfo.textContent = t("Error loading prizes.");
 
         prizeGrid.innerHTML = `
             <div class="glass prize-state-card text-red-300">
                 <i class="fa-solid fa-triangle-exclamation"></i>
-                <p>${escapeHtml(error.message || "Could not load prizes.")}</p>
+                <p>${escapeHtml(error.message || t("Could not load prizes."))}</p>
             </div>
         `;
     }
@@ -130,7 +130,7 @@ function getUnavailableMessage(prize, canManage) {
     if (Number(prize.stock || 0) <= 0) {
         return {
             icon: "fa-box-open",
-            text: "Out of stock",
+            text: t("Out of stock"),
             className: "text-red-200 bg-red-400/10 border-red-300/20"
         };
     }
@@ -138,7 +138,7 @@ function getUnavailableMessage(prize, canManage) {
     if (!prize.is_active) {
         return {
             icon: "fa-lock",
-            text: "Prize is inactive",
+            text: t("Prize is inactive"),
             className: "text-slate-300 bg-white/10 border-white/10"
         };
     }
@@ -146,7 +146,7 @@ function getUnavailableMessage(prize, canManage) {
     if (prize.not_enough_coins) {
         return {
             icon: "fa-coins",
-            text: "Not enough coins",
+            text: t("Not enough coins"),
             className: "text-yellow-200 bg-yellow-400/10 border-yellow-300/20"
         };
     }
@@ -154,26 +154,26 @@ function getUnavailableMessage(prize, canManage) {
     if (canManage) {
         return {
             icon: "fa-user-shield",
-            text: "Buying unavailable for this account",
+            text: t("Buying unavailable for this account"),
             className: "text-slate-300 bg-white/10 border-white/10"
         };
     }
 
     return {
         icon: "fa-ban",
-        text: "Not available",
+        text: t("Not available"),
         className: "text-red-200 bg-red-400/10 border-red-300/20"
     };
 }
 
 function renderPrizes(prizes, canManage) {
     if (!prizes.length) {
-        prizeInfo.textContent = "0 prizes found";
+        prizeInfo.textContent = `0 ${t("prizes found")}`;
 
         prizeGrid.innerHTML = `
             <div class="glass prize-state-card">
                 <i class="fa-solid fa-gift"></i>
-                <p>No prizes found.</p>
+                <p>${t('No prizes found.')}</p>
             </div>
         `;
         return;
@@ -190,7 +190,7 @@ function renderPrizes(prizes, canManage) {
             : `
                 <div class="prize-no-image">
                     <i class="fa-solid fa-gift"></i>
-                    <p>No image</p>
+                    <p>${t('No image')}</p>
                 </div>
             `;
 
@@ -198,32 +198,32 @@ function renderPrizes(prizes, canManage) {
             ? `
                 <span class="badge text-emerald-200 bg-emerald-400/10">
                     <i class="fa-solid fa-circle-check"></i>
-                    Active
+                    ${t('Active')}
                 </span>
             `
             : `
                 <span class="badge text-red-200 bg-red-400/10">
                     <i class="fa-solid fa-circle-xmark"></i>
-                    Inactive
+                    ${t('Inactive')}
                 </span>
             `;
 
         const stockBadge = Number(prize.stock || 0) > 0
-            ? `<span class="badge">Stock: ${escapeHtml(prize.stock)}</span>`
-            : `<span class="badge text-red-200 bg-red-400/10">Out of stock</span>`;
+            ? `<span class="badge">${t('Stock')}: ${escapeHtml(prize.stock)}</span>`
+            : `<span class="badge text-red-200 bg-red-400/10">${t('Out of stock')}</span>`;
 
         const manageActions = canManage ? `
             <div class="manage-actions">
                 <a href="${escapeHtml(prize.edit_url)}" class="btn-soft">
                     <i class="fa-solid fa-pen"></i>
-                    Edit
+                    ${t('Edit')}
                 </a>
 
-                <form method="post" action="${escapeHtml(prize.delete_url)}" onsubmit="return confirm('Delete this prize?');">
+                <form method="post" action="${escapeHtml(prize.delete_url)}" onsubmit="return confirm('${escapeHtml(t('Delete this prize?'))}');">
                     <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
                     <button type="submit" class="btn-soft text-red-200">
                         <i class="fa-solid fa-trash"></i>
-                        Delete
+                        ${t('Delete')}
                     </button>
                 </form>
             </div>
@@ -234,11 +234,11 @@ function renderPrizes(prizes, canManage) {
         if (prize.can_redeem) {
             buyAction = `
                 <div class="buy-action">
-                    <form method="post" action="${escapeHtml(prize.redeem_url)}" onsubmit="return confirm('Buy this prize for ${escapeHtml(prize.cost)} coins?');">
+                    <form method="post" action="${escapeHtml(prize.redeem_url)}" onsubmit="return confirm('${escapeHtml(t('Buy this prize for'))} ${escapeHtml(prize.cost)} ${escapeHtml(t('coins?'))}');">
                         <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
                         <button type="submit" class="btn-liquid">
                             <i class="fa-solid fa-cart-shopping"></i>
-                            Buy Prize
+                            ${t('Buy Prize')}
                         </button>
                     </form>
                 </div>
@@ -255,7 +255,7 @@ function renderPrizes(prizes, canManage) {
                     <div>
                         <strong>${escapeHtml(unavailable.text)}</strong>
                         <p>
-                            ${canManage ? "You can still edit or delete this prize." : "Check stock, active status, or your coin balance."}
+                            ${canManage ? t("You can still edit or delete this prize.") : t("Check stock, active status, or your coin balance.")}
                         </p>
                     </div>
                 </div>
@@ -311,7 +311,7 @@ function renderPrizes(prizes, canManage) {
 
 function renderPagination(pagination) {
     if (!pagination) {
-        prizeInfo.textContent = "0 prizes found";
+        prizeInfo.textContent = `0 ${t("prizes found")}`;
         paginationInfo.textContent = "";
         pageNumbers.innerHTML = "";
         prevBtn.disabled = true;
@@ -322,8 +322,8 @@ function renderPagination(pagination) {
     currentPage = pagination.current_page;
     totalPages = pagination.total_pages;
 
-    prizeInfo.textContent = `${pagination.total_items} prizes found`;
-    paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    prizeInfo.textContent = `${pagination.total_items} ${t('prizes found')}`;
+    paginationInfo.textContent = `${t('Showing')} ${pagination.start_index}-${pagination.end_index} ${t('of')} ${pagination.total_items}`;
 
     prevBtn.disabled = !pagination.has_previous;
     nextBtn.disabled = !pagination.has_next;

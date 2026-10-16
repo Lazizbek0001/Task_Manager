@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Add Profile | Task Manager{% endblock %}
+{% block title %}{% translate "Add Profile" %} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,23 +11,22 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-user-plus text-sky-300"></i>
-                    Create profile
+                    {% translate "Create profile" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    Add new
-                    <span class="gradient-text">Profile</span>
+                    {% translate "Add new profile" %}
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Create a user account and connect it to organization, branch and role.
+                    {% translate "Create a user account and connect it to organization, branch and role." %}
                 </p>
             </div>
 
             <div class="flex gap-3">
                 <a href="{% url 'profile_list' %}" class="btn-soft">
                     <i class="fa-solid fa-arrow-left"></i>
-                    Back to Profiles
+                    {% translate "Back to Profiles" %}
                 </a>
             </div>
         </div>
@@ -37,81 +37,81 @@
 
         <div class="lg:col-span-2 glass liquid-card p-6 space-y-6">
             <div>
-                <h2 class="text-2xl font-black">Account information</h2>
+                <h2 class="text-2xl font-black">{% translate "Account information" %}</h2>
                 <p class="text-sm text-slate-400 mt-1">
-                    Login credentials for the new user.
+                    {% translate "Login credentials for the new user." %}
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Username <span class="text-red-300">*</span>
+                        {% translate "Username" %} <span class="text-red-300">*</span>
                     </label>
                     <input
                         type="text"
                         name="username"
                         class="input-liquid"
-                        placeholder="example: ali.valiyev"
+                        placeholder="{% translate 'example: ali.valiyev' %}"
                         required
                     >
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Password <span class="text-red-300">*</span>
+                        {% translate "Password" %} <span class="text-red-300">*</span>
                     </label>
                     <input
                         type="password"
                         name="password"
                         class="input-liquid"
-                        placeholder="Enter password"
+                        placeholder="{% translate 'Enter password' %}"
                         required
                     >
                 </div>
             </div>
 
             <div class="pt-4 border-t border-white/10">
-                <h2 class="text-2xl font-black">Personal information</h2>
+                <h2 class="text-2xl font-black">{% translate "Personal information" %}</h2>
                 <p class="text-sm text-slate-400 mt-1">
-                    Basic profile details.
+                    {% translate "Basic profile details." %}
                 </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Name
+                        {% translate "Name" %}
                     </label>
                     <input
                         type="text"
                         name="name"
                         class="input-liquid"
-                        placeholder="Name"
+                        placeholder="{% translate 'Name' %}"
                     >
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Middle name
+                        {% translate "Middle name" %}
                     </label>
                     <input
                         type="text"
                         name="middle_name"
                         class="input-liquid"
-                        placeholder="Middle name"
+                        placeholder="{% translate 'Middle name' %}"
                     >
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Surname
+                        {% translate "Surname" %}
                     </label>
                     <input
                         type="text"
                         name="surname"
                         class="input-liquid"
-                        placeholder="Surname"
+                        placeholder="{% translate 'Surname' %}"
                     >
                 </div>
             </div>
@@ -119,7 +119,7 @@
             <div class="grid md:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Phone
+                        {% translate "Phone" %}
                     </label>
                     <input
                         type="text"
@@ -131,7 +131,7 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Birth date
+                        {% translate "Birth date" %}
                     </label>
                     <input
                         type="date"
@@ -142,20 +142,20 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        PIN
+                        {% translate "PIN" %}
                     </label>
                     <input
                         type="number"
                         name="pin"
                         class="input-liquid"
-                        placeholder="Unique PIN"
+                        placeholder="{% translate 'Unique PIN' %}"
                     >
                 </div>
             </div>
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Photo
+                    {% translate "Photo" %}
                 </label>
                 <input
                     type="file"
@@ -168,15 +168,15 @@
 
         <div class="glass liquid-card p-6 space-y-6">
             <div>
-                <h2 class="text-2xl font-black">Access</h2>
+                <h2 class="text-2xl font-black">{% translate "Access" %}</h2>
                 <p class="text-sm text-slate-400 mt-1">
-                    Select organization, branch and user role.
+                    {% translate "Select organization, branch and user role." %}
                 </p>
             </div>
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Role <span class="text-red-300">*</span>
+                    {% translate "Role" %} <span class="text-red-300">*</span>
                 </label>
 
                 <select name="role" class="input-liquid" required>
@@ -190,11 +190,11 @@
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Organization
+                    {% translate "Organization" %}
                 </label>
 
                 <select id="organizationSelect" name="organization" class="input-liquid">
-                    <option value="">Select organization</option>
+                    <option value="">{% translate "Select organization" %}</option>
                     {% for organization in organizations %}
                         <option value="{{ organization.id }}">
                             {{ organization.name }}
@@ -205,11 +205,11 @@
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Branch
+                    {% translate "Branch" %}
                 </label>
 
                 <select id="branchSelect" name="branch" class="input-liquid" disabled>
-                    <option value="">Select organization first</option>
+                    <option value="">{% translate "Select organization first" %}</option>
                 </select>
             </div>
 
@@ -220,10 +220,10 @@
                     </div>
 
                     <div>
-                        <p class="font-bold">Role meaning</p>
+                        <p class="font-bold">{% translate "Role meaning" %}</p>
                         <p class="text-sm text-slate-400 mt-1">
-                            Organization admins control one organization. Branch admins control one branch.
-                            Managers and members work inside assigned task flow.
+                            {% translate "Organization admins control one organization. Branch admins control one branch." %}
+                            {% translate "Managers and members work inside assigned task flow." %}
                         </p>
                     </div>
                 </div>
@@ -236,9 +236,9 @@
                     </div>
 
                     <div>
-                        <p class="font-bold">Dynamic branches</p>
+                        <p class="font-bold">{% translate "Dynamic branches" %}</p>
                         <p class="text-sm text-slate-400 mt-1">
-                            Branch list loads automatically after selecting an organization.
+                            {% translate "Branch list loads automatically after selecting an organization." %}
                         </p>
                     </div>
                 </div>
@@ -247,12 +247,12 @@
             <div class="pt-4 border-t border-white/10 space-y-3">
                 <button type="submit" class="btn-liquid w-full">
                     <i class="fa-solid fa-check"></i>
-                    Create Profile
+                    {% translate "Create Profile" %}
                 </button>
 
                 <a href="{% url 'profile_list' %}" class="btn-soft w-full">
                     <i class="fa-solid fa-xmark"></i>
-                    Cancel
+                    {% translate "Cancel" %}
                 </a>
             </div>
         </div>
@@ -283,10 +283,10 @@
 
     function setBranchLoading() {
         branchSelect.disabled = true;
-        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+        branchSelect.innerHTML = `<option value="">${t("Loading branches...")}</option>`;
     }
 
-    function setBranchEmpty(message = "No branches found") {
+    function setBranchEmpty(message = t("No branches found")) {
         branchSelect.disabled = true;
         branchSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
     }
@@ -298,7 +298,7 @@
         }
 
         branchSelect.disabled = false;
-        branchSelect.innerHTML = `<option value="">Select branch</option>`;
+        branchSelect.innerHTML = `<option value="">${t("Select branch")}</option>`;
 
         branches.forEach(branch => {
             const option = document.createElement("option");
@@ -312,7 +312,7 @@
         const organizationId = organizationSelect.value;
 
         if (!organizationId) {
-            setBranchEmpty("Select organization first");
+            setBranchEmpty(t("Select organization first"));
             return;
         }
 
@@ -335,7 +335,7 @@
             setBranchOptions(data.branches || []);
 
         } catch (error) {
-            setBranchEmpty("Could not load branches");
+            setBranchEmpty(t("Could not load branches"));
         }
     }
 

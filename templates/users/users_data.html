@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}My Profile | Task Manager{% endblock %}
+{% block title %}{% translate "My Profile" %} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,28 +11,27 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-id-card text-sky-300"></i>
-                    User profile
+                    {% translate "User profile" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    My
-                    <span class="gradient-text">Profile</span>
+                    {% translate "My profile" %}
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    View your personal information, organization, branch and role.
+                    {% translate "View your personal information, organization, branch and role." %}
                 </p>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
                 <a href="{% url 'user_tasks' %}" class="btn-liquid">
                     <i class="fa-solid fa-clipboard-check"></i>
-                    My Tasks
+                    {% translate "My Tasks" %}
                 </a>
 
                 <a href="{% url 'user_password_change' %}" class="btn-soft">
                     <i class="fa-solid fa-key"></i>
-                    Change Password
+                    {% translate "Change Password" %}
                 </a>
             </div>
         </div>
@@ -43,7 +43,7 @@
                 <div class="flex flex-col items-center text-center">
                     <div class="w-32 h-32 rounded-[32px] bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden">
                         {% if profile.photo %}
-                            <img src="{{ profile.photo.url }}" alt="Profile photo" class="w-full h-full object-cover">
+                            <img src="{{ profile.photo.url }}" alt="{% translate 'Profile photo' %}" class="w-full h-full object-cover">
                         {% else %}
                             <i class="fa-solid fa-user text-5xl text-slate-300"></i>
                         {% endif %}
@@ -66,51 +66,51 @@
             </div>
 
             <div class="lg:col-span-2 glass liquid-card p-6">
-                <h2 class="text-2xl font-black mb-5">Profile data</h2>
+                <h2 class="text-2xl font-black mb-5">{% translate "Profile data" %}</h2>
 
                 <div class="grid md:grid-cols-2 gap-4">
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Username</p>
+                        <p class="text-sm text-slate-400">{% translate "Username" %}</p>
                         <p class="font-bold mt-1">{{ request.user.username }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Role</p>
+                        <p class="text-sm text-slate-400">{% translate "Role" %}</p>
                         <p class="font-bold mt-1">{{ profile.get_role_display }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Name</p>
+                        <p class="text-sm text-slate-400">{% translate "Name" %}</p>
                         <p class="font-bold mt-1">{{ profile.name|default:"-" }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Surname</p>
+                        <p class="text-sm text-slate-400">{% translate "Surname" %}</p>
                         <p class="font-bold mt-1">{{ profile.surname|default:"-" }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Middle name</p>
+                        <p class="text-sm text-slate-400">{% translate "Middle name" %}</p>
                         <p class="font-bold mt-1">{{ profile.middle_name|default:"-" }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Phone</p>
+                        <p class="text-sm text-slate-400">{% translate "Phone" %}</p>
                         <p class="font-bold mt-1">{{ profile.phone|default:"-" }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Birth date</p>
+                        <p class="text-sm text-slate-400">{% translate "Birth date" %}</p>
                         <p class="font-bold mt-1">{{ profile.birth_date|default:"-" }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">PIN</p>
+                        <p class="text-sm text-slate-400">{% translate "PIN" %}</p>
                         <p class="font-bold mt-1">{{ profile.pin|default:"-" }}</p>
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Organization</p>
+                        <p class="text-sm text-slate-400">{% translate "Organization" %}</p>
                         <p class="font-bold mt-1">
                             {% if profile.organization %}
                                 {{ profile.organization.name }}
@@ -121,7 +121,7 @@
                     </div>
 
                     <div class="glass rounded-3xl p-4">
-                        <p class="text-sm text-slate-400">Branch</p>
+                        <p class="text-sm text-slate-400">{% translate "Branch" %}</p>
                         <p class="font-bold mt-1">
                             {% if profile.branch %}
                                 {{ profile.branch.name }}
@@ -138,27 +138,27 @@
             <div class="glass liquid-card p-6">
                 <i class="fa-solid fa-list-check text-sky-300 text-2xl"></i>
                 <p class="text-4xl font-black mt-5">{{ assigned_tasks_count }}</p>
-                <p class="text-slate-400 mt-1">Assigned tasks</p>
+                <p class="text-slate-400 mt-1">{% translate "Assigned tasks" %}</p>
             </div>
 
             <div class="glass liquid-card p-6">
                 <i class="fa-solid fa-user-check text-violet-300 text-2xl"></i>
                 <p class="text-4xl font-black mt-5">{{ leading_tasks_count }}</p>
-                <p class="text-slate-400 mt-1">Leading tasks</p>
+                <p class="text-slate-400 mt-1">{% translate "Leading tasks" %}</p>
             </div>
 
             <div class="glass liquid-card p-6">
                 <i class="fa-solid fa-play text-emerald-300 text-2xl"></i>
                 <p class="text-4xl font-black mt-5">{{ completed_assignments_count }}</p>
-                <p class="text-slate-400 mt-1">Started / active work</p>
+                <p class="text-slate-400 mt-1">{% translate "Started / active work" %}</p>
             </div>
         </div>
     {% else %}
         <div class="glass liquid-card p-8 text-center">
             <i class="fa-solid fa-triangle-exclamation text-yellow-300 text-4xl"></i>
-            <h2 class="text-2xl font-black mt-5">No profile found</h2>
+            <h2 class="text-2xl font-black mt-5">{% translate "No profile found" %}</h2>
             <p class="text-slate-400 mt-2">
-                Your user account does not have a connected profile.
+                {% translate "Your user account does not have a connected profile." %}
             </p>
         </div>
     {% endif %}

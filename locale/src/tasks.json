@@ -1,0 +1,687 @@
+{
+  "Accepted": {
+    "uz": "Qabul qilingan",
+    "ru": "Принято",
+    "js": false
+  },
+  "Actions": {
+    "uz": "Amallar",
+    "ru": "Действия",
+    "js": false
+  },
+  "Add assignments list to task_list_json to show names here.": {
+    "uz": "Ismlarni bu yerda ko‘rsatish uchun task_list_json ga tayinlovlar ro‘yxatini qo‘shing.",
+    "ru": "Чтобы показать имена здесь, добавьте список назначений в task_list_json.",
+    "js": true
+  },
+  "All branches": {
+    "uz": "Barcha filiallar",
+    "ru": "Все филиалы",
+    "js": true
+  },
+  "All organizations": {
+    "uz": "Barcha tashkilotlar",
+    "ru": "Все организации",
+    "js": false
+  },
+  "All priorities": {
+    "uz": "Barcha ustuvorliklar",
+    "ru": "Все приоритеты",
+    "js": false
+  },
+  "All statuses": {
+    "uz": "Barcha holatlar",
+    "ru": "Все статусы",
+    "js": false
+  },
+  "Assign": {
+    "uz": "Tayinlash",
+    "ru": "Назначить",
+    "js": true
+  },
+  "Assign Task": {
+    "uz": "Vazifani tayinlash",
+    "ru": "Назначение задачи",
+    "js": false
+  },
+  "Assign users": {
+    "uz": "Foydalanuvchilarni tayinlash",
+    "ru": "Назначение пользователей",
+    "js": false
+  },
+  "Assignee names are not included in the current JSON response.": {
+    "uz": "Ijrochilar ismlari joriy JSON javobida mavjud emas.",
+    "ru": "Имена исполнителей не включены в текущий JSON-ответ.",
+    "js": true
+  },
+  "Assignees": {
+    "uz": "Ijrochilar",
+    "ru": "Исполнители",
+    "js": false
+  },
+  "Assignees can accept, start and mark their own assignment as done.": {
+    "uz": "Ijrochilar o‘z topshirig‘ini qabul qilishi, boshlashi va bajarilgan deb belgilashi mumkin.",
+    "ru": "Исполнители могут принять, начать и отметить своё задание как выполненное.",
+    "js": false
+  },
+  "Available profiles": {
+    "uz": "Mavjud profillar",
+    "ru": "Доступные профили",
+    "js": false
+  },
+  "Back to Tasks": {
+    "uz": "Vazifalarga qaytish",
+    "ru": "Назад к задачам",
+    "js": false
+  },
+  "Basic information about the task.": {
+    "uz": "Vazifa haqida asosiy ma’lumotlar.",
+    "ru": "Основная информация о задаче.",
+    "js": false
+  },
+  "Basic task title and description.": {
+    "uz": "Vazifaning asosiy nomi va tavsifi.",
+    "ru": "Название и описание задачи.",
+    "js": false
+  },
+  "Branch": {
+    "uz": "Filial",
+    "ru": "Филиал",
+    "js": true
+  },
+  "Cancel": {
+    "uz": "Bekor qilish",
+    "ru": "Отмена",
+    "js": true
+  },
+  "Cancel this task?": {
+    "uz": "Bu vazifa bekor qilinsinmi?",
+    "ru": "Отменить эту задачу?",
+    "js": true
+  },
+  "Cancelled": {
+    "uz": "Bekor qilingan",
+    "ru": "Отменена",
+    "js": false
+  },
+  "Close": {
+    "uz": "Yopish",
+    "ru": "Закрыть",
+    "js": false
+  },
+  "Complete": {
+    "uz": "Yakunlash",
+    "ru": "Завершить",
+    "js": true
+  },
+  "Completed": {
+    "uz": "Bajarilgan",
+    "ru": "Завершена",
+    "js": false
+  },
+  "Could not delete task.": {
+    "uz": "Vazifani o‘chirib bo‘lmadi.",
+    "ru": "Не удалось удалить задачу.",
+    "js": true
+  },
+  "Could not load branches": {
+    "uz": "Filiallarni yuklab bo‘lmadi",
+    "ru": "Не удалось загрузить филиалы",
+    "js": true
+  },
+  "Could not load profiles": {
+    "uz": "Profillarni yuklab bo‘lmadi",
+    "ru": "Не удалось загрузить профили",
+    "js": true
+  },
+  "Could not load profiles.": {
+    "uz": "Profillarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить профили.",
+    "js": true
+  },
+  "Could not load tasks.": {
+    "uz": "Vazifalarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить задачи.",
+    "js": true
+  },
+  "Could not reject review.": {
+    "uz": "Taqrizni rad etib bo‘lmadi.",
+    "ru": "Не удалось отклонить проверку.",
+    "js": true
+  },
+  "Create": {
+    "uz": "Yaratish",
+    "ru": "Создать",
+    "js": false
+  },
+  "Create Task": {
+    "uz": "Vazifa yaratish",
+    "ru": "Создать задачу",
+    "js": false
+  },
+  "Create a task, select a leader and assign profiles dynamically.": {
+    "uz": "Vazifa yarating, rahbarni tanlang va profillarni dinamik tarzda tayinlang.",
+    "ru": "Создайте задачу, выберите руководителя и динамически назначьте профили.",
+    "js": false
+  },
+  "Create task": {
+    "uz": "Vazifa yaratish",
+    "ru": "Создание задачи",
+    "js": false
+  },
+  "Created by": {
+    "uz": "Yaratuvchi",
+    "ru": "Создал",
+    "js": false
+  },
+  "Current status": {
+    "uz": "Joriy holat",
+    "ru": "Текущий статус",
+    "js": false
+  },
+  "Dates": {
+    "uz": "Sanalar",
+    "ru": "Даты",
+    "js": false
+  },
+  "Delete": {
+    "uz": "O‘chirish",
+    "ru": "Удалить",
+    "js": true
+  },
+  "Delete this task permanently?": {
+    "uz": "Bu vazifa butunlay o‘chirilsinmi?",
+    "ru": "Удалить эту задачу навсегда?",
+    "js": true
+  },
+  "Description": {
+    "uz": "Tavsif",
+    "ru": "Описание",
+    "js": false
+  },
+  "Done": {
+    "uz": "Bajarilgan",
+    "ru": "Выполнено",
+    "js": false
+  },
+  "Due": {
+    "uz": "Muddat",
+    "ru": "Срок",
+    "js": false
+  },
+  "Due date": {
+    "uz": "Tugash muddati",
+    "ru": "Срок выполнения",
+    "js": false
+  },
+  "Edit": {
+    "uz": "Tahrirlash",
+    "ru": "Редактировать",
+    "js": true
+  },
+  "Edit Task": {
+    "uz": "Vazifani tahrirlash",
+    "ru": "Редактирование задачи",
+    "js": false
+  },
+  "End date": {
+    "uz": "Tugash sanasi",
+    "ru": "Дата окончания",
+    "js": true
+  },
+  "Error loading tasks.": {
+    "uz": "Vazifalarni yuklashda xatolik.",
+    "ru": "Ошибка загрузки задач.",
+    "js": true
+  },
+  "Extended": {
+    "uz": "Uzaytirilgan",
+    "ru": "Продлён",
+    "js": false
+  },
+  "Extended date": {
+    "uz": "Uzaytirilgan sana",
+    "ru": "Продлённая дата",
+    "js": false
+  },
+  "Extended date is used when the deadline is moved forward.": {
+    "uz": "Uzaytirilgan sana muddat keyinga surilganda ishlatiladi.",
+    "ru": "Продлённая дата используется, когда срок переносится вперёд.",
+    "js": false
+  },
+  "Extended date must be the same as or later than the due date.": {
+    "uz": "Uzaytirilgan sana tugash muddati bilan bir xil yoki undan keyin bo‘lishi kerak.",
+    "ru": "Продлённая дата должна совпадать со сроком выполнения или быть позже него.",
+    "js": false
+  },
+  "Failed to load branches.": {
+    "uz": "Filiallarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить филиалы.",
+    "js": true
+  },
+  "Failed to load tasks.": {
+    "uz": "Vazifalarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить задачи.",
+    "js": true
+  },
+  "High": {
+    "uz": "Yuqori",
+    "ru": "Высокий",
+    "js": false
+  },
+  "In Progress": {
+    "uz": "Jarayonda",
+    "ru": "В работе",
+    "js": false
+  },
+  "Leader": {
+    "uz": "Rahbar",
+    "ru": "Руководитель",
+    "js": false
+  },
+  "Loading branches...": {
+    "uz": "Filiallar yuklanmoqda...",
+    "ru": "Загрузка филиалов...",
+    "js": true
+  },
+  "Loading leaders...": {
+    "uz": "Rahbarlar yuklanmoqda...",
+    "ru": "Загрузка руководителей...",
+    "js": true
+  },
+  "Loading pagination...": {
+    "uz": "Sahifalash yuklanmoqda...",
+    "ru": "Загрузка страниц...",
+    "js": false
+  },
+  "Loading profiles...": {
+    "uz": "Profillar yuklanmoqda...",
+    "ru": "Загрузка профилей...",
+    "js": true
+  },
+  "Loading tasks...": {
+    "uz": "Vazifalar yuklanmoqda...",
+    "ru": "Загрузка задач...",
+    "js": true
+  },
+  "Low": {
+    "uz": "Past",
+    "ru": "Низкий",
+    "js": false
+  },
+  "Main information": {
+    "uz": "Asosiy ma’lumotlar",
+    "ru": "Основная информация",
+    "js": false
+  },
+  "Manage tasks by organization, branch, status and priority.": {
+    "uz": "Vazifalarni tashkilot, filial, holat va ustuvorlik bo‘yicha boshqaring.",
+    "ru": "Управляйте задачами по организации, филиалу, статусу и приоритету.",
+    "js": false
+  },
+  "Mark this task as completed?": {
+    "uz": "Bu vazifa bajarilgan deb belgilansinmi?",
+    "ru": "Отметить эту задачу как завершённую?",
+    "js": true
+  },
+  "New": {
+    "uz": "Yangi",
+    "ru": "Новая",
+    "js": false
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее",
+    "js": false
+  },
+  "No assignee data.": {
+    "uz": "Ijrochilar ma’lumoti yo‘q.",
+    "ru": "Нет данных об исполнителях.",
+    "js": false
+  },
+  "No branch": {
+    "uz": "Filialsiz",
+    "ru": "Без филиала",
+    "js": true
+  },
+  "No branches found": {
+    "uz": "Filiallar topilmadi",
+    "ru": "Филиалы не найдены",
+    "js": true
+  },
+  "No leader": {
+    "uz": "Rahbarsiz",
+    "ru": "Без руководителя",
+    "js": true
+  },
+  "No profiles found": {
+    "uz": "Profillar topilmadi",
+    "ru": "Профили не найдены",
+    "js": true
+  },
+  "No profiles found.": {
+    "uz": "Profillar topilmadi.",
+    "ru": "Профили не найдены.",
+    "js": true
+  },
+  "No tasks found.": {
+    "uz": "Vazifalar topilmadi.",
+    "ru": "Задачи не найдены.",
+    "js": true
+  },
+  "Normal": {
+    "uz": "Oddiy",
+    "ru": "Обычный",
+    "js": false
+  },
+  "Only the selected task leader can finish the task.": {
+    "uz": "Vazifani faqat tanlangan vazifa rahbari yakunlashi mumkin.",
+    "ru": "Завершить задачу может только выбранный руководитель задачи.",
+    "js": false
+  },
+  "Open a task to see full details, assignees and actions.": {
+    "uz": "To‘liq ma’lumot, ijrochilar va amallarni ko‘rish uchun vazifani oching.",
+    "ru": "Откройте задачу, чтобы увидеть подробности, исполнителей и действия.",
+    "js": false
+  },
+  "Organization": {
+    "uz": "Tashkilot",
+    "ru": "Организация",
+    "js": true
+  },
+  "People": {
+    "uz": "Odamlar",
+    "ru": "Люди",
+    "js": true
+  },
+  "People in task": {
+    "uz": "Vazifadagi odamlar",
+    "ru": "Люди в задаче",
+    "js": false
+  },
+  "Per page": {
+    "uz": "Sahifada",
+    "ru": "На странице",
+    "js": false
+  },
+  "Prev": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Priority": {
+    "uz": "Ustuvorlik",
+    "ru": "Приоритет",
+    "js": false
+  },
+  "Profile": {
+    "uz": "Profil",
+    "ru": "Профиль",
+    "js": true
+  },
+  "Profiles are loaded from JSON and filtered by organization/branch.": {
+    "uz": "Profillar JSON orqali yuklanadi va tashkilot/filial bo‘yicha filtrlanadi.",
+    "ru": "Профили загружаются из JSON и фильтруются по организации/филиалу.",
+    "js": false
+  },
+  "Profiles are loaded from JSON and filtered by this task organization and branch.": {
+    "uz": "Profillar JSON orqali yuklanadi va ushbu vazifaning tashkiloti hamda filiali bo‘yicha filtrlanadi.",
+    "ru": "Профили загружаются из JSON и фильтруются по организации и филиалу этой задачи.",
+    "js": false
+  },
+  "Progress": {
+    "uz": "Jarayon",
+    "ru": "Прогресс",
+    "js": false
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить",
+    "js": false
+  },
+  "Refresh Profiles": {
+    "uz": "Profillarni yangilash",
+    "ru": "Обновить профили",
+    "js": false
+  },
+  "Reject": {
+    "uz": "Rad etish",
+    "ru": "Отклонить",
+    "js": true
+  },
+  "Reject comment is required.": {
+    "uz": "Rad etish izohi majburiy.",
+    "ru": "Комментарий к отклонению обязателен.",
+    "js": true
+  },
+  "Review": {
+    "uz": "Tekshiruvda",
+    "ru": "На проверке",
+    "js": false
+  },
+  "Save Assignments": {
+    "uz": "Tayinlovlarni saqlash",
+    "ru": "Сохранить назначения",
+    "js": false
+  },
+  "Save Changes": {
+    "uz": "O‘zgarishlarni saqlash",
+    "ru": "Сохранить изменения",
+    "js": false
+  },
+  "Scope": {
+    "uz": "Qamrov",
+    "ru": "Область",
+    "js": false
+  },
+  "Search": {
+    "uz": "Qidirish",
+    "ru": "Поиск",
+    "js": false
+  },
+  "Search profiles": {
+    "uz": "Profillarni qidirish",
+    "ru": "Поиск профилей",
+    "js": false
+  },
+  "Search title, description, leader...": {
+    "uz": "Sarlavha, tavsif, rahbar bo‘yicha qidirish...",
+    "ru": "Поиск по названию, описанию, руководителю...",
+    "js": false
+  },
+  "Search username, name, phone, PIN...": {
+    "uz": "Login, ism, telefon, PIN bo‘yicha qidirish...",
+    "ru": "Поиск по логину, имени, телефону, PIN...",
+    "js": false
+  },
+  "Select branch": {
+    "uz": "Filialni tanlang",
+    "ru": "Выберите филиал",
+    "js": true
+  },
+  "Select branch first": {
+    "uz": "Avval filialni tanlang",
+    "ru": "Сначала выберите филиал",
+    "js": true
+  },
+  "Select organization": {
+    "uz": "Tashkilotni tanlang",
+    "ru": "Выберите организацию",
+    "js": false
+  },
+  "Select organization first": {
+    "uz": "Avval tashkilotni tanlang",
+    "ru": "Сначала выберите организацию",
+    "js": true
+  },
+  "Select organization first.": {
+    "uz": "Avval tashkilotni tanlang.",
+    "ru": "Сначала выберите организацию.",
+    "js": true
+  },
+  "Select organization first. Branches and leaders load automatically.": {
+    "uz": "Avval tashkilotni tanlang. Filiallar va rahbarlar avtomatik yuklanadi.",
+    "ru": "Сначала выберите организацию. Филиалы и руководители загрузятся автоматически.",
+    "js": false
+  },
+  "Select organization, branch and task leader.": {
+    "uz": "Tashkilot, filial va vazifa rahbarini tanlang.",
+    "ru": "Выберите организацию, филиал и руководителя задачи.",
+    "js": false
+  },
+  "Select task leader": {
+    "uz": "Vazifa rahbarini tanlang",
+    "ru": "Выберите руководителя задачи",
+    "js": true
+  },
+  "Showing": {
+    "uz": "Ko‘rsatilmoqda",
+    "ru": "Показано",
+    "js": true
+  },
+  "Start": {
+    "uz": "Boshlanish",
+    "ru": "Начало",
+    "js": false
+  },
+  "Start date": {
+    "uz": "Boshlanish sanasi",
+    "ru": "Дата начала",
+    "js": false
+  },
+  "Started": {
+    "uz": "Boshlangan",
+    "ru": "Начато",
+    "js": false
+  },
+  "Status": {
+    "uz": "Holat",
+    "ru": "Статус",
+    "js": false
+  },
+  "Task": {
+    "uz": "Vazifa",
+    "ru": "Задача",
+    "js": false
+  },
+  "Task Manager": {
+    "uz": "Task Manager",
+    "ru": "Task Manager",
+    "js": false
+  },
+  "Task cancelled": {
+    "uz": "Vazifa bekor qilingan",
+    "ru": "Задача отменена",
+    "js": true
+  },
+  "Task completed": {
+    "uz": "Vazifa bajarilgan",
+    "ru": "Задача завершена",
+    "js": true
+  },
+  "Task control": {
+    "uz": "Vazifalar nazorati",
+    "ru": "Контроль задач",
+    "js": false
+  },
+  "Task data not found.": {
+    "uz": "Vazifa ma’lumotlari topilmadi.",
+    "ru": "Данные задачи не найдены.",
+    "js": true
+  },
+  "Task description": {
+    "uz": "Vazifa tavsifi",
+    "ru": "Описание задачи",
+    "js": false
+  },
+  "Task details": {
+    "uz": "Vazifa tafsilotlari",
+    "ru": "Детали задачи",
+    "js": false
+  },
+  "Task editing": {
+    "uz": "Vazifani tahrirlash",
+    "ru": "Редактирование задачи",
+    "js": false
+  },
+  "Task leader": {
+    "uz": "Vazifa rahbari",
+    "ru": "Руководитель задачи",
+    "js": false
+  },
+  "Task leader rule": {
+    "uz": "Vazifa rahbari qoidasi",
+    "ru": "Правило руководителя задачи",
+    "js": false
+  },
+  "Task list": {
+    "uz": "Vazifalar ro‘yxati",
+    "ru": "Список задач",
+    "js": false
+  },
+  "Task title": {
+    "uz": "Vazifa nomi",
+    "ru": "Название задачи",
+    "js": false
+  },
+  "Tasks": {
+    "uz": "Vazifalar",
+    "ru": "Задачи",
+    "js": false
+  },
+  "Title": {
+    "uz": "Sarlavha",
+    "ru": "Название",
+    "js": false
+  },
+  "Total": {
+    "uz": "Jami",
+    "ru": "Всего",
+    "js": false
+  },
+  "Update task information, leader, dates and extended deadline.": {
+    "uz": "Vazifa ma’lumotlari, rahbari, sanalari va uzaytirilgan muddatini yangilang.",
+    "ru": "Обновите информацию о задаче, руководителя, даты и продлённый срок.",
+    "js": false
+  },
+  "Urgent": {
+    "uz": "Shoshilinch",
+    "ru": "Срочный",
+    "js": false
+  },
+  "View": {
+    "uz": "Ko‘rish",
+    "ru": "Просмотр",
+    "js": true
+  },
+  "Waiting for organization...": {
+    "uz": "Tashkilot kutilmoqda...",
+    "ru": "Ожидание организации...",
+    "js": true
+  },
+  "Why are you rejecting this review?": {
+    "uz": "Nima uchun bu taqrizni rad etyapsiz?",
+    "ru": "Почему вы отклоняете эту проверку?",
+    "js": true
+  },
+  "Workflow actions are locked. You can only delete this task.": {
+    "uz": "Ish jarayoni amallari bloklangan. Faqat vazifani o‘chirishingiz mumkin.",
+    "ru": "Действия рабочего процесса заблокированы. Вы можете только удалить эту задачу.",
+    "js": true
+  },
+  "of": {
+    "uz": "dan",
+    "ru": "из",
+    "js": true
+  },
+  "people": {
+    "uz": "kishi",
+    "ru": "чел.",
+    "js": true
+  },
+  "tasks found": {
+    "uz": "ta vazifa topildi",
+    "ru": "задач найдено",
+    "js": true
+  }
+}

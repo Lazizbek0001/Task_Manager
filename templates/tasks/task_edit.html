@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Edit Task | Task Manager{% endblock %}
+{% block title %}{% translate "Edit Task" %} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,22 +11,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-pen text-sky-300"></i>
-                    Task editing
+                    {% translate "Task editing" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    Edit
-                    <span class="gradient-text">Task</span>
+                    {% translate "Edit task" %}
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Update task information, leader, dates and extended deadline.
+                    {% translate "Update task information, leader, dates and extended deadline." %}
                 </p>
             </div>
 
             <a href="{% url 'task_list' %}" class="btn-soft">
                 <i class="fa-solid fa-arrow-left"></i>
-                Back to Tasks
+                {% translate "Back to Tasks" %}
             </a>
         </div>
     </div>
@@ -37,15 +37,15 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Main information</h2>
+                    <h2 class="text-2xl font-black">{% translate "Main information" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Basic task title and description.
+                        {% translate "Basic task title and description." %}
                     </p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Title <span class="text-red-300">*</span>
+                        {% translate "Title" %} <span class="text-red-300">*</span>
                     </label>
 
                     <input
@@ -59,7 +59,7 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Description
+                        {% translate "Description" %}
                     </label>
 
                     <textarea
@@ -72,16 +72,16 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Dates</h2>
+                    <h2 class="text-2xl font-black">{% translate "Dates" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Extended date is used when the deadline is moved forward.
+                        {% translate "Extended date is used when the deadline is moved forward." %}
                     </p>
                 </div>
 
                 <div class="grid md:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Start date
+                            {% translate "Start date" %}
                         </label>
 
                         <input
@@ -94,7 +94,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Due date
+                            {% translate "Due date" %}
                         </label>
 
                         <input
@@ -107,7 +107,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Extended date
+                            {% translate "Extended date" %}
                         </label>
 
                         <input
@@ -121,7 +121,7 @@
 
                 <div class="glass rounded-3xl p-4 text-sm text-slate-300">
                     <i class="fa-solid fa-circle-info text-sky-300 mr-2"></i>
-                    Extended date must be the same as or later than the due date.
+                    {% translate "Extended date must be the same as or later than the due date." %}
                 </div>
             </div>
 
@@ -131,19 +131,19 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Scope</h2>
+                    <h2 class="text-2xl font-black">{% translate "Scope" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Select organization first. Branches and leaders load automatically.
+                        {% translate "Select organization first. Branches and leaders load automatically." %}
                     </p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Organization <span class="text-red-300">*</span>
+                        {% translate "Organization" %} <span class="text-red-300">*</span>
                     </label>
 
                     <select id="organizationSelect" name="organization" class="input-liquid" required>
-                        <option value="">Select organization</option>
+                        <option value="">{% translate "Select organization" %}</option>
 
                         {% for organization in organizations %}
                             <option
@@ -158,7 +158,7 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Branch <span class="text-red-300">*</span>
+                        {% translate "Branch" %} <span class="text-red-300">*</span>
                     </label>
 
                     <select
@@ -169,13 +169,13 @@
                         required
                         disabled
                     >
-                        <option value="">Select organization first</option>
+                        <option value="">{% translate "Select organization first" %}</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Task leader <span class="text-red-300">*</span>
+                        {% translate "Task leader" %} <span class="text-red-300">*</span>
                     </label>
 
                     <select
@@ -186,34 +186,34 @@
                         required
                         disabled
                     >
-                        <option value="">Select branch first</option>
+                        <option value="">{% translate "Select branch first" %}</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Priority
+                        {% translate "Priority" %}
                     </label>
 
                     <select name="priority" class="input-liquid">
-                        <option value="low" {% if task.priority == "low" %}selected{% endif %}>Low</option>
-                        <option value="normal" {% if task.priority == "normal" %}selected{% endif %}>Normal</option>
-                        <option value="high" {% if task.priority == "high" %}selected{% endif %}>High</option>
-                        <option value="urgent" {% if task.priority == "urgent" %}selected{% endif %}>Urgent</option>
+                        <option value="low" {% if task.priority == "low" %}selected{% endif %}>{% translate "Low" %}</option>
+                        <option value="normal" {% if task.priority == "normal" %}selected{% endif %}>{% translate "Normal" %}</option>
+                        <option value="high" {% if task.priority == "high" %}selected{% endif %}>{% translate "High" %}</option>
+                        <option value="urgent" {% if task.priority == "urgent" %}selected{% endif %}>{% translate "Urgent" %}</option>
                     </select>
                 </div>
             </div>
 
             <div class="glass liquid-card p-6 space-y-4">
-                <h2 class="text-2xl font-black">Current status</h2>
+                <h2 class="text-2xl font-black">{% translate "Current status" %}</h2>
 
                 <div class="glass rounded-3xl p-4">
-                    <p class="text-sm text-slate-400">Status</p>
+                    <p class="text-sm text-slate-400">{% translate "Status" %}</p>
                     <p class="font-bold mt-1">{{ task.get_status_display }}</p>
                 </div>
 
                 <div class="glass rounded-3xl p-4">
-                    <p class="text-sm text-slate-400">Created by</p>
+                    <p class="text-sm text-slate-400">{% translate "Created by" %}</p>
                     <p class="font-bold mt-1">
                         {% if task.created_by %}
                             {{ task.created_by.full_name }}
@@ -226,12 +226,12 @@
                 <div class="pt-4 border-t border-white/10 space-y-3">
                     <button type="submit" class="btn-liquid w-full">
                         <i class="fa-solid fa-check"></i>
-                        Save Changes
+                        {% translate "Save Changes" %}
                     </button>
 
                     <a href="{% url 'task_list' %}" class="btn-soft w-full">
                         <i class="fa-solid fa-xmark"></i>
-                        Cancel
+                        {% translate "Cancel" %}
                     </a>
                 </div>
             </div>
@@ -278,15 +278,15 @@
         const organizationId = organizationSelect.value;
         const selectedBranchId = branchSelect.dataset.selectedBranch || "";
 
-        setLeaderEmpty("Select branch first");
+        setLeaderEmpty(t('Select branch first'));
 
         if (!organizationId) {
-            setBranchEmpty("Select organization first");
+            setBranchEmpty(t('Select organization first'));
             return;
         }
 
         branchSelect.disabled = true;
-        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+        branchSelect.innerHTML = `<option value="">${t('Loading branches...')}</option>`;
 
         try {
             const response = await fetch(`${branchesJsonUrl}?organization_id=${encodeURIComponent(organizationId)}`, {
@@ -303,12 +303,12 @@
             const branches = data.branches || [];
 
             if (!branches.length) {
-                setBranchEmpty("No branches found");
+                setBranchEmpty(t('No branches found'));
                 return;
             }
 
             branchSelect.disabled = false;
-            branchSelect.innerHTML = `<option value="">Select branch</option>`;
+            branchSelect.innerHTML = `<option value="">${t('Select branch')}</option>`;
 
             branches.forEach(branch => {
                 const option = document.createElement("option");
@@ -327,7 +327,7 @@
             }
 
         } catch (error) {
-            setBranchEmpty("Could not load branches");
+            setBranchEmpty(t('Could not load branches'));
         }
     }
 
@@ -337,12 +337,12 @@
         const selectedLeaderId = leaderSelect.dataset.selectedLeader || "";
 
         if (!organizationId || !branchId) {
-            setLeaderEmpty("Select branch first");
+            setLeaderEmpty(t('Select branch first'));
             return;
         }
 
         leaderSelect.disabled = true;
-        leaderSelect.innerHTML = `<option value="">Loading leaders...</option>`;
+        leaderSelect.innerHTML = `<option value="">${t('Loading leaders...')}</option>`;
 
         try {
             const params = new URLSearchParams();
@@ -364,17 +364,17 @@
             const profiles = data.profiles || [];
 
             if (!profiles.length) {
-                setLeaderEmpty("No profiles found");
+                setLeaderEmpty(t('No profiles found'));
                 return;
             }
 
             leaderSelect.disabled = false;
-            leaderSelect.innerHTML = `<option value="">Select task leader</option>`;
+            leaderSelect.innerHTML = `<option value="">${t('Select task leader')}</option>`;
 
             profiles.forEach(profile => {
                 const option = document.createElement("option");
                 option.value = profile.id;
-                option.textContent = profile.full_name || profile.username || `Profile #${profile.id}`;
+                option.textContent = profile.full_name || profile.username || `${t('Profile')} #${profile.id}`;
 
                 if (String(profile.id) === String(selectedLeaderId)) {
                     option.selected = true;
@@ -384,7 +384,7 @@
             });
 
         } catch (error) {
-            setLeaderEmpty("Could not load profiles");
+            setLeaderEmpty(t('Could not load profiles'));
         }
     }
 

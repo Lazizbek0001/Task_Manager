@@ -1,0 +1,412 @@
+{
+  "AI": {
+    "uz": "AI",
+    "ru": "ИИ",
+    "js": true
+  },
+  "AI Assistant": {
+    "uz": "AI yordamchi",
+    "ru": "ИИ-ассистент",
+    "js": false
+  },
+  "AI Check": {
+    "uz": "AI tekshiruvi",
+    "ru": "Проверка ИИ",
+    "js": false
+  },
+  "AI checks task evidence and recommends a decision. Admin still makes the final choice.": {
+    "uz": "AI vazifa dalillarini tekshiradi va qaror tavsiya qiladi. Yakuniy qarorni baribir admin qabul qiladi.",
+    "ru": "ИИ проверяет подтверждения по задаче и рекомендует решение. Окончательное решение принимает администратор.",
+    "js": false
+  },
+  "AI is checking submitted evidence...": {
+    "uz": "AI topshirilgan dalillarni tekshirmoqda...",
+    "ru": "ИИ проверяет предоставленные подтверждения...",
+    "js": true
+  },
+  "AI review URL is missing from JSON response.": {
+    "uz": "JSON javobida AI tekshiruv URL manzili yo‘q.",
+    "ru": "В JSON-ответе отсутствует URL проверки ИИ.",
+    "js": true
+  },
+  "AI review completed.": {
+    "uz": "AI tekshiruvi yakunlandi.",
+    "ru": "Проверка ИИ завершена.",
+    "js": true
+  },
+  "AI review failed.": {
+    "uz": "AI tekshiruvi muvaffaqiyatsiz tugadi.",
+    "ru": "Не удалось выполнить проверку ИИ.",
+    "js": true
+  },
+  "Accepted": {
+    "uz": "Qabul qilgan",
+    "ru": "Приняли",
+    "js": false
+  },
+  "Action failed.": {
+    "uz": "Amal bajarilmadi.",
+    "ru": "Не удалось выполнить действие.",
+    "js": true
+  },
+  "Admin": {
+    "uz": "Admin",
+    "ru": "Админ",
+    "js": true
+  },
+  "Approve & Complete": {
+    "uz": "Tasdiqlash va yakunlash",
+    "ru": "Одобрить и завершить",
+    "js": false
+  },
+  "Approve this task and mark it completed?": {
+    "uz": "Bu vazifani tasdiqlab, yakunlangan deb belgilaysizmi?",
+    "ru": "Одобрить эту задачу и отметить её завершённой?",
+    "js": true
+  },
+  "Approving calls your existing complete endpoint. Rejecting sends an admin comment.": {
+    "uz": "Tasdiqlash mavjud yakunlash endpointini chaqiradi. Rad etish admin izohini yuboradi.",
+    "ru": "Одобрение вызывает существующий endpoint завершения. Отклонение отправляет комментарий администратора.",
+    "js": false
+  },
+  "Attachment": {
+    "uz": "Fayl",
+    "ru": "Вложение",
+    "js": true
+  },
+  "Attachments": {
+    "uz": "Biriktirilgan fayllar",
+    "ru": "Вложения",
+    "js": false
+  },
+  "Branch": {
+    "uz": "Filial",
+    "ru": "Филиал",
+    "js": true
+  },
+  "Check submitted tasks, view comments and attachments, run AI analysis, then approve or reject the review.": {
+    "uz": "Topshirilgan vazifalarni tekshiring, izohlar va fayllarni ko‘ring, AI tahlilini ishga tushiring, so‘ng tekshiruvni tasdiqlang yoki rad eting.",
+    "ru": "Проверяйте отправленные задачи, просматривайте комментарии и вложения, запускайте анализ ИИ, затем одобряйте или отклоняйте проверку.",
+    "js": false
+  },
+  "Checked at": {
+    "uz": "Tekshirilgan vaqt:",
+    "ru": "Проверено:",
+    "js": true
+  },
+  "Close": {
+    "uz": "Yopish",
+    "ru": "Закрыть",
+    "js": false
+  },
+  "Comments": {
+    "uz": "Izohlar",
+    "ru": "Комментарии",
+    "js": false
+  },
+  "Could not load review tasks.": {
+    "uz": "Tekshiruv vazifalarini yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить задачи на проверку.",
+    "js": true
+  },
+  "Created by": {
+    "uz": "Yaratgan",
+    "ru": "Создал",
+    "js": false
+  },
+  "Dates": {
+    "uz": "Sanalar",
+    "ru": "Даты",
+    "js": false
+  },
+  "Decision": {
+    "uz": "Qaror",
+    "ru": "Решение",
+    "js": false
+  },
+  "Details": {
+    "uz": "Batafsil",
+    "ru": "Подробнее",
+    "js": true
+  },
+  "Due": {
+    "uz": "Muddat",
+    "ru": "Срок",
+    "js": false
+  },
+  "End": {
+    "uz": "Tugash",
+    "ru": "Окончание",
+    "js": false
+  },
+  "End date": {
+    "uz": "Tugash sanasi",
+    "ru": "Дата окончания",
+    "js": true
+  },
+  "Error loading review tasks.": {
+    "uz": "Tekshiruv vazifalarini yuklashda xatolik.",
+    "ru": "Ошибка загрузки задач на проверку.",
+    "js": true
+  },
+  "Extended": {
+    "uz": "Uzaytirilgan",
+    "ru": "Продлён",
+    "js": false
+  },
+  "Leader": {
+    "uz": "Rahbar",
+    "ru": "Руководитель",
+    "js": false
+  },
+  "Loading pagination...": {
+    "uz": "Sahifalash yuklanmoqda...",
+    "ru": "Загрузка пагинации...",
+    "js": false
+  },
+  "Loading people...": {
+    "uz": "Odamlar yuklanmoqda...",
+    "ru": "Загрузка участников...",
+    "js": false
+  },
+  "Loading review tasks...": {
+    "uz": "Tekshiruv vazifalari yuklanmoqda...",
+    "ru": "Загрузка задач на проверку...",
+    "js": true
+  },
+  "Model": {
+    "uz": "Model",
+    "ru": "Модель",
+    "js": true
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее",
+    "js": false
+  },
+  "No assignees found.": {
+    "uz": "Ijrochilar topilmadi.",
+    "ru": "Исполнители не найдены.",
+    "js": true
+  },
+  "No attachments uploaded.": {
+    "uz": "Fayllar yuklanmagan.",
+    "ru": "Вложения не загружены.",
+    "js": true
+  },
+  "No attachments.": {
+    "uz": "Fayllar yo‘q.",
+    "ru": "Вложений нет.",
+    "js": false
+  },
+  "No comments found.": {
+    "uz": "Izohlar topilmadi.",
+    "ru": "Комментарии не найдены.",
+    "js": true
+  },
+  "No comments.": {
+    "uz": "Izohlar yo‘q.",
+    "ru": "Комментариев нет.",
+    "js": false
+  },
+  "No reasons returned.": {
+    "uz": "Sabablar qaytarilmadi.",
+    "ru": "Причины не указаны.",
+    "js": true
+  },
+  "No risks returned.": {
+    "uz": "Xavflar qaytarilmadi.",
+    "ru": "Риски не указаны.",
+    "js": true
+  },
+  "No tasks are waiting for review.": {
+    "uz": "Tekshiruv kutayotgan vazifalar yo‘q.",
+    "ru": "Нет задач, ожидающих проверки.",
+    "js": true
+  },
+  "Organization": {
+    "uz": "Tashkilot",
+    "ru": "Организация",
+    "js": true
+  },
+  "People": {
+    "uz": "Odamlar",
+    "ru": "Участники",
+    "js": true
+  },
+  "Per page": {
+    "uz": "Sahifada",
+    "ru": "На странице",
+    "js": false
+  },
+  "Prev": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Progress": {
+    "uz": "Jarayon",
+    "ru": "Прогресс",
+    "js": false
+  },
+  "Reasons": {
+    "uz": "Sabablar",
+    "ru": "Причины",
+    "js": true
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить",
+    "js": false
+  },
+  "Reject comment is required.": {
+    "uz": "Rad etish izohi majburiy.",
+    "ru": "Требуется комментарий к отклонению.",
+    "js": true
+  },
+  "Reject to In Progress": {
+    "uz": "Jarayonga qaytarish",
+    "ru": "Вернуть в работу",
+    "js": false
+  },
+  "Review control": {
+    "uz": "Tekshiruv nazorati",
+    "ru": "Контроль проверки",
+    "js": false
+  },
+  "Review decision is based on submitted evidence: comments and attachments.": {
+    "uz": "Tekshiruv qarori topshirilgan dalillarga asoslanadi: izohlar va fayllar.",
+    "ru": "Решение по проверке основано на предоставленных подтверждениях: комментариях и вложениях.",
+    "js": false
+  },
+  "Reviews": {
+    "uz": "tekshiruvlari",
+    "ru": "на проверке",
+    "js": false
+  },
+  "Risks": {
+    "uz": "Xavflar",
+    "ru": "Риски",
+    "js": true
+  },
+  "Search": {
+    "uz": "Qidirish",
+    "ru": "Поиск",
+    "js": false
+  },
+  "Search by title, description, leader, branch...": {
+    "uz": "Sarlavha, tavsif, rahbar, filial bo‘yicha qidirish...",
+    "ru": "Поиск по названию, описанию, руководителю, филиалу...",
+    "js": false
+  },
+  "Showing": {
+    "uz": "Ko‘rsatilmoqda",
+    "ru": "Показано",
+    "js": true
+  },
+  "Start": {
+    "uz": "Boshlanish",
+    "ru": "Начало",
+    "js": false
+  },
+  "Started": {
+    "uz": "Boshlagan",
+    "ru": "Начали",
+    "js": false
+  },
+  "Suggested admin comment": {
+    "uz": "Tavsiya etilgan admin izohi",
+    "ru": "Предлагаемый комментарий администратора",
+    "js": true
+  },
+  "Summary": {
+    "uz": "Xulosa",
+    "ru": "Резюме",
+    "js": true
+  },
+  "System": {
+    "uz": "Tizim",
+    "ru": "Система",
+    "js": true
+  },
+  "Task": {
+    "uz": "Vazifa",
+    "ru": "Задачи",
+    "js": false
+  },
+  "Task Manager": {
+    "uz": "Vazifalar menejeri",
+    "ru": "Менеджер задач",
+    "js": false
+  },
+  "Task Reviews": {
+    "uz": "Vazifa tekshiruvlari",
+    "ru": "Проверка задач",
+    "js": false
+  },
+  "Task approved and completed.": {
+    "uz": "Vazifa tasdiqlandi va yakunlandi.",
+    "ru": "Задача одобрена и завершена.",
+    "js": true
+  },
+  "Task data not found.": {
+    "uz": "Vazifa ma’lumotlari topilmadi.",
+    "ru": "Данные задачи не найдены.",
+    "js": true
+  },
+  "Task rejected.": {
+    "uz": "Vazifa rad etildi.",
+    "ru": "Задача отклонена.",
+    "js": true
+  },
+  "Total": {
+    "uz": "Jami",
+    "ru": "Всего",
+    "js": false
+  },
+  "Uploaded by": {
+    "uz": "Yuklagan:",
+    "ru": "Загрузил:",
+    "js": true
+  },
+  "Waiting for review": {
+    "uz": "Tekshiruv kutilmoqda",
+    "ru": "Ожидают проверки",
+    "js": false
+  },
+  "Why are you rejecting this task?": {
+    "uz": "Nega bu vazifani rad etyapsiz?",
+    "ru": "Почему вы отклоняете эту задачу?",
+    "js": true
+  },
+  "comments": {
+    "uz": "izoh",
+    "ru": "комментариев",
+    "js": true
+  },
+  "confidence": {
+    "uz": "ishonch",
+    "ru": "уверенность",
+    "js": true
+  },
+  "files": {
+    "uz": "fayl",
+    "ru": "файлов",
+    "js": true
+  },
+  "of": {
+    "uz": "dan",
+    "ru": "из",
+    "js": true
+  },
+  "people": {
+    "uz": "kishi",
+    "ru": "чел.",
+    "js": true
+  },
+  "review tasks found": {
+    "uz": "ta tekshiruv vazifasi topildi",
+    "ru": "задач на проверке найдено",
+    "js": true
+  }
+}

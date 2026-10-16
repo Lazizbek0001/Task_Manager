@@ -1,13 +1,14 @@
 # profiles/models.py
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import User
 
 from organizations.models import Branch, Organization
 
 ROLE_CHOICES = (
-    ("organization_admin", "Organization Admin"),
-    ("branch_admin", "Branch Admin"),
-    ("member", "Member"),
+    ("organization_admin", _("Organization Admin")),
+    ("branch_admin", _("Branch Admin")),
+    ("member", _("Member")),
 )
 
 class Profile(models.Model):

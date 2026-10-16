@@ -1,4 +1,5 @@
 from datetime import datetime
+from django.utils.translation import gettext as _
 from django.db import transaction
 
 from django.contrib import messages
@@ -57,24 +58,24 @@ def task_create(request):
         task_leader = Profile.objects.filter(id=task_leader_id).first() if task_leader_id else None
 
         if not title:
-            messages.error(request, "Task title is required.")
+            messages.error(request, _("Task title is required."))
             return redirect("task_create")
 
         if not organization:
-            messages.error(request, "Organization is required.")
+            messages.error(request, _("Organization is required."))
             return redirect("task_create")
 
         if branch and branch.organization_id != organization.id:
-            messages.error(request, "Selected branch does not belong to selected organization.")
+            messages.error(request, _("Selected branch does not belong to selected organization."))
             return redirect("task_create")
 
         if task_leader:
             if task_leader.organization_id != organization.id:
-                messages.error(request, "Task leader must belong to selected organization.")
+                messages.error(request, _("Task leader must belong to selected organization."))
                 return redirect("task_create")
 
             if branch and task_leader.branch_id != branch.id:
-                messages.error(request, "Task leader must belong to selected branch.")
+                messages.error(request, _("Task leader must belong to selected branch."))
                 return redirect("task_create")
 
         created_by = None
@@ -122,7 +123,7 @@ def task_create(request):
                 kind="task",
             )
 
-        messages.success(request, "Task created successfully.")
+        messages.success(request, _("Task created successfully."))
         return redirect("task_list")
 
     return render(request, "tasks/task_form.html", {
@@ -155,7 +156,7 @@ def task_assign(request, pk):
 
 
     if task.status == 'completed':
-        messages.success(request, "You cannot assign users to the completed task.")
+        messages.success(request, _("You cannot assign users to the completed task."))
         return redirect("home")
 
     current_assignee_ids = list(
@@ -193,7 +194,7 @@ def task_assign(request, pk):
                 kind="task",
             )
 
-        messages.success(request, "Task assignments updated successfully.")
+        messages.success(request, _("Task assignments updated successfully."))
         return redirect("task_list")
 
     return render(request, "tasks/task_assign.html", {
@@ -217,15 +218,15 @@ def task_cancel(request, pk):
                     return redirect('home')
 
     if request.method != "POST":
-        messages.error(request, "Invalid cancel request.")
+        messages.error(request, _("Invalid cancel request."))
         return redirect("task_list")
 
     if task.status == "completed":
-        messages.error(request, "Completed task cannot be cancelled.")
+        messages.error(request, _("Completed task cannot be cancelled."))
         return redirect("task_list")
 
     if task.status == "cancelled":
-        messages.error(request, "Task is already cancelled.")
+        messages.error(request, _("Task is already cancelled."))
         return redirect("task_list")
 
     cancelled_by = None
@@ -242,7 +243,7 @@ def task_cancel(request, pk):
             kind="task",
         )
 
-    messages.success(request, "Task cancelled successfully.")
+    messages.success(request, _("Task cancelled successfully."))
     return redirect("task_list")
 
 @login_required(login_url="login")
@@ -250,7 +251,7 @@ def task_complete(request, pk):
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid complete request.",
+            "message": _("Invalid complete request."),
         }, status=400)
 
     task = get_object_or_404(
@@ -274,7 +275,7 @@ def task_complete(request, pk):
     if not access and not sup:
         return JsonResponse({
             "success": False,
-            "message": "You do not have permission to complete this task.",
+            "message": _("You do not have permission to complete this task."),
         }, status=403)
 
     if not sup:
@@ -283,32 +284,32 @@ def task_complete(request, pk):
                 if task.branch_id != access["branch"]:
                     return JsonResponse({
                         "success": False,
-                        "message": "You cannot complete tasks from another branch.",
+                        "message": _("You cannot complete tasks from another branch."),
                     }, status=403)
 
             elif access.get("org"):
                 if task.organization_id != access["org"]:
                     return JsonResponse({
                         "success": False,
-                        "message": "You cannot complete tasks from another organization.",
+                        "message": _("You cannot complete tasks from another organization."),
                     }, status=403)
 
     if task.status == "completed":
         return JsonResponse({
             "success": False,
-            "message": "Task is already completed.",
+            "message": _("Task is already completed."),
         }, status=400)
 
     if task.status == "cancelled":
         return JsonResponse({
             "success": False,
-            "message": "Cancelled task cannot be completed.",
+            "message": _("Cancelled task cannot be completed."),
         }, status=400)
 
     if task.status != "review":
         return JsonResponse({
             "success": False,
-            "message": "Only tasks in review can be completed.",
+            "message": _("Only tasks in review can be completed."),
         }, status=400)
 
     from home.rewards import award_coins
@@ -379,7 +380,7 @@ def task_complete(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": "Task approved and completed. Coins were awarded.",
+        "message": _("Task approved and completed. Coins were awarded."),
         "task_id": task.id,
         "new_status": task.status,
         "new_status_display": task.get_status_display(),
@@ -392,7 +393,7 @@ def task_delete(request, pk):
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid delete request.",
+            "message": _("Invalid delete request."),
         }, status=400)
 
     task = get_object_or_404(Task, pk=pk)
@@ -411,7 +412,7 @@ def task_delete(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": "Task has been deleted!",
+        "message": _("Task has been deleted!"),
         "task_id": pk,
     })
 
@@ -421,7 +422,7 @@ def task_reject_review(request, pk):
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid reject request.",
+            "message": _("Invalid reject request."),
         }, status=400)
 
     user_profile = getattr(request.user, "profile", None)
@@ -430,13 +431,13 @@ def task_reject_review(request, pk):
         if not user_profile:
             return JsonResponse({
                 "success": False,
-                "message": "Your user does not have a profile.",
+                "message": _("Your user does not have a profile."),
             }, status=403)
 
         if user_profile.role not in ["organization_admin", "branch_admin"]:
             return JsonResponse({
                 "success": False,
-                "message": "Only admin can reject reviewed tasks.",
+                "message": _("Only admin can reject reviewed tasks."),
             }, status=403)
 
     task = get_object_or_404(Task, pk=pk)
@@ -444,7 +445,7 @@ def task_reject_review(request, pk):
     if task.status != "review":
         return JsonResponse({
             "success": False,
-            "message": "Only tasks in review can be rejected.",
+            "message": _("Only tasks in review can be rejected."),
         }, status=400)
 
     comment_body = request.POST.get("comment", "").strip()
@@ -452,7 +453,7 @@ def task_reject_review(request, pk):
     if not comment_body:
         return JsonResponse({
             "success": False,
-            "message": "Reject comment is required.",
+            "message": _("Reject comment is required."),
         }, status=400)
 
     with transaction.atomic():
@@ -513,7 +514,7 @@ def task_reject_review(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": "Review rejected. Task moved back to in progress.",
+        "message": _("Review rejected. Task moved back to in progress."),
         "task_id": task.id,
         "new_status": task.status,
         "new_status_display": task.get_status_display(),
@@ -543,7 +544,7 @@ def task_edit(request, pk):
     )
 
     if task.status in ["completed", "cancelled"]:
-        messages.error(request, "Completed or cancelled tasks cannot be edited.")
+        messages.error(request, _("Completed or cancelled tasks cannot be edited."))
         return redirect("task_list")
 
     request_profile = get_request_profile(request)
@@ -554,7 +555,7 @@ def task_edit(request, pk):
         allowed_organizations = organizations
     else:
         if not request_profile:
-            messages.error(request, "Your user does not have a profile.")
+            messages.error(request, _("Your user does not have a profile."))
             return redirect("task_list")
 
         if request_profile.role == "organization_admin":
@@ -564,7 +565,7 @@ def task_edit(request, pk):
             allowed_organizations = organizations.filter(id=request_profile.organization_id)
 
         else:
-            messages.error(request, "You do not have permission to edit tasks.")
+            messages.error(request, _("You do not have permission to edit tasks."))
             return redirect("home")
 
     if request.method == "POST":
@@ -582,13 +583,13 @@ def task_edit(request, pk):
         extended_date = parse_date_or_none(request.POST.get("extended_date"))
 
         if not title:
-            messages.error(request, "Task title is required.")
+            messages.error(request, _("Task title is required."))
             return redirect("task_edit", pk=task.pk)
 
         organization = allowed_organizations.filter(id=organization_id).first()
 
         if not organization:
-            messages.error(request, "Valid organization is required.")
+            messages.error(request, _("Valid organization is required."))
             return redirect("task_edit", pk=task.pk)
 
         branch = Branch.objects.filter(
@@ -598,12 +599,12 @@ def task_edit(request, pk):
         ).first()
 
         if not branch:
-            messages.error(request, "Valid branch is required.")
+            messages.error(request, _("Valid branch is required."))
             return redirect("task_edit", pk=task.pk)
 
         if not request.user.is_superuser:
             if request_profile.role == "branch_admin" and branch.id != request_profile.branch_id:
-                messages.error(request, "You can edit tasks only inside your branch.")
+                messages.error(request, _("You can edit tasks only inside your branch."))
                 return redirect("task_edit", pk=task.pk)
 
         task_leader = Profile.objects.filter(
@@ -613,18 +614,18 @@ def task_edit(request, pk):
         ).first()
 
         if not task_leader:
-            messages.error(request, "Valid task leader is required.")
+            messages.error(request, _("Valid task leader is required."))
             return redirect("task_edit", pk=task.pk)
 
         if priority not in ["low", "normal", "high", "urgent"]:
             priority = "normal"
 
         if start_date and due_date and start_date > due_date:
-            messages.error(request, "Start date cannot be after due date.")
+            messages.error(request, _("Start date cannot be after due date."))
             return redirect("task_edit", pk=task.pk)
 
         if extended_date and due_date and extended_date < due_date:
-            messages.error(request, "Extended date cannot be earlier than due date.")
+            messages.error(request, _("Extended date cannot be earlier than due date."))
             return redirect("task_edit", pk=task.pk)
 
         task.title = title
@@ -650,7 +651,7 @@ def task_edit(request, pk):
             "updated",
         ])
 
-        messages.success(request, "Task updated successfully.")
+        messages.success(request, _("Task updated successfully."))
         return redirect("task_list")
 
     return render(request, "tasks/task_edit.html", {

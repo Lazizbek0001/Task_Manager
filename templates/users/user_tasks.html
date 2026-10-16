@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}My Tasks | Task Manager{% endblock %}
+{% block title %}{% translate "My Tasks" %} | W-coin{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/user_tasks.css' %}">
@@ -19,28 +20,27 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-clipboard-check text-sky-300"></i>
-                    User workspace
+                    {% translate "User workspace" %}
                 </div>
 
                 <h1 class="user-tasks-title">
-                    My
-                    <span class="gradient-text">Tasks</span>
+                    {% translate "My tasks" %}
                 </h1>
 
                 <p class="user-tasks-subtitle">
-                    View your assigned tasks and monitor tasks where you are the leader.
+                    {% translate "View your assigned tasks and monitor tasks where you are the leader." %}
                 </p>
 
                 <div class="profile-pill">
                     <i class="fa-solid fa-user"></i>
-                    <span>Profile:</span>
+                    <span>{% translate "Profile:" %}</span>
                     <strong>{{ profile.full_name }}</strong>
                 </div>
             </div>
 
             <button type="button" id="refreshAllBtn" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
-                Refresh
+                {% translate "Refresh" %}
             </button>
         </div>
     </div>
@@ -51,9 +51,9 @@
             <div class="panel-header">
                 <div class="panel-header-top">
                     <div>
-                        <h2>Assigned to me</h2>
+                        <h2>{% translate "Assigned to me" %}</h2>
                         <p id="assignmentInfo">
-                            Loading assigned tasks...
+                            {% translate "Loading assigned tasks..." %}
                         </p>
                     </div>
 
@@ -67,22 +67,22 @@
                         id="assignmentSearchInput"
                         type="text"
                         class="input-liquid"
-                        placeholder="Search assigned tasks..."
+                        placeholder="{% translate 'Search assigned tasks...' %}"
                     >
 
                     <select id="assignmentStatusFilter" class="input-liquid">
-                        <option value="">All statuses</option>
-                        <option value="assigned">Assigned</option>
-                        <option value="accepted">Accepted</option>
-                        <option value="in_progress">In Progress</option>
-                        <option value="done">Done</option>
+                        <option value="">{% translate "All statuses" %}</option>
+                        <option value="assigned">{% translate "Assigned" %}</option>
+                        <option value="accepted">{% translate "Accepted" %}</option>
+                        <option value="in_progress">{% translate "In Progress" %}</option>
+                        <option value="done">{% translate "Done" %}</option>
                     </select>
 
                     <select id="assignmentPerPageSelect" class="input-liquid">
-                        <option value="5">5 per page</option>
-                        <option value="10" selected>10 per page</option>
-                        <option value="20">20 per page</option>
-                        <option value="50">50 per page</option>
+                        <option value="5">{% translate "5 per page" %}</option>
+                        <option value="10" selected>{% translate "10 per page" %}</option>
+                        <option value="20">{% translate "20 per page" %}</option>
+                        <option value="50">{% translate "50 per page" %}</option>
                     </select>
                 </div>
             </div>
@@ -90,25 +90,25 @@
             <div id="assignmentList" class="task-feed">
                 <div class="task-state-card">
                     <i class="fa-solid fa-spinner fa-spin"></i>
-                    <p>Loading assigned tasks...</p>
+                    <p>{% translate "Loading assigned tasks..." %}</p>
                 </div>
             </div>
 
             <div class="panel-pagination">
                 <div id="assignmentPaginationInfo" class="pagination-info">
-                    Loading pagination...
+                    {% translate "Loading pagination..." %}
                 </div>
 
                 <div class="pagination-buttons">
                     <button id="assignmentPrevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                         <i class="fa-solid fa-chevron-left"></i>
-                        Prev
+                        {% translate "Prev" %}
                     </button>
 
                     <div id="assignmentPageNumbers" class="page-numbers"></div>
 
                     <button id="assignmentNextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                        Next
+                        {% translate "Next" %}
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
                 </div>
@@ -119,9 +119,9 @@
             <div class="panel-header">
                 <div class="panel-header-top">
                     <div>
-                        <h2>Tasks I lead</h2>
+                        <h2>{% translate "Tasks I lead" %}</h2>
                         <p id="leadingInfo">
-                            Loading leading tasks...
+                            {% translate "Loading leading tasks..." %}
                         </p>
                     </div>
 
@@ -135,23 +135,23 @@
                         id="leadingSearchInput"
                         type="text"
                         class="input-liquid"
-                        placeholder="Search leading tasks..."
+                        placeholder="{% translate 'Search leading tasks...' %}"
                     >
 
                     <select id="leadingStatusFilter" class="input-liquid">
-                        <option value="">All statuses</option>
-                        <option value="new">New</option>
-                        <option value="in_progress">In Progress</option>
-                        <option value="review">Review</option>
-                        <option value="completed">Completed</option>
-                        <option value="cancelled">Cancelled</option>
+                        <option value="">{% translate "All statuses" %}</option>
+                        <option value="new">{% translate "New" %}</option>
+                        <option value="in_progress">{% translate "In Progress" %}</option>
+                        <option value="review">{% translate "Review" %}</option>
+                        <option value="completed">{% translate "Completed" %}</option>
+                        <option value="cancelled">{% translate "Cancelled" %}</option>
                     </select>
 
                     <select id="leadingPerPageSelect" class="input-liquid">
-                        <option value="5">5 per page</option>
-                        <option value="10" selected>10 per page</option>
-                        <option value="20">20 per page</option>
-                        <option value="50">50 per page</option>
+                        <option value="5">{% translate "5 per page" %}</option>
+                        <option value="10" selected>{% translate "10 per page" %}</option>
+                        <option value="20">{% translate "20 per page" %}</option>
+                        <option value="50">{% translate "50 per page" %}</option>
                     </select>
                 </div>
             </div>
@@ -159,25 +159,25 @@
             <div id="leadingList" class="task-feed">
                 <div class="task-state-card">
                     <i class="fa-solid fa-spinner fa-spin"></i>
-                    <p>Loading leading tasks...</p>
+                    <p>{% translate "Loading leading tasks..." %}</p>
                 </div>
             </div>
 
             <div class="panel-pagination">
                 <div id="leadingPaginationInfo" class="pagination-info">
-                    Loading pagination...
+                    {% translate "Loading pagination..." %}
                 </div>
 
                 <div class="pagination-buttons">
                     <button id="leadingPrevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                         <i class="fa-solid fa-chevron-left"></i>
-                        Prev
+                        {% translate "Prev" %}
                     </button>
 
                     <div id="leadingPageNumbers" class="page-numbers"></div>
 
                     <button id="leadingNextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                        Next
+                        {% translate "Next" %}
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
                 </div>

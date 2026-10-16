@@ -1,6 +1,7 @@
 import random
 
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 
 from profiles.models import Profile
@@ -12,10 +13,10 @@ def generate_link_code():
 
 class Notification(models.Model):
     KIND_CHOICES = (
-        ("task", "Task"),
-        ("prize", "Prize"),
-        ("coin", "Coin"),
-        ("system", "System"),
+        ("task", _("Task")),
+        ("prize", _("Prize")),
+        ("coin", _("Coin")),
+        ("system", _("System")),
     )
 
     profile = models.ForeignKey(

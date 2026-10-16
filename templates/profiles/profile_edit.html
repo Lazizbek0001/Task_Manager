@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Edit Profile | Task Manager{% endblock %}
+{% block title %}{% translate "Edit Profile" %} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,22 +11,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-user-pen text-sky-300"></i>
-                    Profile editing
+                    {% translate "Profile editing" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    Edit
-                    <span class="gradient-text">Profile</span>
+                    {% translate "Edit profile" %}
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Update user account, profile data, organization, branch and role.
+                    {% translate "Update user account, profile data, organization, branch and role." %}
                 </p>
             </div>
 
             <a href="{% url 'profile_list' %}" class="btn-soft">
                 <i class="fa-solid fa-arrow-left"></i>
-                Back to Profiles
+                {% translate "Back to Profiles" %}
             </a>
         </div>
     </div>
@@ -37,16 +37,16 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">User account</h2>
+                    <h2 class="text-2xl font-black">{% translate "User account" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Login and basic Django user information.
+                        {% translate "Login and basic Django user information." %}
                     </p>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Username <span class="text-red-300">*</span>
+                            {% translate "Username" %} <span class="text-red-300">*</span>
                         </label>
 
                         <input
@@ -60,7 +60,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Email
+                            {% translate "Email" %}
                         </label>
 
                         <input
@@ -73,7 +73,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            First name
+                            {% translate "First name" %}
                         </label>
 
                         <input
@@ -86,7 +86,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Last name
+                            {% translate "Last name" %}
                         </label>
 
                         <input
@@ -101,16 +101,16 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Profile information</h2>
+                    <h2 class="text-2xl font-black">{% translate "Profile information" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Personal data used inside your task manager.
+                        {% translate "Personal data used inside your task manager." %}
                     </p>
                 </div>
 
                 <div class="grid md:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Surname
+                            {% translate "Surname" %}
                         </label>
 
                         <input
@@ -123,7 +123,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Name
+                            {% translate "Name" %}
                         </label>
 
                         <input
@@ -136,7 +136,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Middle name
+                            {% translate "Middle name" %}
                         </label>
 
                         <input
@@ -151,7 +151,7 @@
                 <div class="grid md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            Phone
+                            {% translate "Phone" %}
                         </label>
 
                         <input
@@ -164,7 +164,7 @@
 
                     <div>
                         <label class="block text-sm font-bold text-slate-300 mb-2">
-                            PIN
+                            {% translate "PIN" %}
                         </label>
 
                         <input
@@ -179,15 +179,15 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Photo</h2>
+                    <h2 class="text-2xl font-black">{% translate "Photo" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Upload a new photo only if you want to replace the current one.
+                        {% translate "Upload a new photo only if you want to replace the current one." %}
                     </p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Profile photo
+                        {% translate "Profile photo" %}
                     </label>
 
                     <input
@@ -202,7 +202,7 @@
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div class="glass rounded-3xl p-4">
                         <p class="text-sm font-bold text-slate-300 mb-3">
-                            Current photo
+                            {% translate "Current photo" %}
                         </p>
 
                         <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
@@ -215,7 +215,7 @@
                             {% else %}
                                 <div class="text-center text-slate-400">
                                     <i class="fa-solid fa-user text-4xl mb-3"></i>
-                                    <p>No photo</p>
+                                    <p>{% translate "No photo" %}</p>
                                 </div>
                             {% endif %}
                         </div>
@@ -223,7 +223,7 @@
 
                     <div class="glass rounded-3xl p-4">
                         <p class="text-sm font-bold text-slate-300 mb-3">
-                            New preview
+                            {% translate "New preview" %}
                         </p>
 
                         <div class="h-56 rounded-3xl bg-white/10 border border-white/10 overflow-hidden flex items-center justify-center">
@@ -236,7 +236,7 @@
 
                             <div id="photoPreviewEmpty" class="text-center text-slate-400">
                                 <i class="fa-solid fa-eye text-4xl mb-3"></i>
-                                <p>Choose image to preview</p>
+                                <p>{% translate "Choose image to preview" %}</p>
                             </div>
                         </div>
                     </div>
@@ -249,19 +249,19 @@
 
             <div class="glass liquid-card p-6 space-y-5">
                 <div>
-                    <h2 class="text-2xl font-black">Scope</h2>
+                    <h2 class="text-2xl font-black">{% translate "Scope" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Select organization first. Branches load automatically.
+                        {% translate "Select organization first. Branches load automatically." %}
                     </p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Organization <span class="text-red-300">*</span>
+                        {% translate "Organization" %} <span class="text-red-300">*</span>
                     </label>
 
                     <select id="organizationSelect" name="organization" class="input-liquid" required>
-                        <option value="">Select organization</option>
+                        <option value="">{% translate "Select organization" %}</option>
 
                         {% for organization in organizations %}
                             <option
@@ -276,7 +276,7 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Branch <span class="text-red-300">*</span>
+                        {% translate "Branch" %} <span class="text-red-300">*</span>
                     </label>
 
                     <select
@@ -287,26 +287,26 @@
                         required
                         disabled
                     >
-                        <option value="">Select organization first</option>
+                        <option value="">{% translate "Select organization first" %}</option>
                     </select>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-slate-300 mb-2">
-                        Role
+                        {% translate "Role" %}
                     </label>
 
                     <select name="role" class="input-liquid">
                         <option value="member" {% if profile.role == "member" %}selected{% endif %}>
-                            Member
+                            {% translate "Member" %}
                         </option>
 
                         <option value="branch_admin" {% if profile.role == "branch_admin" %}selected{% endif %}>
-                            Branch Admin
+                            {% translate "Branch Admin" %}
                         </option>
 
                         <option value="organization_admin" {% if profile.role == "organization_admin" %}selected{% endif %}>
-                            Organization Admin
+                            {% translate "Organization Admin" %}
                         </option>
                     </select>
                 </div>
@@ -318,9 +318,9 @@
                         </div>
 
                         <div>
-                            <p class="font-bold">Branch loading</p>
+                            <p class="font-bold">{% translate "Branch loading" %}</p>
                             <p class="text-sm text-slate-400 mt-1">
-                                Branch list loads from <b>branches_json</b> based on selected organization.
+                                {% translate "Branch list loads from" %} <b>branches_json</b> {% translate "based on selected organization." %}
                             </p>
                         </div>
                     </div>
@@ -328,17 +328,17 @@
             </div>
 
             <div class="glass liquid-card p-6 space-y-4">
-                <h2 class="text-2xl font-black">Summary</h2>
+                <h2 class="text-2xl font-black">{% translate "Summary" %}</h2>
 
                 <div class="glass rounded-3xl p-4">
-                    <p class="text-sm text-slate-400">Current full name</p>
+                    <p class="text-sm text-slate-400">{% translate "Current full name" %}</p>
                     <p class="font-bold mt-1">
                         {{ profile.full_name|default:"-" }}
                     </p>
                 </div>
 
                 <div class="glass rounded-3xl p-4">
-                    <p class="text-sm text-slate-400">Current username</p>
+                    <p class="text-sm text-slate-400">{% translate "Current username" %}</p>
                     <p class="font-bold mt-1">
                         @{{ profile.user.username }}
                     </p>
@@ -347,12 +347,12 @@
                 <div class="pt-4 border-t border-white/10 space-y-3">
                     <button type="submit" class="btn-liquid w-full">
                         <i class="fa-solid fa-check"></i>
-                        Save Changes
+                        {% translate "Save Changes" %}
                     </button>
 
                     <a href="{% url 'profile_list' %}" class="btn-soft w-full">
                         <i class="fa-solid fa-xmark"></i>
-                        Cancel
+                        {% translate "Cancel" %}
                     </a>
                 </div>
             </div>
@@ -388,10 +388,10 @@
 
     function setBranchLoading() {
         branchSelect.disabled = true;
-        branchSelect.innerHTML = `<option value="">Loading branches...</option>`;
+        branchSelect.innerHTML = `<option value="">${t("Loading branches...")}</option>`;
     }
 
-    function setBranchEmpty(message = "No branches found") {
+    function setBranchEmpty(message = t("No branches found")) {
         branchSelect.disabled = true;
         branchSelect.innerHTML = `<option value="">${escapeHtml(message)}</option>`;
     }
@@ -405,7 +405,7 @@
         }
 
         branchSelect.disabled = false;
-        branchSelect.innerHTML = `<option value="">Select branch</option>`;
+        branchSelect.innerHTML = `<option value="">${t("Select branch")}</option>`;
 
         branches.forEach(branch => {
             const option = document.createElement("option");
@@ -424,7 +424,7 @@
         const organizationId = organizationSelect.value;
 
         if (!organizationId) {
-            setBranchEmpty("Select organization first");
+            setBranchEmpty(t("Select organization first"));
             return;
         }
 
@@ -446,7 +446,7 @@
             setBranchOptions(data.branches || []);
 
         } catch (error) {
-            setBranchEmpty("Could not load branches");
+            setBranchEmpty(t("Could not load branches"));
         }
     }
 

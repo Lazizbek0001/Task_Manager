@@ -1,0 +1,77 @@
+{
+  "Task statistics": {
+    "uz": "Vazifalar statistikasi",
+    "ru": "Статистика задач",
+    "js": false
+  },
+  "Add new profile": {
+    "uz": "Yangi profil qo‘shish",
+    "ru": "Новый профиль",
+    "js": false
+  },
+  "Edit profile": {
+    "uz": "Profilni tahrirlash",
+    "ru": "Редактирование профиля",
+    "js": false
+  },
+  "My prize history": {
+    "uz": "Mening sovg‘alarim tarixi",
+    "ru": "Моя история призов",
+    "js": false
+  },
+  "Rewards & prizes": {
+    "uz": "Mukofotlar va sovg‘alar",
+    "ru": "Награды и призы",
+    "js": false
+  },
+  "Prize redemptions": {
+    "uz": "Sovg‘a so‘rovlari",
+    "ru": "Запросы на призы",
+    "js": false
+  },
+  "Assign task": {
+    "uz": "Vazifa biriktirish",
+    "ru": "Назначить задачу",
+    "js": false
+  },
+  "Edit task": {
+    "uz": "Vazifani tahrirlash",
+    "ru": "Редактирование задачи",
+    "js": false
+  },
+  "Create task": {
+    "uz": "Vazifa yaratish",
+    "ru": "Создать задачу",
+    "js": false
+  },
+  "Task reviews": {
+    "uz": "Vazifalarni tekshirish",
+    "ru": "Проверка задач",
+    "js": false
+  },
+  "Change password": {
+    "uz": "Parolni o‘zgartirish",
+    "ru": "Смена пароля",
+    "js": false
+  },
+  "My profile": {
+    "uz": "Mening profilim",
+    "ru": "Мой профиль",
+    "js": false
+  },
+  "My tasks": {
+    "uz": "Mening vazifalarim",
+    "ru": "Мои задачи",
+    "js": false
+  },
+  "My notifications": {
+    "uz": "Mening bildirishnomalarim",
+    "ru": "Мои уведомления",
+    "js": false
+  },
+  "Link Telegram": {
+    "uz": "Telegramni ulash",
+    "ru": "Подключить Telegram",
+    "js": false
+  }
+}

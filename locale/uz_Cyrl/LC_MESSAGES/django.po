@@ -1,0 +1,2363 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: W-coin\n"
+"Language: uz_Cyrl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Navigation"
+msgstr "Навигатсия"
+
+msgid "Main"
+msgstr "Асосий"
+
+msgid "Management"
+msgstr "Бошқарув"
+
+msgid "Rewards"
+msgstr "Мукофотлар"
+
+msgid "Open menu"
+msgstr "Менюни очиш"
+
+msgid "Collapse sidebar"
+msgstr "Ён панелни йиғиш"
+
+msgid "Notifications"
+msgstr "Билдиришномалар"
+
+msgid "Coin balance"
+msgstr "Танга баланси"
+
+msgid "Language"
+msgstr "Тил"
+
+msgid "Log in"
+msgstr "Кириш"
+
+msgid "Dashboard"
+msgstr "Бошқарув панели"
+
+msgid "My Tasks"
+msgstr "Менинг вазифаларим"
+
+msgid "Tasks"
+msgstr "Вазифалар"
+
+msgid "Review Tasks"
+msgstr "Текширувдаги вазифалар"
+
+msgid "Profiles"
+msgstr "Профиллар"
+
+msgid "Organizations"
+msgstr "Ташкилотлар"
+
+msgid "Branches"
+msgstr "Филиаллар"
+
+msgid "Prizes"
+msgstr "Совғалар"
+
+msgid "Prize History"
+msgstr "Совғалар тарихи"
+
+msgid "Redemptions"
+msgstr "Алмаштиришлар"
+
+msgid "Superuser"
+msgstr "Суперфойдаланувчи"
+
+msgid "User"
+msgstr "Фойдаланувчи"
+
+msgid "My Profile"
+msgstr "Менинг профилим"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Logout"
+msgstr "Чиқиш"
+
+msgid "task management"
+msgstr "вазифаларни бошқариш"
+
+msgid "AI-assisted task review"
+msgstr "AI ёрдамида вазифаларни текшириш"
+
+msgid "Tasks, reviews and rewards"
+msgstr "Вазифалар, текширувлар ва мукофотлар"
+
+msgid "for every branch of your organization."
+msgstr "ташкилотингизнинг ҳар бир филиали учун."
+
+msgid ""
+"Assign work, collect evidence, approve results and reward people with coins "
+"— all in one place."
+msgstr ""
+"Вазифа беринг, далилларни йиғинг, натижаларни тасдиқланг ва ходимларни "
+"тангалар билан рағбатлантиринг — барчаси бир жойда."
+
+msgid "Open dashboard"
+msgstr "Панелни очиш"
+
+msgid "My tasks"
+msgstr "Менинг вазифаларим"
+
+msgid "Get started"
+msgstr "Бошлаш"
+
+msgid "Learn more"
+msgstr "Батафсил"
+
+msgid "Role-based access"
+msgstr "Ролга асосланган кириш"
+
+msgid ""
+"Superusers, organization and branch admins, leaders and members see only "
+"what they need."
+msgstr ""
+"Суперфойдаланувчилар, ташкилот ва филиал админлари, раҳбарлар ва аъзолар "
+"фақат ўзларига кераклисини кўради."
+
+msgid "Clear workflow"
+msgstr "Аниқ жараён"
+
+msgid ""
+"New → in progress → review → completed. Every task has one obvious status."
+msgstr ""
+"Янги → жараёнда → текширувда → бажарилди. Ҳар бир вазифанинг аниқ ҳолати "
+"бор."
+
+msgid "AI review"
+msgstr "AI текшируви"
+
+msgid ""
+"AI checks comments and attachments and suggests: approve, reject or ask for "
+"more."
+msgstr ""
+"AI изоҳ ва иловаларни текшириб, тасдиқлаш, рад этиш ёки қўшимча маълумот "
+"сўрашни таклиф қилади."
+
+msgid "Organizations & branches"
+msgstr "Ташкилотлар ва филиаллар"
+
+msgid "Run many organizations and branches from a single workspace."
+msgstr "Кўплаб ташкилот ва филиалларни битта жойдан бошқаринг."
+
+msgid ""
+"In-app and Telegram updates when tasks are assigned, reviewed or rewarded."
+msgstr ""
+"Вазифа берилганда, текширилганда ёки мукофотланганда тизимда ва Telegramда "
+"хабар келади."
+
+msgid "Coins & prizes"
+msgstr "Тангалар ва совғалар"
+
+msgid "Approved work earns coins that members exchange for prizes."
+msgstr ""
+"Тасдиқланган иш учун тангалар берилади, уларни совғаларга алмаштириш мумкин."
+
+msgid "Enter your account credentials."
+msgstr "Ҳисоб маълумотларингизни киритинг."
+
+msgid "Username"
+msgstr "Фойдаланувчи номи"
+
+msgid "Password"
+msgstr "Парол"
+
+msgid "Continue"
+msgstr "Давом этиш"
+
+msgid "Invalid username or password."
+msgstr "Логин ёки парол нотўғри."
+
+msgid "You logged in successfully."
+msgstr "Сиз тизимга муваффақиятли кирдингиз."
+
+msgid "You logged out successfully."
+msgstr "Сиз тизимдан муваффақиятли чиқдингиз."
+
+msgid "You do not have permission to add prizes."
+msgstr "Совға қўшиш учун рухсатингиз ёъқ."
+
+msgid "Prize name is required."
+msgstr "Совға номи киритилиши шарт."
+
+msgid "Coin price must be a number."
+msgstr "Танга нархи сон бўлиши керак."
+
+msgid "Coin price must be greater than zero."
+msgstr "Танга нархи нолдан катта бўлиши керак."
+
+msgid "Stock cannot be negative."
+msgstr "Захира манфий бўлиши мумкин эмас."
+
+msgid "Organization is required."
+msgstr "Ташкилот танланиши шарт."
+
+msgid "Branch is required."
+msgstr "Филиал танланиши шарт."
+
+msgid "Selected branch does not belong to selected organization."
+msgstr "Танланган филиал танланган ташкилотга тегишли эмас."
+
+msgid "Prize created successfully."
+msgstr "Совға муваффақиятли яратилди."
+
+msgid "You do not have permission to edit prizes."
+msgstr "Совғаларни таҳрирлаш учун рухсатингиз ёъқ."
+
+msgid "Prize updated successfully."
+msgstr "Совға муваффақиятли янгиланди."
+
+msgid "Invalid delete request."
+msgstr "Нотўғри ўчириш сўрови."
+
+msgid "Prize deleted successfully."
+msgstr "Совға муваффақиятли ўчирилди."
+
+msgid "Your user does not have a profile."
+msgstr "Фойдаланувчингизда профил ёъқ."
+
+msgid "Invalid redeem request."
+msgstr "Нотўғри алмаштириш сўрови."
+
+msgid "This prize is out of stock."
+msgstr "Бу совға тугаган."
+
+msgid "You do not have enough coins."
+msgstr "Тангаларингиз етарли эмас."
+
+msgid "Prize request sent successfully."
+msgstr "Совға сўрови муваффақиятли юборилди."
+
+msgid "Forbidden"
+msgstr "Рухсат ёъқ"
+
+msgid "Invalid approve request."
+msgstr "Нотўғри тасдиқлаш сўрови."
+
+msgid "Only pending prize requests can be approved."
+msgstr "Фақат кутилаётган совға сўровларини тасдиқлаш мумкин."
+
+msgid "You cant approve it because you are not admin."
+msgstr "Сиз админ эмаслигингиз сабабли буни тасдиқлай олмайсиз."
+
+msgid "Prize request approved successfully."
+msgstr "Совға сўрови муваффақиятли тасдиқланди."
+
+msgid "Invalid reject request."
+msgstr "Нотўғри рад этиш сўрови."
+
+msgid "Only pending prize requests can be rejected."
+msgstr "Фақат кутилаётган совға сўровларини рад этиш мумкин."
+
+msgid "Reject note is required."
+msgstr "Рад этиш изоҳи мажбурий."
+
+msgid "Prize request rejected. Coins were refunded."
+msgstr "Совға сўрови рад этилди. Тангалар қайтарилди."
+
+msgid "You do not have permission to view prize redemptions."
+msgstr "Совға алмаштиришларини кўриш учун рухсатингиз ёъқ."
+
+msgid "Invalid request."
+msgstr "Нотўғри сўров."
+
+msgid "Notification not found."
+msgstr "Билдиришнома топилмади."
+
+msgid "Notification marked as read."
+msgstr "Билдиришнома ўқилган деб белгиланди."
+
+msgid "Telegram link code generated."
+msgstr "Telegram улаш коди яратилди."
+
+msgid "Organization name is required."
+msgstr "Ташкилот номи киритилиши шарт."
+
+msgid "Organization with this name already exists."
+msgstr "Бундай номли ташкилот аллақачон мавжуд."
+
+msgid "Organization created successfully."
+msgstr "Ташкилот муваффақиятли яратилди."
+
+msgid "Another organization with this name already exists."
+msgstr "Бундай номли бошқа ташкилот аллақачон мавжуд."
+
+msgid "Organization updated successfully."
+msgstr "Ташкилот муваффақиятли янгиланди."
+
+msgid "Organization deleted successfully."
+msgstr "Ташкилот муваффақиятли ўчирилди."
+
+msgid "Branch name is required."
+msgstr "Филиал номи киритилиши шарт."
+
+msgid "This branch already exists in selected organization."
+msgstr "Бу филиал танланган ташкилотда аллақачон мавжуд."
+
+msgid "Branch created successfully."
+msgstr "Филиал муваффақиятли яратилди."
+
+msgid "Another branch with this name already exists in selected organization."
+msgstr "Танланган ташкилотда бундай номли бошқа филиал аллақачон мавжуд."
+
+msgid "Branch updated successfully."
+msgstr "Филиал муваффақиятли янгиланди."
+
+msgid "Branch deleted successfully."
+msgstr "Филиал муваффақиятли ўчирилди."
+
+msgid "Username is required."
+msgstr "Фойдаланувчи номи киритилиши шарт."
+
+msgid "Password is required."
+msgstr "Парол киритилиши шарт."
+
+msgid "This username already exists."
+msgstr "Бу фойдаланувчи номи аллақачон мавжуд."
+
+msgid "This PIN already exists."
+msgstr "Бу PIN аллақачон мавжуд."
+
+msgid "Profile created successfully."
+msgstr "Профил муваффақиятли яратилди."
+
+msgid "You are not assigned to this task."
+msgstr "Сиз бу вазифага бириктирилмагансиз."
+
+msgid "Accept or start this task before adding comments or attachments."
+msgstr "Изоҳ ёки файл қўшишдан олдин вазифани қабул қилинг ёки бошланг."
+
+msgid ""
+"Comments and attachments are locked because this task is already in review, "
+"completed, or cancelled."
+msgstr ""
+"Бу вазифа текширувда, бажарилган ёки бекор қилинган, шу сабабли изоҳлар ва "
+"файллар қулфланган."
+
+msgid "Password changed successfully."
+msgstr "Парол муваффақиятли ўзгартирилди."
+
+msgid "Please correct the password errors below."
+msgstr "Қуйидаги парол хатоларини тўғриланг."
+
+msgid "You do not have access to this task."
+msgstr "Бу вазифага кириш ҳуқуқингиз ёъқ."
+
+msgid "You cannot accept this task because it is already locked."
+msgstr "Бу вазифа қулфлангани учун уни қабул қила олмайсиз."
+
+msgid "Task accepted successfully."
+msgstr "Вазифа муваффақиятли қабул қилинди."
+
+msgid "You cannot start this task because it is already locked."
+msgstr "Бу вазифа қулфлангани учун уни бошлай олмайсиз."
+
+msgid "Task started successfully."
+msgstr "Вазифа муваффақиятли бошланди."
+
+msgid "Only task leader can move this task to review."
+msgstr "Вазифани текширувга фақат вазифа раҳбари ўтказа олади."
+
+msgid "Cancelled task cannot be moved to review."
+msgstr "Бекор қилинган вазифани текширувга ўтказиб бўлмайди."
+
+msgid "Completed task cannot be moved to review."
+msgstr "Бажарилган вазифани текширувга ўтказиб бўлмайди."
+
+msgid "Task is already in review."
+msgstr "Вазифа аллақачон текширувда."
+
+msgid "Task moved to review successfully."
+msgstr "Вазифа текширувга муваффақиятли ўтказилди."
+
+msgid "You are not logged in."
+msgstr "Сиз тизимга кирмагансиз."
+
+msgid "Comment cannot be empty."
+msgstr "Изоҳ бўш бўлиши мумкин эмас."
+
+msgid "Comment added successfully."
+msgstr "Изоҳ муваффақиятли қўшилди."
+
+msgid "Please select a file."
+msgstr "Илтимос, файл танланг."
+
+msgid "Attachment uploaded successfully."
+msgstr "Файл муваффақиятли юкланди."
+
+msgid "This username is already used."
+msgstr "Бу фойдаланувчи номи банд."
+
+msgid "This PIN is already used."
+msgstr "Бу PIN банд."
+
+msgid "Valid organization is required."
+msgstr "Тўғри ташкилот танланиши шарт."
+
+msgid "Valid branch is required."
+msgstr "Тўғри филиал танланиши шарт."
+
+msgid "You can edit profiles only inside your branch."
+msgstr "Профилларни фақат ўз филиалингиз доирасида таҳрирлай оласиз."
+
+msgid "Branch admin cannot create or edit admin roles."
+msgstr "Филиал админи админ ролларини ярата ёки таҳрирлай олмайди."
+
+msgid "Organization admin cannot assign organization admin role."
+msgstr "Ташкилот админи ташкилот админи ролини тайинлай олмайди."
+
+msgid "Profile updated successfully."
+msgstr "Профил муваффақиятли янгиланди."
+
+msgid "You cannot delete your own profile."
+msgstr "Ўз профилингизни ўчира олмайсиз."
+
+msgid "Superuser profile cannot be deleted here."
+msgstr "Суперусер профилини бу ерда ўчириб бўлмайди."
+
+msgid "Profile '%(username)s' deleted successfully."
+msgstr "‘%(username)s’ профили муваффақиятли ўчирилди."
+
+msgid "Invalid reset password request."
+msgstr "Нотўғри паролни тиклаш сўрови."
+
+msgid "You cannot reset superuser password."
+msgstr "Суперусер паролини тиклаб бўлмайди."
+
+msgid "Password reset successfully. New password: %(password)s"
+msgstr "Парол муваффақиятли тикланди. Янги парол: %(password)s"
+
+msgid "Task title is required."
+msgstr "Вазифа номи киритилиши шарт."
+
+msgid "Task leader must belong to selected organization."
+msgstr "Вазифа раҳбари танланган ташкилотга тегишли бўлиши керак."
+
+msgid "Task leader must belong to selected branch."
+msgstr "Вазифа раҳбари танланган филиалга тегишли бўлиши керак."
+
+msgid "Task created successfully."
+msgstr "Вазифа муваффақиятли яратилди."
+
+msgid "You cannot assign users to the completed task."
+msgstr "Бажарилган вазифага фойдаланувчиларни бириктириб бўлмайди."
+
+msgid "Task assignments updated successfully."
+msgstr "Вазифа бириктиришлари муваффақиятли янгиланди."
+
+msgid "Invalid cancel request."
+msgstr "Нотўғри бекор қилиш сўрови."
+
+msgid "Completed task cannot be cancelled."
+msgstr "Бажарилган вазифани бекор қилиб бўлмайди."
+
+msgid "Task is already cancelled."
+msgstr "Вазифа аллақачон бекор қилинган."
+
+msgid "Task cancelled successfully."
+msgstr "Вазифа муваффақиятли бекор қилинди."
+
+msgid "Invalid complete request."
+msgstr "Нотўғри якунлаш сўрови."
+
+msgid "You do not have permission to complete this task."
+msgstr "Бу вазифани якунлаш учун рухсатингиз ёъқ."
+
+msgid "You cannot complete tasks from another branch."
+msgstr "Бошқа филиал вазифаларини якунлай олмайсиз."
+
+msgid "You cannot complete tasks from another organization."
+msgstr "Бошқа ташкилот вазифаларини якунлай олмайсиз."
+
+msgid "Task is already completed."
+msgstr "Вазифа аллақачон бажарилган."
+
+msgid "Cancelled task cannot be completed."
+msgstr "Бекор қилинган вазифани якунлаб бўлмайди."
+
+msgid "Only tasks in review can be completed."
+msgstr "Фақат текширувдаги вазифаларни якунлаш мумкин."
+
+msgid "Task approved and completed. Coins were awarded."
+msgstr "Вазифа тасдиқланди ва якунланди. Тангалар берилди."
+
+msgid "Task has been deleted!"
+msgstr "Вазифа ўчирилди!"
+
+msgid "Only admin can reject reviewed tasks."
+msgstr "Текширувдаги вазифаларни фақат админ рад эта олади."
+
+msgid "Only tasks in review can be rejected."
+msgstr "Фақат текширувдаги вазифаларни рад этиш мумкин."
+
+msgid "Reject comment is required."
+msgstr "Рад этиш изоҳи мажбурий."
+
+msgid "Review rejected. Task moved back to in progress."
+msgstr "Текширув рад этилди. Вазифа яна жараёнга қайтарилди."
+
+msgid "Completed or cancelled tasks cannot be edited."
+msgstr "Бажарилган ёки бекор қилинган вазифаларни таҳрирлаб бўлмайди."
+
+msgid "You do not have permission to edit tasks."
+msgstr "Вазифаларни таҳрирлаш учун рухсатингиз ёъқ."
+
+msgid "You can edit tasks only inside your branch."
+msgstr "Вазифаларни фақат ўз филиалингиз доирасида таҳрирлай оласиз."
+
+msgid "Valid task leader is required."
+msgstr "Тўғри вазифа раҳбари танланиши шарт."
+
+msgid "Start date cannot be after due date."
+msgstr "Бошланиш санаси муддатдан кейин бўлиши мумкин эмас."
+
+msgid "Extended date cannot be earlier than due date."
+msgstr "Узайтирилган сана муддатдан олдин бўлиши мумкин эмас."
+
+msgid "Task updated successfully."
+msgstr "Вазифа муваффақиятли янгиланди."
+
+msgid "Invalid organization id."
+msgstr "Нотўғри ташкилот идентификатори."
+
+msgid "No description."
+msgstr "Тавсиф ёъқ."
+
+msgid "All system"
+msgstr "Бутун тизим"
+
+msgid "No profile"
+msgstr "Профил ёъқ"
+
+msgid "Organization"
+msgstr "Ташкилот"
+
+msgid "Branch"
+msgstr "Филиал"
+
+msgid "My workspace"
+msgstr "Менинг иш жойим"
+
+msgid "Invalid date."
+msgstr "Нотўғри сана."
+
+msgid "Attachment"
+msgstr "Файл"
+
+msgid "Only admins can view review tasks."
+msgstr "Текширувдаги вазифаларни фақат админлар кўра олади."
+
+msgid "System"
+msgstr "Тизим"
+
+msgid "Invalid AI review request."
+msgstr "Нотўғри AI текширув сўрови."
+
+msgid "Only admins can run AI review."
+msgstr "AI текширувни фақат админлар ишга тушира олади."
+
+msgid "AI review completed."
+msgstr "AI текшируви якунланди."
+
+msgid "Organization Admin"
+msgstr "Ташкилот администратори"
+
+msgid "Branch Admin"
+msgstr "Филиал администратори"
+
+msgid "Member"
+msgstr "Аъзо"
+
+msgid "New"
+msgstr "Янги"
+
+msgid "In Progress"
+msgstr "Жараёнда"
+
+msgid "Review"
+msgstr "Текширув"
+
+msgid "Completed"
+msgstr "Якунланган"
+
+msgid "Cancelled"
+msgstr "Бекор қилинган"
+
+msgid "Low"
+msgstr "Паст"
+
+msgid "Normal"
+msgstr "Оддий"
+
+msgid "High"
+msgstr "Юқори"
+
+msgid "Urgent"
+msgstr "Шошилинч"
+
+msgid "Assigned"
+msgstr "Бириктирилган"
+
+msgid "Accepted"
+msgstr "Қабул қилинган"
+
+msgid "Done"
+msgstr "Бажарилган"
+
+msgid "Complete"
+msgstr "Якунлаш"
+
+msgid "Reject"
+msgstr "Рад этиш"
+
+msgid "Needs More Info"
+msgstr "Қўшимча маълумот керак"
+
+msgid "Error"
+msgstr "Хато"
+
+msgid "Earn"
+msgstr "Даромад"
+
+msgid "Spend"
+msgstr "Харажат"
+
+msgid "Adjust"
+msgstr "Тузатиш"
+
+msgid "Refund"
+msgstr "Қайтариш"
+
+msgid "Pending"
+msgstr "Кутилмоқда"
+
+msgid "Approved"
+msgstr "Тасдиқланган"
+
+msgid "Rejected"
+msgstr "Рад этилган"
+
+msgid "Task"
+msgstr "Вазифа"
+
+msgid "Prize"
+msgstr "Совға"
+
+msgid "Coin"
+msgstr "Танга"
+
+msgid "My"
+msgstr "Менинг"
+
+msgid "View system, task, prize and coin notifications."
+msgstr "Тизим, вазифа, совға ва танга билдиришномаларини кўринг."
+
+msgid "Telegram Link"
+msgstr "Telegram улаш"
+
+msgid "Status"
+msgstr "Ҳолат"
+
+msgid "All notifications"
+msgstr "Барча билдиришномалар"
+
+msgid "Unread only"
+msgstr "Фақат ўқилмаганлар"
+
+msgid "Read only"
+msgstr "Фақат ўқилганлар"
+
+msgid "Per page"
+msgstr "Саҳифада"
+
+msgid "Refresh"
+msgstr "Янгилаш"
+
+msgid "Notification list"
+msgstr "Билдиришномалар рўйхати"
+
+msgid "Loading notifications..."
+msgstr "Билдиришномалар юкланмоқда..."
+
+msgid "Loading pagination..."
+msgstr "Саҳифалаш юкланмоқда..."
+
+msgid "Prev"
+msgstr "Олдинги"
+
+msgid "Next"
+msgstr "Кейинги"
+
+msgid "Could not mark notification as read."
+msgstr "Билдиришномани ўқилган деб белгилаб бўлмади."
+
+msgid "Failed to load notifications."
+msgstr "Билдиришномаларни юклаб бўлмади."
+
+msgid "Error loading notifications."
+msgstr "Билдиришномаларни юклашда хато."
+
+msgid "notifications found"
+msgstr "та билдиришнома топилди"
+
+msgid "No notifications found."
+msgstr "Билдиришномалар топилмади."
+
+msgid "Unread"
+msgstr "Ўқилмаган"
+
+msgid "Open"
+msgstr "Очиш"
+
+msgid "Mark read"
+msgstr "Ўқилган деб белгилаш"
+
+msgid "Showing"
+msgstr "Кўрсатилмоқда"
+
+msgid "of"
+msgstr "/"
+
+msgid "Telegram integration"
+msgstr "Telegram интегратсияси"
+
+msgid "Link"
+msgstr "Уланг"
+
+msgid ""
+"Generate a temporary code on the website, then send that code to the "
+"Telegram bot."
+msgstr "Сайтда вақтинчалик код яратинг, сўнг уни Telegram ботга юборинг."
+
+msgid "Connection status"
+msgstr "Уланиш ҳолати"
+
+msgid "Check whether your profile is linked to Telegram."
+msgstr "Профилингиз Telegramга уланган-уланмаганини текширинг."
+
+msgid "Telegram is linked"
+msgstr "Telegram уланган"
+
+msgid "Your notifications will also be sent to Telegram."
+msgstr "Билдиришномаларингиз Telegramга ҳам юборилади."
+
+msgid "Telegram username"
+msgstr "Telegram фойдаланувчи номи"
+
+msgid "Linked at"
+msgstr "Уланган вақти"
+
+msgid "Telegram is not linked"
+msgstr "Telegram уланмаган"
+
+msgid "Generate a code below and send it to your Telegram bot."
+msgstr "Қуйида код яратинг ва уни Telegram ботингизга юборинг."
+
+msgid "Temporary link code"
+msgstr "Вақтинчалик улаш коди"
+
+msgid "The code is valid for a short time. Generate a new one if it expires."
+msgstr "Код қисқа вақт амал қилади. Муддати тугаса, янгисини яратинг."
+
+msgid "Your Telegram code"
+msgstr "Сизнинг Telegram кодингиз"
+
+msgid "Expires at:"
+msgstr "Амал қилиш муддати:"
+
+msgid "Generate Code"
+msgstr "Код яратиш"
+
+msgid "How to link"
+msgstr "Қандай улаш керак"
+
+msgid "1. Generate code"
+msgstr "1. Код яратинг"
+
+msgid "Click the button and copy the 6-digit code."
+msgstr "Тугмани босинг ва 6 хонали кодни нусхаланг."
+
+msgid "2. Open Telegram bot"
+msgstr "2. Telegram ботни очинг"
+
+msgid "Open your Telegram bot and press /start."
+msgstr "Telegram ботингизни очинг ва /старт тугмасини босинг."
+
+msgid "3. Send code"
+msgstr "3. Кодни юборинг"
+
+msgid "Send the code to the bot. If correct, your profile will be linked."
+msgstr "Кодни ботга юборинг. Тўғри бўлса, профилингиз уланади."
+
+msgid "What will be sent?"
+msgstr "Нималар юборилади?"
+
+msgid ""
+"After linking, important website notifications will also be delivered to "
+"Telegram:"
+msgstr ""
+"Улангандан сўнг, сайтдаги муҳим билдиришномалар Telegramга ҳам етказилади:"
+
+msgid "Coins"
+msgstr "Тангалар"
+
+msgid "Generating..."
+msgstr "Яратилмоқда..."
+
+msgid "Could not generate code."
+msgstr "Кодни яратиб бўлмади."
+
+msgid "Close"
+msgstr "Ёпиш"
+
+msgid "Compare each month with the previous month."
+msgstr "Ҳар бир ойни олдинги ой билан солиштиринг."
+
+msgid "Completed tasks over 6 months"
+msgstr "6 ойлик бажарилган вазифалар"
+
+msgid "Could not load calendar."
+msgstr "Календарни юклаб бўлмади."
+
+msgid "Could not load dashboard summary."
+msgstr "Панел хулосасини юклаб бўлмади."
+
+msgid "Could not load modal data."
+msgstr "Маълумотларни юклаб бўлмади."
+
+msgid "Current workflow distribution."
+msgstr "Жорий иш жараёни тақсимоти."
+
+msgid "Dashboard detail"
+msgstr "Панел тафсилотлари"
+
+msgid "Details"
+msgstr "Батафсил"
+
+msgid "End date"
+msgstr "Тугаш санаси"
+
+msgid "Ends"
+msgstr "Тугайди"
+
+msgid "Fri"
+msgstr "Жума"
+
+msgid "In progress"
+msgstr "Жараёнда"
+
+msgid "Latest tasks"
+msgstr "Сўнгги вазифалар"
+
+msgid "Leader"
+msgstr "Раҳбар"
+
+msgid "Loading calendar..."
+msgstr "Календар юкланмоқда..."
+
+msgid "Loading..."
+msgstr "Юкланмоқда..."
+
+msgid "Mon"
+msgstr "Душ"
+
+msgid "No completed task data."
+msgstr "Бажарилган вазифалар маълумоти ёъқ."
+
+msgid "No latest tasks."
+msgstr "Сўнгги вазифалар ёъқ."
+
+msgid "No participant data."
+msgstr "Иштирокчилар маълумоти ёъқ."
+
+msgid "No tasks"
+msgstr "Вазифалар ёъқ"
+
+msgid "No tasks found."
+msgstr "Вазифалар топилмади."
+
+msgid "No wallet data."
+msgstr "Ҳамён маълумотлари ёъқ."
+
+msgid "Overdue"
+msgstr "Муддати ўтган"
+
+msgid ""
+"People ranked by completed task participation. Showing 20 profiles per page."
+msgstr ""
+"Одамлар бажарилган вазифаларда иштироки бўйича сараланган. Саҳифада 20 тадан"
+" профил кўрсатилади."
+
+msgid "Previous"
+msgstr "Олдинги"
+
+msgid "Profiles ordered by coin balance. Showing 20 profiles per page."
+msgstr ""
+"Профиллар танга баланси бўйича тартибланган. Саҳифада 20 тадан профил "
+"кўрсатилади."
+
+msgid "Recent tasks. Open modal to see more with pagination."
+msgstr "Яқинда қўшилган вазифалар. Кўпроқ кўриш учун ойнани очинг."
+
+msgid "Recently created tasks with pagination."
+msgstr "Яқинда яратилган вазифалар, саҳифалаб кўрсатилади."
+
+msgid "Sat"
+msgstr "Шан"
+
+msgid "Scope:"
+msgstr "Қамров:"
+
+msgid "See how many tasks start or end on each day."
+msgstr "Ҳар куни нечта вазифа бошланиши ёки тугашини кўринг."
+
+msgid "See more"
+msgstr "Кўпроқ кўриш"
+
+msgid "Started"
+msgstr "Бошланган"
+
+msgid "Statistics"
+msgstr "статистикаси"
+
+msgid "Sun"
+msgstr "Як"
+
+msgid "Task Manager"
+msgstr "Таск Манагер"
+
+msgid "Task calendar"
+msgstr "Вазифалар календари"
+
+msgid "Task status"
+msgstr "Вазифа ҳолати"
+
+msgid "Tasks ending on selected date."
+msgstr "Танланган санада тугайдиган вазифалар."
+
+msgid "Tasks on"
+msgstr "Вазифалар:"
+
+msgid "Tasks started on selected date."
+msgstr "Танланган санада бошланган вазифалар."
+
+msgid "Tasks started or ending on selected date."
+msgstr "Танланган санада бошланган ёки тугайдиган вазифалар."
+
+msgid "Thu"
+msgstr "Пай"
+
+msgid "Top 7 people by completed task participation."
+msgstr "Бажарилган вазифаларда иштирок бўйича энг яхши 7 киши."
+
+msgid "Top 7 profiles by coin balance."
+msgstr "Танга баланси бўйича энг яхши 7 та профил."
+
+msgid "Top task participants"
+msgstr "Вазифаларнинг энг фаол иштирокчилари"
+
+msgid "Top wallets"
+msgstr "Энг яхши ҳамёнлар"
+
+msgid "Total tasks"
+msgstr "Жами вазифалар"
+
+msgid ""
+"Track task progress, completed task trends, top performers, top wallets, "
+"latest tasks and calendar activity."
+msgstr ""
+"Вазифалар жараёни, бажарилган вазифалар динамикаси, энг яхши иштирокчилар, "
+"энг бой ҳамёнлар, сўнгги вазифалар ва календар фаоллигини кузатинг."
+
+msgid "Tue"
+msgstr "Сеш"
+
+msgid "View tasks"
+msgstr "Вазифаларни кўриш"
+
+msgid "Wed"
+msgstr "Чор"
+
+msgid "Task statistics"
+msgstr "Вазифалар статистикаси"
+
+msgid "Add new profile"
+msgstr "Янги профил қўшиш"
+
+msgid "Edit profile"
+msgstr "Профилни таҳрирлаш"
+
+msgid "My prize history"
+msgstr "Менинг совғаларим тарихи"
+
+msgid "Rewards & prizes"
+msgstr "Мукофотлар ва совғалар"
+
+msgid "Prize redemptions"
+msgstr "Совға сўровлари"
+
+msgid "Assign task"
+msgstr "Вазифа бириктириш"
+
+msgid "Edit task"
+msgstr "Вазифани таҳрирлаш"
+
+msgid "Create task"
+msgstr "Вазифа яратиш"
+
+msgid "Task reviews"
+msgstr "Вазифаларни текшириш"
+
+msgid "Change password"
+msgstr "Паролни ўзгартириш"
+
+msgid "My profile"
+msgstr "Менинг профилим"
+
+msgid "My notifications"
+msgstr "Менинг билдиришномаларим"
+
+msgid "Link Telegram"
+msgstr "Telegramни улаш"
+
+msgid "Access"
+msgstr "Кириш ҳуқуқи"
+
+msgid "Account information"
+msgstr "Ҳисоб маълумотлари"
+
+msgid "Actions"
+msgstr "Амаллар"
+
+msgid "Active"
+msgstr "Фаол"
+
+msgid "Active branch"
+msgstr "Фаол филиал"
+
+msgid "Active organization"
+msgstr "Фаол ташкилот"
+
+msgid "Add Branch"
+msgstr "Филиал қўшиш"
+
+msgid "Add Organization"
+msgstr "Ташкилот қўшиш"
+
+msgid "Add Profile"
+msgstr "Профил қўшиш"
+
+msgid "Add new"
+msgstr "Янги қўшиш"
+
+msgid "Address"
+msgstr "Манзил"
+
+msgid "All branches"
+msgstr "Барча филиаллар"
+
+msgid "All organizations"
+msgstr "Барча ташкилотлар"
+
+msgid "Back"
+msgstr "Орқага"
+
+msgid "Back to Profiles"
+msgstr "Профилларга қайтиш"
+
+msgid "Basic profile details."
+msgstr "Профилнинг асосий маълумотлари."
+
+msgid "Birth date"
+msgstr "Туғилган сана"
+
+msgid "Branch address"
+msgstr "Филиал манзили"
+
+msgid "Branch control"
+msgstr "Филиалларни бошқариш"
+
+msgid "Branch form"
+msgstr "Филиал шакли"
+
+msgid "Branch list"
+msgstr "Филиаллар рўйхати"
+
+msgid "Branch list loads automatically after selecting an organization."
+msgstr "Филиаллар рўйхати ташкилот танлангандан сўнг автоматик юкланади."
+
+msgid "Branch list loads from"
+msgstr "Филиаллар рўйхати қуйидан юкланади:"
+
+msgid "Branch loading"
+msgstr "Филиалларни юклаш"
+
+msgid "Branch name"
+msgstr "Филиал номи"
+
+msgid "Cancel"
+msgstr "Бекор қилиш"
+
+msgid "Choose image to preview"
+msgstr "Кўриш учун расм танланг"
+
+msgid "Could not load branches"
+msgstr "Филиалларни юклаб бўлмади"
+
+msgid "Create Profile"
+msgstr "Профил яратиш"
+
+msgid "Create a user account and connect it to organization, branch and role."
+msgstr ""
+"Фойдаланувчи ҳисобини яратинг ва уни ташкилот, филиал ҳамда ролга боғланг."
+
+msgid "Create profile"
+msgstr "Профил яратиш"
+
+msgid "Create, edit and manage organizations for your task manager system."
+msgstr ""
+"Вазифалар бошқаруви тизимингиз учун ташкилотларни яратинг, таҳрирланг ва "
+"бошқаринг."
+
+msgid "Created"
+msgstr "Яратилган"
+
+msgid "Current full name"
+msgstr "Жорий тўлиқ исм"
+
+msgid "Current photo"
+msgstr "Жорий расм"
+
+msgid "Current username"
+msgstr "Жорий фойдаланувчи номи"
+
+msgid "Delete organization"
+msgstr "Ташкилотни ўчириш"
+
+msgid "Description"
+msgstr "Тавсиф"
+
+msgid "Dynamic branches"
+msgstr "Динамик филиаллар"
+
+msgid "Edit"
+msgstr "Таҳрирлаш"
+
+msgid "Edit Profile"
+msgstr "Профилни таҳрирлаш"
+
+msgid "Edit organization"
+msgstr "Ташкилотни таҳрирлаш"
+
+msgid "Email"
+msgstr "Электрон почта"
+
+msgid "Enter branch name"
+msgstr "Филиал номини киритинг"
+
+msgid "Enter organization name"
+msgstr "Ташкилот номини киритинг"
+
+msgid "Enter password"
+msgstr "Паролни киритинг"
+
+msgid "Fill in branch details and connect it to an organization."
+msgstr "Филиал маълумотларини тўлдиринг ва уни ташкилотга боғланг."
+
+msgid "Fill in organization details."
+msgstr "Ташкилот маълумотларини тўлдиринг."
+
+msgid ""
+"Filter branches by organization or view all branches ordered by "
+"organization."
+msgstr ""
+"Филиалларни ташкилот бўйича филтрланг ёки барча филиалларни ташкилотлар "
+"бўйича тартибланган ҳолда кўринг."
+
+msgid "First name"
+msgstr "Исм"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Inactive"
+msgstr "Нофаол"
+
+msgid "Inactive branches can be hidden from profile creation forms."
+msgstr "Нофаол филиаллар профил яратиш шаклларидан яширилиши мумкин."
+
+msgid "Inactive organizations can be hidden from creation forms."
+msgstr "Нофаол ташкилотлар яратиш шаклларидан яширилиши мумкин."
+
+msgid "Last name"
+msgstr "Фамилия"
+
+msgid "Loading branches..."
+msgstr "Филиаллар юкланмоқда..."
+
+msgid "Loading profiles..."
+msgstr "Профиллар юкланмоқда..."
+
+msgid "Login and basic Django user information."
+msgstr "Кириш ва Джанго фойдаланувчисининг асосий маълумотлари."
+
+msgid "Login credentials for the new user."
+msgstr "Янги фойдаланувчи учун кириш маълумотлари."
+
+msgid ""
+"Manage users, branches, roles, passwords and profile data from one clean "
+"admin workspace."
+msgstr ""
+"Фойдаланувчилар, филиаллар, роллар, пароллар ва профил маълумотларини ягона "
+"қулай админ муҳитида бошқаринг."
+
+msgid "Managers and members work inside assigned task flow."
+msgstr "Менежерлар ва аъзолар бириктирилган вазифалар оқимида ишлайди."
+
+msgid "Middle name"
+msgstr "Отасининг исми"
+
+msgid "Name"
+msgstr "Исм"
+
+msgid "New preview"
+msgstr "Янги кўриниш"
+
+msgid "No branches found"
+msgstr "Филиаллар топилмади"
+
+msgid "No branches found."
+msgstr "Филиаллар топилмади."
+
+msgid "No organizations found."
+msgstr "Ташкилотлар топилмади."
+
+msgid "No photo"
+msgstr "Расм ёъқ"
+
+msgid "No profiles found."
+msgstr "Профиллар топилмади."
+
+msgid "Organization actions"
+msgstr "Ташкилот амаллари"
+
+msgid ""
+"Organization admins control one organization. Branch admins control one "
+"branch."
+msgstr ""
+"Ташкилот администраторлари битта ташкилотни бошқаради. Филиал "
+"администраторлари битта филиални бошқаради."
+
+msgid "Organization control"
+msgstr "Ташкилотларни бошқариш"
+
+msgid "Organization filter"
+msgstr "Ташкилот бўйича филтр"
+
+msgid "Organization form"
+msgstr "Ташкилот шакли"
+
+msgid "Organization list"
+msgstr "Ташкилотлар рўйхати"
+
+msgid "Organization name"
+msgstr "Ташкилот номи"
+
+msgid "PIN"
+msgstr "ЖШШИР"
+
+msgid "Personal data used inside your task manager."
+msgstr "Вазифалар менежерингизда ишлатиладиган шахсий маълумотлар."
+
+msgid "Personal information"
+msgstr "Шахсий маълумотлар"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Photo"
+msgstr "Расм"
+
+msgid "Profile"
+msgstr "Профил"
+
+msgid "Profile control"
+msgstr "Профилларни бошқариш"
+
+msgid "Profile editing"
+msgstr "Профилни таҳрирлаш"
+
+msgid "Profile information"
+msgstr "Профил маълумотлари"
+
+msgid "Profile list"
+msgstr "Профиллар рўйхати"
+
+msgid "Profile photo"
+msgstr "Профил расми"
+
+msgid "Role"
+msgstr "Рол"
+
+msgid "Role meaning"
+msgstr "Ролларнинг маъноси"
+
+msgid "Save Changes"
+msgstr "Ўзгаришларни сақлаш"
+
+msgid "Scope"
+msgstr "Қамров"
+
+msgid "Search"
+msgstr "Қидириш"
+
+msgid "Search branch, organization, address..."
+msgstr "Филиал, ташкилот, манзил бўйича қидириш..."
+
+msgid "Search username, full name, phone, PIN..."
+msgstr "Фойдаланувчи номи, тўлиқ исм, телефон, PIN бўйича қидириш..."
+
+msgid "Select branch"
+msgstr "Филиални танланг"
+
+msgid "Select organization"
+msgstr "Ташкилотни танланг"
+
+msgid "Select organization first"
+msgstr "Аввал ташкилотни танланг"
+
+msgid "Select organization first. Branches load automatically."
+msgstr "Аввал ташкилотни танланг. Филиаллар автоматик юкланади."
+
+msgid "Select organization, branch and user role."
+msgstr "Ташкилот, филиал ва фойдаланувчи ролини танланг."
+
+msgid "Short description"
+msgstr "Қисқа тавсиф"
+
+msgid "Summary"
+msgstr "Хулоса"
+
+msgid "Surname"
+msgstr "Фамилия"
+
+msgid "Total"
+msgstr "Жами"
+
+msgid "Unique PIN"
+msgstr "Ноёб PIN"
+
+msgid "Update user account, profile data, organization, branch and role."
+msgstr ""
+"Фойдаланувчи ҳисоби, профил маълумотлари, ташкилот, филиал ва ролни "
+"янгиланг."
+
+msgid "Upload a new photo only if you want to replace the current one."
+msgstr "Жорий расмни алмаштирмоқчи бўлсангизгина янги расм юкланг."
+
+msgid "User account"
+msgstr "Фойдаланувчи ҳисоби"
+
+msgid "based on selected organization."
+msgstr "танланган ташкилот асосида."
+
+msgid "example: ali.valiyev"
+msgstr "масалан: али.валийев"
+
+msgid "Branch actions"
+msgstr "Филиал амаллари"
+
+msgid "Could not delete branch."
+msgstr "Филиални ўчириб бўлмади."
+
+msgid "Could not delete profile."
+msgstr "Профилни ўчириб бўлмади."
+
+msgid "Could not reset password."
+msgstr "Паролни тиклаб бўлмади."
+
+msgid "Delete branch"
+msgstr "Филиални ўчириш"
+
+msgid "Delete profile"
+msgstr "Профилни ўчириш"
+
+msgid "Delete this branch?"
+msgstr "Ушбу филиал ўчирилсинми?"
+
+msgid "Delete this organization?"
+msgstr "Ушбу ташкилот ўчирилсинми?"
+
+msgid ""
+"Delete this profile permanently? This will also delete the linked user "
+"account."
+msgstr ""
+"Ушбу профил бутунлай ўчирилсинми? Боғланган фойдаланувчи ҳисоби ҳам "
+"ўчирилади."
+
+msgid "Edit branch"
+msgstr "Филиални таҳрирлаш"
+
+msgid "Error loading branches."
+msgstr "Филиалларни юклашда хатолик."
+
+msgid "Error loading profiles."
+msgstr "Профилларни юклашда хатолик."
+
+msgid "Failed to load branches."
+msgstr "Филиалларни юклаб бўлмади."
+
+msgid "Failed to load profiles."
+msgstr "Профилларни юклаб бўлмади."
+
+msgid "Pagination data missing."
+msgstr "Саҳифалаш маълумотлари ёъқ."
+
+msgid "Profile actions"
+msgstr "Профил амаллари"
+
+msgid "Reset password"
+msgstr "Паролни тиклаш"
+
+msgid "Reset this user's password to 12345678?"
+msgstr "Ушбу фойдаланувчи паролини 12345678 га тиклайсизми?"
+
+msgid "branches found"
+msgstr "та филиал топилди"
+
+msgid "profiles found"
+msgstr "та профил топилди"
+
+msgid "Active prize"
+msgstr "Фаол совға"
+
+msgid "Add Prize"
+msgstr "Совға қўшиш"
+
+msgid "Add a prize photo, coin price, stock amount and branch scope."
+msgstr ""
+"Совға расми, танга нархи, захира миқдори ва филиал доирасини киритинг."
+
+msgid "Admin prize requests"
+msgstr "Администратор совға сўровлари"
+
+msgid "All"
+msgstr "Барчаси"
+
+msgid "All statuses"
+msgstr "Барча ҳолатлар"
+
+msgid "Approval note optional:"
+msgstr "Тасдиқлаш изоҳи (ихтиёрий):"
+
+msgid "Approve request"
+msgstr "Сўровни тасдиқлаш"
+
+msgid "Available"
+msgstr "Мавжуд"
+
+msgid "Back to Prizes"
+msgstr "Совғаларга қайтиш"
+
+msgid "Branch list loads through"
+msgstr "Филиаллар рўйхати"
+
+msgid "Branch scope"
+msgstr "Филиал доираси"
+
+msgid "Buy Prize"
+msgstr "Совғани сотиб олиш"
+
+msgid "Buy this prize for"
+msgstr "Бу совғани"
+
+msgid "Buying unavailable for this account"
+msgstr "Бу ҳисоб учун сотиб олиш мавжуд эмас"
+
+msgid "Check stock, active status, or your coin balance."
+msgstr "Захира, фаоллик ҳолати ёки танга балансингизни текширинг."
+
+msgid "Coin price"
+msgstr "Танга нархи"
+
+msgid "Cost"
+msgstr "Нархи"
+
+msgid "Could not approve request."
+msgstr "Сўровни тасдиқлаб бўлмади."
+
+msgid "Could not load prizes."
+msgstr "Совғаларни юклаб бўлмади."
+
+msgid "Could not reject request."
+msgstr "Сўровни рад этиб бўлмади."
+
+msgid "Current image"
+msgstr "Жорий расм"
+
+msgid "Delete"
+msgstr "Ўчириш"
+
+msgid "Delete this prize?"
+msgstr "Бу совға ўчирилсинми?"
+
+msgid "Describe the prize, rules, conditions or pickup details..."
+msgstr "Совға, қоидалар, шартлар ёки олиб кетиш тафсилотларини ёзинг..."
+
+msgid "Error loading history."
+msgstr "Тарихни юклашда хатолик."
+
+msgid "Error loading prizes."
+msgstr "Совғаларни юклашда хатолик."
+
+msgid "Error loading redemptions."
+msgstr "Сўровларни юклашда хатолик."
+
+msgid "Example: 10"
+msgstr "Масалан: 10"
+
+msgid "Example: 100"
+msgstr "Масалан: 100"
+
+msgid "Example: Wireless mouse, Gift card, Headphones..."
+msgstr "Масалан: Симсиз сичқонча, Совға картаси, Қулоқчин..."
+
+msgid "Failed to load branches"
+msgstr "Филиалларни юклашда хатолик"
+
+msgid "Failed to load history."
+msgstr "Тарихни юклаб бўлмади."
+
+msgid "Failed to load prizes"
+msgstr "Совғаларни юклаб бўлмади"
+
+msgid "Failed to load redemptions."
+msgstr "Сўровларни юклаб бўлмади."
+
+msgid "Important"
+msgstr "Муҳим"
+
+msgid "Loading history..."
+msgstr "Тарих юкланмоқда..."
+
+msgid "Loading prizes..."
+msgstr "Совғалар юкланмоқда..."
+
+msgid "Loading redemptions..."
+msgstr "Сўровлар юкланмоқда..."
+
+msgid "Main information users will see in the prize shop."
+msgstr "Фойдаланувчилар совғалар дўконида кўрадиган асосий маълумотлар."
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "No current image"
+msgstr "Жорий расм ёъқ"
+
+msgid "No image"
+msgstr "Расм ёъқ"
+
+msgid "No prize history found."
+msgstr "Совғалар тарихи топилмади."
+
+msgid "No prizes found."
+msgstr "Совғалар топилмади."
+
+msgid "No redemptions found."
+msgstr "Сўровлар топилмади."
+
+msgid "Not available"
+msgstr "Мавжуд эмас"
+
+msgid "Not enough coins"
+msgstr "Тангалар етарли эмас"
+
+msgid "Note"
+msgstr "Изоҳ"
+
+msgid "Out of stock"
+msgstr "Захирада ёъқ"
+
+msgid "Prize Redemptions"
+msgstr "Совға сўровлари"
+
+msgid "Prize Shop"
+msgstr "Совғалар дўкони"
+
+msgid "Prize detail"
+msgstr "Совға тафсилотлари"
+
+msgid "Prize details"
+msgstr "Совға тафсилотлари"
+
+msgid "Prize history"
+msgstr "Совғалар тарихи"
+
+msgid "Prize is inactive"
+msgstr "Совға нофаол"
+
+msgid "Prize management"
+msgstr "Совғаларни бошқариш"
+
+msgid "Prize name"
+msgstr "Совға номи"
+
+msgid "Prize photo"
+msgstr "Совға расми"
+
+msgid "Prize shop"
+msgstr "Совғалар дўкони"
+
+msgid "Recommended: square or landscape image, JPG/PNG/WebP."
+msgstr "Тавсия: квадрат ёки горизонтал расм, JPG/PNG/ВебП."
+
+msgid "Redemption Detail"
+msgstr "Сўров тафсилотлари"
+
+msgid "Redemption actions"
+msgstr "Сўров амаллари"
+
+msgid "Redemption detail"
+msgstr "Сўров тафсилотлари"
+
+msgid "Redemption detail not found."
+msgstr "Сўров тафсилотлари топилмади."
+
+msgid "Reject request"
+msgstr "Сўровни рад этиш"
+
+msgid "Request"
+msgstr "Сўров"
+
+msgid "Requested"
+msgstr "Сўралган"
+
+msgid "Requests"
+msgstr "Сўровлар"
+
+msgid ""
+"Review prize requests, see full user and prize details, then approve or "
+"reject."
+msgstr ""
+"Совға сўровларини кўриб чиқинг, фойдаланувчи ва совға ҳақидаги тўлиқ "
+"маълумотни кўринг, сўнг тасдиқланг ёки рад этинг."
+
+msgid "Reviewed"
+msgstr "Кўриб чиқилган"
+
+msgid "Reviewed at"
+msgstr "Кўриб чиқилган вақт"
+
+msgid "Reviewed by"
+msgstr "Кўриб чиққан"
+
+msgid "Search prize, description, branch..."
+msgstr "Совға, тавсиф, филиал бўйича қидириш..."
+
+msgid "Search user, PIN, phone, prize, branch..."
+msgstr "Фойдаланувчи, PIN, телефон, совға, филиал бўйича қидириш..."
+
+msgid "Select organization first. Branches load from API."
+msgstr "Аввал ташкилотни танланг. Филиаллар API орқали юкланади."
+
+msgid "Stock"
+msgstr "Захира"
+
+msgid ""
+"Tip: admins can manage prizes and buy them if their profile has enough "
+"coins."
+msgstr ""
+"Маслаҳат: администраторлар совғаларни бошқариши ва профилида тангалар етарли"
+" бўлса, уларни сотиб олиши мумкин."
+
+msgid "Track all prize requests loaded through JSON with pagination."
+msgstr "Барча совға сўровларини саҳифалаб кузатинг."
+
+msgid "Upload an image that will be shown on the prize card."
+msgstr "Совға картасида кўрсатиладиган расмни юкланг."
+
+msgid "Use earned coins to buy prizes from your branch."
+msgstr "Ишлаб топилган тангалар билан филиалингиздаги совғаларни сотиб олинг."
+
+msgid "User detail"
+msgstr "Фойдаланувчи тафсилотлари"
+
+msgid "Users can request only active prizes."
+msgstr "Фойдаланувчилар фақат фаол совғаларни сўрай олади."
+
+msgid "View details"
+msgstr "Тафсилотларни кўриш"
+
+msgid ""
+"When users request a prize, coins are spent and a redemption request is "
+"created."
+msgstr "Фойдаланувчи совға сўраганда тангалар сарфланади ва сўров яратилади."
+
+msgid "Why are you rejecting this prize request?"
+msgstr "Нима учун бу совға сўровини рад этяпсиз?"
+
+msgid "You can still edit or delete this prize."
+msgstr "Бу совғани ҳали ҳам таҳрирлаш ёки ўчириш мумкин."
+
+msgid "after selecting an organization."
+msgstr "ташкилот танлангандан кейин юкланади."
+
+msgid "coins"
+msgstr "танга"
+
+msgid "coins available"
+msgstr "танга мавжуд"
+
+msgid "coins?"
+msgstr "тангага сотиб оласизми?"
+
+msgid "prizes found"
+msgstr "та совға топилди"
+
+msgid "redemptions found"
+msgstr "та сўров топилди"
+
+msgid "requests found"
+msgstr "та сўров топилди"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "AI Assistant"
+msgstr "AI ёрдамчи"
+
+msgid "AI Check"
+msgstr "AI текшируви"
+
+msgid ""
+"AI checks task evidence and recommends a decision. Admin still makes the "
+"final choice."
+msgstr ""
+"AI вазифа далилларини текширади ва қарор тавсия қилади. Якуний қарорни "
+"барибир админ қабул қилади."
+
+msgid "AI is checking submitted evidence..."
+msgstr "AI топширилган далилларни текширмоқда..."
+
+msgid "AI review URL is missing from JSON response."
+msgstr "JSON жавобида AI текширув URL манзили ёъқ."
+
+msgid "AI review failed."
+msgstr "AI текшируви муваффақиятсиз тугади."
+
+msgid "Action failed."
+msgstr "Амал бажарилмади."
+
+msgid "Admin"
+msgstr "Админ"
+
+msgid "Approve & Complete"
+msgstr "Тасдиқлаш ва якунлаш"
+
+msgid "Approve this task and mark it completed?"
+msgstr "Бу вазифани тасдиқлаб, якунланган деб белгилайсизми?"
+
+msgid ""
+"Approving calls your existing complete endpoint. Rejecting sends an admin "
+"comment."
+msgstr ""
+"Тасдиқлаш мавжуд якунлаш эндпоинтини чақиради. Рад этиш админ изоҳини "
+"юборади."
+
+msgid "Attachments"
+msgstr "Бириктирилган файллар"
+
+msgid ""
+"Check submitted tasks, view comments and attachments, run AI analysis, then "
+"approve or reject the review."
+msgstr ""
+"Топширилган вазифаларни текширинг, изоҳлар ва файлларни кўринг, AI таҳлилини"
+" ишга туширинг, сўнг текширувни тасдиқланг ёки рад этинг."
+
+msgid "Checked at"
+msgstr "Текширилган вақт:"
+
+msgid "Comments"
+msgstr "Изоҳлар"
+
+msgid "Could not load review tasks."
+msgstr "Текширув вазифаларини юклаб бўлмади."
+
+msgid "Created by"
+msgstr "Яратувчи"
+
+msgid "Dates"
+msgstr "Саналар"
+
+msgid "Decision"
+msgstr "Қарор"
+
+msgid "Due"
+msgstr "Муддат"
+
+msgid "End"
+msgstr "Тугаш"
+
+msgid "Error loading review tasks."
+msgstr "Текширув вазифаларини юклашда хатолик."
+
+msgid "Extended"
+msgstr "Узайтирилган"
+
+msgid "Loading people..."
+msgstr "Одамлар юкланмоқда..."
+
+msgid "Loading review tasks..."
+msgstr "Текширув вазифалари юкланмоқда..."
+
+msgid "Model"
+msgstr "Модел"
+
+msgid "No assignees found."
+msgstr "Ижрочилар топилмади."
+
+msgid "No attachments uploaded."
+msgstr "Файллар юкланмаган."
+
+msgid "No attachments."
+msgstr "Файллар ёъқ."
+
+msgid "No comments found."
+msgstr "Изоҳлар топилмади."
+
+msgid "No comments."
+msgstr "Изоҳлар ёъқ."
+
+msgid "No reasons returned."
+msgstr "Сабаблар қайтарилмади."
+
+msgid "No risks returned."
+msgstr "Хавфлар қайтарилмади."
+
+msgid "No tasks are waiting for review."
+msgstr "Текширув кутаётган вазифалар ёъқ."
+
+msgid "People"
+msgstr "Одамлар"
+
+msgid "Progress"
+msgstr "Жараён"
+
+msgid "Reasons"
+msgstr "Сабаблар"
+
+msgid "Reject to In Progress"
+msgstr "Жараёнга қайтариш"
+
+msgid "Review control"
+msgstr "Текширув назорати"
+
+msgid ""
+"Review decision is based on submitted evidence: comments and attachments."
+msgstr ""
+"Текширув қарори топширилган далилларга асосланади: изоҳлар ва файллар."
+
+msgid "Reviews"
+msgstr "текширувлари"
+
+msgid "Risks"
+msgstr "Хавфлар"
+
+msgid "Search by title, description, leader, branch..."
+msgstr "Сарлавҳа, тавсиф, раҳбар, филиал бўйича қидириш..."
+
+msgid "Start"
+msgstr "Бошланиш"
+
+msgid "Suggested admin comment"
+msgstr "Тавсия этилган админ изоҳи"
+
+msgid "Task Reviews"
+msgstr "Вазифа текширувлари"
+
+msgid "Task approved and completed."
+msgstr "Вазифа тасдиқланди ва якунланди."
+
+msgid "Task data not found."
+msgstr "Вазифа маълумотлари топилмади."
+
+msgid "Task rejected."
+msgstr "Вазифа рад этилди."
+
+msgid "Uploaded by"
+msgstr "Юклаган:"
+
+msgid "Waiting for review"
+msgstr "Текширув кутилмоқда"
+
+msgid "Why are you rejecting this task?"
+msgstr "Нега бу вазифани рад этяпсиз?"
+
+msgid "comments"
+msgstr "изоҳ"
+
+msgid "confidence"
+msgstr "ишонч"
+
+msgid "files"
+msgstr "файл"
+
+msgid "people"
+msgstr "киши"
+
+msgid "review tasks found"
+msgstr "та текширув вазифаси топилди"
+
+msgid "Add assignments list to task_list_json to show names here."
+msgstr ""
+"Исмларни бу ерда кўрсатиш учун таск_лист_жсон га тайинловлар рўйхатини "
+"қўшинг."
+
+msgid "All priorities"
+msgstr "Барча устуворликлар"
+
+msgid "Assign"
+msgstr "Тайинлаш"
+
+msgid "Assign Task"
+msgstr "Вазифани тайинлаш"
+
+msgid "Assign users"
+msgstr "Фойдаланувчиларни тайинлаш"
+
+msgid "Assignee names are not included in the current JSON response."
+msgstr "Ижрочилар исмлари жорий JSON жавобида мавжуд эмас."
+
+msgid "Assignees"
+msgstr "Ижрочилар"
+
+msgid "Assignees can accept, start and mark their own assignment as done."
+msgstr ""
+"Ижрочилар ўз топшириғини қабул қилиши, бошлаши ва бажарилган деб белгилаши "
+"мумкин."
+
+msgid "Available profiles"
+msgstr "Мавжуд профиллар"
+
+msgid "Back to Tasks"
+msgstr "Вазифаларга қайтиш"
+
+msgid "Basic information about the task."
+msgstr "Вазифа ҳақида асосий маълумотлар."
+
+msgid "Basic task title and description."
+msgstr "Вазифанинг асосий номи ва тавсифи."
+
+msgid "Cancel this task?"
+msgstr "Бу вазифа бекор қилинсинми?"
+
+msgid "Could not delete task."
+msgstr "Вазифани ўчириб бўлмади."
+
+msgid "Could not load profiles"
+msgstr "Профилларни юклаб бўлмади"
+
+msgid "Could not load profiles."
+msgstr "Профилларни юклаб бўлмади."
+
+msgid "Could not load tasks."
+msgstr "Вазифаларни юклаб бўлмади."
+
+msgid "Could not reject review."
+msgstr "Тақризни рад этиб бўлмади."
+
+msgid "Create"
+msgstr "Яратиш"
+
+msgid "Create Task"
+msgstr "Вазифа яратиш"
+
+msgid "Create a task, select a leader and assign profiles dynamically."
+msgstr ""
+"Вазифа яратинг, раҳбарни танланг ва профилларни динамик тарзда тайинланг."
+
+msgid "Current status"
+msgstr "Жорий ҳолат"
+
+msgid "Delete this task permanently?"
+msgstr "Бу вазифа бутунлай ўчирилсинми?"
+
+msgid "Due date"
+msgstr "Муддат"
+
+msgid "Edit Task"
+msgstr "Вазифани таҳрирлаш"
+
+msgid "Error loading tasks."
+msgstr "Вазифаларни юклашда хатолик."
+
+msgid "Extended date"
+msgstr "Узайтирилган сана"
+
+msgid "Extended date is used when the deadline is moved forward."
+msgstr "Узайтирилган сана муддат кейинга сурилганда ишлатилади."
+
+msgid "Extended date must be the same as or later than the due date."
+msgstr ""
+"Узайтирилган сана тугаш муддати билан бир хил ёки ундан кейин бўлиши керак."
+
+msgid "Failed to load tasks."
+msgstr "Вазифаларни юклаб бўлмади."
+
+msgid "Loading leaders..."
+msgstr "Раҳбарлар юкланмоқда..."
+
+msgid "Loading tasks..."
+msgstr "Вазифалар юкланмоқда..."
+
+msgid "Main information"
+msgstr "Асосий маълумотлар"
+
+msgid "Manage tasks by organization, branch, status and priority."
+msgstr "Вазифаларни ташкилот, филиал, ҳолат ва устуворлик бўйича бошқаринг."
+
+msgid "Mark this task as completed?"
+msgstr "Бу вазифа бажарилган деб белгилансинми?"
+
+msgid "No assignee data."
+msgstr "Ижрочилар маълумоти ёъқ."
+
+msgid "No branch"
+msgstr "Филиалсиз"
+
+msgid "No leader"
+msgstr "Раҳбарсиз"
+
+msgid "No profiles found"
+msgstr "Профиллар топилмади"
+
+msgid "Only the selected task leader can finish the task."
+msgstr "Вазифани фақат танланган вазифа раҳбари якунлаши мумкин."
+
+msgid "Open a task to see full details, assignees and actions."
+msgstr "Тўлиқ маълумот, ижрочилар ва амалларни кўриш учун вазифани очинг."
+
+msgid "People in task"
+msgstr "Вазифадаги одамлар"
+
+msgid "Priority"
+msgstr "Устуворлик"
+
+msgid "Profiles are loaded from JSON and filtered by organization/branch."
+msgstr "Профиллар JSON орқали юкланади ва ташкилот/филиал бўйича филтрланади."
+
+msgid ""
+"Profiles are loaded from JSON and filtered by this task organization and "
+"branch."
+msgstr ""
+"Профиллар JSON орқали юкланади ва ушбу вазифанинг ташкилоти ҳамда филиали "
+"бўйича филтрланади."
+
+msgid "Refresh Profiles"
+msgstr "Профилларни янгилаш"
+
+msgid "Save Assignments"
+msgstr "Тайинловларни сақлаш"
+
+msgid "Search profiles"
+msgstr "Профилларни қидириш"
+
+msgid "Search title, description, leader..."
+msgstr "Сарлавҳа, тавсиф, раҳбар бўйича қидириш..."
+
+msgid "Search username, name, phone, PIN..."
+msgstr "Логин, исм, телефон, PIN бўйича қидириш..."
+
+msgid "Select branch first"
+msgstr "Аввал филиални танланг"
+
+msgid "Select organization first."
+msgstr "Аввал ташкилотни танланг."
+
+msgid "Select organization first. Branches and leaders load automatically."
+msgstr "Аввал ташкилотни танланг. Филиаллар ва раҳбарлар автоматик юкланади."
+
+msgid "Select organization, branch and task leader."
+msgstr "Ташкилот, филиал ва вазифа раҳбарини танланг."
+
+msgid "Select task leader"
+msgstr "Вазифа раҳбарини танланг"
+
+msgid "Start date"
+msgstr "Бошланиш санаси"
+
+msgid "Task cancelled"
+msgstr "Вазифа бекор қилинган"
+
+msgid "Task completed"
+msgstr "Вазифа бажарилган"
+
+msgid "Task control"
+msgstr "Вазифалар назорати"
+
+msgid "Task description"
+msgstr "Вазифа тавсифи"
+
+msgid "Task details"
+msgstr "Вазифа тафсилотлари"
+
+msgid "Task editing"
+msgstr "Вазифани таҳрирлаш"
+
+msgid "Task leader"
+msgstr "Вазифа раҳбари"
+
+msgid "Task leader rule"
+msgstr "Вазифа раҳбари қоидаси"
+
+msgid "Task list"
+msgstr "Вазифалар рўйхати"
+
+msgid "Task title"
+msgstr "Вазифа номи"
+
+msgid "Title"
+msgstr "Сарлавҳа"
+
+msgid "Update task information, leader, dates and extended deadline."
+msgstr ""
+"Вазифа маълумотлари, раҳбари, саналари ва узайтирилган муддатини янгиланг."
+
+msgid "View"
+msgstr "Кўриш"
+
+msgid "Waiting for organization..."
+msgstr "Ташкилот кутилмоқда..."
+
+msgid "Why are you rejecting this review?"
+msgstr "Нима учун бу тақризни рад этяпсиз?"
+
+msgid "Workflow actions are locked. You can only delete this task."
+msgstr "Иш жараёни амаллари блокланган. Фақат вазифани ўчиришингиз мумкин."
+
+msgid "tasks found"
+msgstr "та вазифа топилди"
+
+msgid "Change Password"
+msgstr "Паролни ўзгартириш"
+
+msgid "Change"
+msgstr "Ўзгартириш"
+
+msgid "Update your account password securely."
+msgstr "Ҳисобингиз паролини хавфсиз янгиланг."
+
+msgid "Current password"
+msgstr "Жорий парол"
+
+msgid "New password"
+msgstr "Янги парол"
+
+msgid "Confirm new password"
+msgstr "Янги паролни тасдиқланг"
+
+msgid "User profile"
+msgstr "Фойдаланувчи профили"
+
+msgid "View your personal information, organization, branch and role."
+msgstr "Шахсий маълумотларингиз, ташкилот, филиал ва ролингизни кўринг."
+
+msgid "Your user account does not have a connected profile."
+msgstr "Фойдаланувчи ҳисобингизга профил бириктирилмаган."
+
+msgid "User workspace"
+msgstr "Фойдаланувчи иш майдони"
+
+msgid "View your assigned tasks and monitor tasks where you are the leader."
+msgstr ""
+"Сизга бириктирилган вазифаларни кўринг ва ўзингиз раҳбар бўлган вазифаларни "
+"кузатинг."
+
+msgid "Loading assigned tasks..."
+msgstr "Бириктирилган вазифалар юкланмоқда..."
+
+msgid "Loading leading tasks..."
+msgstr "Раҳбарлик вазифалари юкланмоқда..."
+
+msgid "Search assigned tasks..."
+msgstr "Бириктирилган вазифаларни қидириш..."
+
+msgid "Search leading tasks..."
+msgstr "Раҳбарлик вазифаларини қидириш..."
+
+msgid "5 per page"
+msgstr "Саҳифада 5 та"
+
+msgid "10 per page"
+msgstr "Саҳифада 10 та"
+
+msgid "20 per page"
+msgstr "Саҳифада 20 та"
+
+msgid "50 per page"
+msgstr "Саҳифада 50 та"
+
+msgid "Task Detail"
+msgstr "Вазифа тафсилотлари"
+
+msgid "You are leader"
+msgstr "Сиз раҳбарсиз"
+
+msgid "Interaction open"
+msgstr "Мулоқот очиқ"
+
+msgid "Interaction locked"
+msgstr "Мулоқот ёпиқ"
+
+msgid "Accept Task"
+msgstr "Вазифани қабул қилиш"
+
+msgid "Start Task"
+msgstr "Вазифани бошлаш"
+
+msgid "Move to Review"
+msgstr "Текширувга ўтказиш"
+
+msgid "Waiting for superuser approval"
+msgstr "Суперфойдаланувчи тасдиғи кутилмоқда"
+
+msgid "Users assigned to this task and their current assignment status."
+msgstr "Ушбу вазифага бириктирилган фойдаланувчилар ва уларнинг жорий ҳолати."
+
+msgid ""
+"Comments can be added only after accepting or starting the task, and only "
+"before review."
+msgstr ""
+"Изоҳларни фақат вазифани қабул қилган ёки бошлаганингиздан кейин ва "
+"текширувдан олдин қўшиш мумкин."
+
+msgid "Add Comment"
+msgstr "Изоҳ қўшиш"
+
+msgid "Deleted user"
+msgstr "Ўчирилган фойдаланувчи"
+
+msgid "No comments yet."
+msgstr "Ҳозирча изоҳлар ёъқ."
+
+msgid ""
+"Attachments can be uploaded only after accepting or starting the task, and "
+"only before review."
+msgstr ""
+"Файлларни фақат вазифани қабул қилган ёки бошлаганингиздан кейин ва "
+"текширувдан олдин юклаш мумкин."
+
+msgid "Upload File"
+msgstr "Файл юклаш"
+
+msgid "No attachments yet."
+msgstr "Ҳозирча бириктирилган файллар ёъқ."
+
+msgid "Assignment"
+msgstr "Бириктириш"
+
+msgid "Write a comment..."
+msgstr "Изоҳ ёзинг..."
+
+msgid "Uploaded"
+msgstr "Юкланган"
+
+msgid "By"
+msgstr "Муаллиф"
+
+msgid "Move this task to review?"
+msgstr "Бу вазифа текширувга ўтказилсинми?"
+
+msgid "Could not add comment."
+msgstr "Изоҳни қўшиб бўлмади."
+
+msgid "Could not upload attachment."
+msgstr "Файлни юклаб бўлмади."
+
+msgid "Sending..."
+msgstr "Юборилмоқда..."
+
+msgid "Uploading..."
+msgstr "Юкланмоқда..."
+
+msgid "No assigned tasks found."
+msgstr "Бириктирилган вазифалар топилмади."
+
+msgid "No leading tasks found."
+msgstr "Раҳбарлик вазифалари топилмади."
+
+msgid "Detail"
+msgstr "Батафсил"
+
+msgid "Could not load assigned tasks."
+msgstr "Бириктирилган вазифаларни юклаб бўлмади."
+
+msgid "Could not load leading tasks."
+msgstr "Раҳбарлик вазифаларини юклаб бўлмади."
+
+msgid "Error loading assigned tasks."
+msgstr "Бириктирилган вазифаларни юклашда хатолик."
+
+msgid "Error loading leading tasks."
+msgstr "Раҳбарлик вазифаларини юклашда хатолик."
+
+msgid "assigned tasks found"
+msgstr "та бириктирилган вазифа топилди"
+
+msgid "leading tasks found"
+msgstr "та раҳбарлик вазифаси топилди"
+
+msgid "done"
+msgstr "бажарилди"
+
+msgid "Task information"
+msgstr "Вазифа маълумотлари"
+
+msgid "Updated"
+msgstr "Янгиланган"
+
+msgid "My assignment"
+msgstr "Менинг топшириғим"
+
+msgid "Assigned at"
+msgstr "Бириктирилган вақт"
+
+msgid "Accepted at"
+msgstr "Қабул қилинган вақт"
+
+msgid "Started at"
+msgstr "Бошланган вақт"
+
+msgid "Profile:"
+msgstr "Профил:"
+
+msgid "Assigned to me"
+msgstr "Менга бириктирилган"
+
+msgid "Tasks I lead"
+msgstr "Мен раҳбар бўлган вазифалар"
+
+msgid "Profile data"
+msgstr "Профил маълумотлари"
+
+msgid "Assigned tasks"
+msgstr "Бириктирилган вазифалар"
+
+msgid "Leading tasks"
+msgstr "Раҳбарлик вазифалари"
+
+msgid "Started / active work"
+msgstr "Бошланган / фаол ишлар"
+
+msgid "No profile found"
+msgstr "Профил топилмади"

@@ -1,0 +1,2372 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: W-coin\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Navigation"
+msgstr "Навигация"
+
+msgid "Main"
+msgstr "Главное"
+
+msgid "Management"
+msgstr "Управление"
+
+msgid "Rewards"
+msgstr "Награды"
+
+msgid "Open menu"
+msgstr "Открыть меню"
+
+msgid "Collapse sidebar"
+msgstr "Свернуть панель"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Coin balance"
+msgstr "Баланс монет"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Dashboard"
+msgstr "Панель управления"
+
+msgid "My Tasks"
+msgstr "Мои задачи"
+
+msgid "Tasks"
+msgstr "Задачи"
+
+msgid "Review Tasks"
+msgstr "Задачи на проверке"
+
+msgid "Profiles"
+msgstr "Профили"
+
+msgid "Organizations"
+msgstr "Организации"
+
+msgid "Branches"
+msgstr "Филиалы"
+
+msgid "Prizes"
+msgstr "Призы"
+
+msgid "Prize History"
+msgstr "История призов"
+
+msgid "Redemptions"
+msgstr "Обмены"
+
+msgid "Superuser"
+msgstr "Суперпользователь"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "My Profile"
+msgstr "Мой профиль"
+
+msgid "Telegram"
+msgstr "Telegram"
+
+msgid "Logout"
+msgstr "Выйти"
+
+msgid "task management"
+msgstr "управление задачами"
+
+msgid "AI-assisted task review"
+msgstr "Проверка задач с помощью ИИ"
+
+msgid "Tasks, reviews and rewards"
+msgstr "Задачи, проверки и награды"
+
+msgid "for every branch of your organization."
+msgstr "для каждого филиала вашей организации."
+
+msgid ""
+"Assign work, collect evidence, approve results and reward people with coins "
+"— all in one place."
+msgstr ""
+"Назначайте работу, собирайте подтверждения, утверждайте результаты и "
+"награждайте людей монетами — всё в одном месте."
+
+msgid "Open dashboard"
+msgstr "Открыть панель"
+
+msgid "My tasks"
+msgstr "Мои задачи"
+
+msgid "Get started"
+msgstr "Начать"
+
+msgid "Learn more"
+msgstr "Подробнее"
+
+msgid "Role-based access"
+msgstr "Доступ по ролям"
+
+msgid ""
+"Superusers, organization and branch admins, leaders and members see only "
+"what they need."
+msgstr ""
+"Суперпользователи, администраторы организаций и филиалов, руководители и "
+"участники видят только то, что им нужно."
+
+msgid "Clear workflow"
+msgstr "Понятный процесс"
+
+msgid ""
+"New → in progress → review → completed. Every task has one obvious status."
+msgstr ""
+"Новая → в работе → на проверке → выполнена. У каждой задачи один понятный "
+"статус."
+
+msgid "AI review"
+msgstr "Проверка ИИ"
+
+msgid ""
+"AI checks comments and attachments and suggests: approve, reject or ask for "
+"more."
+msgstr ""
+"ИИ проверяет комментарии и вложения и предлагает: принять, отклонить или "
+"запросить больше информации."
+
+msgid "Organizations & branches"
+msgstr "Организации и филиалы"
+
+msgid "Run many organizations and branches from a single workspace."
+msgstr "Управляйте множеством организаций и филиалов из одного места."
+
+msgid ""
+"In-app and Telegram updates when tasks are assigned, reviewed or rewarded."
+msgstr ""
+"Уведомления в системе и в Telegram, когда задачу назначили, проверили или "
+"наградили."
+
+msgid "Coins & prizes"
+msgstr "Монеты и призы"
+
+msgid "Approved work earns coins that members exchange for prizes."
+msgstr ""
+"За принятую работу начисляются монеты, которые можно обменять на призы."
+
+msgid "Enter your account credentials."
+msgstr "Введите данные своей учётной записи."
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Invalid username or password."
+msgstr "Неверное имя пользователя или пароль."
+
+msgid "You logged in successfully."
+msgstr "Вы успешно вошли в систему."
+
+msgid "You logged out successfully."
+msgstr "Вы успешно вышли из системы."
+
+msgid "You do not have permission to add prizes."
+msgstr "У вас нет прав на добавление призов."
+
+msgid "Prize name is required."
+msgstr "Укажите название приза."
+
+msgid "Coin price must be a number."
+msgstr "Цена в монетах должна быть числом."
+
+msgid "Coin price must be greater than zero."
+msgstr "Цена в монетах должна быть больше нуля."
+
+msgid "Stock cannot be negative."
+msgstr "Остаток не может быть отрицательным."
+
+msgid "Organization is required."
+msgstr "Укажите организацию."
+
+msgid "Branch is required."
+msgstr "Укажите филиал."
+
+msgid "Selected branch does not belong to selected organization."
+msgstr "Выбранный филиал не относится к выбранной организации."
+
+msgid "Prize created successfully."
+msgstr "Приз успешно создан."
+
+msgid "You do not have permission to edit prizes."
+msgstr "У вас нет прав на редактирование призов."
+
+msgid "Prize updated successfully."
+msgstr "Приз успешно обновлён."
+
+msgid "Invalid delete request."
+msgstr "Некорректный запрос на удаление."
+
+msgid "Prize deleted successfully."
+msgstr "Приз успешно удалён."
+
+msgid "Your user does not have a profile."
+msgstr "У вашего пользователя нет профиля."
+
+msgid "Invalid redeem request."
+msgstr "Некорректный запрос на обмен."
+
+msgid "This prize is out of stock."
+msgstr "Этот приз закончился."
+
+msgid "You do not have enough coins."
+msgstr "У вас недостаточно монет."
+
+msgid "Prize request sent successfully."
+msgstr "Запрос на приз успешно отправлен."
+
+msgid "Forbidden"
+msgstr "Доступ запрещён"
+
+msgid "Invalid approve request."
+msgstr "Некорректный запрос на одобрение."
+
+msgid "Only pending prize requests can be approved."
+msgstr "Одобрить можно только запросы на призы в ожидании."
+
+msgid "You cant approve it because you are not admin."
+msgstr "Вы не можете одобрить это, так как вы не администратор."
+
+msgid "Prize request approved successfully."
+msgstr "Запрос на приз успешно одобрен."
+
+msgid "Invalid reject request."
+msgstr "Некорректный запрос на отклонение."
+
+msgid "Only pending prize requests can be rejected."
+msgstr "Отклонить можно только запросы на призы в ожидании."
+
+msgid "Reject note is required."
+msgstr "Укажите причину отклонения."
+
+msgid "Prize request rejected. Coins were refunded."
+msgstr "Запрос на приз отклонён. Монеты возвращены."
+
+msgid "You do not have permission to view prize redemptions."
+msgstr "У вас нет прав на просмотр обменов призов."
+
+msgid "Invalid request."
+msgstr "Некорректный запрос."
+
+msgid "Notification not found."
+msgstr "Уведомление не найдено."
+
+msgid "Notification marked as read."
+msgstr "Уведомление отмечено как прочитанное."
+
+msgid "Telegram link code generated."
+msgstr "Код привязки Telegram создан."
+
+msgid "Organization name is required."
+msgstr "Укажите название организации."
+
+msgid "Organization with this name already exists."
+msgstr "Организация с таким названием уже существует."
+
+msgid "Organization created successfully."
+msgstr "Организация успешно создана."
+
+msgid "Another organization with this name already exists."
+msgstr "Другая организация с таким названием уже существует."
+
+msgid "Organization updated successfully."
+msgstr "Организация успешно обновлена."
+
+msgid "Organization deleted successfully."
+msgstr "Организация успешно удалена."
+
+msgid "Branch name is required."
+msgstr "Укажите название филиала."
+
+msgid "This branch already exists in selected organization."
+msgstr "Этот филиал уже существует в выбранной организации."
+
+msgid "Branch created successfully."
+msgstr "Филиал успешно создан."
+
+msgid "Another branch with this name already exists in selected organization."
+msgstr "В выбранной организации уже есть другой филиал с таким названием."
+
+msgid "Branch updated successfully."
+msgstr "Филиал успешно обновлён."
+
+msgid "Branch deleted successfully."
+msgstr "Филиал успешно удалён."
+
+msgid "Username is required."
+msgstr "Укажите имя пользователя."
+
+msgid "Password is required."
+msgstr "Укажите пароль."
+
+msgid "This username already exists."
+msgstr "Это имя пользователя уже существует."
+
+msgid "This PIN already exists."
+msgstr "Этот PIN уже существует."
+
+msgid "Profile created successfully."
+msgstr "Профиль успешно создан."
+
+msgid "You are not assigned to this task."
+msgstr "Вы не назначены на эту задачу."
+
+msgid "Accept or start this task before adding comments or attachments."
+msgstr ""
+"Примите или начните задачу, прежде чем добавлять комментарии или вложения."
+
+msgid ""
+"Comments and attachments are locked because this task is already in review, "
+"completed, or cancelled."
+msgstr ""
+"Комментарии и вложения заблокированы, так как задача уже на проверке, "
+"завершена или отменена."
+
+msgid "Password changed successfully."
+msgstr "Пароль успешно изменён."
+
+msgid "Please correct the password errors below."
+msgstr "Исправьте ошибки в пароле ниже."
+
+msgid "You do not have access to this task."
+msgstr "У вас нет доступа к этой задаче."
+
+msgid "You cannot accept this task because it is already locked."
+msgstr "Вы не можете принять эту задачу, так как она уже заблокирована."
+
+msgid "Task accepted successfully."
+msgstr "Задача успешно принята."
+
+msgid "You cannot start this task because it is already locked."
+msgstr "Вы не можете начать эту задачу, так как она уже заблокирована."
+
+msgid "Task started successfully."
+msgstr "Задача успешно начата."
+
+msgid "Only task leader can move this task to review."
+msgstr "Отправить задачу на проверку может только руководитель задачи."
+
+msgid "Cancelled task cannot be moved to review."
+msgstr "Отменённую задачу нельзя отправить на проверку."
+
+msgid "Completed task cannot be moved to review."
+msgstr "Завершённую задачу нельзя отправить на проверку."
+
+msgid "Task is already in review."
+msgstr "Задача уже на проверке."
+
+msgid "Task moved to review successfully."
+msgstr "Задача успешно отправлена на проверку."
+
+msgid "You are not logged in."
+msgstr "Вы не вошли в систему."
+
+msgid "Comment cannot be empty."
+msgstr "Комментарий не может быть пустым."
+
+msgid "Comment added successfully."
+msgstr "Комментарий успешно добавлен."
+
+msgid "Please select a file."
+msgstr "Пожалуйста, выберите файл."
+
+msgid "Attachment uploaded successfully."
+msgstr "Вложение успешно загружено."
+
+msgid "This username is already used."
+msgstr "Это имя пользователя уже занято."
+
+msgid "This PIN is already used."
+msgstr "Этот PIN уже используется."
+
+msgid "Valid organization is required."
+msgstr "Требуется корректная организация."
+
+msgid "Valid branch is required."
+msgstr "Требуется корректный филиал."
+
+msgid "You can edit profiles only inside your branch."
+msgstr "Вы можете редактировать профили только в своём филиале."
+
+msgid "Branch admin cannot create or edit admin roles."
+msgstr ""
+"Администратор филиала не может создавать или редактировать роли "
+"администраторов."
+
+msgid "Organization admin cannot assign organization admin role."
+msgstr ""
+"Администратор организации не может назначать роль администратора "
+"организации."
+
+msgid "Profile updated successfully."
+msgstr "Профиль успешно обновлён."
+
+msgid "You cannot delete your own profile."
+msgstr "Вы не можете удалить свой собственный профиль."
+
+msgid "Superuser profile cannot be deleted here."
+msgstr "Профиль суперпользователя нельзя удалить здесь."
+
+msgid "Profile '%(username)s' deleted successfully."
+msgstr "Профиль «%(username)s» успешно удалён."
+
+msgid "Invalid reset password request."
+msgstr "Некорректный запрос на сброс пароля."
+
+msgid "You cannot reset superuser password."
+msgstr "Нельзя сбросить пароль суперпользователя."
+
+msgid "Password reset successfully. New password: %(password)s"
+msgstr "Пароль успешно сброшен. Новый пароль: %(password)s"
+
+msgid "Task title is required."
+msgstr "Укажите название задачи."
+
+msgid "Task leader must belong to selected organization."
+msgstr "Руководитель задачи должен относиться к выбранной организации."
+
+msgid "Task leader must belong to selected branch."
+msgstr "Руководитель задачи должен относиться к выбранному филиалу."
+
+msgid "Task created successfully."
+msgstr "Задача успешно создана."
+
+msgid "You cannot assign users to the completed task."
+msgstr "Нельзя назначать пользователей на завершённую задачу."
+
+msgid "Task assignments updated successfully."
+msgstr "Назначения задачи успешно обновлены."
+
+msgid "Invalid cancel request."
+msgstr "Некорректный запрос на отмену."
+
+msgid "Completed task cannot be cancelled."
+msgstr "Завершённую задачу нельзя отменить."
+
+msgid "Task is already cancelled."
+msgstr "Задача уже отменена."
+
+msgid "Task cancelled successfully."
+msgstr "Задача успешно отменена."
+
+msgid "Invalid complete request."
+msgstr "Некорректный запрос на завершение."
+
+msgid "You do not have permission to complete this task."
+msgstr "У вас нет прав на завершение этой задачи."
+
+msgid "You cannot complete tasks from another branch."
+msgstr "Вы не можете завершать задачи другого филиала."
+
+msgid "You cannot complete tasks from another organization."
+msgstr "Вы не можете завершать задачи другой организации."
+
+msgid "Task is already completed."
+msgstr "Задача уже завершена."
+
+msgid "Cancelled task cannot be completed."
+msgstr "Отменённую задачу нельзя завершить."
+
+msgid "Only tasks in review can be completed."
+msgstr "Завершить можно только задачи на проверке."
+
+msgid "Task approved and completed. Coins were awarded."
+msgstr "Задача одобрена и завершена. Монеты начислены."
+
+msgid "Task has been deleted!"
+msgstr "Задача удалена!"
+
+msgid "Only admin can reject reviewed tasks."
+msgstr "Отклонять задачи на проверке может только администратор."
+
+msgid "Only tasks in review can be rejected."
+msgstr "Отклонить можно только задачи на проверке."
+
+msgid "Reject comment is required."
+msgstr "Комментарий к отклонению обязателен."
+
+msgid "Review rejected. Task moved back to in progress."
+msgstr "Проверка отклонена. Задача возвращена в работу."
+
+msgid "Completed or cancelled tasks cannot be edited."
+msgstr "Завершённые или отменённые задачи нельзя редактировать."
+
+msgid "You do not have permission to edit tasks."
+msgstr "У вас нет прав на редактирование задач."
+
+msgid "You can edit tasks only inside your branch."
+msgstr "Вы можете редактировать задачи только в своём филиале."
+
+msgid "Valid task leader is required."
+msgstr "Требуется корректный руководитель задачи."
+
+msgid "Start date cannot be after due date."
+msgstr "Дата начала не может быть позже срока."
+
+msgid "Extended date cannot be earlier than due date."
+msgstr "Продлённая дата не может быть раньше срока."
+
+msgid "Task updated successfully."
+msgstr "Задача успешно обновлена."
+
+msgid "Invalid organization id."
+msgstr "Некорректный идентификатор организации."
+
+msgid "No description."
+msgstr "Нет описания."
+
+msgid "All system"
+msgstr "Вся система"
+
+msgid "No profile"
+msgstr "Нет профиля"
+
+msgid "Organization"
+msgstr "Организация"
+
+msgid "Branch"
+msgstr "Филиал"
+
+msgid "My workspace"
+msgstr "Моё рабочее пространство"
+
+msgid "Invalid date."
+msgstr "Некорректная дата."
+
+msgid "Attachment"
+msgstr "Вложение"
+
+msgid "Only admins can view review tasks."
+msgstr "Просматривать задачи на проверке могут только администраторы."
+
+msgid "System"
+msgstr "Система"
+
+msgid "Invalid AI review request."
+msgstr "Некорректный запрос на проверку ИИ."
+
+msgid "Only admins can run AI review."
+msgstr "Запускать проверку ИИ могут только администраторы."
+
+msgid "AI review completed."
+msgstr "Проверка ИИ завершена."
+
+msgid "Organization Admin"
+msgstr "Администратор организации"
+
+msgid "Branch Admin"
+msgstr "Администратор филиала"
+
+msgid "Member"
+msgstr "Участник"
+
+msgid "New"
+msgstr "Новая"
+
+msgid "In Progress"
+msgstr "В процессе"
+
+msgid "Review"
+msgstr "На проверке"
+
+msgid "Completed"
+msgstr "Завершена"
+
+msgid "Cancelled"
+msgstr "Отменена"
+
+msgid "Low"
+msgstr "Низкий"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "High"
+msgstr "Высокий"
+
+msgid "Urgent"
+msgstr "Срочный"
+
+msgid "Assigned"
+msgstr "Назначено"
+
+msgid "Accepted"
+msgstr "Принято"
+
+msgid "Done"
+msgstr "Выполнено"
+
+msgid "Complete"
+msgstr "Завершить"
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Needs More Info"
+msgstr "Нужна дополнительная информация"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Earn"
+msgstr "Начисление"
+
+msgid "Spend"
+msgstr "Списание"
+
+msgid "Adjust"
+msgstr "Корректировка"
+
+msgid "Refund"
+msgstr "Возврат"
+
+msgid "Pending"
+msgstr "В ожидании"
+
+msgid "Approved"
+msgstr "Одобрено"
+
+msgid "Rejected"
+msgstr "Отклонено"
+
+msgid "Task"
+msgstr "Задача"
+
+msgid "Prize"
+msgstr "Приз"
+
+msgid "Coin"
+msgstr "Монета"
+
+msgid "My"
+msgstr "Мой"
+
+msgid "View system, task, prize and coin notifications."
+msgstr ""
+"Просматривайте системные уведомления, а также уведомления о задачах, призах "
+"и монетах."
+
+msgid "Telegram Link"
+msgstr "Привязка Telegram"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "All notifications"
+msgstr "Все уведомления"
+
+msgid "Unread only"
+msgstr "Только непрочитанные"
+
+msgid "Read only"
+msgstr "Только прочитанные"
+
+msgid "Per page"
+msgstr "На странице"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Notification list"
+msgstr "Список уведомлений"
+
+msgid "Loading notifications..."
+msgstr "Загрузка уведомлений..."
+
+msgid "Loading pagination..."
+msgstr "Загрузка пагинации..."
+
+msgid "Prev"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Could not mark notification as read."
+msgstr "Не удалось отметить уведомление как прочитанное."
+
+msgid "Failed to load notifications."
+msgstr "Не удалось загрузить уведомления."
+
+msgid "Error loading notifications."
+msgstr "Ошибка загрузки уведомлений."
+
+msgid "notifications found"
+msgstr "уведомлений найдено"
+
+msgid "No notifications found."
+msgstr "Уведомления не найдены."
+
+msgid "Unread"
+msgstr "Не прочитано"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Mark read"
+msgstr "Отметить прочитанным"
+
+msgid "Showing"
+msgstr "Показано"
+
+msgid "of"
+msgstr "из"
+
+msgid "Telegram integration"
+msgstr "Интеграция с Telegram"
+
+msgid "Link"
+msgstr "Привязка"
+
+msgid ""
+"Generate a temporary code on the website, then send that code to the "
+"Telegram bot."
+msgstr "Создайте временный код на сайте и отправьте его Telegram-боту."
+
+msgid "Connection status"
+msgstr "Статус подключения"
+
+msgid "Check whether your profile is linked to Telegram."
+msgstr "Проверьте, привязан ли ваш профиль к Telegram."
+
+msgid "Telegram is linked"
+msgstr "Telegram привязан"
+
+msgid "Your notifications will also be sent to Telegram."
+msgstr "Ваши уведомления также будут отправляться в Telegram."
+
+msgid "Telegram username"
+msgstr "Имя пользователя Telegram"
+
+msgid "Linked at"
+msgstr "Привязан"
+
+msgid "Telegram is not linked"
+msgstr "Telegram не привязан"
+
+msgid "Generate a code below and send it to your Telegram bot."
+msgstr "Создайте код ниже и отправьте его своему Telegram-боту."
+
+msgid "Temporary link code"
+msgstr "Временный код привязки"
+
+msgid "The code is valid for a short time. Generate a new one if it expires."
+msgstr "Код действует недолго. Если срок истёк, создайте новый."
+
+msgid "Your Telegram code"
+msgstr "Ваш код Telegram"
+
+msgid "Expires at:"
+msgstr "Действует до:"
+
+msgid "Generate Code"
+msgstr "Создать код"
+
+msgid "How to link"
+msgstr "Как привязать"
+
+msgid "1. Generate code"
+msgstr "1. Создайте код"
+
+msgid "Click the button and copy the 6-digit code."
+msgstr "Нажмите кнопку и скопируйте 6-значный код."
+
+msgid "2. Open Telegram bot"
+msgstr "2. Откройте Telegram-бота"
+
+msgid "Open your Telegram bot and press /start."
+msgstr "Откройте своего Telegram-бота и нажмите /start."
+
+msgid "3. Send code"
+msgstr "3. Отправьте код"
+
+msgid "Send the code to the bot. If correct, your profile will be linked."
+msgstr "Отправьте код боту. Если он верный, ваш профиль будет привязан."
+
+msgid "What will be sent?"
+msgstr "Что будет отправляться?"
+
+msgid ""
+"After linking, important website notifications will also be delivered to "
+"Telegram:"
+msgstr ""
+"После привязки важные уведомления сайта будут также приходить в Telegram:"
+
+msgid "Coins"
+msgstr "Монеты"
+
+msgid "Generating..."
+msgstr "Создание..."
+
+msgid "Could not generate code."
+msgstr "Не удалось создать код."
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Compare each month with the previous month."
+msgstr "Сравнивайте каждый месяц с предыдущим."
+
+msgid "Completed tasks over 6 months"
+msgstr "Завершённые задачи за 6 месяцев"
+
+msgid "Could not load calendar."
+msgstr "Не удалось загрузить календарь."
+
+msgid "Could not load dashboard summary."
+msgstr "Не удалось загрузить сводку панели."
+
+msgid "Could not load modal data."
+msgstr "Не удалось загрузить данные."
+
+msgid "Current workflow distribution."
+msgstr "Текущее распределение по этапам."
+
+msgid "Dashboard detail"
+msgstr "Подробности панели"
+
+msgid "Details"
+msgstr "Подробнее"
+
+msgid "End date"
+msgstr "Дата окончания"
+
+msgid "Ends"
+msgstr "Заканчивается"
+
+msgid "Fri"
+msgstr "Пт"
+
+msgid "In progress"
+msgstr "В работе"
+
+msgid "Latest tasks"
+msgstr "Последние задачи"
+
+msgid "Leader"
+msgstr "Руководитель"
+
+msgid "Loading calendar..."
+msgstr "Загрузка календаря..."
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Mon"
+msgstr "Пн"
+
+msgid "No completed task data."
+msgstr "Нет данных о завершённых задачах."
+
+msgid "No latest tasks."
+msgstr "Нет последних задач."
+
+msgid "No participant data."
+msgstr "Нет данных об участниках."
+
+msgid "No tasks"
+msgstr "Нет задач"
+
+msgid "No tasks found."
+msgstr "Задачи не найдены."
+
+msgid "No wallet data."
+msgstr "Нет данных о кошельках."
+
+msgid "Overdue"
+msgstr "Просрочено"
+
+msgid ""
+"People ranked by completed task participation. Showing 20 profiles per page."
+msgstr "Люди по участию в завершённых задачах. По 20 профилей на странице."
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Profiles ordered by coin balance. Showing 20 profiles per page."
+msgstr "Профили по балансу монет. По 20 профилей на странице."
+
+msgid "Recent tasks. Open modal to see more with pagination."
+msgstr ""
+"Недавние задачи. Откройте окно, чтобы увидеть больше с постраничной "
+"навигацией."
+
+msgid "Recently created tasks with pagination."
+msgstr "Недавно созданные задачи с постраничной навигацией."
+
+msgid "Sat"
+msgstr "Сб"
+
+msgid "Scope:"
+msgstr "Область:"
+
+msgid "See how many tasks start or end on each day."
+msgstr "Смотрите, сколько задач начинается или заканчивается каждый день."
+
+msgid "See more"
+msgstr "Показать больше"
+
+msgid "Started"
+msgstr "Начато"
+
+msgid "Statistics"
+msgstr "статистика"
+
+msgid "Sun"
+msgstr "Вс"
+
+msgid "Task Manager"
+msgstr "Task Manager"
+
+msgid "Task calendar"
+msgstr "Календарь задач"
+
+msgid "Task status"
+msgstr "Статус задач"
+
+msgid "Tasks ending on selected date."
+msgstr "Задачи, заканчивающиеся в выбранную дату."
+
+msgid "Tasks on"
+msgstr "Задачи на"
+
+msgid "Tasks started on selected date."
+msgstr "Задачи, начатые в выбранную дату."
+
+msgid "Tasks started or ending on selected date."
+msgstr "Задачи, начинающиеся или заканчивающиеся в выбранную дату."
+
+msgid "Thu"
+msgstr "Чт"
+
+msgid "Top 7 people by completed task participation."
+msgstr "Топ-7 человек по участию в завершённых задачах."
+
+msgid "Top 7 profiles by coin balance."
+msgstr "Топ-7 профилей по балансу монет."
+
+msgid "Top task participants"
+msgstr "Самые активные участники задач"
+
+msgid "Top wallets"
+msgstr "Топ кошельков"
+
+msgid "Total tasks"
+msgstr "Всего задач"
+
+msgid ""
+"Track task progress, completed task trends, top performers, top wallets, "
+"latest tasks and calendar activity."
+msgstr ""
+"Отслеживайте ход выполнения задач, динамику завершённых задач, лучших "
+"исполнителей, топ кошельков, последние задачи и активность в календаре."
+
+msgid "Tue"
+msgstr "Вт"
+
+msgid "View tasks"
+msgstr "Показать задачи"
+
+msgid "Wed"
+msgstr "Ср"
+
+msgid "Task statistics"
+msgstr "Статистика задач"
+
+msgid "Add new profile"
+msgstr "Новый профиль"
+
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
+msgid "My prize history"
+msgstr "Моя история призов"
+
+msgid "Rewards & prizes"
+msgstr "Награды и призы"
+
+msgid "Prize redemptions"
+msgstr "Запросы на призы"
+
+msgid "Assign task"
+msgstr "Назначить задачу"
+
+msgid "Edit task"
+msgstr "Редактирование задачи"
+
+msgid "Create task"
+msgstr "Создание задачи"
+
+msgid "Task reviews"
+msgstr "Проверка задач"
+
+msgid "Change password"
+msgstr "Смена пароля"
+
+msgid "My profile"
+msgstr "Мой профиль"
+
+msgid "My notifications"
+msgstr "Мои уведомления"
+
+msgid "Link Telegram"
+msgstr "Подключить Telegram"
+
+msgid "Access"
+msgstr "Доступ"
+
+msgid "Account information"
+msgstr "Данные аккаунта"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Active branch"
+msgstr "Активный филиал"
+
+msgid "Active organization"
+msgstr "Активная организация"
+
+msgid "Add Branch"
+msgstr "Добавить филиал"
+
+msgid "Add Organization"
+msgstr "Добавить организацию"
+
+msgid "Add Profile"
+msgstr "Добавить профиль"
+
+msgid "Add new"
+msgstr "Добавить новый"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "All branches"
+msgstr "Все филиалы"
+
+msgid "All organizations"
+msgstr "Все организации"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Back to Profiles"
+msgstr "Назад к профилям"
+
+msgid "Basic profile details."
+msgstr "Основные данные профиля."
+
+msgid "Birth date"
+msgstr "Дата рождения"
+
+msgid "Branch address"
+msgstr "Адрес филиала"
+
+msgid "Branch control"
+msgstr "Управление филиалами"
+
+msgid "Branch form"
+msgstr "Форма филиала"
+
+msgid "Branch list"
+msgstr "Список филиалов"
+
+msgid "Branch list loads automatically after selecting an organization."
+msgstr "Список филиалов загружается автоматически после выбора организации."
+
+msgid "Branch list loads from"
+msgstr "Список филиалов загружается из"
+
+msgid "Branch loading"
+msgstr "Загрузка филиалов"
+
+msgid "Branch name"
+msgstr "Название филиала"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Choose image to preview"
+msgstr "Выберите изображение для предпросмотра"
+
+msgid "Could not load branches"
+msgstr "Не удалось загрузить филиалы"
+
+msgid "Create Profile"
+msgstr "Создать профиль"
+
+msgid "Create a user account and connect it to organization, branch and role."
+msgstr ""
+"Создайте учётную запись пользователя и привяжите её к организации, филиалу и"
+" роли."
+
+msgid "Create profile"
+msgstr "Создание профиля"
+
+msgid "Create, edit and manage organizations for your task manager system."
+msgstr ""
+"Создавайте, редактируйте и управляйте организациями вашей системы управления"
+" задачами."
+
+msgid "Created"
+msgstr "Создано"
+
+msgid "Current full name"
+msgstr "Текущее полное имя"
+
+msgid "Current photo"
+msgstr "Текущее фото"
+
+msgid "Current username"
+msgstr "Текущее имя пользователя"
+
+msgid "Delete organization"
+msgstr "Удалить организацию"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Dynamic branches"
+msgstr "Динамические филиалы"
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Edit Profile"
+msgstr "Редактирование профиля"
+
+msgid "Edit organization"
+msgstr "Редактировать организацию"
+
+msgid "Email"
+msgstr "Электронная почта"
+
+msgid "Enter branch name"
+msgstr "Введите название филиала"
+
+msgid "Enter organization name"
+msgstr "Введите название организации"
+
+msgid "Enter password"
+msgstr "Введите пароль"
+
+msgid "Fill in branch details and connect it to an organization."
+msgstr "Заполните данные филиала и привяжите его к организации."
+
+msgid "Fill in organization details."
+msgstr "Заполните данные организации."
+
+msgid ""
+"Filter branches by organization or view all branches ordered by "
+"organization."
+msgstr ""
+"Фильтруйте филиалы по организации или просматривайте все филиалы, "
+"упорядоченные по организации."
+
+msgid "First name"
+msgstr "Имя"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Inactive"
+msgstr "Неактивен"
+
+msgid "Inactive branches can be hidden from profile creation forms."
+msgstr "Неактивные филиалы могут скрываться из форм создания профиля."
+
+msgid "Inactive organizations can be hidden from creation forms."
+msgstr "Неактивные организации могут скрываться из форм создания."
+
+msgid "Last name"
+msgstr "Фамилия"
+
+msgid "Loading branches..."
+msgstr "Загрузка филиалов..."
+
+msgid "Loading profiles..."
+msgstr "Загрузка профилей..."
+
+msgid "Login and basic Django user information."
+msgstr "Данные для входа и основная информация пользователя Django."
+
+msgid "Login credentials for the new user."
+msgstr "Данные для входа нового пользователя."
+
+msgid ""
+"Manage users, branches, roles, passwords and profile data from one clean "
+"admin workspace."
+msgstr ""
+"Управляйте пользователями, филиалами, ролями, паролями и данными профилей в "
+"одном удобном административном пространстве."
+
+msgid "Managers and members work inside assigned task flow."
+msgstr "Менеджеры и участники работают в рамках назначенного потока задач."
+
+msgid "Middle name"
+msgstr "Отчество"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "New preview"
+msgstr "Новый предпросмотр"
+
+msgid "No branches found"
+msgstr "Филиалы не найдены"
+
+msgid "No branches found."
+msgstr "Филиалы не найдены."
+
+msgid "No organizations found."
+msgstr "Организации не найдены."
+
+msgid "No photo"
+msgstr "Нет фото"
+
+msgid "No profiles found."
+msgstr "Профили не найдены."
+
+msgid "Organization actions"
+msgstr "Действия с организацией"
+
+msgid ""
+"Organization admins control one organization. Branch admins control one "
+"branch."
+msgstr ""
+"Администраторы организации управляют одной организацией. Администраторы "
+"филиала управляют одним филиалом."
+
+msgid "Organization control"
+msgstr "Управление организациями"
+
+msgid "Organization filter"
+msgstr "Фильтр по организации"
+
+msgid "Organization form"
+msgstr "Форма организации"
+
+msgid "Organization list"
+msgstr "Список организаций"
+
+msgid "Organization name"
+msgstr "Название организации"
+
+msgid "PIN"
+msgstr "ПИНФЛ"
+
+msgid "Personal data used inside your task manager."
+msgstr "Личные данные, используемые в вашем менеджере задач."
+
+msgid "Personal information"
+msgstr "Личная информация"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Profile control"
+msgstr "Управление профилями"
+
+msgid "Profile editing"
+msgstr "Редактирование профиля"
+
+msgid "Profile information"
+msgstr "Информация профиля"
+
+msgid "Profile list"
+msgstr "Список профилей"
+
+msgid "Profile photo"
+msgstr "Фото профиля"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Role meaning"
+msgstr "Значение ролей"
+
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+msgid "Scope"
+msgstr "Область"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search branch, organization, address..."
+msgstr "Поиск по филиалу, организации, адресу..."
+
+msgid "Search username, full name, phone, PIN..."
+msgstr "Поиск по имени пользователя, ФИО, телефону, PIN..."
+
+msgid "Select branch"
+msgstr "Выберите филиал"
+
+msgid "Select organization"
+msgstr "Выберите организацию"
+
+msgid "Select organization first"
+msgstr "Сначала выберите организацию"
+
+msgid "Select organization first. Branches load automatically."
+msgstr "Сначала выберите организацию. Филиалы загрузятся автоматически."
+
+msgid "Select organization, branch and user role."
+msgstr "Выберите организацию, филиал и роль пользователя."
+
+msgid "Short description"
+msgstr "Краткое описание"
+
+msgid "Summary"
+msgstr "Резюме"
+
+msgid "Surname"
+msgstr "Фамилия"
+
+msgid "Total"
+msgstr "Всего"
+
+msgid "Unique PIN"
+msgstr "Уникальный PIN"
+
+msgid "Update user account, profile data, organization, branch and role."
+msgstr ""
+"Обновите учётную запись пользователя, данные профиля, организацию, филиал и "
+"роль."
+
+msgid "Upload a new photo only if you want to replace the current one."
+msgstr "Загружайте новое фото, только если хотите заменить текущее."
+
+msgid "User account"
+msgstr "Учётная запись пользователя"
+
+msgid "based on selected organization."
+msgstr "на основе выбранной организации."
+
+msgid "example: ali.valiyev"
+msgstr "например: ali.valiyev"
+
+msgid "Branch actions"
+msgstr "Действия с филиалом"
+
+msgid "Could not delete branch."
+msgstr "Не удалось удалить филиал."
+
+msgid "Could not delete profile."
+msgstr "Не удалось удалить профиль."
+
+msgid "Could not reset password."
+msgstr "Не удалось сбросить пароль."
+
+msgid "Delete branch"
+msgstr "Удалить филиал"
+
+msgid "Delete profile"
+msgstr "Удалить профиль"
+
+msgid "Delete this branch?"
+msgstr "Удалить этот филиал?"
+
+msgid "Delete this organization?"
+msgstr "Удалить эту организацию?"
+
+msgid ""
+"Delete this profile permanently? This will also delete the linked user "
+"account."
+msgstr ""
+"Удалить этот профиль навсегда? Связанная учётная запись пользователя также "
+"будет удалена."
+
+msgid "Edit branch"
+msgstr "Редактировать филиал"
+
+msgid "Error loading branches."
+msgstr "Ошибка загрузки филиалов."
+
+msgid "Error loading profiles."
+msgstr "Ошибка загрузки профилей."
+
+msgid "Failed to load branches."
+msgstr "Не удалось загрузить филиалы."
+
+msgid "Failed to load profiles."
+msgstr "Не удалось загрузить профили."
+
+msgid "Pagination data missing."
+msgstr "Данные пагинации отсутствуют."
+
+msgid "Profile actions"
+msgstr "Действия с профилем"
+
+msgid "Reset password"
+msgstr "Сбросить пароль"
+
+msgid "Reset this user's password to 12345678?"
+msgstr "Сбросить пароль этого пользователя на 12345678?"
+
+msgid "branches found"
+msgstr "филиалов найдено"
+
+msgid "profiles found"
+msgstr "профилей найдено"
+
+msgid "Active prize"
+msgstr "Активный приз"
+
+msgid "Add Prize"
+msgstr "Добавить приз"
+
+msgid "Add a prize photo, coin price, stock amount and branch scope."
+msgstr ""
+"Добавьте фото приза, цену в монетах, количество на складе и область филиала."
+
+msgid "Admin prize requests"
+msgstr "Запросы призов для администратора"
+
+msgid "All"
+msgstr "Все"
+
+msgid "All statuses"
+msgstr "Все статусы"
+
+msgid "Approval note optional:"
+msgstr "Примечание к одобрению (необязательно):"
+
+msgid "Approve request"
+msgstr "Одобрить запрос"
+
+msgid "Available"
+msgstr "Доступно"
+
+msgid "Back to Prizes"
+msgstr "Назад к призам"
+
+msgid "Branch list loads through"
+msgstr "Список филиалов загружается через"
+
+msgid "Branch scope"
+msgstr "Область филиала"
+
+msgid "Buy Prize"
+msgstr "Купить приз"
+
+msgid "Buy this prize for"
+msgstr "Купить этот приз за"
+
+msgid "Buying unavailable for this account"
+msgstr "Покупка недоступна для этой учётной записи"
+
+msgid "Check stock, active status, or your coin balance."
+msgstr "Проверьте наличие, статус активности или баланс монет."
+
+msgid "Coin price"
+msgstr "Цена в монетах"
+
+msgid "Cost"
+msgstr "Стоимость"
+
+msgid "Could not approve request."
+msgstr "Не удалось одобрить запрос."
+
+msgid "Could not load prizes."
+msgstr "Не удалось загрузить призы."
+
+msgid "Could not reject request."
+msgstr "Не удалось отклонить запрос."
+
+msgid "Current image"
+msgstr "Текущее изображение"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete this prize?"
+msgstr "Удалить этот приз?"
+
+msgid "Describe the prize, rules, conditions or pickup details..."
+msgstr "Опишите приз, правила, условия или детали получения..."
+
+msgid "Error loading history."
+msgstr "Ошибка загрузки истории."
+
+msgid "Error loading prizes."
+msgstr "Ошибка загрузки призов."
+
+msgid "Error loading redemptions."
+msgstr "Ошибка загрузки запросов."
+
+msgid "Example: 10"
+msgstr "Например: 10"
+
+msgid "Example: 100"
+msgstr "Например: 100"
+
+msgid "Example: Wireless mouse, Gift card, Headphones..."
+msgstr "Например: Беспроводная мышь, Подарочная карта, Наушники..."
+
+msgid "Failed to load branches"
+msgstr "Не удалось загрузить филиалы"
+
+msgid "Failed to load history."
+msgstr "Не удалось загрузить историю."
+
+msgid "Failed to load prizes"
+msgstr "Не удалось загрузить призы"
+
+msgid "Failed to load redemptions."
+msgstr "Не удалось загрузить запросы."
+
+msgid "Important"
+msgstr "Важно"
+
+msgid "Loading history..."
+msgstr "Загрузка истории..."
+
+msgid "Loading prizes..."
+msgstr "Загрузка призов..."
+
+msgid "Loading redemptions..."
+msgstr "Загрузка запросов..."
+
+msgid "Main information users will see in the prize shop."
+msgstr "Основная информация, которую пользователи увидят в магазине призов."
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "No current image"
+msgstr "Нет текущего изображения"
+
+msgid "No image"
+msgstr "Нет изображения"
+
+msgid "No prize history found."
+msgstr "История призов не найдена."
+
+msgid "No prizes found."
+msgstr "Призы не найдены."
+
+msgid "No redemptions found."
+msgstr "Запросы не найдены."
+
+msgid "Not available"
+msgstr "Недоступно"
+
+msgid "Not enough coins"
+msgstr "Недостаточно монет"
+
+msgid "Note"
+msgstr "Примечание"
+
+msgid "Out of stock"
+msgstr "Нет в наличии"
+
+msgid "Prize Redemptions"
+msgstr "Запросы на призы"
+
+msgid "Prize Shop"
+msgstr "Магазин призов"
+
+msgid "Prize detail"
+msgstr "Сведения о призе"
+
+msgid "Prize details"
+msgstr "Сведения о призе"
+
+msgid "Prize history"
+msgstr "История призов"
+
+msgid "Prize is inactive"
+msgstr "Приз неактивен"
+
+msgid "Prize management"
+msgstr "Управление призами"
+
+msgid "Prize name"
+msgstr "Название приза"
+
+msgid "Prize photo"
+msgstr "Фото приза"
+
+msgid "Prize shop"
+msgstr "Магазин призов"
+
+msgid "Recommended: square or landscape image, JPG/PNG/WebP."
+msgstr ""
+"Рекомендуется: квадратное или горизонтальное изображение, JPG/PNG/WebP."
+
+msgid "Redemption Detail"
+msgstr "Сведения о запросе"
+
+msgid "Redemption actions"
+msgstr "Действия с запросом"
+
+msgid "Redemption detail"
+msgstr "Сведения о запросе"
+
+msgid "Redemption detail not found."
+msgstr "Сведения о запросе не найдены."
+
+msgid "Reject request"
+msgstr "Отклонить запрос"
+
+msgid "Request"
+msgstr "Запрос"
+
+msgid "Requested"
+msgstr "Запрошено"
+
+msgid "Requests"
+msgstr "Запросы"
+
+msgid ""
+"Review prize requests, see full user and prize details, then approve or "
+"reject."
+msgstr ""
+"Просматривайте запросы на призы, изучайте полные данные пользователя и "
+"приза, затем одобряйте или отклоняйте."
+
+msgid "Reviewed"
+msgstr "Рассмотрено"
+
+msgid "Reviewed at"
+msgstr "Время рассмотрения"
+
+msgid "Reviewed by"
+msgstr "Рассмотрел"
+
+msgid "Search prize, description, branch..."
+msgstr "Поиск по призу, описанию, филиалу..."
+
+msgid "Search user, PIN, phone, prize, branch..."
+msgstr "Поиск по пользователю, PIN, телефону, призу, филиалу..."
+
+msgid "Select organization first. Branches load from API."
+msgstr "Сначала выберите организацию. Филиалы загружаются через API."
+
+msgid "Stock"
+msgstr "Склад"
+
+msgid ""
+"Tip: admins can manage prizes and buy them if their profile has enough "
+"coins."
+msgstr ""
+"Подсказка: администраторы могут управлять призами и покупать их, если на "
+"профиле достаточно монет."
+
+msgid "Track all prize requests loaded through JSON with pagination."
+msgstr "Отслеживайте все запросы на призы с постраничной навигацией."
+
+msgid "Upload an image that will be shown on the prize card."
+msgstr "Загрузите изображение, которое будет показано на карточке приза."
+
+msgid "Use earned coins to buy prizes from your branch."
+msgstr "Тратьте заработанные монеты на призы вашего филиала."
+
+msgid "User detail"
+msgstr "Сведения о пользователе"
+
+msgid "Users can request only active prizes."
+msgstr "Пользователи могут запрашивать только активные призы."
+
+msgid "View details"
+msgstr "Подробнее"
+
+msgid ""
+"When users request a prize, coins are spent and a redemption request is "
+"created."
+msgstr ""
+"Когда пользователь запрашивает приз, монеты списываются и создаётся запрос."
+
+msgid "Why are you rejecting this prize request?"
+msgstr "Почему вы отклоняете этот запрос на приз?"
+
+msgid "You can still edit or delete this prize."
+msgstr "Вы всё ещё можете изменить или удалить этот приз."
+
+msgid "after selecting an organization."
+msgstr "после выбора организации."
+
+msgid "coins"
+msgstr "монет"
+
+msgid "coins available"
+msgstr "монет доступно"
+
+msgid "coins?"
+msgstr "монет?"
+
+msgid "prizes found"
+msgstr "призов найдено"
+
+msgid "redemptions found"
+msgstr "запросов найдено"
+
+msgid "requests found"
+msgstr "запросов найдено"
+
+msgid "AI"
+msgstr "ИИ"
+
+msgid "AI Assistant"
+msgstr "ИИ-ассистент"
+
+msgid "AI Check"
+msgstr "Проверка ИИ"
+
+msgid ""
+"AI checks task evidence and recommends a decision. Admin still makes the "
+"final choice."
+msgstr ""
+"ИИ проверяет подтверждения по задаче и рекомендует решение. Окончательное "
+"решение принимает администратор."
+
+msgid "AI is checking submitted evidence..."
+msgstr "ИИ проверяет предоставленные подтверждения..."
+
+msgid "AI review URL is missing from JSON response."
+msgstr "В JSON-ответе отсутствует URL проверки ИИ."
+
+msgid "AI review failed."
+msgstr "Не удалось выполнить проверку ИИ."
+
+msgid "Action failed."
+msgstr "Не удалось выполнить действие."
+
+msgid "Admin"
+msgstr "Админ"
+
+msgid "Approve & Complete"
+msgstr "Одобрить и завершить"
+
+msgid "Approve this task and mark it completed?"
+msgstr "Одобрить эту задачу и отметить её завершённой?"
+
+msgid ""
+"Approving calls your existing complete endpoint. Rejecting sends an admin "
+"comment."
+msgstr ""
+"Одобрение вызывает существующий endpoint завершения. Отклонение отправляет "
+"комментарий администратора."
+
+msgid "Attachments"
+msgstr "Вложения"
+
+msgid ""
+"Check submitted tasks, view comments and attachments, run AI analysis, then "
+"approve or reject the review."
+msgstr ""
+"Проверяйте отправленные задачи, просматривайте комментарии и вложения, "
+"запускайте анализ ИИ, затем одобряйте или отклоняйте проверку."
+
+msgid "Checked at"
+msgstr "Проверено:"
+
+msgid "Comments"
+msgstr "Комментарии"
+
+msgid "Could not load review tasks."
+msgstr "Не удалось загрузить задачи на проверку."
+
+msgid "Created by"
+msgstr "Создал"
+
+msgid "Dates"
+msgstr "Даты"
+
+msgid "Decision"
+msgstr "Решение"
+
+msgid "Due"
+msgstr "Срок"
+
+msgid "End"
+msgstr "Окончание"
+
+msgid "Error loading review tasks."
+msgstr "Ошибка загрузки задач на проверку."
+
+msgid "Extended"
+msgstr "Продлён"
+
+msgid "Loading people..."
+msgstr "Загрузка участников..."
+
+msgid "Loading review tasks..."
+msgstr "Загрузка задач на проверку..."
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "No assignees found."
+msgstr "Исполнители не найдены."
+
+msgid "No attachments uploaded."
+msgstr "Вложения не загружены."
+
+msgid "No attachments."
+msgstr "Вложений нет."
+
+msgid "No comments found."
+msgstr "Комментарии не найдены."
+
+msgid "No comments."
+msgstr "Комментариев нет."
+
+msgid "No reasons returned."
+msgstr "Причины не указаны."
+
+msgid "No risks returned."
+msgstr "Риски не указаны."
+
+msgid "No tasks are waiting for review."
+msgstr "Нет задач, ожидающих проверки."
+
+msgid "People"
+msgstr "Люди"
+
+msgid "Progress"
+msgstr "Прогресс"
+
+msgid "Reasons"
+msgstr "Причины"
+
+msgid "Reject to In Progress"
+msgstr "Вернуть в работу"
+
+msgid "Review control"
+msgstr "Контроль проверки"
+
+msgid ""
+"Review decision is based on submitted evidence: comments and attachments."
+msgstr ""
+"Решение по проверке основано на предоставленных подтверждениях: комментариях"
+" и вложениях."
+
+msgid "Reviews"
+msgstr "на проверке"
+
+msgid "Risks"
+msgstr "Риски"
+
+msgid "Search by title, description, leader, branch..."
+msgstr "Поиск по названию, описанию, руководителю, филиалу..."
+
+msgid "Start"
+msgstr "Начало"
+
+msgid "Suggested admin comment"
+msgstr "Предлагаемый комментарий администратора"
+
+msgid "Task Reviews"
+msgstr "Проверка задач"
+
+msgid "Task approved and completed."
+msgstr "Задача одобрена и завершена."
+
+msgid "Task data not found."
+msgstr "Данные задачи не найдены."
+
+msgid "Task rejected."
+msgstr "Задача отклонена."
+
+msgid "Uploaded by"
+msgstr "Загрузил:"
+
+msgid "Waiting for review"
+msgstr "Ожидают проверки"
+
+msgid "Why are you rejecting this task?"
+msgstr "Почему вы отклоняете эту задачу?"
+
+msgid "comments"
+msgstr "комментариев"
+
+msgid "confidence"
+msgstr "уверенность"
+
+msgid "files"
+msgstr "файлов"
+
+msgid "people"
+msgstr "чел."
+
+msgid "review tasks found"
+msgstr "задач на проверке найдено"
+
+msgid "Add assignments list to task_list_json to show names here."
+msgstr ""
+"Чтобы показать имена здесь, добавьте список назначений в task_list_json."
+
+msgid "All priorities"
+msgstr "Все приоритеты"
+
+msgid "Assign"
+msgstr "Назначить"
+
+msgid "Assign Task"
+msgstr "Назначение задачи"
+
+msgid "Assign users"
+msgstr "Назначение пользователей"
+
+msgid "Assignee names are not included in the current JSON response."
+msgstr "Имена исполнителей не включены в текущий JSON-ответ."
+
+msgid "Assignees"
+msgstr "Исполнители"
+
+msgid "Assignees can accept, start and mark their own assignment as done."
+msgstr ""
+"Исполнители могут принять, начать и отметить своё задание как выполненное."
+
+msgid "Available profiles"
+msgstr "Доступные профили"
+
+msgid "Back to Tasks"
+msgstr "Назад к задачам"
+
+msgid "Basic information about the task."
+msgstr "Основная информация о задаче."
+
+msgid "Basic task title and description."
+msgstr "Название и описание задачи."
+
+msgid "Cancel this task?"
+msgstr "Отменить эту задачу?"
+
+msgid "Could not delete task."
+msgstr "Не удалось удалить задачу."
+
+msgid "Could not load profiles"
+msgstr "Не удалось загрузить профили"
+
+msgid "Could not load profiles."
+msgstr "Не удалось загрузить профили."
+
+msgid "Could not load tasks."
+msgstr "Не удалось загрузить задачи."
+
+msgid "Could not reject review."
+msgstr "Не удалось отклонить проверку."
+
+msgid "Create"
+msgstr "Создать"
+
+msgid "Create Task"
+msgstr "Создать задачу"
+
+msgid "Create a task, select a leader and assign profiles dynamically."
+msgstr ""
+"Создайте задачу, выберите руководителя и динамически назначьте профили."
+
+msgid "Current status"
+msgstr "Текущий статус"
+
+msgid "Delete this task permanently?"
+msgstr "Удалить эту задачу навсегда?"
+
+msgid "Due date"
+msgstr "Срок"
+
+msgid "Edit Task"
+msgstr "Редактирование задачи"
+
+msgid "Error loading tasks."
+msgstr "Ошибка загрузки задач."
+
+msgid "Extended date"
+msgstr "Продлённая дата"
+
+msgid "Extended date is used when the deadline is moved forward."
+msgstr "Продлённая дата используется, когда срок переносится вперёд."
+
+msgid "Extended date must be the same as or later than the due date."
+msgstr ""
+"Продлённая дата должна совпадать со сроком выполнения или быть позже него."
+
+msgid "Failed to load tasks."
+msgstr "Не удалось загрузить задачи."
+
+msgid "Loading leaders..."
+msgstr "Загрузка руководителей..."
+
+msgid "Loading tasks..."
+msgstr "Загрузка задач..."
+
+msgid "Main information"
+msgstr "Основная информация"
+
+msgid "Manage tasks by organization, branch, status and priority."
+msgstr "Управляйте задачами по организации, филиалу, статусу и приоритету."
+
+msgid "Mark this task as completed?"
+msgstr "Отметить эту задачу как завершённую?"
+
+msgid "No assignee data."
+msgstr "Нет данных об исполнителях."
+
+msgid "No branch"
+msgstr "Без филиала"
+
+msgid "No leader"
+msgstr "Без руководителя"
+
+msgid "No profiles found"
+msgstr "Профили не найдены"
+
+msgid "Only the selected task leader can finish the task."
+msgstr "Завершить задачу может только выбранный руководитель задачи."
+
+msgid "Open a task to see full details, assignees and actions."
+msgstr "Откройте задачу, чтобы увидеть подробности, исполнителей и действия."
+
+msgid "People in task"
+msgstr "Люди в задаче"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Profiles are loaded from JSON and filtered by organization/branch."
+msgstr "Профили загружаются из JSON и фильтруются по организации/филиалу."
+
+msgid ""
+"Profiles are loaded from JSON and filtered by this task organization and "
+"branch."
+msgstr ""
+"Профили загружаются из JSON и фильтруются по организации и филиалу этой "
+"задачи."
+
+msgid "Refresh Profiles"
+msgstr "Обновить профили"
+
+msgid "Save Assignments"
+msgstr "Сохранить назначения"
+
+msgid "Search profiles"
+msgstr "Поиск профилей"
+
+msgid "Search title, description, leader..."
+msgstr "Поиск по названию, описанию, руководителю..."
+
+msgid "Search username, name, phone, PIN..."
+msgstr "Поиск по логину, имени, телефону, PIN..."
+
+msgid "Select branch first"
+msgstr "Сначала выберите филиал"
+
+msgid "Select organization first."
+msgstr "Сначала выберите организацию."
+
+msgid "Select organization first. Branches and leaders load automatically."
+msgstr ""
+"Сначала выберите организацию. Филиалы и руководители загрузятся "
+"автоматически."
+
+msgid "Select organization, branch and task leader."
+msgstr "Выберите организацию, филиал и руководителя задачи."
+
+msgid "Select task leader"
+msgstr "Выберите руководителя задачи"
+
+msgid "Start date"
+msgstr "Дата начала"
+
+msgid "Task cancelled"
+msgstr "Задача отменена"
+
+msgid "Task completed"
+msgstr "Задача завершена"
+
+msgid "Task control"
+msgstr "Контроль задач"
+
+msgid "Task description"
+msgstr "Описание задачи"
+
+msgid "Task details"
+msgstr "Детали задачи"
+
+msgid "Task editing"
+msgstr "Редактирование задачи"
+
+msgid "Task leader"
+msgstr "Руководитель задачи"
+
+msgid "Task leader rule"
+msgstr "Правило руководителя задачи"
+
+msgid "Task list"
+msgstr "Список задач"
+
+msgid "Task title"
+msgstr "Название задачи"
+
+msgid "Title"
+msgstr "Название"
+
+msgid "Update task information, leader, dates and extended deadline."
+msgstr "Обновите информацию о задаче, руководителя, даты и продлённый срок."
+
+msgid "View"
+msgstr "Просмотр"
+
+msgid "Waiting for organization..."
+msgstr "Ожидание организации..."
+
+msgid "Why are you rejecting this review?"
+msgstr "Почему вы отклоняете эту проверку?"
+
+msgid "Workflow actions are locked. You can only delete this task."
+msgstr ""
+"Действия рабочего процесса заблокированы. Вы можете только удалить эту "
+"задачу."
+
+msgid "tasks found"
+msgstr "задач найдено"
+
+msgid "Change Password"
+msgstr "Изменить пароль"
+
+msgid "Change"
+msgstr "Изменить"
+
+msgid "Update your account password securely."
+msgstr "Безопасно обновите пароль своей учётной записи."
+
+msgid "Current password"
+msgstr "Текущий пароль"
+
+msgid "New password"
+msgstr "Новый пароль"
+
+msgid "Confirm new password"
+msgstr "Подтвердите новый пароль"
+
+msgid "User profile"
+msgstr "Профиль пользователя"
+
+msgid "View your personal information, organization, branch and role."
+msgstr "Просматривайте свои личные данные, организацию, филиал и роль."
+
+msgid "Your user account does not have a connected profile."
+msgstr "К вашей учётной записи не привязан профиль."
+
+msgid "User workspace"
+msgstr "Рабочее пространство пользователя"
+
+msgid "View your assigned tasks and monitor tasks where you are the leader."
+msgstr ""
+"Просматривайте назначенные вам задачи и следите за задачами, где вы "
+"руководитель."
+
+msgid "Loading assigned tasks..."
+msgstr "Загрузка назначенных задач..."
+
+msgid "Loading leading tasks..."
+msgstr "Загрузка задач под вашим руководством..."
+
+msgid "Search assigned tasks..."
+msgstr "Поиск назначенных задач..."
+
+msgid "Search leading tasks..."
+msgstr "Поиск задач под руководством..."
+
+msgid "5 per page"
+msgstr "5 на странице"
+
+msgid "10 per page"
+msgstr "10 на странице"
+
+msgid "20 per page"
+msgstr "20 на странице"
+
+msgid "50 per page"
+msgstr "50 на странице"
+
+msgid "Task Detail"
+msgstr "Сведения о задаче"
+
+msgid "You are leader"
+msgstr "Вы руководитель"
+
+msgid "Interaction open"
+msgstr "Взаимодействие открыто"
+
+msgid "Interaction locked"
+msgstr "Взаимодействие закрыто"
+
+msgid "Accept Task"
+msgstr "Принять задачу"
+
+msgid "Start Task"
+msgstr "Начать задачу"
+
+msgid "Move to Review"
+msgstr "Отправить на проверку"
+
+msgid "Waiting for superuser approval"
+msgstr "Ожидается одобрение суперпользователя"
+
+msgid "Users assigned to this task and their current assignment status."
+msgstr "Пользователи, назначенные на эту задачу, и их текущий статус."
+
+msgid ""
+"Comments can be added only after accepting or starting the task, and only "
+"before review."
+msgstr ""
+"Комментарии можно добавлять только после принятия или начала задачи и до "
+"проверки."
+
+msgid "Add Comment"
+msgstr "Добавить комментарий"
+
+msgid "Deleted user"
+msgstr "Удалённый пользователь"
+
+msgid "No comments yet."
+msgstr "Комментариев пока нет."
+
+msgid ""
+"Attachments can be uploaded only after accepting or starting the task, and "
+"only before review."
+msgstr ""
+"Файлы можно загружать только после принятия или начала задачи и до проверки."
+
+msgid "Upload File"
+msgstr "Загрузить файл"
+
+msgid "No attachments yet."
+msgstr "Вложений пока нет."
+
+msgid "Assignment"
+msgstr "Назначение"
+
+msgid "Write a comment..."
+msgstr "Напишите комментарий..."
+
+msgid "Uploaded"
+msgstr "Загружено"
+
+msgid "By"
+msgstr "Автор"
+
+msgid "Move this task to review?"
+msgstr "Отправить эту задачу на проверку?"
+
+msgid "Could not add comment."
+msgstr "Не удалось добавить комментарий."
+
+msgid "Could not upload attachment."
+msgstr "Не удалось загрузить вложение."
+
+msgid "Sending..."
+msgstr "Отправка..."
+
+msgid "Uploading..."
+msgstr "Загрузка..."
+
+msgid "No assigned tasks found."
+msgstr "Назначенные задачи не найдены."
+
+msgid "No leading tasks found."
+msgstr "Задачи под руководством не найдены."
+
+msgid "Detail"
+msgstr "Подробнее"
+
+msgid "Could not load assigned tasks."
+msgstr "Не удалось загрузить назначенные задачи."
+
+msgid "Could not load leading tasks."
+msgstr "Не удалось загрузить задачи под руководством."
+
+msgid "Error loading assigned tasks."
+msgstr "Ошибка загрузки назначенных задач."
+
+msgid "Error loading leading tasks."
+msgstr "Ошибка загрузки задач под руководством."
+
+msgid "assigned tasks found"
+msgstr "назначенных задач найдено"
+
+msgid "leading tasks found"
+msgstr "задач под руководством найдено"
+
+msgid "done"
+msgstr "выполнено"
+
+msgid "Task information"
+msgstr "Информация о задаче"
+
+msgid "Updated"
+msgstr "Обновлено"
+
+msgid "My assignment"
+msgstr "Моё назначение"
+
+msgid "Assigned at"
+msgstr "Назначено"
+
+msgid "Accepted at"
+msgstr "Принято"
+
+msgid "Started at"
+msgstr "Начато"
+
+msgid "Profile:"
+msgstr "Профиль:"
+
+msgid "Assigned to me"
+msgstr "Назначено мне"
+
+msgid "Tasks I lead"
+msgstr "Задачи под моим руководством"
+
+msgid "Profile data"
+msgstr "Данные профиля"
+
+msgid "Assigned tasks"
+msgstr "Назначенные задачи"
+
+msgid "Leading tasks"
+msgstr "Руководимые задачи"
+
+msgid "Started / active work"
+msgstr "Начатые / активные работы"
+
+msgid "No profile found"
+msgstr "Профиль не найден"

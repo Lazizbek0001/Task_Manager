@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}{{ page_title }} | Task Manager{% endblock %}
+{% block title %}{{ page_title }} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,7 +11,7 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-code-branch text-violet-300"></i>
-                    Branch form
+                    {% translate "Branch form" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
@@ -18,13 +19,13 @@
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Fill in branch details and connect it to an organization.
+                    {% translate "Fill in branch details and connect it to an organization." %}
                 </p>
             </div>
 
             <a href="{% url 'branch_list' %}" class="btn-soft">
                 <i class="fa-solid fa-arrow-left"></i>
-                Back
+                {% translate "Back" %}
             </a>
         </div>
     </div>
@@ -35,11 +36,11 @@
         <div class="space-y-5">
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Organization <span class="text-red-300">*</span>
+                    {% translate "Organization" %} <span class="text-red-300">*</span>
                 </label>
 
                 <select name="organization" class="input-liquid" required>
-                    <option value="">Select organization</option>
+                    <option value="">{% translate "Select organization" %}</option>
 
                     {% for organization in organizations %}
                         <option
@@ -54,14 +55,14 @@
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Branch name <span class="text-red-300">*</span>
+                    {% translate "Branch name" %} <span class="text-red-300">*</span>
                 </label>
 
                 <input
                     type="text"
                     name="name"
                     class="input-liquid"
-                    placeholder="Enter branch name"
+                    placeholder="{% translate 'Enter branch name' %}"
                     value="{% if branch %}{{ branch.name }}{% endif %}"
                     required
                 >
@@ -69,23 +70,23 @@
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Address
+                    {% translate "Address" %}
                 </label>
 
                 <input
                     type="text"
                     name="address"
                     class="input-liquid"
-                    placeholder="Branch address"
+                    placeholder="{% translate 'Branch address' %}"
                     value="{% if branch %}{{ branch.address }}{% endif %}"
                 >
             </div>
 
             <label class="glass rounded-3xl p-4 flex items-center justify-between gap-4 cursor-pointer">
                 <div>
-                    <p class="font-bold">Active branch</p>
+                    <p class="font-bold">{% translate "Active branch" %}</p>
                     <p class="text-sm text-slate-400 mt-1">
-                        Inactive branches can be hidden from profile creation forms.
+                        {% translate "Inactive branches can be hidden from profile creation forms." %}
                     </p>
                 </div>
 
@@ -105,7 +106,7 @@
 
                 <a href="{% url 'branch_list' %}" class="btn-soft">
                     <i class="fa-solid fa-xmark"></i>
-                    Cancel
+                    {% translate "Cancel" %}
                 </a>
             </div>
         </div>

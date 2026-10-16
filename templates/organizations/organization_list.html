@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}Organizations | Task Manager{% endblock %}
+{% block title %}{% translate "Organizations" %} | W-coin{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/organization_list.css' %}">
@@ -15,21 +16,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-building text-sky-300"></i>
-                    Organization control
+                    {% translate "Organization control" %}
                 </div>
 
                 <h1 class="organization-title">
-                    Organizations
+                    {% translate "Organizations" %}
                 </h1>
 
                 <p class="organization-subtitle">
-                    Create, edit and manage organizations for your task manager system.
+                    {% translate "Create, edit and manage organizations for your task manager system." %}
                 </p>
             </div>
 
             <a href="{% url 'organization_create' %}" class="btn-liquid">
                 <i class="fa-solid fa-plus"></i>
-                Add Organization
+                {% translate "Add Organization" %}
             </a>
         </div>
     </div>
@@ -37,8 +38,8 @@
     <div class="glass liquid-card organization-table-card">
         <div class="organization-table-header">
             <div>
-                <h2>Organization list</h2>
-                <p>Total: {{ organizations.count }}</p>
+                <h2>{% translate "Organization list" %}</h2>
+                <p>{% translate "Total" %}: {{ organizations.count }}</p>
             </div>
         </div>
 
@@ -46,10 +47,10 @@
             <table class="organization-table">
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Status</th>
-                        <th>Created</th>
-                        <th class="actions-th">Actions</th>
+                        <th>{% translate "Name" %}</th>
+                        <th>{% translate "Status" %}</th>
+                        <th>{% translate "Created" %}</th>
+                        <th class="actions-th">{% translate "Actions" %}</th>
                     </tr>
                 </thead>
 
@@ -68,7 +69,7 @@
                                         </div>
 
                                         <div class="organization-id">
-                                            ID: {{ organization.id }}
+                                            {% translate "ID" %}: {{ organization.id }}
                                         </div>
                                     </div>
                                 </div>
@@ -78,12 +79,12 @@
                                 {% if organization.is_active %}
                                     <span class="status-pill active">
                                         <i class="fa-solid fa-circle-check"></i>
-                                        Active
+                                        {% translate "Active" %}
                                     </span>
                                 {% else %}
                                     <span class="status-pill inactive">
                                         <i class="fa-solid fa-circle-xmark"></i>
-                                        Inactive
+                                        {% translate "Inactive" %}
                                     </span>
                                 {% endif %}
                             </td>
@@ -98,7 +99,7 @@
                                         type="button"
                                         class="organization-dots-btn"
                                         data-menu-button
-                                        aria-label="Organization actions"
+                                        aria-label="{% translate 'Organization actions' %}"
                                         aria-expanded="false"
                                     >
                                         <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -110,7 +111,7 @@
                                             class="organization-action-item"
                                         >
                                             <i class="fa-solid fa-pen" style="color:#7dd3fc;"></i>
-                                            Edit organization
+                                            {% translate "Edit organization" %}
                                         </a>
 
                                         <div class="organization-action-separator"></div>
@@ -123,7 +124,7 @@
                                             {% csrf_token %}
                                             <button type="submit" class="organization-action-item danger">
                                                 <i class="fa-solid fa-trash" style="color:#fca5a5;"></i>
-                                                Delete organization
+                                                {% translate "Delete organization" %}
                                             </button>
                                         </form>
                                     </div>
@@ -133,7 +134,7 @@
                     {% empty %}
                         <tr>
                             <td colspan="4" class="empty-cell">
-                                No organizations found.
+                                {% translate "No organizations found." %}
                             </td>
                         </tr>
                     {% endfor %}

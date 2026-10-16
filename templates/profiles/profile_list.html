@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}Profiles | Task Manager{% endblock %}
+{% block title %}{% translate "Profiles" %} | W-coin{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/profile_list.css' %}">
@@ -19,21 +20,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-users text-sky-300"></i>
-                    Profile control
+                    {% translate "Profile control" %}
                 </div>
 
                 <h1 class="profile-title">
-                    Profiles
+                    {% translate "Profiles" %}
                 </h1>
 
                 <p class="profile-subtitle">
-                    Manage users, branches, roles, passwords and profile data from one clean admin workspace.
+                    {% translate "Manage users, branches, roles, passwords and profile data from one clean admin workspace." %}
                 </p>
             </div>
 
             <a href="{% url 'profile_add' %}" class="btn-liquid">
                 <i class="fa-solid fa-user-plus"></i>
-                Add Profile
+                {% translate "Add Profile" %}
             </a>
         </div>
     </div>
@@ -42,22 +43,22 @@
         <div class="profile-filter-grid">
             <div class="filter-search">
                 <label class="filter-label">
-                    Search
+                    {% translate "Search" %}
                 </label>
                 <input
                     id="searchInput"
                     type="text"
                     class="input-liquid"
-                    placeholder="Search username, full name, phone, PIN..."
+                    placeholder="{% translate 'Search username, full name, phone, PIN...' %}"
                 >
             </div>
 
             <div>
                 <label class="filter-label">
-                    Organization
+                    {% translate "Organization" %}
                 </label>
                 <select id="organizationFilter" class="input-liquid">
-                    <option value="">All organizations</option>
+                    <option value="">{% translate "All organizations" %}</option>
                     {% for organization in organizations %}
                         <option value="{{ organization.id }}">
                             {{ organization.name }}
@@ -68,16 +69,16 @@
 
             <div>
                 <label class="filter-label">
-                    Branch
+                    {% translate "Branch" %}
                 </label>
                 <select id="branchFilter" class="input-liquid" disabled>
-                    <option value="">All branches</option>
+                    <option value="">{% translate "All branches" %}</option>
                 </select>
             </div>
 
             <div>
                 <label class="filter-label">
-                    Per page
+                    {% translate "Per page" %}
                 </label>
                 <select id="perPageSelect" class="input-liquid">
                     <option value="5">5</option>
@@ -90,7 +91,7 @@
             <div class="filter-refresh flex">
                 <button type="button" id="refreshBtn" class="btn-soft">
                     <i class="fa-solid fa-rotate"></i>
-                    Refresh
+                    {% translate "Refresh" %}
                 </button>
             </div>
         </div>
@@ -99,9 +100,9 @@
     <div class="glass liquid-card profile-table-card">
         <div class="profile-table-header">
             <div>
-                <h2 class="profile-table-title">Profile list</h2>
+                <h2 class="profile-table-title">{% translate "Profile list" %}</h2>
                 <p id="profileInfo" class="profile-table-subtitle">
-                    Loading profiles...
+                    {% translate "Loading profiles..." %}
                 </p>
             </div>
         </div>
@@ -110,20 +111,20 @@
             <table class="profile-table">
                 <thead>
                     <tr>
-                        <th>User</th>
-                        <th>Organization</th>
-                        <th>Branch</th>
-                        <th>Role</th>
-                        <th>Phone</th>
-                        <th>PIN</th>
-                        <th style="text-align:right;">Actions</th>
+                        <th>{% translate "User" %}</th>
+                        <th>{% translate "Organization" %}</th>
+                        <th>{% translate "Branch" %}</th>
+                        <th>{% translate "Role" %}</th>
+                        <th>{% translate "Phone" %}</th>
+                        <th>{% translate "PIN" %}</th>
+                        <th style="text-align:right;">{% translate "Actions" %}</th>
                     </tr>
                 </thead>
 
                 <tbody id="profileTableBody">
                     <tr>
                         <td colspan="7" class="loading-cell">
-                            Loading profiles...
+                            {% translate "Loading profiles..." %}
                         </td>
                     </tr>
                 </tbody>
@@ -132,19 +133,19 @@
 
         <div class="pagination-shell">
             <div id="paginationInfo" class="text-sm text-slate-400">
-                Loading pagination...
+                {% translate "Loading pagination..." %}
             </div>
 
             <div class="pagination-buttons">
                 <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Prev
+                    {% translate "Prev" %}
                 </button>
 
                 <div id="pageNumbers" class="flex items-center gap-2 flex-wrap justify-center"></div>
 
                 <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>

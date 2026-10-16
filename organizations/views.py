@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
@@ -27,11 +28,11 @@ def organization_create(request):
         is_active = request.POST.get("is_active") == "on"
 
         if not name:
-            messages.error(request, "Organization name is required.")
+            messages.error(request, _("Organization name is required."))
             return redirect("organization_create")
 
         if Organization.objects.filter(name__iexact=name).exists():
-            messages.error(request, "Organization with this name already exists.")
+            messages.error(request, _("Organization with this name already exists."))
             return redirect("organization_create")
 
         Organization.objects.create(
@@ -40,7 +41,7 @@ def organization_create(request):
             is_active=is_active,
         )
 
-        messages.success(request, "Organization created successfully.")
+        messages.success(request, _("Organization created successfully."))
         return redirect("organization_list")
 
     return render(request, "organizations/organization_form.html", {
@@ -62,11 +63,11 @@ def organization_edit(request, pk):
         is_active = request.POST.get("is_active") == "on"
 
         if not name:
-            messages.error(request, "Organization name is required.")
+            messages.error(request, _("Organization name is required."))
             return redirect("organization_edit", pk=organization.pk)
 
         if Organization.objects.filter(name__iexact=name).exclude(pk=organization.pk).exists():
-            messages.error(request, "Another organization with this name already exists.")
+            messages.error(request, _("Another organization with this name already exists."))
             return redirect("organization_edit", pk=organization.pk)
 
         organization.name = name
@@ -74,7 +75,7 @@ def organization_edit(request, pk):
         organization.is_active = is_active
         organization.save(update_fields=["name", "description", "is_active", "updated"])
 
-        messages.success(request, "Organization updated successfully.")
+        messages.success(request, _("Organization updated successfully."))
         return redirect("organization_list")
 
     return render(request, "organizations/organization_form.html", {
@@ -92,10 +93,10 @@ def organization_delete(request, pk):
 
     if request.method == "POST":
         organization.delete()
-        messages.success(request, "Organization deleted successfully.")
+        messages.success(request, _("Organization deleted successfully."))
         return redirect("organization_list")
 
-    messages.error(request, "Invalid delete request.")
+    messages.error(request, _("Invalid delete request."))
     return redirect("organization_list")
 
 
@@ -121,15 +122,15 @@ def branch_create(request):
         organization = Organization.objects.filter(id=organization_id).first()
 
         if not organization:
-            messages.error(request, "Organization is required.")
+            messages.error(request, _("Organization is required."))
             return redirect("branch_create")
 
         if not name:
-            messages.error(request, "Branch name is required.")
+            messages.error(request, _("Branch name is required."))
             return redirect("branch_create")
 
         if Branch.objects.filter(organization=organization, name__iexact=name).exists():
-            messages.error(request, "This branch already exists in selected organization.")
+            messages.error(request, _("This branch already exists in selected organization."))
             return redirect("branch_create")
 
         Branch.objects.create(
@@ -139,7 +140,7 @@ def branch_create(request):
             is_active=is_active,
         )
 
-        messages.success(request, "Branch created successfully.")
+        messages.success(request, _("Branch created successfully."))
         return redirect("branch_list")
 
     return render(request, "branches/branch_form.html", {
@@ -164,11 +165,11 @@ def branch_edit(request, pk):
         organization = Organization.objects.filter(id=organization_id).first()
 
         if not organization:
-            messages.error(request, "Organization is required.")
+            messages.error(request, _("Organization is required."))
             return redirect("branch_edit", pk=branch.pk)
 
         if not name:
-            messages.error(request, "Branch name is required.")
+            messages.error(request, _("Branch name is required."))
             return redirect("branch_edit", pk=branch.pk)
 
         if (
@@ -177,7 +178,7 @@ def branch_edit(request, pk):
             .exclude(pk=branch.pk)
             .exists()
         ):
-            messages.error(request, "Another branch with this name already exists in selected organization.")
+            messages.error(request, _("Another branch with this name already exists in selected organization."))
             return redirect("branch_edit", pk=branch.pk)
 
         branch.organization = organization
@@ -186,7 +187,7 @@ def branch_edit(request, pk):
         branch.is_active = is_active
         branch.save(update_fields=["organization", "name", "address", "is_active", "updated"])
 
-        messages.success(request, "Branch updated successfully.")
+        messages.success(request, _("Branch updated successfully."))
         return redirect("branch_list")
 
     return render(request, "branches/branch_form.html", {
@@ -203,8 +204,8 @@ def branch_delete(request, pk):
 
     if request.method == "POST":
         branch.delete()
-        messages.success(request, "Branch deleted successfully.")
+        messages.success(request, _("Branch deleted successfully."))
         return redirect("branch_list")
 
-    messages.error(request, "Invalid delete request.")
+    messages.error(request, _("Invalid delete request."))
     return redirect("branch_list")

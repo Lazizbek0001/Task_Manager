@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -15,7 +16,7 @@ def notification_list(request):
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("dashboard")
 
     return render(request, "notifications/notification_list.html")
@@ -28,7 +29,7 @@ def notification_list_json(request):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     status = request.GET.get("status", "").strip()
@@ -94,13 +95,13 @@ def notification_mark_read(request, pk):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid request.",
+            "message": _("Invalid request."),
         }, status=400)
 
     notification = Notification.objects.filter(
@@ -111,7 +112,7 @@ def notification_mark_read(request, pk):
     if not notification:
         return JsonResponse({
             "success": False,
-            "message": "Notification not found.",
+            "message": _("Notification not found."),
         }, status=404)
 
     notification.is_read = True
@@ -119,7 +120,7 @@ def notification_mark_read(request, pk):
 
     return JsonResponse({
         "success": True,
-        "message": "Notification marked as read.",
+        "message": _("Notification marked as read."),
     })
 
 
@@ -128,7 +129,7 @@ def telegram_link_page(request):
     profile = get_request_profile(request)
 
     if not profile:
-        messages.error(request, "Your user does not have a profile.")
+        messages.error(request, _("Your user does not have a profile."))
         return redirect("dashboard")
 
     telegram_account = getattr(profile, "telegram_account", None)
@@ -145,13 +146,13 @@ def telegram_generate_code(request):
     if not profile:
         return JsonResponse({
             "success": False,
-            "message": "Your user does not have a profile.",
+            "message": _("Your user does not have a profile."),
         }, status=403)
 
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid request.",
+            "message": _("Invalid request."),
         }, status=400)
 
     link_code = create_telegram_link_code(profile)
@@ -160,5 +161,5 @@ def telegram_generate_code(request):
         "success": True,
         "code": link_code.code,
         "expires_at": link_code.expires_at.strftime("%Y-%m-%d %H:%M"),
-        "message": "Telegram link code generated.",
+        "message": _("Telegram link code generated."),
     })

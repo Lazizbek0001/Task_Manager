@@ -1,0 +1,347 @@
+{
+  "Branch": {
+    "uz": "Filial",
+    "ru": "Филиал",
+    "js": true
+  },
+  "Cancelled": {
+    "uz": "Bekor qilingan",
+    "ru": "Отменено",
+    "js": true
+  },
+  "Close": {
+    "uz": "Yopish",
+    "ru": "Закрыть",
+    "js": false
+  },
+  "Coins": {
+    "uz": "Tangalar",
+    "ru": "Монеты",
+    "js": true
+  },
+  "Compare each month with the previous month.": {
+    "uz": "Har bir oyni oldingi oy bilan solishtiring.",
+    "ru": "Сравнивайте каждый месяц с предыдущим.",
+    "js": false
+  },
+  "Completed": {
+    "uz": "Bajarilgan",
+    "ru": "Завершено",
+    "js": true
+  },
+  "Completed tasks over 6 months": {
+    "uz": "6 oylik bajarilgan vazifalar",
+    "ru": "Завершённые задачи за 6 месяцев",
+    "js": false
+  },
+  "Could not load calendar.": {
+    "uz": "Kalendarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить календарь.",
+    "js": true
+  },
+  "Could not load dashboard summary.": {
+    "uz": "Panel xulosasini yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить сводку панели.",
+    "js": true
+  },
+  "Could not load modal data.": {
+    "uz": "Ma’lumotlarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить данные.",
+    "js": true
+  },
+  "Current workflow distribution.": {
+    "uz": "Joriy ish jarayoni taqsimoti.",
+    "ru": "Текущее распределение по этапам.",
+    "js": false
+  },
+  "Dashboard": {
+    "uz": "Boshqaruv paneli",
+    "ru": "Панель управления",
+    "js": false
+  },
+  "Dashboard detail": {
+    "uz": "Panel tafsilotlari",
+    "ru": "Подробности панели",
+    "js": false
+  },
+  "Details": {
+    "uz": "Tafsilotlar",
+    "ru": "Подробности",
+    "js": false
+  },
+  "End date": {
+    "uz": "Tugash sanasi",
+    "ru": "Дата окончания",
+    "js": true
+  },
+  "Ends": {
+    "uz": "Tugaydi",
+    "ru": "Заканчивается",
+    "js": true
+  },
+  "Fri": {
+    "uz": "Juma",
+    "ru": "Пт",
+    "js": false
+  },
+  "In progress": {
+    "uz": "Jarayonda",
+    "ru": "В работе",
+    "js": true
+  },
+  "Latest tasks": {
+    "uz": "So‘nggi vazifalar",
+    "ru": "Последние задачи",
+    "js": true
+  },
+  "Leader": {
+    "uz": "Rahbar",
+    "ru": "Руководитель",
+    "js": true
+  },
+  "Loading calendar...": {
+    "uz": "Kalendar yuklanmoqda...",
+    "ru": "Загрузка календаря...",
+    "js": true
+  },
+  "Loading...": {
+    "uz": "Yuklanmoqda...",
+    "ru": "Загрузка...",
+    "js": true
+  },
+  "Mon": {
+    "uz": "Dush",
+    "ru": "Пн",
+    "js": false
+  },
+  "New": {
+    "uz": "Yangi",
+    "ru": "Новые",
+    "js": true
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее",
+    "js": false
+  },
+  "No completed task data.": {
+    "uz": "Bajarilgan vazifalar ma’lumoti yo‘q.",
+    "ru": "Нет данных о завершённых задачах.",
+    "js": true
+  },
+  "No latest tasks.": {
+    "uz": "So‘nggi vazifalar yo‘q.",
+    "ru": "Нет последних задач.",
+    "js": true
+  },
+  "No participant data.": {
+    "uz": "Ishtirokchilar ma’lumoti yo‘q.",
+    "ru": "Нет данных об участниках.",
+    "js": true
+  },
+  "No tasks": {
+    "uz": "Vazifalar yo‘q",
+    "ru": "Нет задач",
+    "js": true
+  },
+  "No tasks found.": {
+    "uz": "Vazifalar topilmadi.",
+    "ru": "Задачи не найдены.",
+    "js": true
+  },
+  "No wallet data.": {
+    "uz": "Hamyon ma’lumotlari yo‘q.",
+    "ru": "Нет данных о кошельках.",
+    "js": true
+  },
+  "Organization": {
+    "uz": "Tashkilot",
+    "ru": "Организация",
+    "js": true
+  },
+  "Overdue": {
+    "uz": "Muddati o‘tgan",
+    "ru": "Просрочено",
+    "js": true
+  },
+  "People ranked by completed task participation. Showing 20 profiles per page.": {
+    "uz": "Odamlar bajarilgan vazifalarda ishtiroki bo‘yicha saralangan. Sahifada 20 tadan profil ko‘rsatiladi.",
+    "ru": "Люди по участию в завершённых задачах. По 20 профилей на странице.",
+    "js": true
+  },
+  "Prev": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Previous": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Profiles ordered by coin balance. Showing 20 profiles per page.": {
+    "uz": "Profillar tanga balansi bo‘yicha tartiblangan. Sahifada 20 tadan profil ko‘rsatiladi.",
+    "ru": "Профили по балансу монет. По 20 профилей на странице.",
+    "js": true
+  },
+  "Recent tasks. Open modal to see more with pagination.": {
+    "uz": "Yaqinda qo‘shilgan vazifalar. Ko‘proq ko‘rish uchun oynani oching.",
+    "ru": "Недавние задачи. Откройте окно, чтобы увидеть больше с постраничной навигацией.",
+    "js": false
+  },
+  "Recently created tasks with pagination.": {
+    "uz": "Yaqinda yaratilgan vazifalar, sahifalab ko‘rsatiladi.",
+    "ru": "Недавно созданные задачи с постраничной навигацией.",
+    "js": true
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить",
+    "js": false
+  },
+  "Review": {
+    "uz": "Tekshiruvda",
+    "ru": "На проверке",
+    "js": true
+  },
+  "Sat": {
+    "uz": "Shan",
+    "ru": "Сб",
+    "js": false
+  },
+  "Scope:": {
+    "uz": "Qamrov:",
+    "ru": "Область:",
+    "js": false
+  },
+  "See how many tasks start or end on each day.": {
+    "uz": "Har kuni nechta vazifa boshlanishi yoki tugashini ko‘ring.",
+    "ru": "Смотрите, сколько задач начинается или заканчивается каждый день.",
+    "js": false
+  },
+  "See more": {
+    "uz": "Ko‘proq ko‘rish",
+    "ru": "Показать больше",
+    "js": false
+  },
+  "Showing": {
+    "uz": "Ko‘rsatilmoqda",
+    "ru": "Показано",
+    "js": true
+  },
+  "Started": {
+    "uz": "Boshlangan",
+    "ru": "Начато",
+    "js": true
+  },
+  "Statistics": {
+    "uz": "statistikasi",
+    "ru": "статистика",
+    "js": false
+  },
+  "Sun": {
+    "uz": "Yak",
+    "ru": "Вс",
+    "js": false
+  },
+  "Task": {
+    "uz": "Vazifa",
+    "ru": "Задачи",
+    "js": false
+  },
+  "Task Manager": {
+    "uz": "Task Manager",
+    "ru": "Task Manager",
+    "js": false
+  },
+  "Task calendar": {
+    "uz": "Vazifalar kalendari",
+    "ru": "Календарь задач",
+    "js": false
+  },
+  "Task status": {
+    "uz": "Vazifa holati",
+    "ru": "Статус задач",
+    "js": false
+  },
+  "Tasks": {
+    "uz": "Vazifalar",
+    "ru": "Задачи",
+    "js": true
+  },
+  "Tasks ending on selected date.": {
+    "uz": "Tanlangan sanada tugaydigan vazifalar.",
+    "ru": "Задачи, заканчивающиеся в выбранную дату.",
+    "js": true
+  },
+  "Tasks on": {
+    "uz": "Vazifalar:",
+    "ru": "Задачи на",
+    "js": true
+  },
+  "Tasks started on selected date.": {
+    "uz": "Tanlangan sanada boshlangan vazifalar.",
+    "ru": "Задачи, начатые в выбранную дату.",
+    "js": true
+  },
+  "Tasks started or ending on selected date.": {
+    "uz": "Tanlangan sanada boshlangan yoki tugaydigan vazifalar.",
+    "ru": "Задачи, начинающиеся или заканчивающиеся в выбранную дату.",
+    "js": true
+  },
+  "Thu": {
+    "uz": "Pay",
+    "ru": "Чт",
+    "js": false
+  },
+  "Top 7 people by completed task participation.": {
+    "uz": "Bajarilgan vazifalarda ishtirok bo‘yicha eng yaxshi 7 kishi.",
+    "ru": "Топ-7 человек по участию в завершённых задачах.",
+    "js": false
+  },
+  "Top 7 profiles by coin balance.": {
+    "uz": "Tanga balansi bo‘yicha eng yaxshi 7 ta profil.",
+    "ru": "Топ-7 профилей по балансу монет.",
+    "js": false
+  },
+  "Top task participants": {
+    "uz": "Vazifalarning eng faol ishtirokchilari",
+    "ru": "Самые активные участники задач",
+    "js": true
+  },
+  "Top wallets": {
+    "uz": "Eng yaxshi hamyonlar",
+    "ru": "Топ кошельков",
+    "js": true
+  },
+  "Total tasks": {
+    "uz": "Jami vazifalar",
+    "ru": "Всего задач",
+    "js": false
+  },
+  "Track task progress, completed task trends, top performers, top wallets, latest tasks and calendar activity.": {
+    "uz": "Vazifalar jarayoni, bajarilgan vazifalar dinamikasi, eng yaxshi ishtirokchilar, eng boy hamyonlar, so‘nggi vazifalar va kalendar faolligini kuzating.",
+    "ru": "Отслеживайте ход выполнения задач, динамику завершённых задач, лучших исполнителей, топ кошельков, последние задачи и активность в календаре.",
+    "js": false
+  },
+  "Tue": {
+    "uz": "Sesh",
+    "ru": "Вт",
+    "js": false
+  },
+  "View tasks": {
+    "uz": "Vazifalarni ko‘rish",
+    "ru": "Показать задачи",
+    "js": true
+  },
+  "Wed": {
+    "uz": "Chor",
+    "ru": "Ср",
+    "js": false
+  },
+  "of": {
+    "uz": "dan",
+    "ru": "из",
+    "js": true
+  }
+}

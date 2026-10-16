@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}Prizes | Task Manager{% endblock %}
+{% block title %}{% translate "Prizes" %} | W-coin{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/prize_list.css' %}">
@@ -18,16 +19,15 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-gift text-yellow-300"></i>
-                    Prize shop
+                    {% translate "Prize shop" %}
                 </div>
 
                 <h1 class="prize-title">
-                    Rewards &
-                    <span class="gradient-text">Prizes</span>
+                    {% translate "Rewards & prizes" %}
                 </h1>
 
                 <p class="prize-subtitle">
-                    Use earned coins to buy prizes from your branch.
+                    {% translate "Use earned coins to buy prizes from your branch." %}
                 </p>
 
                 <div class="wallet-pill">
@@ -35,14 +35,14 @@
                     <span id="walletBalance">
                         {% if wallet %}{{ wallet.balance }}{% else %}0{% endif %}
                     </span>
-                    <small>coins available</small>
+                    <small>{% translate "coins available" %}</small>
                 </div>
             </div>
 
             {% if can_manage %}
                 <a href="{% url 'prize_create' %}" class="btn-liquid">
                     <i class="fa-solid fa-plus"></i>
-                    Add Prize
+                    {% translate "Add Prize" %}
                 </a>
             {% endif %}
         </div>
@@ -52,36 +52,36 @@
         <div class="prize-filter-grid">
             <div class="filter-search">
                 <label class="filter-label">
-                    Search
+                    {% translate "Search" %}
                 </label>
 
                 <input
                     id="searchInput"
                     type="text"
                     class="input-liquid"
-                    placeholder="Search prize, description, branch..."
+                    placeholder="{% translate 'Search prize, description, branch...' %}"
                 >
             </div>
 
             <div>
                 <label class="filter-label">
-                    Status
+                    {% translate "Status" %}
                 </label>
 
                 <select id="statusFilter" class="input-liquid">
-                    <option value="">All</option>
-                    <option value="available">Available</option>
-                    <option value="out_of_stock">Out of stock</option>
+                    <option value="">{% translate "All" %}</option>
+                    <option value="available">{% translate "Available" %}</option>
+                    <option value="out_of_stock">{% translate "Out of stock" %}</option>
                     {% if can_manage %}
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
+                        <option value="active">{% translate "Active" %}</option>
+                        <option value="inactive">{% translate "Inactive" %}</option>
                     {% endif %}
                 </select>
             </div>
 
             <div>
                 <label class="filter-label">
-                    Per page
+                    {% translate "Per page" %}
                 </label>
 
                 <select id="perPageSelect" class="input-liquid">
@@ -95,7 +95,7 @@
             <div class="filter-refresh">
                 <button type="button" id="refreshBtn" class="btn-soft">
                     <i class="fa-solid fa-rotate"></i>
-                    Refresh
+                    {% translate "Refresh" %}
                 </button>
             </div>
         </div>
@@ -104,36 +104,36 @@
     <div>
         <div class="prize-list-header">
             <p id="prizeInfo">
-                Loading prizes...
+                {% translate "Loading prizes..." %}
             </p>
 
             <div>
-                Tip: admins can manage prizes and buy them if their profile has enough coins.
+                {% translate "Tip: admins can manage prizes and buy them if their profile has enough coins." %}
             </div>
         </div>
 
         <div id="prizeGrid" class="prize-grid">
             <div class="glass prize-state-card">
                 <i class="fa-solid fa-spinner fa-spin"></i>
-                <p>Loading prizes...</p>
+                <p>{% translate "Loading prizes..." %}</p>
             </div>
         </div>
 
         <div class="prize-pagination glass">
             <div id="paginationInfo" class="pagination-info">
-                Loading pagination...
+                {% translate "Loading pagination..." %}
             </div>
 
             <div class="pagination-buttons">
                 <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Prev
+                    {% translate "Prev" %}
                 </button>
 
                 <div id="pageNumbers" class="page-numbers"></div>
 
                 <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>

@@ -1,0 +1,752 @@
+{
+  "Access": {
+    "uz": "Kirish huquqi",
+    "ru": "Доступ",
+    "js": false
+  },
+  "Account information": {
+    "uz": "Hisob ma’lumotlari",
+    "ru": "Данные аккаунта",
+    "js": false
+  },
+  "Actions": {
+    "uz": "Amallar",
+    "ru": "Действия",
+    "js": false
+  },
+  "Active": {
+    "uz": "Faol",
+    "ru": "Активна",
+    "js": true
+  },
+  "Active branch": {
+    "uz": "Faol filial",
+    "ru": "Активный филиал",
+    "js": false
+  },
+  "Active organization": {
+    "uz": "Faol tashkilot",
+    "ru": "Активная организация",
+    "js": false
+  },
+  "Add Branch": {
+    "uz": "Filial qo‘shish",
+    "ru": "Добавить филиал",
+    "js": false
+  },
+  "Add Organization": {
+    "uz": "Tashkilot qo‘shish",
+    "ru": "Добавить организацию",
+    "js": false
+  },
+  "Add Profile": {
+    "uz": "Profil qo‘shish",
+    "ru": "Добавить профиль",
+    "js": false
+  },
+  "Add new": {
+    "uz": "Yangi qo‘shish",
+    "ru": "Добавить новый",
+    "js": false
+  },
+  "Address": {
+    "uz": "Manzil",
+    "ru": "Адрес",
+    "js": false
+  },
+  "All branches": {
+    "uz": "Barcha filiallar",
+    "ru": "Все филиалы",
+    "js": true
+  },
+  "All organizations": {
+    "uz": "Barcha tashkilotlar",
+    "ru": "Все организации",
+    "js": false
+  },
+  "Back": {
+    "uz": "Orqaga",
+    "ru": "Назад",
+    "js": false
+  },
+  "Back to Profiles": {
+    "uz": "Profillarga qaytish",
+    "ru": "Назад к профилям",
+    "js": false
+  },
+  "Basic profile details.": {
+    "uz": "Profilning asosiy ma’lumotlari.",
+    "ru": "Основные данные профиля.",
+    "js": false
+  },
+  "Birth date": {
+    "uz": "Tug‘ilgan sana",
+    "ru": "Дата рождения",
+    "js": false
+  },
+  "Branch": {
+    "uz": "Filial",
+    "ru": "Филиал",
+    "js": false
+  },
+  "Branch Admin": {
+    "uz": "Filial administratori",
+    "ru": "Администратор филиала",
+    "js": false
+  },
+  "Branch address": {
+    "uz": "Filial manzili",
+    "ru": "Адрес филиала",
+    "js": false
+  },
+  "Branch control": {
+    "uz": "Filiallarni boshqarish",
+    "ru": "Управление филиалами",
+    "js": false
+  },
+  "Branch form": {
+    "uz": "Filial shakli",
+    "ru": "Форма филиала",
+    "js": false
+  },
+  "Branch list": {
+    "uz": "Filiallar ro‘yxati",
+    "ru": "Список филиалов",
+    "js": false
+  },
+  "Branch list loads automatically after selecting an organization.": {
+    "uz": "Filiallar ro‘yxati tashkilot tanlangandan so‘ng avtomatik yuklanadi.",
+    "ru": "Список филиалов загружается автоматически после выбора организации.",
+    "js": false
+  },
+  "Branch list loads from": {
+    "uz": "Filiallar ro‘yxati quyidan yuklanadi:",
+    "ru": "Список филиалов загружается из",
+    "js": false
+  },
+  "Branch loading": {
+    "uz": "Filiallarni yuklash",
+    "ru": "Загрузка филиалов",
+    "js": false
+  },
+  "Branch name": {
+    "uz": "Filial nomi",
+    "ru": "Название филиала",
+    "js": false
+  },
+  "Branches": {
+    "uz": "Filiallar",
+    "ru": "Филиалы",
+    "js": false
+  },
+  "Cancel": {
+    "uz": "Bekor qilish",
+    "ru": "Отмена",
+    "js": false
+  },
+  "Choose image to preview": {
+    "uz": "Ko‘rish uchun rasm tanlang",
+    "ru": "Выберите изображение для предпросмотра",
+    "js": false
+  },
+  "Could not load branches": {
+    "uz": "Filiallarni yuklab bo‘lmadi",
+    "ru": "Не удалось загрузить филиалы",
+    "js": true
+  },
+  "Create Profile": {
+    "uz": "Profil yaratish",
+    "ru": "Создать профиль",
+    "js": false
+  },
+  "Create a user account and connect it to organization, branch and role.": {
+    "uz": "Foydalanuvchi hisobini yarating va uni tashkilot, filial hamda rolga bog‘lang.",
+    "ru": "Создайте учётную запись пользователя и привяжите её к организации, филиалу и роли.",
+    "js": false
+  },
+  "Create profile": {
+    "uz": "Profil yaratish",
+    "ru": "Создание профиля",
+    "js": false
+  },
+  "Create, edit and manage organizations for your task manager system.": {
+    "uz": "Vazifalar boshqaruvi tizimingiz uchun tashkilotlarni yarating, tahrirlang va boshqaring.",
+    "ru": "Создавайте, редактируйте и управляйте организациями вашей системы управления задачами.",
+    "js": false
+  },
+  "Created": {
+    "uz": "Yaratilgan",
+    "ru": "Создано",
+    "js": false
+  },
+  "Current full name": {
+    "uz": "Joriy to‘liq ism",
+    "ru": "Текущее полное имя",
+    "js": false
+  },
+  "Current photo": {
+    "uz": "Joriy rasm",
+    "ru": "Текущее фото",
+    "js": false
+  },
+  "Current username": {
+    "uz": "Joriy foydalanuvchi nomi",
+    "ru": "Текущее имя пользователя",
+    "js": false
+  },
+  "Delete organization": {
+    "uz": "Tashkilotni o‘chirish",
+    "ru": "Удалить организацию",
+    "js": false
+  },
+  "Description": {
+    "uz": "Tavsif",
+    "ru": "Описание",
+    "js": false
+  },
+  "Dynamic branches": {
+    "uz": "Dinamik filiallar",
+    "ru": "Динамические филиалы",
+    "js": false
+  },
+  "Edit": {
+    "uz": "Tahrirlash",
+    "ru": "Изменить",
+    "js": false
+  },
+  "Edit Profile": {
+    "uz": "Profilni tahrirlash",
+    "ru": "Редактирование профиля",
+    "js": false
+  },
+  "Edit organization": {
+    "uz": "Tashkilotni tahrirlash",
+    "ru": "Редактировать организацию",
+    "js": false
+  },
+  "Email": {
+    "uz": "Elektron pochta",
+    "ru": "Электронная почта",
+    "js": false
+  },
+  "Enter branch name": {
+    "uz": "Filial nomini kiriting",
+    "ru": "Введите название филиала",
+    "js": false
+  },
+  "Enter organization name": {
+    "uz": "Tashkilot nomini kiriting",
+    "ru": "Введите название организации",
+    "js": false
+  },
+  "Enter password": {
+    "uz": "Parolni kiriting",
+    "ru": "Введите пароль",
+    "js": false
+  },
+  "Fill in branch details and connect it to an organization.": {
+    "uz": "Filial ma’lumotlarini to‘ldiring va uni tashkilotga bog‘lang.",
+    "ru": "Заполните данные филиала и привяжите его к организации.",
+    "js": false
+  },
+  "Fill in organization details.": {
+    "uz": "Tashkilot ma’lumotlarini to‘ldiring.",
+    "ru": "Заполните данные организации.",
+    "js": false
+  },
+  "Filter branches by organization or view all branches ordered by organization.": {
+    "uz": "Filiallarni tashkilot bo‘yicha filtrlang yoki barcha filiallarni tashkilotlar bo‘yicha tartiblangan holda ko‘ring.",
+    "ru": "Фильтруйте филиалы по организации или просматривайте все филиалы, упорядоченные по организации.",
+    "js": false
+  },
+  "First name": {
+    "uz": "Ism",
+    "ru": "Имя",
+    "js": false
+  },
+  "ID": {
+    "uz": "ID",
+    "ru": "ID",
+    "js": false
+  },
+  "Inactive": {
+    "uz": "Nofaol",
+    "ru": "Неактивна",
+    "js": true
+  },
+  "Inactive branches can be hidden from profile creation forms.": {
+    "uz": "Nofaol filiallar profil yaratish shakllaridan yashirilishi mumkin.",
+    "ru": "Неактивные филиалы могут скрываться из форм создания профиля.",
+    "js": false
+  },
+  "Inactive organizations can be hidden from creation forms.": {
+    "uz": "Nofaol tashkilotlar yaratish shakllaridan yashirilishi mumkin.",
+    "ru": "Неактивные организации могут скрываться из форм создания.",
+    "js": false
+  },
+  "Last name": {
+    "uz": "Familiya",
+    "ru": "Фамилия",
+    "js": false
+  },
+  "Loading branches...": {
+    "uz": "Filiallar yuklanmoqda...",
+    "ru": "Загрузка филиалов...",
+    "js": true
+  },
+  "Loading pagination...": {
+    "uz": "Sahifalash yuklanmoqda...",
+    "ru": "Загрузка пагинации...",
+    "js": false
+  },
+  "Loading profiles...": {
+    "uz": "Profillar yuklanmoqda...",
+    "ru": "Загрузка профилей...",
+    "js": true
+  },
+  "Login and basic Django user information.": {
+    "uz": "Kirish va Django foydalanuvchisining asosiy ma’lumotlari.",
+    "ru": "Данные для входа и основная информация пользователя Django.",
+    "js": false
+  },
+  "Login credentials for the new user.": {
+    "uz": "Yangi foydalanuvchi uchun kirish ma’lumotlari.",
+    "ru": "Данные для входа нового пользователя.",
+    "js": false
+  },
+  "Manage users, branches, roles, passwords and profile data from one clean admin workspace.": {
+    "uz": "Foydalanuvchilar, filiallar, rollar, parollar va profil ma’lumotlarini yagona qulay admin muhitida boshqaring.",
+    "ru": "Управляйте пользователями, филиалами, ролями, паролями и данными профилей в одном удобном административном пространстве.",
+    "js": false
+  },
+  "Managers and members work inside assigned task flow.": {
+    "uz": "Menejerlar va a’zolar biriktirilgan vazifalar oqimida ishlaydi.",
+    "ru": "Менеджеры и участники работают в рамках назначенного потока задач.",
+    "js": false
+  },
+  "Member": {
+    "uz": "A’zo",
+    "ru": "Участник",
+    "js": false
+  },
+  "Middle name": {
+    "uz": "Otasining ismi",
+    "ru": "Отчество",
+    "js": false
+  },
+  "Name": {
+    "uz": "Nomi",
+    "ru": "Название",
+    "js": false
+  },
+  "New preview": {
+    "uz": "Yangi ko‘rinish",
+    "ru": "Новый предпросмотр",
+    "js": false
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее",
+    "js": false
+  },
+  "No branches found": {
+    "uz": "Filiallar topilmadi",
+    "ru": "Филиалы не найдены",
+    "js": true
+  },
+  "No branches found.": {
+    "uz": "Filiallar topilmadi.",
+    "ru": "Филиалы не найдены.",
+    "js": true
+  },
+  "No organizations found.": {
+    "uz": "Tashkilotlar topilmadi.",
+    "ru": "Организации не найдены.",
+    "js": false
+  },
+  "No photo": {
+    "uz": "Rasm yo‘q",
+    "ru": "Нет фото",
+    "js": false
+  },
+  "No profiles found.": {
+    "uz": "Profillar topilmadi.",
+    "ru": "Профили не найдены.",
+    "js": true
+  },
+  "Organization": {
+    "uz": "Tashkilot",
+    "ru": "Организация",
+    "js": false
+  },
+  "Organization Admin": {
+    "uz": "Tashkilot administratori",
+    "ru": "Администратор организации",
+    "js": false
+  },
+  "Organization actions": {
+    "uz": "Tashkilot amallari",
+    "ru": "Действия с организацией",
+    "js": false
+  },
+  "Organization admins control one organization. Branch admins control one branch.": {
+    "uz": "Tashkilot administratorlari bitta tashkilotni boshqaradi. Filial administratorlari bitta filialni boshqaradi.",
+    "ru": "Администраторы организации управляют одной организацией. Администраторы филиала управляют одним филиалом.",
+    "js": false
+  },
+  "Organization control": {
+    "uz": "Tashkilotlarni boshqarish",
+    "ru": "Управление организациями",
+    "js": false
+  },
+  "Organization filter": {
+    "uz": "Tashkilot bo‘yicha filtr",
+    "ru": "Фильтр по организации",
+    "js": false
+  },
+  "Organization form": {
+    "uz": "Tashkilot shakli",
+    "ru": "Форма организации",
+    "js": false
+  },
+  "Organization list": {
+    "uz": "Tashkilotlar ro‘yxati",
+    "ru": "Список организаций",
+    "js": false
+  },
+  "Organization name": {
+    "uz": "Tashkilot nomi",
+    "ru": "Название организации",
+    "js": false
+  },
+  "Organizations": {
+    "uz": "Tashkilotlar",
+    "ru": "Организации",
+    "js": false
+  },
+  "PIN": {
+    "uz": "PIN",
+    "ru": "PIN",
+    "js": false
+  },
+  "Password": {
+    "uz": "Parol",
+    "ru": "Пароль",
+    "js": false
+  },
+  "Per page": {
+    "uz": "Sahifada",
+    "ru": "На странице",
+    "js": false
+  },
+  "Personal data used inside your task manager.": {
+    "uz": "Vazifalar menejeringizda ishlatiladigan shaxsiy ma’lumotlar.",
+    "ru": "Личные данные, используемые в вашем менеджере задач.",
+    "js": false
+  },
+  "Personal information": {
+    "uz": "Shaxsiy ma’lumotlar",
+    "ru": "Личная информация",
+    "js": false
+  },
+  "Phone": {
+    "uz": "Telefon",
+    "ru": "Телефон",
+    "js": false
+  },
+  "Photo": {
+    "uz": "Rasm",
+    "ru": "Фото",
+    "js": false
+  },
+  "Prev": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Profile": {
+    "uz": "Profil",
+    "ru": "Профиль",
+    "js": true
+  },
+  "Profile control": {
+    "uz": "Profillarni boshqarish",
+    "ru": "Управление профилями",
+    "js": false
+  },
+  "Profile editing": {
+    "uz": "Profilni tahrirlash",
+    "ru": "Редактирование профиля",
+    "js": false
+  },
+  "Profile information": {
+    "uz": "Profil ma’lumotlari",
+    "ru": "Информация профиля",
+    "js": false
+  },
+  "Profile list": {
+    "uz": "Profillar ro‘yxati",
+    "ru": "Список профилей",
+    "js": false
+  },
+  "Profile photo": {
+    "uz": "Profil rasmi",
+    "ru": "Фото профиля",
+    "js": false
+  },
+  "Profiles": {
+    "uz": "Profillar",
+    "ru": "Профили",
+    "js": false
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить",
+    "js": false
+  },
+  "Role": {
+    "uz": "Rol",
+    "ru": "Роль",
+    "js": false
+  },
+  "Role meaning": {
+    "uz": "Rollarning ma’nosi",
+    "ru": "Значение ролей",
+    "js": false
+  },
+  "Save Changes": {
+    "uz": "O‘zgarishlarni saqlash",
+    "ru": "Сохранить изменения",
+    "js": false
+  },
+  "Scope": {
+    "uz": "Qamrov",
+    "ru": "Область доступа",
+    "js": false
+  },
+  "Search": {
+    "uz": "Qidirish",
+    "ru": "Поиск",
+    "js": false
+  },
+  "Search branch, organization, address...": {
+    "uz": "Filial, tashkilot, manzil bo‘yicha qidirish...",
+    "ru": "Поиск по филиалу, организации, адресу...",
+    "js": false
+  },
+  "Search username, full name, phone, PIN...": {
+    "uz": "Foydalanuvchi nomi, to‘liq ism, telefon, PIN bo‘yicha qidirish...",
+    "ru": "Поиск по имени пользователя, ФИО, телефону, PIN...",
+    "js": false
+  },
+  "Select branch": {
+    "uz": "Filialni tanlang",
+    "ru": "Выберите филиал",
+    "js": true
+  },
+  "Select organization": {
+    "uz": "Tashkilotni tanlang",
+    "ru": "Выберите организацию",
+    "js": false
+  },
+  "Select organization first": {
+    "uz": "Avval tashkilotni tanlang",
+    "ru": "Сначала выберите организацию",
+    "js": true
+  },
+  "Select organization first. Branches load automatically.": {
+    "uz": "Avval tashkilotni tanlang. Filiallar avtomatik yuklanadi.",
+    "ru": "Сначала выберите организацию. Филиалы загрузятся автоматически.",
+    "js": false
+  },
+  "Select organization, branch and user role.": {
+    "uz": "Tashkilot, filial va foydalanuvchi rolini tanlang.",
+    "ru": "Выберите организацию, филиал и роль пользователя.",
+    "js": false
+  },
+  "Short description": {
+    "uz": "Qisqa tavsif",
+    "ru": "Краткое описание",
+    "js": false
+  },
+  "Status": {
+    "uz": "Holati",
+    "ru": "Статус",
+    "js": false
+  },
+  "Summary": {
+    "uz": "Xulosa",
+    "ru": "Сводка",
+    "js": false
+  },
+  "Surname": {
+    "uz": "Familiya",
+    "ru": "Фамилия",
+    "js": false
+  },
+  "Total": {
+    "uz": "Jami",
+    "ru": "Всего",
+    "js": false
+  },
+  "Unique PIN": {
+    "uz": "Noyob PIN",
+    "ru": "Уникальный PIN",
+    "js": false
+  },
+  "Update user account, profile data, organization, branch and role.": {
+    "uz": "Foydalanuvchi hisobi, profil ma’lumotlari, tashkilot, filial va rolni yangilang.",
+    "ru": "Обновите учётную запись пользователя, данные профиля, организацию, филиал и роль.",
+    "js": false
+  },
+  "Upload a new photo only if you want to replace the current one.": {
+    "uz": "Joriy rasmni almashtirmoqchi bo‘lsangizgina yangi rasm yuklang.",
+    "ru": "Загружайте новое фото, только если хотите заменить текущее.",
+    "js": false
+  },
+  "User": {
+    "uz": "Foydalanuvchi",
+    "ru": "Пользователь",
+    "js": false
+  },
+  "User account": {
+    "uz": "Foydalanuvchi hisobi",
+    "ru": "Учётная запись пользователя",
+    "js": false
+  },
+  "Username": {
+    "uz": "Foydalanuvchi nomi",
+    "ru": "Имя пользователя",
+    "js": false
+  },
+  "based on selected organization.": {
+    "uz": "tanlangan tashkilot asosida.",
+    "ru": "на основе выбранной организации.",
+    "js": false
+  },
+  "example: ali.valiyev": {
+    "uz": "masalan: ali.valiyev",
+    "ru": "например: ali.valiyev",
+    "js": false
+  },
+  "Branch actions": {
+    "uz": "Filial amallari",
+    "ru": "Действия с филиалом",
+    "js": true
+  },
+  "Branch deleted successfully.": {
+    "uz": "Filial muvaffaqiyatli o‘chirildi.",
+    "ru": "Филиал успешно удалён.",
+    "js": true
+  },
+  "Could not delete branch.": {
+    "uz": "Filialni o‘chirib bo‘lmadi.",
+    "ru": "Не удалось удалить филиал.",
+    "js": true
+  },
+  "Could not delete profile.": {
+    "uz": "Profilni o‘chirib bo‘lmadi.",
+    "ru": "Не удалось удалить профиль.",
+    "js": true
+  },
+  "Could not reset password.": {
+    "uz": "Parolni tiklab bo‘lmadi.",
+    "ru": "Не удалось сбросить пароль.",
+    "js": true
+  },
+  "Delete branch": {
+    "uz": "Filialni o‘chirish",
+    "ru": "Удалить филиал",
+    "js": true
+  },
+  "Delete profile": {
+    "uz": "Profilni o‘chirish",
+    "ru": "Удалить профиль",
+    "js": true
+  },
+  "Delete this branch?": {
+    "uz": "Ushbu filial o‘chirilsinmi?",
+    "ru": "Удалить этот филиал?",
+    "js": true
+  },
+  "Delete this organization?": {
+    "uz": "Ushbu tashkilot o‘chirilsinmi?",
+    "ru": "Удалить эту организацию?",
+    "js": true
+  },
+  "Delete this profile permanently? This will also delete the linked user account.": {
+    "uz": "Ushbu profil butunlay o‘chirilsinmi? Bog‘langan foydalanuvchi hisobi ham o‘chiriladi.",
+    "ru": "Удалить этот профиль навсегда? Связанная учётная запись пользователя также будет удалена.",
+    "js": true
+  },
+  "Edit branch": {
+    "uz": "Filialni tahrirlash",
+    "ru": "Редактировать филиал",
+    "js": true
+  },
+  "Edit profile": {
+    "uz": "Profilni tahrirlash",
+    "ru": "Редактировать профиль",
+    "js": true
+  },
+  "Error loading branches.": {
+    "uz": "Filiallarni yuklashda xatolik.",
+    "ru": "Ошибка загрузки филиалов.",
+    "js": true
+  },
+  "Error loading profiles.": {
+    "uz": "Profillarni yuklashda xatolik.",
+    "ru": "Ошибка загрузки профилей.",
+    "js": true
+  },
+  "Failed to load branches.": {
+    "uz": "Filiallarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить филиалы.",
+    "js": true
+  },
+  "Failed to load profiles.": {
+    "uz": "Profillarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить профили.",
+    "js": true
+  },
+  "Pagination data missing.": {
+    "uz": "Sahifalash ma’lumotlari yo‘q.",
+    "ru": "Данные пагинации отсутствуют.",
+    "js": true
+  },
+  "Profile actions": {
+    "uz": "Profil amallari",
+    "ru": "Действия с профилем",
+    "js": true
+  },
+  "Reset password": {
+    "uz": "Parolni tiklash",
+    "ru": "Сбросить пароль",
+    "js": true
+  },
+  "Reset this user's password to 12345678?": {
+    "uz": "Ushbu foydalanuvchi parolini 12345678 ga tiklaysizmi?",
+    "ru": "Сбросить пароль этого пользователя на 12345678?",
+    "js": true
+  },
+  "Showing": {
+    "uz": "Ko‘rsatilmoqda",
+    "ru": "Показано",
+    "js": true
+  },
+  "branches found": {
+    "uz": "ta filial topildi",
+    "ru": "филиалов найдено",
+    "js": true
+  },
+  "of": {
+    "uz": "dan",
+    "ru": "из",
+    "js": true
+  },
+  "profiles found": {
+    "uz": "ta profil topildi",
+    "ru": "профилей найдено",
+    "js": true
+  }
+}

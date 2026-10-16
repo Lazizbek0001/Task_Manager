@@ -164,7 +164,7 @@ function getEndDate(task) {
 async function loadBranches() {
     const organizationId = organizationFilter.value;
 
-    branchFilter.innerHTML = `<option value="">All branches</option>`;
+    branchFilter.innerHTML = `<option value="">${t('All branches')}</option>`;
 
     if (!organizationId) {
         branchFilter.disabled = true;
@@ -183,10 +183,10 @@ async function loadBranches() {
         const data = await response.json();
 
         if (!response.ok || data.success === false || data.status === 403) {
-            throw new Error(data.message || data.data || "Failed to load branches.");
+            throw new Error(data.message || data.data || t("Failed to load branches."));
         }
 
-        branchFilter.innerHTML = `<option value="">All branches</option>`;
+        branchFilter.innerHTML = `<option value="">${t('All branches')}</option>`;
 
         (data.branches || []).forEach(branch => {
             const option = document.createElement("option");
@@ -198,13 +198,13 @@ async function loadBranches() {
         branchFilter.disabled = false;
 
     } catch (error) {
-        branchFilter.innerHTML = `<option value="">Could not load branches</option>`;
+        branchFilter.innerHTML = `<option value="">${t('Could not load branches')}</option>`;
         branchFilter.disabled = true;
     }
 }
 
 async function deleteTask(deleteUrl, taskId) {
-    const confirmed = confirm("Delete this task permanently?");
+    const confirmed = confirm(t("Delete this task permanently?"));
 
     if (!confirmed) {
         return;
@@ -222,7 +222,7 @@ async function deleteTask(deleteUrl, taskId) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not delete task.");
+            throw new Error(data.message || t("Could not delete task."));
         }
 
         closeTaskModal();
@@ -235,14 +235,14 @@ async function deleteTask(deleteUrl, taskId) {
 }
 
 async function rejectReview(rejectUrl, taskId) {
-    const comment = prompt("Why are you rejecting this review?");
+    const comment = prompt(t("Why are you rejecting this review?"));
 
     if (comment === null) {
         return;
     }
 
     if (!comment.trim()) {
-        showMiniMessage("Reject comment is required.", false);
+        showMiniMessage(t("Reject comment is required."), false);
         return;
     }
 
@@ -262,7 +262,7 @@ async function rejectReview(rejectUrl, taskId) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not reject review.");
+            throw new Error(data.message || t("Could not reject review."));
         }
 
         closeTaskModal();
@@ -280,7 +280,7 @@ async function loadTasks(page = 1) {
     taskList.innerHTML = `
         <div class="glass task-state-card">
             <i class="fa-solid fa-spinner fa-spin"></i>
-            <p>Loading tasks...</p>
+            <p>${t('Loading tasks...')}</p>
         </div>
     `;
 
@@ -294,7 +294,7 @@ async function loadTasks(page = 1) {
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
-            throw new Error(data.message || "Failed to load tasks.");
+            throw new Error(data.message || t("Failed to load tasks."));
         }
 
         loadedTasks = data.tasks || [];
@@ -303,12 +303,12 @@ async function loadTasks(page = 1) {
         renderPagination(data.pagination);
 
     } catch (error) {
-        taskInfo.textContent = "Error loading tasks.";
+        taskInfo.textContent = t("Error loading tasks.");
 
         taskList.innerHTML = `
             <div class="glass task-state-card text-red-300">
                 <i class="fa-solid fa-triangle-exclamation"></i>
-                <p>${escapeHtml(error.message || "Could not load tasks.")}</p>
+                <p>${escapeHtml(error.message || t("Could not load tasks."))}</p>
             </div>
         `;
     }
@@ -316,12 +316,12 @@ async function loadTasks(page = 1) {
 
 function renderTasks(tasks) {
     if (!tasks.length) {
-        taskInfo.textContent = "0 tasks found";
+        taskInfo.textContent = `0 ${t('tasks found')}`;
 
         taskList.innerHTML = `
             <div class="glass task-state-card">
                 <i class="fa-solid fa-list-check"></i>
-                <p>No tasks found.</p>
+                <p>${t('No tasks found.')}</p>
             </div>
         `;
         return;
@@ -364,28 +364,28 @@ function renderTasks(tasks) {
                         class="btn-soft shrink-0"
                     >
                         <i class="fa-solid fa-eye"></i>
-                        View
+                        ${t('View')}
                     </button>
                 </div>
 
                 <div class="task-card-info">
                     <div class="task-info-mini">
-                        <p>Organization</p>
+                        <p>${t('Organization')}</p>
                         <strong>${escapeHtml(task.organization)}</strong>
                     </div>
 
                     <div class="task-info-mini">
-                        <p>Branch</p>
+                        <p>${t('Branch')}</p>
                         <strong>${escapeHtml(task.branch)}</strong>
                     </div>
 
                     <div class="task-info-mini">
-                        <p>End date</p>
+                        <p>${t('End date')}</p>
                         <strong>${escapeHtml(endDate)}</strong>
                     </div>
 
                     <div class="task-info-mini">
-                        <p>People</p>
+                        <p>${t('People')}</p>
                         <strong>${numberOrZero(task.assignees_count)}</strong>
                     </div>
                 </div>
@@ -398,7 +398,7 @@ function openTaskModal(taskId) {
     const task = loadedTasks.find(item => String(item.id) === String(taskId));
 
     if (!task) {
-        showMiniMessage("Task data not found.", false);
+        showMiniMessage(t("Task data not found."), false);
         return;
     }
 
@@ -417,7 +417,7 @@ function openTaskModal(taskId) {
 
         <span class="badge">
             <i class="fa-solid fa-users"></i>
-            ${numberOrZero(task.assignees_count)} people
+            ${numberOrZero(task.assignees_count)} ${t('people')}
         </span>
     `;
 
@@ -429,7 +429,7 @@ function openTaskModal(taskId) {
     document.getElementById("modalLeader").textContent = task.task_leader || "-";
     document.getElementById("modalCreatedBy").textContent = task.created_by || "-";
 
-    document.getElementById("modalPeopleCount").textContent = `${numberOrZero(task.assignees_count)} people`;
+    document.getElementById("modalPeopleCount").textContent = `${numberOrZero(task.assignees_count)} ${t('people')}`;
     document.getElementById("modalTotalCount").textContent = numberOrZero(task.assignees_count);
     document.getElementById("modalAcceptedCount").textContent = numberOrZero(task.accepted_count);
     document.getElementById("modalStartedCount").textContent = numberOrZero(task.started_count);
@@ -454,8 +454,8 @@ function renderModalPeople(task) {
     if (!assignments.length) {
         peopleBox.innerHTML = `
             <div class="task-muted-text">
-                Assignee names are not included in the current JSON response.
-                Add assignments list to task_list_json to show names here.
+                ${t('Assignee names are not included in the current JSON response.')}
+                ${t('Add assignments list to task_list_json to show names here.')}
             </div>
         `;
         return;
@@ -488,27 +488,27 @@ function renderModalActions(task) {
         html += `
             <a href="${escapeHtml(task.edit_url)}" class="btn-soft">
                 <i class="fa-solid fa-pen"></i>
-                Edit
+                ${t('Edit')}
             </a>
 
             <a href="${escapeHtml(task.assign_url)}" class="btn-soft">
                 <i class="fa-solid fa-user-plus"></i>
-                Assign
+                ${t('Assign')}
             </a>
 
-            <form method="post" action="${escapeHtml(task.complete_url)}" onsubmit="return confirm('Mark this task as completed?');">
+            <form method="post" action="${escapeHtml(task.complete_url)}" onsubmit="return confirm(t('Mark this task as completed?'));">
                 <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
                 <button type="submit" class="btn-soft text-emerald-200">
                     <i class="fa-solid fa-check"></i>
-                    Complete
+                    ${t('Complete')}
                 </button>
             </form>
 
-            <form method="post" action="${escapeHtml(task.cancel_url)}" onsubmit="return confirm('Cancel this task?');">
+            <form method="post" action="${escapeHtml(task.cancel_url)}" onsubmit="return confirm(t('Cancel this task?'));">
                 <input type="hidden" name="csrfmiddlewaretoken" value="${getCookie("csrftoken")}">
                 <button type="submit" class="btn-soft text-red-200">
                     <i class="fa-solid fa-ban"></i>
-                    Cancel
+                    ${t('Cancel')}
                 </button>
             </form>
         `;
@@ -522,7 +522,7 @@ function renderModalActions(task) {
                 onclick="rejectReview('${escapeJsString(task.reject_url)}', '${escapeJsString(task.id)}')"
             >
                 <i class="fa-solid fa-rotate-left"></i>
-                Reject
+                ${t('Reject')}
             </button>
         `;
     }
@@ -534,15 +534,15 @@ function renderModalActions(task) {
             onclick="deleteTask('${escapeJsString(task.delete_url)}', '${escapeJsString(task.id)}')"
         >
             <i class="fa-solid fa-trash"></i>
-            Delete
+            ${t('Delete')}
         </button>
     `;
 
     if (isLocked) {
         html = `
             <div class="action-locked-box">
-                <strong>${isCompleted ? "Task completed" : "Task cancelled"}</strong>
-                <p>Workflow actions are locked. You can only delete this task.</p>
+                <strong>${isCompleted ? t('Task completed') : t('Task cancelled')}</strong>
+                <p>${t('Workflow actions are locked. You can only delete this task.')}</p>
             </div>
         ` + html;
     }
@@ -557,7 +557,7 @@ function closeTaskModal() {
 
 function renderPagination(pagination) {
     if (!pagination) {
-        taskInfo.textContent = "0 tasks found";
+        taskInfo.textContent = `0 ${t('tasks found')}`;
         paginationInfo.textContent = "";
         pageNumbers.innerHTML = "";
         prevBtn.disabled = true;
@@ -568,8 +568,8 @@ function renderPagination(pagination) {
     currentPage = pagination.current_page;
     totalPages = pagination.total_pages;
 
-    taskInfo.textContent = `${pagination.total_items} tasks found`;
-    paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    taskInfo.textContent = `${pagination.total_items} ${t('tasks found')}`;
+    paginationInfo.textContent = `${t('Showing')} ${pagination.start_index}-${pagination.end_index} ${t('of')} ${pagination.total_items}`;
 
     prevBtn.disabled = !pagination.has_previous;
     nextBtn.disabled = !pagination.has_next;

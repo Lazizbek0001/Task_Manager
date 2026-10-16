@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Dashboard | Task Manager{% endblock %}
+{% block title %}{% translate "Dashboard" %} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,28 +11,27 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-chart-line text-sky-300"></i>
-                    Dashboard
+                    {% translate "Dashboard" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    Task
-                    <span class="gradient-text">Statistics</span>
+                    {% translate "Task statistics" %}
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Track task progress, completed task trends, top performers, top wallets, latest tasks and calendar activity.
+                    {% translate "Track task progress, completed task trends, top performers, top wallets, latest tasks and calendar activity." %}
                 </p>
 
                 <div class="mt-5 inline-flex items-center gap-3 glass rounded-full px-5 py-3">
                     <i class="fa-solid fa-layer-group text-sky-300"></i>
-                    <span class="text-sm text-slate-400">Scope:</span>
-                    <span id="scopeTitle" class="font-black">Loading...</span>
+                    <span class="text-sm text-slate-400">{% translate "Scope:" %}</span>
+                    <span id="scopeTitle" class="font-black">{% translate "Loading..." %}</span>
                 </div>
             </div>
 
             <button type="button" onclick="loadDashboardSummary()" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
-                Refresh
+                {% translate "Refresh" %}
             </button>
         </div>
     </div>
@@ -40,62 +40,62 @@
         <div class="glass liquid-card p-5 stat-card">
             <i class="fa-solid fa-list-check text-sky-300 text-2xl"></i>
             <p id="cardTotalTasks" class="text-4xl font-black mt-5">0</p>
-            <p class="text-sm text-slate-400 mt-1">Total tasks</p>
+            <p class="text-sm text-slate-400 mt-1">{% translate "Total tasks" %}</p>
         </div>
 
         <div class="glass liquid-card p-5 stat-card">
             <i class="fa-solid fa-play text-cyan-300 text-2xl"></i>
             <p id="cardInProgress" class="text-4xl font-black mt-5">0</p>
-            <p class="text-sm text-slate-400 mt-1">In progress</p>
+            <p class="text-sm text-slate-400 mt-1">{% translate "In progress" %}</p>
         </div>
 
         <div class="glass liquid-card p-5 stat-card">
             <i class="fa-solid fa-eye text-yellow-300 text-2xl"></i>
             <p id="cardReview" class="text-4xl font-black mt-5">0</p>
-            <p class="text-sm text-slate-400 mt-1">Review</p>
+            <p class="text-sm text-slate-400 mt-1">{% translate "Review" %}</p>
         </div>
 
         <div class="glass liquid-card p-5 stat-card">
             <i class="fa-solid fa-check text-emerald-300 text-2xl"></i>
             <p id="cardCompleted" class="text-4xl font-black mt-5">0</p>
-            <p class="text-sm text-slate-400 mt-1">Completed</p>
+            <p class="text-sm text-slate-400 mt-1">{% translate "Completed" %}</p>
         </div>
 
         <div class="glass liquid-card p-5 stat-card">
             <i class="fa-solid fa-ban text-red-300 text-2xl"></i>
             <p id="cardCancelled" class="text-4xl font-black mt-5">0</p>
-            <p class="text-sm text-slate-400 mt-1">Cancelled</p>
+            <p class="text-sm text-slate-400 mt-1">{% translate "Cancelled" %}</p>
         </div>
 
         <div class="glass liquid-card p-5 stat-card">
             <i class="fa-solid fa-clock text-orange-300 text-2xl"></i>
             <p id="cardOverdue" class="text-4xl font-black mt-5">0</p>
-            <p class="text-sm text-slate-400 mt-1">Overdue</p>
+            <p class="text-sm text-slate-400 mt-1">{% translate "Overdue" %}</p>
         </div>
     </div>
 
     <div class="glass liquid-card p-6">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black">Task calendar</h2>
+                <h2 class="text-2xl font-black">{% translate "Task calendar" %}</h2>
                 <p class="text-sm text-slate-400 mt-1">
-                    See how many tasks start or end on each day.
+                    {% translate "See how many tasks start or end on each day." %}
                 </p>
             </div>
 
             <div class="flex items-center gap-3 flex-wrap">
                 <button type="button" onclick="goPreviousCalendarMonth()" class="btn-soft">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Previous
+                    {% translate "Previous" %}
                 </button>
 
                 <button type="button" onclick="loadCalendar()" class="btn-soft">
                     <i class="fa-solid fa-rotate"></i>
-                    Refresh
+                    {% translate "Refresh" %}
                 </button>
 
                 <button type="button" onclick="goNextCalendarMonth()" class="btn-soft">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
@@ -103,22 +103,22 @@
 
         <div class="mt-6">
             <div id="calendarTitle" class="text-xl font-black mb-4">
-                Loading...
+                {% translate "Loading..." %}
             </div>
 
             <div class="grid grid-cols-7 gap-2 text-center text-xs font-black text-slate-400 uppercase mb-2">
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-                <div>Sat</div>
-                <div>Sun</div>
+                <div>{% translate "Mon" %}</div>
+                <div>{% translate "Tue" %}</div>
+                <div>{% translate "Wed" %}</div>
+                <div>{% translate "Thu" %}</div>
+                <div>{% translate "Fri" %}</div>
+                <div>{% translate "Sat" %}</div>
+                <div>{% translate "Sun" %}</div>
             </div>
 
             <div id="calendarGrid" class="grid grid-cols-7 gap-2">
                 <div class="glass rounded-3xl p-5 text-center text-slate-400 col-span-7">
-                    Loading calendar...
+                    {% translate "Loading calendar..." %}
                 </div>
             </div>
         </div>
@@ -128,9 +128,9 @@
         <div class="glass liquid-card p-6">
             <div class="flex items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-black">Completed tasks over 6 months</h2>
+                    <h2 class="text-2xl font-black">{% translate "Completed tasks over 6 months" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Compare each month with the previous month.
+                        {% translate "Compare each month with the previous month." %}
                     </p>
                 </div>
 
@@ -138,16 +138,16 @@
             </div>
 
             <div id="completedMonths" class="mt-6 space-y-4">
-                <div class="text-slate-400">Loading...</div>
+                <div class="text-slate-400">{% translate "Loading..." %}</div>
             </div>
         </div>
 
         <div class="glass liquid-card p-6">
             <div class="flex items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-black">Task status</h2>
+                    <h2 class="text-2xl font-black">{% translate "Task status" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Current workflow distribution.
+                        {% translate "Current workflow distribution." %}
                     </p>
                 </div>
 
@@ -155,7 +155,7 @@
             </div>
 
             <div id="taskBars" class="mt-6 space-y-4">
-                <div class="text-slate-400">Loading...</div>
+                <div class="text-slate-400">{% translate "Loading..." %}</div>
             </div>
         </div>
     </div>
@@ -164,40 +164,40 @@
         <div class="glass liquid-card overflow-hidden">
             <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-black">Top wallets</h2>
+                    <h2 class="text-2xl font-black">{% translate "Top wallets" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Top 7 profiles by coin balance.
+                        {% translate "Top 7 profiles by coin balance." %}
                     </p>
                 </div>
 
                 <button type="button" onclick="openWalletModal()" class="btn-soft">
                     <i class="fa-solid fa-eye"></i>
-                    See more
+                    {% translate "See more" %}
                 </button>
             </div>
 
             <div id="topWalletsPreview" class="divide-y divide-white/10">
-                <div class="p-8 text-center text-slate-400">Loading...</div>
+                <div class="p-8 text-center text-slate-400">{% translate "Loading..." %}</div>
             </div>
         </div>
 
         <div class="glass liquid-card overflow-hidden">
             <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-2xl font-black">Top task participants</h2>
+                    <h2 class="text-2xl font-black">{% translate "Top task participants" %}</h2>
                     <p class="text-sm text-slate-400 mt-1">
-                        Top 7 people by completed task participation.
+                        {% translate "Top 7 people by completed task participation." %}
                     </p>
                 </div>
 
                 <button type="button" onclick="openTaskPeopleModal()" class="btn-soft">
                     <i class="fa-solid fa-eye"></i>
-                    See more
+                    {% translate "See more" %}
                 </button>
             </div>
 
             <div id="topTaskPeoplePreview" class="divide-y divide-white/10">
-                <div class="p-8 text-center text-slate-400">Loading...</div>
+                <div class="p-8 text-center text-slate-400">{% translate "Loading..." %}</div>
             </div>
         </div>
     </div>
@@ -205,20 +205,20 @@
     <div class="glass liquid-card overflow-hidden">
         <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-black">Latest tasks</h2>
+                <h2 class="text-2xl font-black">{% translate "Latest tasks" %}</h2>
                 <p class="text-sm text-slate-400 mt-1">
-                    Recent tasks. Open modal to see more with pagination.
+                    {% translate "Recent tasks. Open modal to see more with pagination." %}
                 </p>
             </div>
 
             <button type="button" onclick="openLatestTasksModal()" class="btn-soft">
                 <i class="fa-solid fa-eye"></i>
-                See more
+                {% translate "See more" %}
             </button>
         </div>
 
         <div id="latestTasksPreview" class="divide-y divide-white/10">
-            <div class="p-8 text-center text-slate-400">Loading...</div>
+            <div class="p-8 text-center text-slate-400">{% translate "Loading..." %}</div>
         </div>
     </div>
 
@@ -231,26 +231,26 @@
                     <div>
                         <div class="badge">
                             <i id="modalIcon" class="fa-solid fa-circle-info text-sky-300"></i>
-                            Dashboard detail
+                            {% translate "Dashboard detail" %}
                         </div>
 
                         <h2 id="modalTitle" class="text-3xl font-black mt-4">
-                            Details
+                            {% translate "Details" %}
                         </h2>
 
                         <p id="modalSubtitle" class="text-sm text-slate-400 mt-2">
-                            Loading...
+                            {% translate "Loading..." %}
                         </p>
                     </div>
 
                     <button type="button" onclick="closeDashboardModal()" class="btn-soft">
                         <i class="fa-solid fa-xmark"></i>
-                        Close
+                        {% translate "Close" %}
                     </button>
                 </div>
 
                 <div id="modalContent" class="mt-6">
-                    Loading...
+                    {% translate "Loading..." %}
                 </div>
 
                 <div id="modalPagination" class="mt-6 border-t border-white/10 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -259,13 +259,13 @@
                     <div class="flex items-center gap-2">
                         <button id="modalPrevBtn" type="button" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                             <i class="fa-solid fa-chevron-left"></i>
-                            Prev
+                            {% translate "Prev" %}
                         </button>
 
                         <div id="modalPageNumbers" class="flex items-center gap-2"></div>
 
                         <button id="modalNextBtn" type="button" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                            Next
+                            {% translate "Next" %}
                             <i class="fa-solid fa-chevron-right"></i>
                         </button>
                     </div>
@@ -453,22 +453,22 @@
 
                         <div class="mt-3 grid sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
                             <div class="glass rounded-2xl p-3">
-                                <p class="text-slate-500">Organization</p>
+                                <p class="text-slate-500">${t("Organization")}</p>
                                 <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.organization)}</p>
                             </div>
 
                             <div class="glass rounded-2xl p-3">
-                                <p class="text-slate-500">Branch</p>
+                                <p class="text-slate-500">${t("Branch")}</p>
                                 <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.branch)}</p>
                             </div>
 
                             <div class="glass rounded-2xl p-3">
-                                <p class="text-slate-500">Leader</p>
+                                <p class="text-slate-500">${t("Leader")}</p>
                                 <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.task_leader)}</p>
                             </div>
 
                             <div class="glass rounded-2xl p-3">
-                                <p class="text-slate-500">End date</p>
+                                <p class="text-slate-500">${t("End date")}</p>
                                 <p class="font-bold text-slate-200 mt-1">${escapeHtml(task.end_date)}</p>
                             </div>
                         </div>
@@ -494,7 +494,7 @@
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                throw new Error(data.message || "Could not load dashboard summary.");
+                throw new Error(data.message || t("Could not load dashboard summary."));
             }
 
             renderSummary(data);
@@ -526,12 +526,12 @@
         const total = stats.total || 0;
 
         document.getElementById("taskBars").innerHTML = `
-            ${renderBar("New", stats.new, total, "fa-circle-plus")}
-            ${renderBar("In progress", stats.in_progress, total, "fa-play")}
-            ${renderBar("Review", stats.review, total, "fa-eye")}
-            ${renderBar("Completed", stats.completed, total, "fa-check")}
-            ${renderBar("Cancelled", stats.cancelled, total, "fa-ban")}
-            ${renderBar("Overdue", stats.overdue, total, "fa-clock")}
+            ${renderBar(t("New"), stats.new, total, "fa-circle-plus")}
+            ${renderBar(t("In progress"), stats.in_progress, total, "fa-play")}
+            ${renderBar(t("Review"), stats.review, total, "fa-eye")}
+            ${renderBar(t("Completed"), stats.completed, total, "fa-check")}
+            ${renderBar(t("Cancelled"), stats.cancelled, total, "fa-ban")}
+            ${renderBar(t("Overdue"), stats.overdue, total, "fa-clock")}
         `;
     }
 
@@ -539,7 +539,7 @@
         if (!months.length) {
             document.getElementById("completedMonths").innerHTML = `
                 <div class="glass rounded-3xl p-6 text-center text-slate-400">
-                    No completed task data.
+                    ${t("No completed task data.")}
                 </div>
             `;
             return;
@@ -575,7 +575,7 @@
 
                         <div class="flex items-center gap-3">
                             <span class="text-slate-400">
-                                Completed: <b class="text-white">${numberFormat(item.count)}</b>
+                                ${t("Completed")}: <b class="text-white">${numberFormat(item.count)}</b>
                             </span>
 
                             <span class="${differenceClass} font-black">
@@ -597,33 +597,33 @@
     function renderTopWalletsPreview(wallets) {
         if (!wallets.length) {
             document.getElementById("topWalletsPreview").innerHTML = `
-                <div class="p-8 text-center text-slate-400">No wallet data.</div>
+                <div class="p-8 text-center text-slate-400">${t("No wallet data.")}</div>
             `;
             return;
         }
 
         document.getElementById("topWalletsPreview").innerHTML = wallets.map((wallet, index) => {
-            return renderPersonRow(wallet, "Coins", wallet.balance, index + 1);
+            return renderPersonRow(wallet, t("Coins"), wallet.balance, index + 1);
         }).join("");
     }
 
     function renderTopTaskPeoplePreview(people) {
         if (!people.length) {
             document.getElementById("topTaskPeoplePreview").innerHTML = `
-                <div class="p-8 text-center text-slate-400">No participant data.</div>
+                <div class="p-8 text-center text-slate-400">${t("No participant data.")}</div>
             `;
             return;
         }
 
         document.getElementById("topTaskPeoplePreview").innerHTML = people.map((person, index) => {
-            return renderPersonRow(person, "Tasks", person.completed_tasks, index + 1);
+            return renderPersonRow(person, t("Tasks"), person.completed_tasks, index + 1);
         }).join("");
     }
 
     function renderLatestTasksPreview(tasks) {
         if (!tasks.length) {
             document.getElementById("latestTasksPreview").innerHTML = `
-                <div class="p-8 text-center text-slate-400">No latest tasks.</div>
+                <div class="p-8 text-center text-slate-400">${t("No latest tasks.")}</div>
             `;
             return;
         }
@@ -640,7 +640,7 @@
         document.getElementById("calendarGrid").innerHTML = `
             <div class="glass rounded-3xl p-5 text-center text-slate-400 col-span-7">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading calendar...
+                ${t("Loading calendar...")}
             </div>
         `;
 
@@ -654,7 +654,7 @@
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                throw new Error(data.message || "Could not load calendar.");
+                throw new Error(data.message || t("Could not load calendar."));
             }
 
             renderCalendar(data);
@@ -702,7 +702,7 @@
                             onclick="openCalendarTasksModal('${escapeHtml(day.date)}', 'start')"
                             ${day.started_count <= 0 ? "disabled" : ""}
                         >
-                            Started: ${numberFormat(day.started_count)}
+                            ${t("Started")}: ${numberFormat(day.started_count)}
                         </button>
 
                         <button
@@ -711,7 +711,7 @@
                             onclick="openCalendarTasksModal('${escapeHtml(day.date)}', 'end')"
                             ${day.ended_count <= 0 ? "disabled" : ""}
                         >
-                            Ends: ${numberFormat(day.ended_count)}
+                            ${t("Ends")}: ${numberFormat(day.ended_count)}
                         </button>
                     </div>
 
@@ -721,10 +721,10 @@
                             onclick="openCalendarTasksModal('${escapeHtml(day.date)}', 'all')"
                             class="btn-soft text-xs mt-3 py-2"
                         >
-                            View tasks
+                            ${t("View tasks")}
                         </button>
                     ` : `
-                        <div class="text-xs text-slate-500 mt-3">No tasks</div>
+                        <div class="text-xs text-slate-500 mt-3">${t("No tasks")}</div>
                     `}
                 </div>
             `;
@@ -746,7 +746,7 @@
         modalContent.innerHTML = `
             <div class="glass rounded-3xl p-8 text-center text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading...
+                ${t("Loading...")}
             </div>
         `;
 
@@ -760,8 +760,8 @@
 
     function openWalletModal() {
         openModal(
-            "Top wallets",
-            "Profiles ordered by coin balance. Showing 20 profiles per page.",
+            t("Top wallets"),
+            t("Profiles ordered by coin balance. Showing 20 profiles per page."),
             "fa-solid fa-coins text-yellow-300",
             "wallets"
         );
@@ -769,8 +769,8 @@
 
     function openTaskPeopleModal() {
         openModal(
-            "Top task participants",
-            "People ranked by completed task participation. Showing 20 profiles per page.",
+            t("Top task participants"),
+            t("People ranked by completed task participation. Showing 20 profiles per page."),
             "fa-solid fa-users text-sky-300",
             "task_people"
         );
@@ -778,23 +778,23 @@
 
     function openLatestTasksModal() {
         openModal(
-            "Latest tasks",
-            "Recently created tasks with pagination.",
+            t("Latest tasks"),
+            t("Recently created tasks with pagination."),
             "fa-solid fa-list-check text-sky-300",
             "latest_tasks"
         );
     }
 
     function openCalendarTasksModal(date, type) {
-        const typeText = type === "start"
-            ? "started"
+        const subtitleText = type === "start"
+            ? t("Tasks started on selected date.")
             : type === "end"
-                ? "ending"
-                : "started or ending";
+                ? t("Tasks ending on selected date.")
+                : t("Tasks started or ending on selected date.");
 
         openModal(
-            `Tasks on ${date}`,
-            `Tasks ${typeText} on selected date.`,
+            `${t("Tasks on")} ${date}`,
+            subtitleText,
             "fa-solid fa-calendar-days text-violet-300",
             "calendar_tasks",
             { date, type }
@@ -807,7 +807,7 @@
         modalContent.innerHTML = `
             <div class="glass rounded-3xl p-8 text-center text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin mr-2"></i>
-                Loading...
+                ${t("Loading...")}
             </div>
         `;
 
@@ -837,7 +837,7 @@
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                throw new Error(data.message || "Could not load modal data.");
+                throw new Error(data.message || t("Could not load modal data."));
             }
 
             if (modalMode === "wallets") {
@@ -866,7 +866,7 @@
         if (!wallets.length) {
             modalContent.innerHTML = `
                 <div class="glass rounded-3xl p-8 text-center text-slate-400">
-                    No wallet data.
+                    ${t("No wallet data.")}
                 </div>
             `;
             return;
@@ -875,7 +875,7 @@
         modalContent.innerHTML = `
             <div class="glass liquid-card overflow-hidden">
                 <div class="divide-y divide-white/10">
-                    ${wallets.map(wallet => renderPersonRow(wallet, "Coins", wallet.balance, wallet.rank)).join("")}
+                    ${wallets.map(wallet => renderPersonRow(wallet, t("Coins"), wallet.balance, wallet.rank)).join("")}
                 </div>
             </div>
         `;
@@ -885,7 +885,7 @@
         if (!people.length) {
             modalContent.innerHTML = `
                 <div class="glass rounded-3xl p-8 text-center text-slate-400">
-                    No participant data.
+                    ${t("No participant data.")}
                 </div>
             `;
             return;
@@ -894,7 +894,7 @@
         modalContent.innerHTML = `
             <div class="glass liquid-card overflow-hidden">
                 <div class="divide-y divide-white/10">
-                    ${people.map(person => renderPersonRow(person, "Tasks", person.completed_tasks, person.rank)).join("")}
+                    ${people.map(person => renderPersonRow(person, t("Tasks"), person.completed_tasks, person.rank)).join("")}
                 </div>
             </div>
         `;
@@ -904,7 +904,7 @@
         if (!tasks.length) {
             modalContent.innerHTML = `
                 <div class="glass rounded-3xl p-8 text-center text-slate-400">
-                    No tasks found.
+                    ${t("No tasks found.")}
                 </div>
             `;
             return;
@@ -923,7 +923,7 @@
         modalCurrentPage = pagination.current_page;
         modalTotalPages = pagination.total_pages;
 
-        modalPaginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+        modalPaginationInfo.textContent = `${t("Showing")} ${pagination.start_index}-${pagination.end_index} ${t("of")} ${pagination.total_items}`;
 
         modalPrevBtn.disabled = !pagination.has_previous;
         modalNextBtn.disabled = !pagination.has_next;

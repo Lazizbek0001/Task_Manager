@@ -115,7 +115,7 @@ async function loadAssignments(page = 1) {
     assignmentList.innerHTML = `
         <div class="task-state-card">
             <i class="fa-solid fa-spinner fa-spin"></i>
-            <p>Loading assigned tasks...</p>
+            <p>${t("Loading assigned tasks...")}</p>
         </div>
     `;
 
@@ -129,14 +129,14 @@ async function loadAssignments(page = 1) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not load assigned tasks.");
+            throw new Error(data.message || t("Could not load assigned tasks."));
         }
 
         renderAssignments(data.assignments || []);
         renderAssignmentPagination(data.pagination);
 
     } catch (error) {
-        assignmentInfo.textContent = "Error loading assigned tasks.";
+        assignmentInfo.textContent = t("Error loading assigned tasks.");
 
         assignmentList.innerHTML = `
             <div class="task-state-card text-red-300">
@@ -153,7 +153,7 @@ async function loadLeadingTasks(page = 1) {
     leadingList.innerHTML = `
         <div class="task-state-card">
             <i class="fa-solid fa-spinner fa-spin"></i>
-            <p>Loading leading tasks...</p>
+            <p>${t("Loading leading tasks...")}</p>
         </div>
     `;
 
@@ -167,14 +167,14 @@ async function loadLeadingTasks(page = 1) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not load leading tasks.");
+            throw new Error(data.message || t("Could not load leading tasks."));
         }
 
         renderLeadingTasks(data.leading_tasks || []);
         renderLeadingPagination(data.pagination);
 
     } catch (error) {
-        leadingInfo.textContent = "Error loading leading tasks.";
+        leadingInfo.textContent = t("Error loading leading tasks.");
 
         leadingList.innerHTML = `
             <div class="task-state-card text-red-300">
@@ -187,12 +187,12 @@ async function loadLeadingTasks(page = 1) {
 
 function renderAssignments(assignments) {
     if (!assignments.length) {
-        assignmentInfo.textContent = "0 assigned tasks found";
+        assignmentInfo.textContent = `0 ${t("assigned tasks found")}`;
 
         assignmentList.innerHTML = `
             <div class="task-state-card">
                 <i class="fa-solid fa-inbox"></i>
-                <p>No assigned tasks found.</p>
+                <p>${t("No assigned tasks found.")}</p>
             </div>
         `;
         return;
@@ -221,36 +221,36 @@ function renderAssignments(assignments) {
 
                     <a href="${escapeHtml(task.detail_url)}" class="btn-liquid shrink-0">
                         <i class="fa-solid fa-eye"></i>
-                        Detail
+                        ${t("Detail")}
                     </a>
                 </div>
 
                 <div class="task-info-grid">
                     <div class="task-info-box">
-                        <p>Organization</p>
+                        <p>${t("Organization")}</p>
                         <strong>${escapeHtml(task.organization)}</strong>
                     </div>
 
                     <div class="task-info-box">
-                        <p>Branch</p>
+                        <p>${t("Branch")}</p>
                         <strong>${escapeHtml(task.branch)}</strong>
                     </div>
 
                     <div class="task-info-box">
-                        <p>Leader</p>
+                        <p>${t("Leader")}</p>
                         <strong>${escapeHtml(task.task_leader)}</strong>
                     </div>
 
                     <div class="task-info-box">
-                        <p>End date</p>
+                        <p>${t("End date")}</p>
                         <strong>${escapeHtml(task.end_date)}</strong>
                     </div>
                 </div>
 
                 <div class="task-meta-line">
-                    Assigned: ${escapeHtml(item.assigned_at)}
-                    · Accepted: ${escapeHtml(item.accepted_at)}
-                    · Started: ${escapeHtml(item.started_at)}
+                    ${t("Assigned")}: ${escapeHtml(item.assigned_at)}
+                    · ${t("Accepted")}: ${escapeHtml(item.accepted_at)}
+                    · ${t("Started")}: ${escapeHtml(item.started_at)}
                 </div>
             </article>
         `;
@@ -259,12 +259,12 @@ function renderAssignments(assignments) {
 
 function renderLeadingTasks(tasks) {
     if (!tasks.length) {
-        leadingInfo.textContent = "0 leading tasks found";
+        leadingInfo.textContent = `0 ${t("leading tasks found")}`;
 
         leadingList.innerHTML = `
             <div class="task-state-card">
                 <i class="fa-solid fa-user-tie"></i>
-                <p>No leading tasks found.</p>
+                <p>${t("No leading tasks found.")}</p>
             </div>
         `;
         return;
@@ -295,36 +295,36 @@ function renderLeadingTasks(tasks) {
 
                     <a href="${escapeHtml(task.detail_url)}" class="btn-liquid shrink-0">
                         <i class="fa-solid fa-eye"></i>
-                        Detail
+                        ${t("Detail")}
                     </a>
                 </div>
 
                 <div class="task-info-grid">
                     <div class="task-info-box">
-                        <p>Organization</p>
+                        <p>${t("Organization")}</p>
                         <strong>${escapeHtml(task.organization)}</strong>
                     </div>
 
                     <div class="task-info-box">
-                        <p>Branch</p>
+                        <p>${t("Branch")}</p>
                         <strong>${escapeHtml(task.branch)}</strong>
                     </div>
 
                     <div class="task-info-box">
-                        <p>End date</p>
+                        <p>${t("End date")}</p>
                         <strong>${escapeHtml(task.end_date)}</strong>
                     </div>
 
                     <div class="task-info-box">
-                        <p>Progress</p>
-                        <strong>${escapeHtml(task.done_count)} / ${escapeHtml(task.assignees_count)} done</strong>
+                        <p>${t("Progress")}</p>
+                        <strong>${escapeHtml(task.done_count)} / ${escapeHtml(task.assignees_count)} ${t("done")}</strong>
                     </div>
                 </div>
 
                 <div class="task-meta-line">
-                    Accepted: ${escapeHtml(task.accepted_count)}
-                    · Started: ${escapeHtml(task.started_count)}
-                    · Done: ${escapeHtml(task.done_count)}
+                    ${t("Accepted")}: ${escapeHtml(task.accepted_count)}
+                    · ${t("Started")}: ${escapeHtml(task.started_count)}
+                    · ${t("Done")}: ${escapeHtml(task.done_count)}
                 </div>
             </article>
         `;
@@ -343,8 +343,8 @@ function renderAssignmentPagination(pagination) {
     assignmentCurrentPage = pagination.current_page;
     assignmentTotalPages = pagination.total_pages;
 
-    assignmentInfo.textContent = `${pagination.total_items} assigned tasks found`;
-    assignmentPaginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    assignmentInfo.textContent = `${pagination.total_items} ${t("assigned tasks found")}`;
+    assignmentPaginationInfo.textContent = `${t("Showing")} ${pagination.start_index}-${pagination.end_index} ${t("of")} ${pagination.total_items}`;
 
     assignmentPrevBtn.disabled = !pagination.has_previous;
     assignmentNextBtn.disabled = !pagination.has_next;
@@ -369,8 +369,8 @@ function renderLeadingPagination(pagination) {
     leadingCurrentPage = pagination.current_page;
     leadingTotalPages = pagination.total_pages;
 
-    leadingInfo.textContent = `${pagination.total_items} leading tasks found`;
-    leadingPaginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+    leadingInfo.textContent = `${pagination.total_items} ${t("leading tasks found")}`;
+    leadingPaginationInfo.textContent = `${t("Showing")} ${pagination.start_index}-${pagination.end_index} ${t("of")} ${pagination.total_items}`;
 
     leadingPrevBtn.disabled = !pagination.has_previous;
     leadingNextBtn.disabled = !pagination.has_next;

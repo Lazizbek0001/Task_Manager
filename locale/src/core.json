@@ -1,0 +1,1072 @@
+{
+  "Invalid username or password.": {
+    "uz": "Login yoki parol noto‘g‘ri.",
+    "ru": "Неверное имя пользователя или пароль.",
+    "js": false
+  },
+  "You logged in successfully.": {
+    "uz": "Siz tizimga muvaffaqiyatli kirdingiz.",
+    "ru": "Вы успешно вошли в систему.",
+    "js": false
+  },
+  "You logged out successfully.": {
+    "uz": "Siz tizimdan muvaffaqiyatli chiqdingiz.",
+    "ru": "Вы успешно вышли из системы.",
+    "js": false
+  },
+  "You do not have permission to add prizes.": {
+    "uz": "Sovg‘a qo‘shish uchun ruxsatingiz yo‘q.",
+    "ru": "У вас нет прав на добавление призов.",
+    "js": false
+  },
+  "Prize name is required.": {
+    "uz": "Sovg‘a nomi kiritilishi shart.",
+    "ru": "Укажите название приза.",
+    "js": false
+  },
+  "Coin price must be a number.": {
+    "uz": "Tanga narxi son bo‘lishi kerak.",
+    "ru": "Цена в монетах должна быть числом.",
+    "js": false
+  },
+  "Coin price must be greater than zero.": {
+    "uz": "Tanga narxi noldan katta bo‘lishi kerak.",
+    "ru": "Цена в монетах должна быть больше нуля.",
+    "js": false
+  },
+  "Stock cannot be negative.": {
+    "uz": "Zaxira manfiy bo‘lishi mumkin emas.",
+    "ru": "Остаток не может быть отрицательным.",
+    "js": false
+  },
+  "Organization is required.": {
+    "uz": "Tashkilot tanlanishi shart.",
+    "ru": "Укажите организацию.",
+    "js": false
+  },
+  "Branch is required.": {
+    "uz": "Filial tanlanishi shart.",
+    "ru": "Укажите филиал.",
+    "js": false
+  },
+  "Selected branch does not belong to selected organization.": {
+    "uz": "Tanlangan filial tanlangan tashkilotga tegishli emas.",
+    "ru": "Выбранный филиал не относится к выбранной организации.",
+    "js": false
+  },
+  "Prize created successfully.": {
+    "uz": "Sovg‘a muvaffaqiyatli yaratildi.",
+    "ru": "Приз успешно создан.",
+    "js": false
+  },
+  "You do not have permission to edit prizes.": {
+    "uz": "Sovg‘alarni tahrirlash uchun ruxsatingiz yo‘q.",
+    "ru": "У вас нет прав на редактирование призов.",
+    "js": false
+  },
+  "Prize updated successfully.": {
+    "uz": "Sovg‘a muvaffaqiyatli yangilandi.",
+    "ru": "Приз успешно обновлён.",
+    "js": false
+  },
+  "Invalid delete request.": {
+    "uz": "Noto‘g‘ri o‘chirish so‘rovi.",
+    "ru": "Некорректный запрос на удаление.",
+    "js": false
+  },
+  "Prize deleted successfully.": {
+    "uz": "Sovg‘a muvaffaqiyatli o‘chirildi.",
+    "ru": "Приз успешно удалён.",
+    "js": false
+  },
+  "Your user does not have a profile.": {
+    "uz": "Foydalanuvchingizda profil yo‘q.",
+    "ru": "У вашего пользователя нет профиля.",
+    "js": false
+  },
+  "Invalid redeem request.": {
+    "uz": "Noto‘g‘ri almashtirish so‘rovi.",
+    "ru": "Некорректный запрос на обмен.",
+    "js": false
+  },
+  "This prize is out of stock.": {
+    "uz": "Bu sovg‘a tugagan.",
+    "ru": "Этот приз закончился.",
+    "js": false
+  },
+  "You do not have enough coins.": {
+    "uz": "Tangalaringiz yetarli emas.",
+    "ru": "У вас недостаточно монет.",
+    "js": false
+  },
+  "Prize request sent successfully.": {
+    "uz": "Sovg‘a so‘rovi muvaffaqiyatli yuborildi.",
+    "ru": "Запрос на приз успешно отправлен.",
+    "js": false
+  },
+  "Forbidden": {
+    "uz": "Ruxsat yo‘q",
+    "ru": "Доступ запрещён",
+    "js": false
+  },
+  "Invalid approve request.": {
+    "uz": "Noto‘g‘ri tasdiqlash so‘rovi.",
+    "ru": "Некорректный запрос на одобрение.",
+    "js": false
+  },
+  "Only pending prize requests can be approved.": {
+    "uz": "Faqat kutilayotgan sovg‘a so‘rovlarini tasdiqlash mumkin.",
+    "ru": "Одобрить можно только запросы на призы в ожидании.",
+    "js": false
+  },
+  "You cant approve it because you are not admin.": {
+    "uz": "Siz admin emasligingiz sababli buni tasdiqlay olmaysiz.",
+    "ru": "Вы не можете одобрить это, так как вы не администратор.",
+    "js": false
+  },
+  "Prize request approved successfully.": {
+    "uz": "Sovg‘a so‘rovi muvaffaqiyatli tasdiqlandi.",
+    "ru": "Запрос на приз успешно одобрен.",
+    "js": false
+  },
+  "Invalid reject request.": {
+    "uz": "Noto‘g‘ri rad etish so‘rovi.",
+    "ru": "Некорректный запрос на отклонение.",
+    "js": false
+  },
+  "Only pending prize requests can be rejected.": {
+    "uz": "Faqat kutilayotgan sovg‘a so‘rovlarini rad etish mumkin.",
+    "ru": "Отклонить можно только запросы на призы в ожидании.",
+    "js": false
+  },
+  "Reject note is required.": {
+    "uz": "Rad etish izohi kiritilishi shart.",
+    "ru": "Укажите причину отклонения.",
+    "js": false
+  },
+  "Prize request rejected. Coins were refunded.": {
+    "uz": "Sovg‘a so‘rovi rad etildi. Tangalar qaytarildi.",
+    "ru": "Запрос на приз отклонён. Монеты возвращены.",
+    "js": false
+  },
+  "You do not have permission to view prize redemptions.": {
+    "uz": "Sovg‘a almashtirishlarini ko‘rish uchun ruxsatingiz yo‘q.",
+    "ru": "У вас нет прав на просмотр обменов призов.",
+    "js": false
+  },
+  "Invalid request.": {
+    "uz": "Noto‘g‘ri so‘rov.",
+    "ru": "Некорректный запрос.",
+    "js": false
+  },
+  "Notification not found.": {
+    "uz": "Bildirishnoma topilmadi.",
+    "ru": "Уведомление не найдено.",
+    "js": false
+  },
+  "Notification marked as read.": {
+    "uz": "Bildirishnoma o‘qilgan deb belgilandi.",
+    "ru": "Уведомление отмечено как прочитанное.",
+    "js": false
+  },
+  "Telegram link code generated.": {
+    "uz": "Telegram ulash kodi yaratildi.",
+    "ru": "Код привязки Telegram создан.",
+    "js": false
+  },
+  "Organization name is required.": {
+    "uz": "Tashkilot nomi kiritilishi shart.",
+    "ru": "Укажите название организации.",
+    "js": false
+  },
+  "Organization with this name already exists.": {
+    "uz": "Bunday nomli tashkilot allaqachon mavjud.",
+    "ru": "Организация с таким названием уже существует.",
+    "js": false
+  },
+  "Organization created successfully.": {
+    "uz": "Tashkilot muvaffaqiyatli yaratildi.",
+    "ru": "Организация успешно создана.",
+    "js": false
+  },
+  "Another organization with this name already exists.": {
+    "uz": "Bunday nomli boshqa tashkilot allaqachon mavjud.",
+    "ru": "Другая организация с таким названием уже существует.",
+    "js": false
+  },
+  "Organization updated successfully.": {
+    "uz": "Tashkilot muvaffaqiyatli yangilandi.",
+    "ru": "Организация успешно обновлена.",
+    "js": false
+  },
+  "Organization deleted successfully.": {
+    "uz": "Tashkilot muvaffaqiyatli o‘chirildi.",
+    "ru": "Организация успешно удалена.",
+    "js": false
+  },
+  "Branch name is required.": {
+    "uz": "Filial nomi kiritilishi shart.",
+    "ru": "Укажите название филиала.",
+    "js": false
+  },
+  "This branch already exists in selected organization.": {
+    "uz": "Bu filial tanlangan tashkilotda allaqachon mavjud.",
+    "ru": "Этот филиал уже существует в выбранной организации.",
+    "js": false
+  },
+  "Branch created successfully.": {
+    "uz": "Filial muvaffaqiyatli yaratildi.",
+    "ru": "Филиал успешно создан.",
+    "js": false
+  },
+  "Another branch with this name already exists in selected organization.": {
+    "uz": "Tanlangan tashkilotda bunday nomli boshqa filial allaqachon mavjud.",
+    "ru": "В выбранной организации уже есть другой филиал с таким названием.",
+    "js": false
+  },
+  "Branch updated successfully.": {
+    "uz": "Filial muvaffaqiyatli yangilandi.",
+    "ru": "Филиал успешно обновлён.",
+    "js": false
+  },
+  "Branch deleted successfully.": {
+    "uz": "Filial muvaffaqiyatli o‘chirildi.",
+    "ru": "Филиал успешно удалён.",
+    "js": false
+  },
+  "Username is required.": {
+    "uz": "Foydalanuvchi nomi kiritilishi shart.",
+    "ru": "Укажите имя пользователя.",
+    "js": false
+  },
+  "Password is required.": {
+    "uz": "Parol kiritilishi shart.",
+    "ru": "Укажите пароль.",
+    "js": false
+  },
+  "This username already exists.": {
+    "uz": "Bu foydalanuvchi nomi allaqachon mavjud.",
+    "ru": "Это имя пользователя уже существует.",
+    "js": false
+  },
+  "This PIN already exists.": {
+    "uz": "Bu PIN allaqachon mavjud.",
+    "ru": "Этот PIN уже существует.",
+    "js": false
+  },
+  "Profile created successfully.": {
+    "uz": "Profil muvaffaqiyatli yaratildi.",
+    "ru": "Профиль успешно создан.",
+    "js": false
+  },
+  "You are not assigned to this task.": {
+    "uz": "Siz bu vazifaga biriktirilmagansiz.",
+    "ru": "Вы не назначены на эту задачу.",
+    "js": false
+  },
+  "Accept or start this task before adding comments or attachments.": {
+    "uz": "Izoh yoki fayl qo‘shishdan oldin vazifani qabul qiling yoki boshlang.",
+    "ru": "Примите или начните задачу, прежде чем добавлять комментарии или вложения.",
+    "js": false
+  },
+  "Comments and attachments are locked because this task is already in review, completed, or cancelled.": {
+    "uz": "Bu vazifa tekshiruvda, bajarilgan yoki bekor qilingan, shu sababli izohlar va fayllar qulflangan.",
+    "ru": "Комментарии и вложения заблокированы, так как задача уже на проверке, завершена или отменена.",
+    "js": false
+  },
+  "Password changed successfully.": {
+    "uz": "Parol muvaffaqiyatli o‘zgartirildi.",
+    "ru": "Пароль успешно изменён.",
+    "js": false
+  },
+  "Please correct the password errors below.": {
+    "uz": "Quyidagi parol xatolarini to‘g‘rilang.",
+    "ru": "Исправьте ошибки в пароле ниже.",
+    "js": false
+  },
+  "You do not have access to this task.": {
+    "uz": "Bu vazifaga kirish huquqingiz yo‘q.",
+    "ru": "У вас нет доступа к этой задаче.",
+    "js": false
+  },
+  "You cannot accept this task because it is already locked.": {
+    "uz": "Bu vazifa qulflangani uchun uni qabul qila olmaysiz.",
+    "ru": "Вы не можете принять эту задачу, так как она уже заблокирована.",
+    "js": false
+  },
+  "Task accepted successfully.": {
+    "uz": "Vazifa muvaffaqiyatli qabul qilindi.",
+    "ru": "Задача успешно принята.",
+    "js": false
+  },
+  "You cannot start this task because it is already locked.": {
+    "uz": "Bu vazifa qulflangani uchun uni boshlay olmaysiz.",
+    "ru": "Вы не можете начать эту задачу, так как она уже заблокирована.",
+    "js": false
+  },
+  "Task started successfully.": {
+    "uz": "Vazifa muvaffaqiyatli boshlandi.",
+    "ru": "Задача успешно начата.",
+    "js": false
+  },
+  "Only task leader can move this task to review.": {
+    "uz": "Vazifani tekshiruvga faqat vazifa rahbari o‘tkaza oladi.",
+    "ru": "Отправить задачу на проверку может только руководитель задачи.",
+    "js": false
+  },
+  "Cancelled task cannot be moved to review.": {
+    "uz": "Bekor qilingan vazifani tekshiruvga o‘tkazib bo‘lmaydi.",
+    "ru": "Отменённую задачу нельзя отправить на проверку.",
+    "js": false
+  },
+  "Completed task cannot be moved to review.": {
+    "uz": "Bajarilgan vazifani tekshiruvga o‘tkazib bo‘lmaydi.",
+    "ru": "Завершённую задачу нельзя отправить на проверку.",
+    "js": false
+  },
+  "Task is already in review.": {
+    "uz": "Vazifa allaqachon tekshiruvda.",
+    "ru": "Задача уже на проверке.",
+    "js": false
+  },
+  "Task moved to review successfully.": {
+    "uz": "Vazifa tekshiruvga muvaffaqiyatli o‘tkazildi.",
+    "ru": "Задача успешно отправлена на проверку.",
+    "js": false
+  },
+  "You are not logged in.": {
+    "uz": "Siz tizimga kirmagansiz.",
+    "ru": "Вы не вошли в систему.",
+    "js": false
+  },
+  "Comment cannot be empty.": {
+    "uz": "Izoh bo‘sh bo‘lishi mumkin emas.",
+    "ru": "Комментарий не может быть пустым.",
+    "js": false
+  },
+  "Comment added successfully.": {
+    "uz": "Izoh muvaffaqiyatli qo‘shildi.",
+    "ru": "Комментарий успешно добавлен.",
+    "js": false
+  },
+  "Please select a file.": {
+    "uz": "Fayl tanlang.",
+    "ru": "Выберите файл.",
+    "js": false
+  },
+  "Attachment uploaded successfully.": {
+    "uz": "Fayl muvaffaqiyatli yuklandi.",
+    "ru": "Вложение успешно загружено.",
+    "js": false
+  },
+  "This username is already used.": {
+    "uz": "Bu foydalanuvchi nomi band.",
+    "ru": "Это имя пользователя уже занято.",
+    "js": false
+  },
+  "This PIN is already used.": {
+    "uz": "Bu PIN band.",
+    "ru": "Этот PIN уже используется.",
+    "js": false
+  },
+  "Valid organization is required.": {
+    "uz": "To‘g‘ri tashkilot tanlanishi shart.",
+    "ru": "Требуется корректная организация.",
+    "js": false
+  },
+  "Valid branch is required.": {
+    "uz": "To‘g‘ri filial tanlanishi shart.",
+    "ru": "Требуется корректный филиал.",
+    "js": false
+  },
+  "You can edit profiles only inside your branch.": {
+    "uz": "Profillarni faqat o‘z filialingiz doirasida tahrirlay olasiz.",
+    "ru": "Вы можете редактировать профили только в своём филиале.",
+    "js": false
+  },
+  "Branch admin cannot create or edit admin roles.": {
+    "uz": "Filial admini admin rollarini yarata yoki tahrirlay olmaydi.",
+    "ru": "Администратор филиала не может создавать или редактировать роли администраторов.",
+    "js": false
+  },
+  "Organization admin cannot assign organization admin role.": {
+    "uz": "Tashkilot admini tashkilot admini rolini tayinlay olmaydi.",
+    "ru": "Администратор организации не может назначать роль администратора организации.",
+    "js": false
+  },
+  "Profile updated successfully.": {
+    "uz": "Profil muvaffaqiyatli yangilandi.",
+    "ru": "Профиль успешно обновлён.",
+    "js": false
+  },
+  "You cannot delete your own profile.": {
+    "uz": "O‘z profilingizni o‘chira olmaysiz.",
+    "ru": "Вы не можете удалить свой собственный профиль.",
+    "js": false
+  },
+  "Superuser profile cannot be deleted here.": {
+    "uz": "Superuser profilini bu yerda o‘chirib bo‘lmaydi.",
+    "ru": "Профиль суперпользователя нельзя удалить здесь.",
+    "js": false
+  },
+  "Profile '%(username)s' deleted successfully.": {
+    "uz": "‘%(username)s’ profili muvaffaqiyatli o‘chirildi.",
+    "ru": "Профиль «%(username)s» успешно удалён.",
+    "js": false
+  },
+  "Invalid reset password request.": {
+    "uz": "Noto‘g‘ri parolni tiklash so‘rovi.",
+    "ru": "Некорректный запрос на сброс пароля.",
+    "js": false
+  },
+  "You cannot reset superuser password.": {
+    "uz": "Superuser parolini tiklab bo‘lmaydi.",
+    "ru": "Нельзя сбросить пароль суперпользователя.",
+    "js": false
+  },
+  "Password reset successfully. New password: %(password)s": {
+    "uz": "Parol muvaffaqiyatli tiklandi. Yangi parol: %(password)s",
+    "ru": "Пароль успешно сброшен. Новый пароль: %(password)s",
+    "js": false
+  },
+  "Task title is required.": {
+    "uz": "Vazifa nomi kiritilishi shart.",
+    "ru": "Укажите название задачи.",
+    "js": false
+  },
+  "Task leader must belong to selected organization.": {
+    "uz": "Vazifa rahbari tanlangan tashkilotga tegishli bo‘lishi kerak.",
+    "ru": "Руководитель задачи должен относиться к выбранной организации.",
+    "js": false
+  },
+  "Task leader must belong to selected branch.": {
+    "uz": "Vazifa rahbari tanlangan filialga tegishli bo‘lishi kerak.",
+    "ru": "Руководитель задачи должен относиться к выбранному филиалу.",
+    "js": false
+  },
+  "Task created successfully.": {
+    "uz": "Vazifa muvaffaqiyatli yaratildi.",
+    "ru": "Задача успешно создана.",
+    "js": false
+  },
+  "You cannot assign users to the completed task.": {
+    "uz": "Bajarilgan vazifaga foydalanuvchilarni biriktirib bo‘lmaydi.",
+    "ru": "Нельзя назначать пользователей на завершённую задачу.",
+    "js": false
+  },
+  "Task assignments updated successfully.": {
+    "uz": "Vazifa biriktirishlari muvaffaqiyatli yangilandi.",
+    "ru": "Назначения задачи успешно обновлены.",
+    "js": false
+  },
+  "Invalid cancel request.": {
+    "uz": "Noto‘g‘ri bekor qilish so‘rovi.",
+    "ru": "Некорректный запрос на отмену.",
+    "js": false
+  },
+  "Completed task cannot be cancelled.": {
+    "uz": "Bajarilgan vazifani bekor qilib bo‘lmaydi.",
+    "ru": "Завершённую задачу нельзя отменить.",
+    "js": false
+  },
+  "Task is already cancelled.": {
+    "uz": "Vazifa allaqachon bekor qilingan.",
+    "ru": "Задача уже отменена.",
+    "js": false
+  },
+  "Task cancelled successfully.": {
+    "uz": "Vazifa muvaffaqiyatli bekor qilindi.",
+    "ru": "Задача успешно отменена.",
+    "js": false
+  },
+  "Invalid complete request.": {
+    "uz": "Noto‘g‘ri yakunlash so‘rovi.",
+    "ru": "Некорректный запрос на завершение.",
+    "js": false
+  },
+  "You do not have permission to complete this task.": {
+    "uz": "Bu vazifani yakunlash uchun ruxsatingiz yo‘q.",
+    "ru": "У вас нет прав на завершение этой задачи.",
+    "js": false
+  },
+  "You cannot complete tasks from another branch.": {
+    "uz": "Boshqa filial vazifalarini yakunlay olmaysiz.",
+    "ru": "Вы не можете завершать задачи другого филиала.",
+    "js": false
+  },
+  "You cannot complete tasks from another organization.": {
+    "uz": "Boshqa tashkilot vazifalarini yakunlay olmaysiz.",
+    "ru": "Вы не можете завершать задачи другой организации.",
+    "js": false
+  },
+  "Task is already completed.": {
+    "uz": "Vazifa allaqachon bajarilgan.",
+    "ru": "Задача уже завершена.",
+    "js": false
+  },
+  "Cancelled task cannot be completed.": {
+    "uz": "Bekor qilingan vazifani yakunlab bo‘lmaydi.",
+    "ru": "Отменённую задачу нельзя завершить.",
+    "js": false
+  },
+  "Only tasks in review can be completed.": {
+    "uz": "Faqat tekshiruvdagi vazifalarni yakunlash mumkin.",
+    "ru": "Завершить можно только задачи на проверке.",
+    "js": false
+  },
+  "Task approved and completed. Coins were awarded.": {
+    "uz": "Vazifa tasdiqlandi va yakunlandi. Tangalar berildi.",
+    "ru": "Задача одобрена и завершена. Монеты начислены.",
+    "js": false
+  },
+  "Task has been deleted!": {
+    "uz": "Vazifa o‘chirildi!",
+    "ru": "Задача удалена!",
+    "js": false
+  },
+  "Only admin can reject reviewed tasks.": {
+    "uz": "Tekshiruvdagi vazifalarni faqat admin rad eta oladi.",
+    "ru": "Отклонять задачи на проверке может только администратор.",
+    "js": false
+  },
+  "Only tasks in review can be rejected.": {
+    "uz": "Faqat tekshiruvdagi vazifalarni rad etish mumkin.",
+    "ru": "Отклонить можно только задачи на проверке.",
+    "js": false
+  },
+  "Reject comment is required.": {
+    "uz": "Rad etish izohi kiritilishi shart.",
+    "ru": "Укажите комментарий об отклонении.",
+    "js": false
+  },
+  "Review rejected. Task moved back to in progress.": {
+    "uz": "Tekshiruv rad etildi. Vazifa yana jarayonga qaytarildi.",
+    "ru": "Проверка отклонена. Задача возвращена в работу.",
+    "js": false
+  },
+  "Completed or cancelled tasks cannot be edited.": {
+    "uz": "Bajarilgan yoki bekor qilingan vazifalarni tahrirlab bo‘lmaydi.",
+    "ru": "Завершённые или отменённые задачи нельзя редактировать.",
+    "js": false
+  },
+  "You do not have permission to edit tasks.": {
+    "uz": "Vazifalarni tahrirlash uchun ruxsatingiz yo‘q.",
+    "ru": "У вас нет прав на редактирование задач.",
+    "js": false
+  },
+  "You can edit tasks only inside your branch.": {
+    "uz": "Vazifalarni faqat o‘z filialingiz doirasida tahrirlay olasiz.",
+    "ru": "Вы можете редактировать задачи только в своём филиале.",
+    "js": false
+  },
+  "Valid task leader is required.": {
+    "uz": "To‘g‘ri vazifa rahbari tanlanishi shart.",
+    "ru": "Требуется корректный руководитель задачи.",
+    "js": false
+  },
+  "Start date cannot be after due date.": {
+    "uz": "Boshlanish sanasi muddatdan keyin bo‘lishi mumkin emas.",
+    "ru": "Дата начала не может быть позже срока.",
+    "js": false
+  },
+  "Extended date cannot be earlier than due date.": {
+    "uz": "Uzaytirilgan sana muddatdan oldin bo‘lishi mumkin emas.",
+    "ru": "Продлённая дата не может быть раньше срока.",
+    "js": false
+  },
+  "Task updated successfully.": {
+    "uz": "Vazifa muvaffaqiyatli yangilandi.",
+    "ru": "Задача успешно обновлена.",
+    "js": false
+  },
+  "Invalid organization id.": {
+    "uz": "Noto‘g‘ri tashkilot identifikatori.",
+    "ru": "Некорректный идентификатор организации.",
+    "js": false
+  },
+  "No description.": {
+    "uz": "Tavsif yo‘q.",
+    "ru": "Нет описания.",
+    "js": false
+  },
+  "All system": {
+    "uz": "Butun tizim",
+    "ru": "Вся система",
+    "js": false
+  },
+  "No profile": {
+    "uz": "Profil yo‘q",
+    "ru": "Нет профиля",
+    "js": false
+  },
+  "Organization": {
+    "uz": "Tashkilot",
+    "ru": "Организация",
+    "js": false
+  },
+  "Branch": {
+    "uz": "Filial",
+    "ru": "Филиал",
+    "js": false
+  },
+  "My workspace": {
+    "uz": "Mening ish joyim",
+    "ru": "Моё рабочее пространство",
+    "js": false
+  },
+  "Invalid date.": {
+    "uz": "Noto‘g‘ri sana.",
+    "ru": "Некорректная дата.",
+    "js": false
+  },
+  "Attachment": {
+    "uz": "Fayl",
+    "ru": "Вложение",
+    "js": false
+  },
+  "Only admins can view review tasks.": {
+    "uz": "Tekshiruvdagi vazifalarni faqat adminlar ko‘ra oladi.",
+    "ru": "Просматривать задачи на проверке могут только администраторы.",
+    "js": false
+  },
+  "System": {
+    "uz": "Tizim",
+    "ru": "Система",
+    "js": false
+  },
+  "Invalid AI review request.": {
+    "uz": "Noto‘g‘ri AI tekshiruv so‘rovi.",
+    "ru": "Некорректный запрос на проверку ИИ.",
+    "js": false
+  },
+  "Only admins can run AI review.": {
+    "uz": "AI tekshiruvni faqat adminlar ishga tushira oladi.",
+    "ru": "Запускать проверку ИИ могут только администраторы.",
+    "js": false
+  },
+  "AI review completed.": {
+    "uz": "AI tekshiruv yakunlandi.",
+    "ru": "Проверка ИИ завершена.",
+    "js": false
+  },
+  "Organization Admin": {
+    "uz": "Tashkilot admini",
+    "ru": "Администратор организации",
+    "js": false
+  },
+  "Branch Admin": {
+    "uz": "Filial admini",
+    "ru": "Администратор филиала",
+    "js": false
+  },
+  "Member": {
+    "uz": "A’zo",
+    "ru": "Участник",
+    "js": false
+  },
+  "New": {
+    "uz": "Yangi",
+    "ru": "Новая",
+    "js": false
+  },
+  "In Progress": {
+    "uz": "Jarayonda",
+    "ru": "В работе",
+    "js": false
+  },
+  "Review": {
+    "uz": "Tekshiruvda",
+    "ru": "На проверке",
+    "js": false
+  },
+  "Completed": {
+    "uz": "Bajarilgan",
+    "ru": "Завершена",
+    "js": false
+  },
+  "Cancelled": {
+    "uz": "Bekor qilingan",
+    "ru": "Отменена",
+    "js": false
+  },
+  "Low": {
+    "uz": "Past",
+    "ru": "Низкий",
+    "js": false
+  },
+  "Normal": {
+    "uz": "Oddiy",
+    "ru": "Обычный",
+    "js": false
+  },
+  "High": {
+    "uz": "Yuqori",
+    "ru": "Высокий",
+    "js": false
+  },
+  "Urgent": {
+    "uz": "Shoshilinch",
+    "ru": "Срочный",
+    "js": false
+  },
+  "Assigned": {
+    "uz": "Biriktirilgan",
+    "ru": "Назначена",
+    "js": false
+  },
+  "Accepted": {
+    "uz": "Qabul qilingan",
+    "ru": "Принята",
+    "js": false
+  },
+  "Done": {
+    "uz": "Bajarildi",
+    "ru": "Выполнена",
+    "js": false
+  },
+  "Complete": {
+    "uz": "Yakunlash",
+    "ru": "Завершить",
+    "js": false
+  },
+  "Reject": {
+    "uz": "Rad etish",
+    "ru": "Отклонить",
+    "js": false
+  },
+  "Needs More Info": {
+    "uz": "Qo‘shimcha ma’lumot kerak",
+    "ru": "Нужна дополнительная информация",
+    "js": false
+  },
+  "Error": {
+    "uz": "Xato",
+    "ru": "Ошибка",
+    "js": false
+  },
+  "Earn": {
+    "uz": "Daromad",
+    "ru": "Начисление",
+    "js": false
+  },
+  "Spend": {
+    "uz": "Xarajat",
+    "ru": "Списание",
+    "js": false
+  },
+  "Adjust": {
+    "uz": "Tuzatish",
+    "ru": "Корректировка",
+    "js": false
+  },
+  "Refund": {
+    "uz": "Qaytarish",
+    "ru": "Возврат",
+    "js": false
+  },
+  "Pending": {
+    "uz": "Kutilmoqda",
+    "ru": "В ожидании",
+    "js": false
+  },
+  "Approved": {
+    "uz": "Tasdiqlangan",
+    "ru": "Одобрено",
+    "js": false
+  },
+  "Rejected": {
+    "uz": "Rad etilgan",
+    "ru": "Отклонено",
+    "js": false
+  },
+  "Task": {
+    "uz": "Vazifa",
+    "ru": "Задача",
+    "js": false
+  },
+  "Prize": {
+    "uz": "Sovg‘a",
+    "ru": "Приз",
+    "js": false
+  },
+  "Coin": {
+    "uz": "Tanga",
+    "ru": "Монета",
+    "js": false
+  },
+  "Notifications": {
+    "uz": "Bildirishnomalar",
+    "ru": "Уведомления",
+    "js": false
+  },
+  "My": {
+    "uz": "Mening",
+    "ru": "Мои",
+    "js": false
+  },
+  "View system, task, prize and coin notifications.": {
+    "uz": "Tizim, vazifa, sovg‘a va tanga bildirishnomalarini ko‘ring.",
+    "ru": "Просматривайте системные уведомления, а также уведомления о задачах, призах и монетах.",
+    "js": false
+  },
+  "Telegram Link": {
+    "uz": "Telegram ulash",
+    "ru": "Привязка Telegram",
+    "js": false
+  },
+  "Status": {
+    "uz": "Holat",
+    "ru": "Статус",
+    "js": false
+  },
+  "All notifications": {
+    "uz": "Barcha bildirishnomalar",
+    "ru": "Все уведомления",
+    "js": false
+  },
+  "Unread only": {
+    "uz": "Faqat o‘qilmaganlar",
+    "ru": "Только непрочитанные",
+    "js": false
+  },
+  "Read only": {
+    "uz": "Faqat o‘qilganlar",
+    "ru": "Только прочитанные",
+    "js": false
+  },
+  "Per page": {
+    "uz": "Sahifada",
+    "ru": "На странице",
+    "js": false
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить",
+    "js": false
+  },
+  "Notification list": {
+    "uz": "Bildirishnomalar ro‘yxati",
+    "ru": "Список уведомлений",
+    "js": false
+  },
+  "Loading notifications...": {
+    "uz": "Bildirishnomalar yuklanmoqda...",
+    "ru": "Загрузка уведомлений...",
+    "js": true
+  },
+  "Loading pagination...": {
+    "uz": "Sahifalash yuklanmoqda...",
+    "ru": "Загрузка страниц...",
+    "js": false
+  },
+  "Prev": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее",
+    "js": false
+  },
+  "Could not mark notification as read.": {
+    "uz": "Bildirishnomani o‘qilgan deb belgilab bo‘lmadi.",
+    "ru": "Не удалось отметить уведомление как прочитанное.",
+    "js": true
+  },
+  "Failed to load notifications.": {
+    "uz": "Bildirishnomalarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить уведомления.",
+    "js": true
+  },
+  "Error loading notifications.": {
+    "uz": "Bildirishnomalarni yuklashda xato.",
+    "ru": "Ошибка загрузки уведомлений.",
+    "js": true
+  },
+  "notifications found": {
+    "uz": "ta bildirishnoma topildi",
+    "ru": "уведомлений найдено",
+    "js": true
+  },
+  "No notifications found.": {
+    "uz": "Bildirishnomalar topilmadi.",
+    "ru": "Уведомления не найдены.",
+    "js": true
+  },
+  "Unread": {
+    "uz": "O‘qilmagan",
+    "ru": "Не прочитано",
+    "js": true
+  },
+  "Open": {
+    "uz": "Ochish",
+    "ru": "Открыть",
+    "js": true
+  },
+  "Mark read": {
+    "uz": "O‘qilgan deb belgilash",
+    "ru": "Отметить прочитанным",
+    "js": true
+  },
+  "Showing": {
+    "uz": "Ko‘rsatilmoqda",
+    "ru": "Показано",
+    "js": true
+  },
+  "of": {
+    "uz": "/",
+    "ru": "из",
+    "js": true
+  },
+  "Telegram integration": {
+    "uz": "Telegram integratsiyasi",
+    "ru": "Интеграция с Telegram",
+    "js": false
+  },
+  "Link": {
+    "uz": "Ulang",
+    "ru": "Привязка",
+    "js": false
+  },
+  "Generate a temporary code on the website, then send that code to the Telegram bot.": {
+    "uz": "Saytda vaqtinchalik kod yarating, so‘ng uni Telegram botga yuboring.",
+    "ru": "Создайте временный код на сайте и отправьте его Telegram-боту.",
+    "js": false
+  },
+  "Connection status": {
+    "uz": "Ulanish holati",
+    "ru": "Статус подключения",
+    "js": false
+  },
+  "Check whether your profile is linked to Telegram.": {
+    "uz": "Profilingiz Telegramga ulangan-ulanmaganini tekshiring.",
+    "ru": "Проверьте, привязан ли ваш профиль к Telegram.",
+    "js": false
+  },
+  "Telegram is linked": {
+    "uz": "Telegram ulangan",
+    "ru": "Telegram привязан",
+    "js": false
+  },
+  "Your notifications will also be sent to Telegram.": {
+    "uz": "Bildirishnomalaringiz Telegramga ham yuboriladi.",
+    "ru": "Ваши уведомления также будут отправляться в Telegram.",
+    "js": false
+  },
+  "Telegram username": {
+    "uz": "Telegram foydalanuvchi nomi",
+    "ru": "Имя пользователя Telegram",
+    "js": false
+  },
+  "Linked at": {
+    "uz": "Ulangan vaqti",
+    "ru": "Привязан",
+    "js": false
+  },
+  "Telegram is not linked": {
+    "uz": "Telegram ulanmagan",
+    "ru": "Telegram не привязан",
+    "js": false
+  },
+  "Generate a code below and send it to your Telegram bot.": {
+    "uz": "Quyida kod yarating va uni Telegram botingizga yuboring.",
+    "ru": "Создайте код ниже и отправьте его своему Telegram-боту.",
+    "js": false
+  },
+  "Temporary link code": {
+    "uz": "Vaqtinchalik ulash kodi",
+    "ru": "Временный код привязки",
+    "js": false
+  },
+  "The code is valid for a short time. Generate a new one if it expires.": {
+    "uz": "Kod qisqa vaqt amal qiladi. Muddati tugasa, yangisini yarating.",
+    "ru": "Код действует недолго. Если срок истёк, создайте новый.",
+    "js": false
+  },
+  "Your Telegram code": {
+    "uz": "Sizning Telegram kodingiz",
+    "ru": "Ваш код Telegram",
+    "js": false
+  },
+  "Expires at:": {
+    "uz": "Amal qilish muddati:",
+    "ru": "Действует до:",
+    "js": false
+  },
+  "Generate Code": {
+    "uz": "Kod yaratish",
+    "ru": "Создать код",
+    "js": true
+  },
+  "How to link": {
+    "uz": "Qanday ulash kerak",
+    "ru": "Как привязать",
+    "js": false
+  },
+  "1. Generate code": {
+    "uz": "1. Kod yarating",
+    "ru": "1. Создайте код",
+    "js": false
+  },
+  "Click the button and copy the 6-digit code.": {
+    "uz": "Tugmani bosing va 6 xonali kodni nusxalang.",
+    "ru": "Нажмите кнопку и скопируйте 6-значный код.",
+    "js": false
+  },
+  "2. Open Telegram bot": {
+    "uz": "2. Telegram botni oching",
+    "ru": "2. Откройте Telegram-бота",
+    "js": false
+  },
+  "Open your Telegram bot and press /start.": {
+    "uz": "Telegram botingizni oching va /start tugmasini bosing.",
+    "ru": "Откройте своего Telegram-бота и нажмите /start.",
+    "js": false
+  },
+  "3. Send code": {
+    "uz": "3. Kodni yuboring",
+    "ru": "3. Отправьте код",
+    "js": false
+  },
+  "Send the code to the bot. If correct, your profile will be linked.": {
+    "uz": "Kodni botga yuboring. To‘g‘ri bo‘lsa, profilingiz ulanadi.",
+    "ru": "Отправьте код боту. Если он верный, ваш профиль будет привязан.",
+    "js": false
+  },
+  "What will be sent?": {
+    "uz": "Nimalar yuboriladi?",
+    "ru": "Что будет отправляться?",
+    "js": false
+  },
+  "After linking, important website notifications will also be delivered to Telegram:": {
+    "uz": "Ulangandan so‘ng, saytdagi muhim bildirishnomalar Telegramga ham yetkaziladi:",
+    "ru": "После привязки важные уведомления сайта будут также приходить в Telegram:",
+    "js": false
+  },
+  "Tasks": {
+    "uz": "Vazifalar",
+    "ru": "Задачи",
+    "js": false
+  },
+  "Prizes": {
+    "uz": "Sovg‘alar",
+    "ru": "Призы",
+    "js": false
+  },
+  "Coins": {
+    "uz": "Tangalar",
+    "ru": "Монеты",
+    "js": false
+  },
+  "Generating...": {
+    "uz": "Yaratilmoqda...",
+    "ru": "Создание...",
+    "js": true
+  },
+  "Could not generate code.": {
+    "uz": "Kodni yaratib bo‘lmadi.",
+    "ru": "Не удалось создать код.",
+    "js": true
+  }
+}

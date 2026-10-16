@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
@@ -89,7 +90,7 @@ def get_attachment_name(attachment):
     if attachment.file:
         return attachment.file.name.split("/")[-1]
 
-    return "Attachment"
+    return _("Attachment")
 
 def get_task_effective_end_date(task):
     extended_date = getattr(task, "extended_date", None)
@@ -140,7 +141,7 @@ def task_review_list_json(request):
     if not is_task_review_admin(request):
         return JsonResponse({
             "success": False,
-            "message": "Only admins can view review tasks.",
+            "message": _("Only admins can view review tasks."),
         }, status=403)
 
     search = request.GET.get("search", "").strip()
@@ -243,7 +244,7 @@ def task_review_list_json(request):
             "comments": [
                 {
                     "id": comment.id,
-                    "author": comment.author.full_name if comment.author else "System",
+                    "author": comment.author.full_name if comment.author else _("System"),
                     "body": comment.body,
                     "kind": comment.kind if hasattr(comment, "kind") else "comment",
                     "created": get_comment_created(comment),
@@ -282,13 +283,13 @@ def task_ai_review_check(request, pk):
     if request.method != "POST":
         return JsonResponse({
             "success": False,
-            "message": "Invalid AI review request.",
+            "message": _("Invalid AI review request."),
         }, status=400)
 
     if not is_task_review_admin(request):
         return JsonResponse({
             "success": False,
-            "message": "Only admins can run AI review.",
+            "message": _("Only admins can run AI review."),
         }, status=403)
 
     task = get_object_or_404(
@@ -313,7 +314,7 @@ def task_ai_review_check(request, pk):
 
         return JsonResponse({
             "success": True,
-            "message": "AI review completed.",
+            "message": _("AI review completed."),
             "review": {
                 "id": review.id,
                 "model_used": review.model_used,

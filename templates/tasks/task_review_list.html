@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Task Reviews | Task Manager{% endblock %}
+{% block title %}{% translate "Task Reviews" %} | W-coin{% endblock %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,22 +11,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-eye text-yellow-300"></i>
-                    Review control
+                    {% translate "Review control" %}
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight mt-5">
-                    Task
-                    <span class="gradient-text">Reviews</span>
+                    {% translate "Task reviews" %}
                 </h1>
 
                 <p class="text-slate-300 text-lg mt-4 max-w-3xl">
-                    Check submitted tasks, view comments and attachments, run AI analysis, then approve or reject the review.
+                    {% translate "Check submitted tasks, view comments and attachments, run AI analysis, then approve or reject the review." %}
                 </p>
             </div>
 
             <button type="button" onclick="loadReviewTasks(currentPage)" class="btn-soft">
                 <i class="fa-solid fa-rotate"></i>
-                Refresh
+                {% translate "Refresh" %}
             </button>
         </div>
     </div>
@@ -34,20 +34,20 @@
         <div class="grid md:grid-cols-3 gap-4 items-end">
             <div class="md:col-span-2">
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Search
+                    {% translate "Search" %}
                 </label>
 
                 <input
                     id="searchInput"
                     type="text"
                     class="input-liquid"
-                    placeholder="Search by title, description, leader, branch..."
+                    placeholder="{% translate 'Search by title, description, leader, branch...' %}"
                 >
             </div>
 
             <div>
                 <label class="block text-sm font-bold text-slate-300 mb-2">
-                    Per page
+                    {% translate "Per page" %}
                 </label>
 
                 <select id="perPageSelect" class="input-liquid">
@@ -62,9 +62,9 @@
 
     <div>
         <div class="mb-4">
-            <h2 class="text-2xl font-black">Waiting for review</h2>
+            <h2 class="text-2xl font-black">{% translate "Waiting for review" %}</h2>
             <p id="reviewInfo" class="text-sm text-slate-400 mt-1">
-                Loading review tasks...
+                {% translate "Loading review tasks..." %}
             </p>
         </div>
 
@@ -77,19 +77,19 @@
 
         <div class="mt-6 glass rounded-[30px] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div id="paginationInfo" class="text-sm text-slate-400">
-                Loading pagination...
+                {% translate "Loading pagination..." %}
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
                 <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goPrevious()">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Prev
+                    {% translate "Prev" %}
                 </button>
 
                 <div id="pageNumbers" class="flex items-center gap-2 flex-wrap"></div>
 
                 <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed" onclick="goNext()">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
@@ -108,7 +108,7 @@
                             <div id="modalBadges" class="flex flex-wrap gap-2 mb-3"></div>
 
                             <h2 id="modalTitle" class="text-3xl sm:text-4xl font-black truncate">
-                                Task
+                                {% translate "Task" %}
                             </h2>
 
                             <p id="modalDescription" class="text-slate-300 mt-2 max-w-4xl line-clamp-2">
@@ -118,7 +118,7 @@
 
                         <button type="button" onclick="closeReviewModal()" class="btn-soft shrink-0">
                             <i class="fa-solid fa-xmark"></i>
-                            Close
+                            {% translate "Close" %}
                         </button>
                     </div>
                 </div>
@@ -129,22 +129,22 @@
 
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Organization</p>
+                                <p class="text-xs text-slate-500">{% translate "Organization" %}</p>
                                 <p id="modalOrganization" class="font-bold text-slate-100 mt-1 truncate">-</p>
                             </div>
 
                             <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Branch</p>
+                                <p class="text-xs text-slate-500">{% translate "Branch" %}</p>
                                 <p id="modalBranch" class="font-bold text-slate-100 mt-1 truncate">-</p>
                             </div>
 
                             <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Leader</p>
+                                <p class="text-xs text-slate-500">{% translate "Leader" %}</p>
                                 <p id="modalLeader" class="font-bold text-slate-100 mt-1 truncate">-</p>
                             </div>
 
                             <div class="glass rounded-3xl p-4">
-                                <p class="text-xs text-slate-500">Created by</p>
+                                <p class="text-xs text-slate-500">{% translate "Created by" %}</p>
                                 <p id="modalCreatedBy" class="font-bold text-slate-100 mt-1 truncate">-</p>
                             </div>
                         </div>
@@ -156,12 +156,12 @@
                                     People in task
                                 </h3>
 
-                                <span id="modalPeopleCount" class="badge">0 people</span>
+                                <span id="modalPeopleCount" class="badge">0 {% translate "people" %}</span>
                             </div>
 
                             <div id="modalPeopleList" class="grid sm:grid-cols-2 gap-3">
                                 <div class="text-sm text-slate-400">
-                                    Loading people...
+                                    {% translate "Loading people..." %}
                                 </div>
                             </div>
                         </div>
@@ -170,15 +170,15 @@
                             <div class="flex items-center justify-between gap-3 mb-4">
                                 <h3 class="text-xl font-black">
                                     <i class="fa-solid fa-paperclip text-violet-300 mr-2"></i>
-                                    Attachments
+                                    {% translate "Attachments" %}
                                 </h3>
 
-                                <span id="modalAttachmentCount" class="badge">0 files</span>
+                                <span id="modalAttachmentCount" class="badge">0 {% translate "files" %}</span>
                             </div>
 
                             <div id="modalAttachmentList" class="space-y-3">
                                 <div class="text-sm text-slate-400">
-                                    No attachments.
+                                    {% translate "No attachments." %}
                                 </div>
                             </div>
                         </div>
@@ -191,15 +191,15 @@
                             <div class="flex items-center justify-between gap-3 mb-4">
                                 <h3 class="text-xl font-black">
                                     <i class="fa-solid fa-comments text-emerald-300 mr-2"></i>
-                                    Comments
+                                    {% translate "Comments" %}
                                 </h3>
 
-                                <span id="modalCommentCount" class="badge">0 comments</span>
+                                <span id="modalCommentCount" class="badge">0 {% translate "comments" %}</span>
                             </div>
 
                             <div id="modalCommentList" class="space-y-3 max-h-[560px] overflow-y-auto pr-1">
                                 <div class="text-sm text-slate-400">
-                                    No comments.
+                                    {% translate "No comments." %}
                                 </div>
                             </div>
                         </div>
@@ -210,54 +210,54 @@
 
                         <div class="glass rounded-3xl p-5">
                             <h3 class="text-xl font-black mb-4">
-                                Progress
+                                {% translate "Progress" %}
                             </h3>
 
                             <div class="grid grid-cols-3 gap-3">
                                 <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Total</p>
+                                    <p class="text-slate-500 text-xs">{% translate "Total" %}</p>
                                     <p id="modalTotalCount" class="font-black text-2xl">0</p>
                                 </div>
 
                                 <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Accepted</p>
+                                    <p class="text-slate-500 text-xs">{% translate "Accepted" %}</p>
                                     <p id="modalAcceptedCount" class="font-black text-2xl">0</p>
                                 </div>
 
                                 <div class="rounded-2xl bg-white/5 p-3">
-                                    <p class="text-slate-500 text-xs">Started</p>
+                                    <p class="text-slate-500 text-xs">{% translate "Started" %}</p>
                                     <p id="modalStartedCount" class="font-black text-2xl">0</p>
                                 </div>
                             </div>
 
                             <p class="text-xs text-slate-500 mt-4">
-                                Review decision is based on submitted evidence: comments and attachments.
+                                {% translate "Review decision is based on submitted evidence: comments and attachments." %}
                             </p>
                         </div>
 
                         <div class="glass rounded-3xl p-5">
                             <h3 class="text-xl font-black mb-4">
-                                Dates
+                                {% translate "Dates" %}
                             </h3>
 
                             <div class="space-y-3 text-sm">
                                 <div class="flex justify-between gap-3">
-                                    <span class="text-slate-500">Start</span>
+                                    <span class="text-slate-500">{% translate "Start" %}</span>
                                     <span id="modalStartDate" class="font-bold text-slate-100 text-right">-</span>
                                 </div>
 
                                 <div class="flex justify-between gap-3">
-                                    <span class="text-slate-500">Due</span>
+                                    <span class="text-slate-500">{% translate "Due" %}</span>
                                     <span id="modalDueDate" class="font-bold text-slate-100 text-right">-</span>
                                 </div>
 
                                 <div class="flex justify-between gap-3">
-                                    <span class="text-slate-500">Extended</span>
+                                    <span class="text-slate-500">{% translate "Extended" %}</span>
                                     <span id="modalExtendedDate" class="font-bold text-slate-100 text-right">-</span>
                                 </div>
 
                                 <div class="flex justify-between gap-3 border-t border-white/10 pt-3">
-                                    <span class="text-slate-500">End</span>
+                                    <span class="text-slate-500">{% translate "End" %}</span>
                                     <span id="modalEndDate" class="font-black text-slate-100 text-right">-</span>
                                 </div>
                             </div>
@@ -265,42 +265,42 @@
 
                         <div class="glass rounded-3xl p-5">
                             <h3 class="text-xl font-black mb-4">
-                                AI Assistant
+                                {% translate "AI Assistant" %}
                             </h3>
 
                             <div class="space-y-3">
                                 <button id="aiCheckBtn" type="button" class="btn-soft w-full text-sky-200">
                                     <i class="fa-solid fa-robot"></i>
-                                    AI Check
+                                    {% translate "AI Check" %}
                                 </button>
 
                                 <div id="aiReviewBox" class="hidden rounded-3xl bg-white/5 border border-white/10 p-4 text-sm"></div>
                             </div>
 
                             <p class="text-xs text-slate-500 mt-4">
-                                AI checks task evidence and recommends a decision. Admin still makes the final choice.
+                                {% translate "AI checks task evidence and recommends a decision. Admin still makes the final choice." %}
                             </p>
                         </div>
 
                         <div class="glass rounded-3xl p-5">
                             <h3 class="text-xl font-black mb-4">
-                                Decision
+                                {% translate "Decision" %}
                             </h3>
 
                             <div class="space-y-3">
                                 <button id="approveBtn" type="button" class="btn-liquid w-full">
                                     <i class="fa-solid fa-check"></i>
-                                    Approve & Complete
+                                    {% translate "Approve & Complete" %}
                                 </button>
 
                                 <button id="rejectBtn" type="button" class="btn-soft text-yellow-200 w-full">
                                     <i class="fa-solid fa-rotate-left"></i>
-                                    Reject to In Progress
+                                    {% translate "Reject to In Progress" %}
                                 </button>
                             </div>
 
                             <p class="text-xs text-slate-500 mt-4">
-                                Approving calls your existing complete endpoint. Rejecting sends an admin comment.
+                                {% translate "Approving calls your existing complete endpoint. Rejecting sends an admin comment." %}
                             </p>
                         </div>
 
@@ -428,7 +428,7 @@
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
-            throw new Error(data.message || "Action failed.");
+            throw new Error(data.message || t("Action failed."));
         }
 
         return data;
@@ -437,7 +437,7 @@
     async function approveCurrentTask() {
         if (!currentTask) return;
 
-        if (!confirm("Approve this task and mark it completed?")) {
+        if (!confirm(t("Approve this task and mark it completed?"))) {
             return;
         }
 
@@ -445,7 +445,7 @@
             const data = await postReviewAction(currentTask.complete_url);
 
             closeReviewModal();
-            showMiniMessage(data.message || "Task approved and completed.", true);
+            showMiniMessage(data.message || t("Task approved and completed."), true);
             loadReviewTasks(currentPage);
 
         } catch (error) {
@@ -456,14 +456,14 @@
     async function rejectCurrentTask() {
         if (!currentTask) return;
 
-        const comment = prompt("Why are you rejecting this task?");
+        const comment = prompt(t("Why are you rejecting this task?"));
 
         if (comment === null) {
             return;
         }
 
         if (!comment.trim()) {
-            showMiniMessage("Reject comment is required.", false);
+            showMiniMessage(t("Reject comment is required."), false);
             return;
         }
 
@@ -474,7 +474,7 @@
             const data = await postReviewAction(currentTask.reject_url, formData);
 
             closeReviewModal();
-            showMiniMessage(data.message || "Task rejected.", true);
+            showMiniMessage(data.message || t("Task rejected."), true);
             loadReviewTasks(currentPage);
 
         } catch (error) {
@@ -486,7 +486,7 @@
         if (!currentTask) return;
 
         if (!currentTask.ai_review_url) {
-            showMiniMessage("AI review URL is missing from JSON response.", false);
+            showMiniMessage(t("AI review URL is missing from JSON response."), false);
             return;
         }
 
@@ -494,7 +494,7 @@
         aiReviewBox.innerHTML = `
             <div class="flex items-center gap-3 text-slate-300">
                 <i class="fa-solid fa-spinner fa-spin text-sky-300"></i>
-                <span>AI is checking submitted evidence...</span>
+                <span>${t("AI is checking submitted evidence...")}</span>
             </div>
         `;
 
@@ -505,12 +505,12 @@
             const data = await postReviewAction(currentTask.ai_review_url);
 
             if (!data.success) {
-                throw new Error(data.message || "AI review failed.");
+                throw new Error(data.message || t("AI review failed."));
             }
 
             currentTask.latest_ai_review = data.review;
             renderAiReview(data.review);
-            showMiniMessage("AI review completed.", true);
+            showMiniMessage(t("AI review completed."), true);
 
         } catch (error) {
             aiReviewBox.innerHTML = `
@@ -556,48 +556,48 @@
                     </span>
 
                     <span class="badge">
-                        ${escapeHtml(review.confidence || 0)}% confidence
+                        ${escapeHtml(review.confidence || 0)}% ${t("confidence")}
                     </span>
                 </div>
 
                 <div>
-                    <p class="text-slate-500 text-xs">Model</p>
+                    <p class="text-slate-500 text-xs">${t("Model")}</p>
                     <p class="font-bold text-slate-200 break-words">
                         ${escapeHtml(review.model_used || "-")}
                     </p>
                 </div>
 
                 <div>
-                    <p class="text-slate-500 text-xs">Summary</p>
+                    <p class="text-slate-500 text-xs">${t("Summary")}</p>
                     <p class="text-slate-300 mt-1">
                         ${escapeHtml(review.summary || "-")}
                     </p>
                 </div>
 
                 <div>
-                    <p class="text-slate-500 text-xs mb-1">Reasons</p>
+                    <p class="text-slate-500 text-xs mb-1">${t("Reasons")}</p>
                     ${
                         reasons.length
                             ? `<ul class="list-disc pl-5 text-slate-300 space-y-1">
                                 ${reasons.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
                                </ul>`
-                            : `<p class="text-slate-400">No reasons returned.</p>`
+                            : `<p class="text-slate-400">${t("No reasons returned.")}</p>`
                     }
                 </div>
 
                 <div>
-                    <p class="text-slate-500 text-xs mb-1">Risks</p>
+                    <p class="text-slate-500 text-xs mb-1">${t("Risks")}</p>
                     ${
                         risks.length
                             ? `<ul class="list-disc pl-5 text-slate-300 space-y-1">
                                 ${risks.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
                                </ul>`
-                            : `<p class="text-slate-400">No risks returned.</p>`
+                            : `<p class="text-slate-400">${t("No risks returned.")}</p>`
                     }
                 </div>
 
                 <div>
-                    <p class="text-slate-500 text-xs">Suggested admin comment</p>
+                    <p class="text-slate-500 text-xs">${t("Suggested admin comment")}</p>
                     <p class="text-slate-300 whitespace-pre-line mt-1">
                         ${escapeHtml(review.suggested_admin_comment || "-")}
                     </p>
@@ -606,7 +606,7 @@
                 ${
                     review.created_at
                         ? `<p class="text-xs text-slate-500 border-t border-white/10 pt-3">
-                            Checked at ${escapeHtml(review.created_at)}
+                            ${t("Checked at")} ${escapeHtml(review.created_at)}
                            </p>`
                         : ""
                 }
@@ -620,7 +620,7 @@
         reviewTaskList.innerHTML = `
             <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
                 <i class="fa-solid fa-spinner fa-spin text-4xl mb-4"></i>
-                <p>Loading review tasks...</p>
+                <p>${t("Loading review tasks...")}</p>
             </div>
         `;
 
@@ -634,7 +634,7 @@
             const data = await response.json();
 
             if (!response.ok || data.success === false) {
-                throw new Error(data.message || "Could not load review tasks.");
+                throw new Error(data.message || t("Could not load review tasks."));
             }
 
             loadedTasks = data.tasks || [];
@@ -643,7 +643,7 @@
             renderPagination(data.pagination);
 
         } catch (error) {
-            reviewInfo.textContent = "Error loading review tasks.";
+            reviewInfo.textContent = t("Error loading review tasks.");
 
             reviewTaskList.innerHTML = `
                 <div class="glass rounded-3xl p-8 text-center text-red-300 md:col-span-2 xl:col-span-3">
@@ -656,12 +656,12 @@
 
     function renderReviewTasks(tasks) {
         if (!tasks.length) {
-            reviewInfo.textContent = "0 review tasks found";
+            reviewInfo.textContent = `0 ${t("review tasks found")}`;
 
             reviewTaskList.innerHTML = `
                 <div class="glass rounded-3xl p-8 text-center text-slate-400 md:col-span-2 xl:col-span-3">
                     <i class="fa-solid fa-circle-check text-5xl mb-4"></i>
-                    <p>No tasks are waiting for review.</p>
+                    <p>${t("No tasks are waiting for review.")}</p>
                 </div>
             `;
             return;
@@ -671,7 +671,7 @@
             const aiBadge = task.latest_ai_review
                 ? `<span class="badge text-sky-200 bg-sky-400/10">
                     <i class="fa-solid fa-robot"></i>
-                    AI: ${escapeHtml(task.latest_ai_review.recommended_action)}
+                    ${t("AI")}: ${escapeHtml(task.latest_ai_review.recommended_action)}
                    </span>`
                 : "";
 
@@ -706,28 +706,28 @@
                             class="btn-soft shrink-0"
                         >
                             <i class="fa-solid fa-eye"></i>
-                            Details
+                            ${t("Details")}
                         </button>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3 mt-5 text-sm">
                         <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
-                            <p class="text-slate-500 text-xs">Organization</p>
+                            <p class="text-slate-500 text-xs">${t("Organization")}</p>
                             <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.organization)}</p>
                         </div>
 
                         <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
-                            <p class="text-slate-500 text-xs">Branch</p>
+                            <p class="text-slate-500 text-xs">${t("Branch")}</p>
                             <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.branch)}</p>
                         </div>
 
                         <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
-                            <p class="text-slate-500 text-xs">End date</p>
+                            <p class="text-slate-500 text-xs">${t("End date")}</p>
                             <p class="font-bold text-slate-100 mt-1 truncate">${escapeHtml(task.end_date)}</p>
                         </div>
 
                         <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
-                            <p class="text-slate-500 text-xs">People</p>
+                            <p class="text-slate-500 text-xs">${t("People")}</p>
                             <p class="font-bold text-slate-100 mt-1">${escapeHtml(task.assignees_count)}</p>
                         </div>
                     </div>
@@ -740,7 +740,7 @@
         currentTask = loadedTasks.find(item => String(item.id) === String(taskId));
 
         if (!currentTask) {
-            showMiniMessage("Task data not found.", false);
+            showMiniMessage(t("Task data not found."), false);
             return;
         }
 
@@ -758,17 +758,17 @@
 
             <span class="badge">
                 <i class="fa-solid fa-users"></i>
-                ${escapeHtml(currentTask.assignees_count)} people
+                ${escapeHtml(currentTask.assignees_count)} ${t("people")}
             </span>
 
             <span class="badge">
                 <i class="fa-solid fa-paperclip"></i>
-                ${attachments.length} files
+                ${attachments.length} ${t("files")}
             </span>
 
             <span class="badge">
                 <i class="fa-solid fa-comments"></i>
-                ${comments.length} comments
+                ${comments.length} ${t("comments")}
             </span>
         `;
 
@@ -780,7 +780,7 @@
         document.getElementById("modalLeader").textContent = currentTask.task_leader || "-";
         document.getElementById("modalCreatedBy").textContent = currentTask.created_by || "-";
 
-        document.getElementById("modalPeopleCount").textContent = `${currentTask.assignees_count || 0} people`;
+        document.getElementById("modalPeopleCount").textContent = `${currentTask.assignees_count || 0} ${t("people")}`;
         document.getElementById("modalTotalCount").textContent = currentTask.assignees_count || 0;
         document.getElementById("modalAcceptedCount").textContent = currentTask.accepted_count || 0;
         document.getElementById("modalStartedCount").textContent = currentTask.started_count || 0;
@@ -810,7 +810,7 @@
         if (!assignments.length) {
             box.innerHTML = `
                 <div class="text-sm text-slate-400 sm:col-span-2">
-                    No assignees found.
+                    ${t("No assignees found.")}
                 </div>
             `;
             return;
@@ -843,12 +843,12 @@
         const box = document.getElementById("modalAttachmentList");
         const count = document.getElementById("modalAttachmentCount");
 
-        count.textContent = `${attachments.length} files`;
+        count.textContent = `${attachments.length} ${t("files")}`;
 
         if (!attachments.length) {
             box.innerHTML = `
                 <div class="text-sm text-slate-400">
-                    No attachments uploaded.
+                    ${t("No attachments uploaded.")}
                 </div>
             `;
             return;
@@ -868,11 +868,11 @@
 
                         <div class="min-w-0">
                             <p class="font-black text-slate-100 truncate">
-                                ${escapeHtml(item.name || "Attachment")}
+                                ${escapeHtml(item.name || t("Attachment"))}
                             </p>
 
                             <p class="text-xs text-slate-400 truncate">
-                                Uploaded by ${escapeHtml(item.uploaded_by || "-")} · ${escapeHtml(item.created || "-")}
+                                ${t("Uploaded by")} ${escapeHtml(item.uploaded_by || "-")} · ${escapeHtml(item.created || "-")}
                             </p>
                         </div>
                     </div>
@@ -887,12 +887,12 @@
         const box = document.getElementById("modalCommentList");
         const count = document.getElementById("modalCommentCount");
 
-        count.textContent = `${comments.length} comments`;
+        count.textContent = `${comments.length} ${t("comments")}`;
 
         if (!comments.length) {
             box.innerHTML = `
                 <div class="text-sm text-slate-400">
-                    No comments found.
+                    ${t("No comments found.")}
                 </div>
             `;
             return;
@@ -900,7 +900,7 @@
 
         box.innerHTML = comments.map(item => {
             const adminBadge = item.by_admin
-                ? `<span class="badge text-yellow-200 bg-yellow-400/10">Admin</span>`
+                ? `<span class="badge text-yellow-200 bg-yellow-400/10">${t("Admin")}</span>`
                 : "";
 
             return `
@@ -908,7 +908,7 @@
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <div class="min-w-0">
                             <p class="font-black text-slate-100 truncate">
-                                ${escapeHtml(item.author || "System")}
+                                ${escapeHtml(item.author || t("System"))}
                             </p>
 
                             <p class="text-xs text-slate-500 mt-1">
@@ -934,7 +934,7 @@
 
     function renderPagination(pagination) {
         if (!pagination) {
-            reviewInfo.textContent = "0 review tasks found";
+            reviewInfo.textContent = `0 ${t("review tasks found")}`;
             paginationInfo.textContent = "";
             pageNumbers.innerHTML = "";
             prevBtn.disabled = true;
@@ -945,8 +945,8 @@
         currentPage = pagination.current_page;
         totalPages = pagination.total_pages;
 
-        reviewInfo.textContent = `${pagination.total_items} review tasks found`;
-        paginationInfo.textContent = `Showing ${pagination.start_index}-${pagination.end_index} of ${pagination.total_items}`;
+        reviewInfo.textContent = `${pagination.total_items} ${t("review tasks found")}`;
+        paginationInfo.textContent = `${t("Showing")} ${pagination.start_index}-${pagination.end_index} ${t("of")} ${pagination.total_items}`;
 
         prevBtn.disabled = !pagination.has_previous;
         nextBtn.disabled = !pagination.has_next;

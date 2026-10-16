@@ -1,0 +1,602 @@
+{
+  "Change Password": {
+    "uz": "Parolni o‘zgartirish",
+    "ru": "Изменить пароль",
+    "js": false
+  },
+  "Change": {
+    "uz": "O‘zgartirish",
+    "ru": "Изменить",
+    "js": false
+  },
+  "Update your account password securely.": {
+    "uz": "Hisobingiz parolini xavfsiz yangilang.",
+    "ru": "Безопасно обновите пароль своей учётной записи.",
+    "js": false
+  },
+  "Current password": {
+    "uz": "Joriy parol",
+    "ru": "Текущий пароль",
+    "js": false
+  },
+  "New password": {
+    "uz": "Yangi parol",
+    "ru": "Новый пароль",
+    "js": false
+  },
+  "Confirm new password": {
+    "uz": "Yangi parolni tasdiqlang",
+    "ru": "Подтвердите новый пароль",
+    "js": false
+  },
+  "Back": {
+    "uz": "Orqaga",
+    "ru": "Назад",
+    "js": false
+  },
+  "My Profile": {
+    "uz": "Mening profilim",
+    "ru": "Мой профиль",
+    "js": false
+  },
+  "User profile": {
+    "uz": "Foydalanuvchi profili",
+    "ru": "Профиль пользователя",
+    "js": false
+  },
+  "My": {
+    "uz": "Mening",
+    "ru": "Мой",
+    "js": false
+  },
+  "View your personal information, organization, branch and role.": {
+    "uz": "Shaxsiy ma’lumotlaringiz, tashkilot, filial va rolingizni ko‘ring.",
+    "ru": "Просматривайте свои личные данные, организацию, филиал и роль.",
+    "js": false
+  },
+  "My Tasks": {
+    "uz": "Mening vazifalarim",
+    "ru": "Мои задачи",
+    "js": false
+  },
+  "Your user account does not have a connected profile.": {
+    "uz": "Foydalanuvchi hisobingizga profil biriktirilmagan.",
+    "ru": "К вашей учётной записи не привязан профиль.",
+    "js": false
+  },
+  "Profile photo": {
+    "uz": "Profil rasmi",
+    "ru": "Фото профиля",
+    "js": false
+  },
+  "User workspace": {
+    "uz": "Foydalanuvchi ish maydoni",
+    "ru": "Рабочее пространство пользователя",
+    "js": false
+  },
+  "View your assigned tasks and monitor tasks where you are the leader.": {
+    "uz": "Sizga biriktirilgan vazifalarni ko‘ring va o‘zingiz rahbar bo‘lgan vazifalarni kuzating.",
+    "ru": "Просматривайте назначенные вам задачи и следите за задачами, где вы руководитель.",
+    "js": false
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить",
+    "js": false
+  },
+  "Loading assigned tasks...": {
+    "uz": "Biriktirilgan vazifalar yuklanmoqda...",
+    "ru": "Загрузка назначенных задач...",
+    "js": true
+  },
+  "Loading pagination...": {
+    "uz": "Sahifalash yuklanmoqda...",
+    "ru": "Загрузка пагинации...",
+    "js": false
+  },
+  "Prev": {
+    "uz": "Oldingi",
+    "ru": "Назад",
+    "js": false
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее",
+    "js": false
+  },
+  "Loading leading tasks...": {
+    "uz": "Rahbarlik vazifalari yuklanmoqda...",
+    "ru": "Загрузка задач под вашим руководством...",
+    "js": true
+  },
+  "Search assigned tasks...": {
+    "uz": "Biriktirilgan vazifalarni qidirish...",
+    "ru": "Поиск назначенных задач...",
+    "js": false
+  },
+  "Search leading tasks...": {
+    "uz": "Rahbarlik vazifalarini qidirish...",
+    "ru": "Поиск задач под руководством...",
+    "js": false
+  },
+  "All statuses": {
+    "uz": "Barcha holatlar",
+    "ru": "Все статусы",
+    "js": false
+  },
+  "Assigned": {
+    "uz": "Biriktirilgan",
+    "ru": "Назначено",
+    "js": true
+  },
+  "Accepted": {
+    "uz": "Qabul qilingan",
+    "ru": "Принято",
+    "js": true
+  },
+  "In Progress": {
+    "uz": "Jarayonda",
+    "ru": "В процессе",
+    "js": false
+  },
+  "Done": {
+    "uz": "Bajarilgan",
+    "ru": "Выполнено",
+    "js": true
+  },
+  "5 per page": {
+    "uz": "Sahifada 5 ta",
+    "ru": "5 на странице",
+    "js": false
+  },
+  "10 per page": {
+    "uz": "Sahifada 10 ta",
+    "ru": "10 на странице",
+    "js": false
+  },
+  "20 per page": {
+    "uz": "Sahifada 20 ta",
+    "ru": "20 на странице",
+    "js": false
+  },
+  "50 per page": {
+    "uz": "Sahifada 50 ta",
+    "ru": "50 на странице",
+    "js": false
+  },
+  "New": {
+    "uz": "Yangi",
+    "ru": "Новая",
+    "js": false
+  },
+  "Review": {
+    "uz": "Tekshiruv",
+    "ru": "На проверке",
+    "js": false
+  },
+  "Completed": {
+    "uz": "Yakunlangan",
+    "ru": "Завершена",
+    "js": false
+  },
+  "Cancelled": {
+    "uz": "Bekor qilingan",
+    "ru": "Отменена",
+    "js": false
+  },
+  "Task Detail": {
+    "uz": "Vazifa tafsilotlari",
+    "ru": "Сведения о задаче",
+    "js": false
+  },
+  "You are leader": {
+    "uz": "Siz rahbarsiz",
+    "ru": "Вы руководитель",
+    "js": false
+  },
+  "Interaction open": {
+    "uz": "Muloqot ochiq",
+    "ru": "Взаимодействие открыто",
+    "js": false
+  },
+  "Interaction locked": {
+    "uz": "Muloqot yopiq",
+    "ru": "Взаимодействие закрыто",
+    "js": false
+  },
+  "Accept Task": {
+    "uz": "Vazifani qabul qilish",
+    "ru": "Принять задачу",
+    "js": false
+  },
+  "Start Task": {
+    "uz": "Vazifani boshlash",
+    "ru": "Начать задачу",
+    "js": false
+  },
+  "Move to Review": {
+    "uz": "Tekshiruvga o‘tkazish",
+    "ru": "Отправить на проверку",
+    "js": false
+  },
+  "Waiting for superuser approval": {
+    "uz": "Superfoydalanuvchi tasdig‘i kutilmoqda",
+    "ru": "Ожидается одобрение суперпользователя",
+    "js": false
+  },
+  "Users assigned to this task and their current assignment status.": {
+    "uz": "Ushbu vazifaga biriktirilgan foydalanuvchilar va ularning joriy holati.",
+    "ru": "Пользователи, назначенные на эту задачу, и их текущий статус.",
+    "js": false
+  },
+  "No assignees found.": {
+    "uz": "Ijrochilar topilmadi.",
+    "ru": "Исполнители не найдены.",
+    "js": false
+  },
+  "Comments can be added only after accepting or starting the task, and only before review.": {
+    "uz": "Izohlarni faqat vazifani qabul qilgan yoki boshlaganingizdan keyin va tekshiruvdan oldin qo‘shish mumkin.",
+    "ru": "Комментарии можно добавлять только после принятия или начала задачи и до проверки.",
+    "js": false
+  },
+  "Add Comment": {
+    "uz": "Izoh qo‘shish",
+    "ru": "Добавить комментарий",
+    "js": true
+  },
+  "Deleted user": {
+    "uz": "O‘chirilgan foydalanuvchi",
+    "ru": "Удалённый пользователь",
+    "js": false
+  },
+  "No comments yet.": {
+    "uz": "Hozircha izohlar yo‘q.",
+    "ru": "Комментариев пока нет.",
+    "js": false
+  },
+  "You are not assigned to this task.": {
+    "uz": "Siz bu vazifaga biriktirilmagansiz.",
+    "ru": "Вы не назначены на эту задачу.",
+    "js": false
+  },
+  "Attachments can be uploaded only after accepting or starting the task, and only before review.": {
+    "uz": "Fayllarni faqat vazifani qabul qilgan yoki boshlaganingizdan keyin va tekshiruvdan oldin yuklash mumkin.",
+    "ru": "Файлы можно загружать только после принятия или начала задачи и до проверки.",
+    "js": false
+  },
+  "Upload File": {
+    "uz": "Fayl yuklash",
+    "ru": "Загрузить файл",
+    "js": true
+  },
+  "No attachments yet.": {
+    "uz": "Hozircha biriktirilgan fayllar yo‘q.",
+    "ru": "Вложений пока нет.",
+    "js": false
+  },
+  "Task": {
+    "uz": "Vazifa",
+    "ru": "Задача",
+    "js": false
+  },
+  "Assignment": {
+    "uz": "Biriktirish",
+    "ru": "Назначение",
+    "js": false
+  },
+  "Write a comment...": {
+    "uz": "Izoh yozing...",
+    "ru": "Напишите комментарий...",
+    "js": false
+  },
+  "Started": {
+    "uz": "Boshlangan",
+    "ru": "Начато",
+    "js": true
+  },
+  "Uploaded": {
+    "uz": "Yuklangan",
+    "ru": "Загружено",
+    "js": true
+  },
+  "By": {
+    "uz": "Muallif",
+    "ru": "Автор",
+    "js": true
+  },
+  "No description.": {
+    "uz": "Tavsif yo‘q.",
+    "ru": "Нет описания.",
+    "js": false
+  },
+  "Move this task to review?": {
+    "uz": "Bu vazifa tekshiruvga o‘tkazilsinmi?",
+    "ru": "Отправить эту задачу на проверку?",
+    "js": false
+  },
+  "Comment cannot be empty.": {
+    "uz": "Izoh bo‘sh bo‘lishi mumkin emas.",
+    "ru": "Комментарий не может быть пустым.",
+    "js": true
+  },
+  "Could not add comment.": {
+    "uz": "Izohni qo‘shib bo‘lmadi.",
+    "ru": "Не удалось добавить комментарий.",
+    "js": true
+  },
+  "Please select a file.": {
+    "uz": "Iltimos, fayl tanlang.",
+    "ru": "Пожалуйста, выберите файл.",
+    "js": true
+  },
+  "Could not upload attachment.": {
+    "uz": "Faylni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить вложение.",
+    "js": true
+  },
+  "Sending...": {
+    "uz": "Yuborilmoqda...",
+    "ru": "Отправка...",
+    "js": true
+  },
+  "Uploading...": {
+    "uz": "Yuklanmoqda...",
+    "ru": "Загрузка...",
+    "js": true
+  },
+  "No assigned tasks found.": {
+    "uz": "Biriktirilgan vazifalar topilmadi.",
+    "ru": "Назначенные задачи не найдены.",
+    "js": true
+  },
+  "Organization": {
+    "uz": "Tashkilot",
+    "ru": "Организация",
+    "js": true
+  },
+  "Branch": {
+    "uz": "Filial",
+    "ru": "Филиал",
+    "js": true
+  },
+  "Leader": {
+    "uz": "Rahbar",
+    "ru": "Руководитель",
+    "js": true
+  },
+  "End date": {
+    "uz": "Tugash sanasi",
+    "ru": "Дата окончания",
+    "js": true
+  },
+  "No leading tasks found.": {
+    "uz": "Rahbarlik vazifalari topilmadi.",
+    "ru": "Задачи под руководством не найдены.",
+    "js": true
+  },
+  "Progress": {
+    "uz": "Jarayon",
+    "ru": "Прогресс",
+    "js": true
+  },
+  "Detail": {
+    "uz": "Batafsil",
+    "ru": "Подробнее",
+    "js": true
+  },
+  "Could not load assigned tasks.": {
+    "uz": "Biriktirilgan vazifalarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить назначенные задачи.",
+    "js": true
+  },
+  "Could not load leading tasks.": {
+    "uz": "Rahbarlik vazifalarini yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить задачи под руководством.",
+    "js": true
+  },
+  "Error loading assigned tasks.": {
+    "uz": "Biriktirilgan vazifalarni yuklashda xatolik.",
+    "ru": "Ошибка загрузки назначенных задач.",
+    "js": true
+  },
+  "Error loading leading tasks.": {
+    "uz": "Rahbarlik vazifalarini yuklashda xatolik.",
+    "ru": "Ошибка загрузки задач под руководством.",
+    "js": true
+  },
+  "assigned tasks found": {
+    "uz": "ta biriktirilgan vazifa topildi",
+    "ru": "назначенных задач найдено",
+    "js": true
+  },
+  "leading tasks found": {
+    "uz": "ta rahbarlik vazifasi topildi",
+    "ru": "задач под руководством найдено",
+    "js": true
+  },
+  "Showing": {
+    "uz": "Ko‘rsatilmoqda",
+    "ru": "Показано",
+    "js": true
+  },
+  "of": {
+    "uz": "/",
+    "ru": "из",
+    "js": true
+  },
+  "done": {
+    "uz": "bajarildi",
+    "ru": "выполнено",
+    "js": true
+  },
+  "Password": {
+    "uz": "Parol",
+    "ru": "Пароль",
+    "js": false
+  },
+  "Task information": {
+    "uz": "Vazifa ma’lumotlari",
+    "ru": "Информация о задаче",
+    "js": false
+  },
+  "Created by": {
+    "uz": "Yaratuvchi",
+    "ru": "Создал",
+    "js": false
+  },
+  "Task leader": {
+    "uz": "Vazifa rahbari",
+    "ru": "Руководитель задачи",
+    "js": false
+  },
+  "Start date": {
+    "uz": "Boshlanish sanasi",
+    "ru": "Дата начала",
+    "js": false
+  },
+  "Due date": {
+    "uz": "Muddat",
+    "ru": "Срок",
+    "js": false
+  },
+  "Created": {
+    "uz": "Yaratilgan",
+    "ru": "Создано",
+    "js": false
+  },
+  "Updated": {
+    "uz": "Yangilangan",
+    "ru": "Обновлено",
+    "js": false
+  },
+  "Assignees": {
+    "uz": "Ijrochilar",
+    "ru": "Исполнители",
+    "js": false
+  },
+  "Comments": {
+    "uz": "Izohlar",
+    "ru": "Комментарии",
+    "js": false
+  },
+  "My assignment": {
+    "uz": "Mening topshirig‘im",
+    "ru": "Моё назначение",
+    "js": false
+  },
+  "Status": {
+    "uz": "Holat",
+    "ru": "Статус",
+    "js": false
+  },
+  "Assigned at": {
+    "uz": "Biriktirilgan vaqt",
+    "ru": "Назначено",
+    "js": false
+  },
+  "Accepted at": {
+    "uz": "Qabul qilingan vaqt",
+    "ru": "Принято",
+    "js": false
+  },
+  "Started at": {
+    "uz": "Boshlangan vaqt",
+    "ru": "Начато",
+    "js": false
+  },
+  "Attachments": {
+    "uz": "Biriktirilgan fayllar",
+    "ru": "Вложения",
+    "js": false
+  },
+  "Tasks": {
+    "uz": "Vazifalar",
+    "ru": "Задачи",
+    "js": false
+  },
+  "Profile:": {
+    "uz": "Profil:",
+    "ru": "Профиль:",
+    "js": false
+  },
+  "Assigned to me": {
+    "uz": "Menga biriktirilgan",
+    "ru": "Назначено мне",
+    "js": false
+  },
+  "Tasks I lead": {
+    "uz": "Men rahbar bo‘lgan vazifalar",
+    "ru": "Задачи под моим руководством",
+    "js": false
+  },
+  "Profile": {
+    "uz": "Profil",
+    "ru": "Профиль",
+    "js": false
+  },
+  "Profile data": {
+    "uz": "Profil ma’lumotlari",
+    "ru": "Данные профиля",
+    "js": false
+  },
+  "Username": {
+    "uz": "Foydalanuvchi nomi",
+    "ru": "Имя пользователя",
+    "js": false
+  },
+  "Role": {
+    "uz": "Rol",
+    "ru": "Роль",
+    "js": false
+  },
+  "Name": {
+    "uz": "Ism",
+    "ru": "Имя",
+    "js": false
+  },
+  "Surname": {
+    "uz": "Familiya",
+    "ru": "Фамилия",
+    "js": false
+  },
+  "Middle name": {
+    "uz": "Otasining ismi",
+    "ru": "Отчество",
+    "js": false
+  },
+  "Phone": {
+    "uz": "Telefon",
+    "ru": "Телефон",
+    "js": false
+  },
+  "Birth date": {
+    "uz": "Tug‘ilgan sana",
+    "ru": "Дата рождения",
+    "js": false
+  },
+  "PIN": {
+    "uz": "JShShIR",
+    "ru": "ПИНФЛ",
+    "js": false
+  },
+  "Assigned tasks": {
+    "uz": "Biriktirilgan vazifalar",
+    "ru": "Назначенные задачи",
+    "js": false
+  },
+  "Leading tasks": {
+    "uz": "Rahbarlik vazifalari",
+    "ru": "Руководимые задачи",
+    "js": false
+  },
+  "Started / active work": {
+    "uz": "Boshlangan / faol ishlar",
+    "ru": "Начатые / активные работы",
+    "js": false
+  },
+  "No profile found": {
+    "uz": "Profil topilmadi",
+    "ru": "Профиль не найден",
+    "js": false
+  }
+}

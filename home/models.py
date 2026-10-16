@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 # Create your models here.
 
@@ -51,10 +52,10 @@ class CoinWallet(models.Model):
 
 class CoinTransaction(models.Model):
     TRANSACTION_TYPES = (
-        ("earn", "Earn"),
-        ("spend", "Spend"),
-        ("adjust", "Adjust"),
-        ("refund", "Refund"),
+        ("earn", _("Earn")),
+        ("spend", _("Spend")),
+        ("adjust", _("Adjust")),
+        ("refund", _("Refund")),
     )
 
     profile = models.ForeignKey(
@@ -145,9 +146,9 @@ class Prize(models.Model):
 
 class PrizeRedemption(models.Model):
     STATUS_CHOICES = (
-        ("pending", "Pending"),
-        ("approved", "Approved"),
-        ("rejected", "Rejected"),
+        ("pending", _("Pending")),
+        ("approved", _("Approved")),
+        ("rejected", _("Rejected")),
     )
 
     profile = models.ForeignKey(

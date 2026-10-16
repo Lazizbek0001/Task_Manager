@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}Branches | Task Manager{% endblock %}
+{% block title %}{% translate "Branches" %} | W-coin{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/branch_list.css' %}">
@@ -18,21 +19,21 @@
             <div>
                 <div class="badge">
                     <i class="fa-solid fa-code-branch text-violet-300"></i>
-                    Branch control
+                    {% translate "Branch control" %}
                 </div>
 
                 <h1 class="branch-title">
-                    Branches
+                    {% translate "Branches" %}
                 </h1>
 
                 <p class="branch-subtitle">
-                    Filter branches by organization or view all branches ordered by organization.
+                    {% translate "Filter branches by organization or view all branches ordered by organization." %}
                 </p>
             </div>
 
             <a href="{% url 'branch_create' %}" class="btn-liquid">
                 <i class="fa-solid fa-plus"></i>
-                Add Branch
+                {% translate "Add Branch" %}
             </a>
         </div>
     </div>
@@ -41,24 +42,24 @@
         <div class="branch-filter-grid">
             <div class="filter-search">
                 <label class="filter-label">
-                    Search
+                    {% translate "Search" %}
                 </label>
 
                 <input
                     id="searchInput"
                     type="text"
                     class="input-liquid"
-                    placeholder="Search branch, organization, address..."
+                    placeholder="{% translate 'Search branch, organization, address...' %}"
                 >
             </div>
 
             <div class="filter-organization">
                 <label class="filter-label">
-                    Organization filter
+                    {% translate "Organization filter" %}
                 </label>
 
                 <select id="organizationFilter" class="input-liquid">
-                    <option value="">All organizations</option>
+                    <option value="">{% translate "All organizations" %}</option>
 
                     {% for organization in organizations %}
                         <option value="{{ organization.id }}">
@@ -70,7 +71,7 @@
 
             <div>
                 <label class="filter-label">
-                    Per page
+                    {% translate "Per page" %}
                 </label>
 
                 <select id="perPageSelect" class="input-liquid">
@@ -84,7 +85,7 @@
             <div class="filter-refresh">
                 <button type="button" id="refreshBtn" class="btn-soft">
                     <i class="fa-solid fa-rotate"></i>
-                    Refresh
+                    {% translate "Refresh" %}
                 </button>
             </div>
         </div>
@@ -93,9 +94,9 @@
     <div class="glass liquid-card branch-table-card">
         <div class="branch-table-header">
             <div>
-                <h2>Branch list</h2>
+                <h2>{% translate "Branch list" %}</h2>
                 <p id="branchInfo">
-                    Loading branches...
+                    {% translate "Loading branches..." %}
                 </p>
             </div>
         </div>
@@ -104,19 +105,19 @@
             <table class="branch-table">
                 <thead>
                     <tr>
-                        <th>Branch</th>
-                        <th>Organization</th>
-                        <th>Address</th>
-                        <th>Status</th>
-                        <th>Created</th>
-                        <th class="actions-th">Actions</th>
+                        <th>{% translate "Branch" %}</th>
+                        <th>{% translate "Organization" %}</th>
+                        <th>{% translate "Address" %}</th>
+                        <th>{% translate "Status" %}</th>
+                        <th>{% translate "Created" %}</th>
+                        <th class="actions-th">{% translate "Actions" %}</th>
                     </tr>
                 </thead>
 
                 <tbody id="branchTableBody">
                     <tr>
                         <td colspan="6" class="loading-cell">
-                            Loading branches...
+                            {% translate "Loading branches..." %}
                         </td>
                     </tr>
                 </tbody>
@@ -125,19 +126,19 @@
 
         <div class="branch-pagination">
             <div id="paginationInfo" class="pagination-info">
-                Loading pagination...
+                {% translate "Loading pagination..." %}
             </div>
 
             <div class="pagination-buttons">
                 <button id="prevBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left"></i>
-                    Prev
+                    {% translate "Prev" %}
                 </button>
 
                 <div id="pageNumbers" class="page-numbers"></div>
 
                 <button id="nextBtn" class="btn-soft disabled:opacity-40 disabled:cursor-not-allowed">
-                    Next
+                    {% translate "Next" %}
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
