@@ -1635,6 +1635,12 @@ msgstr "Понятный процесс."
 msgid "Enter username"
 msgstr "Введите имя пользователя"
 
+msgid "Show password"
+msgstr "Показать пароль"
+
+msgid "Hide password"
+msgstr "Скрыть пароль"
+
 msgid "Active prize"
 msgstr "Активный приз"
 

@@ -1634,6 +1634,12 @@ msgstr "Tartibli jarayon."
 msgid "Enter username"
 msgstr "Foydalanuvchi nomini kiriting"
 
+msgid "Show password"
+msgstr "Parolni ko‘rsatish"
+
+msgid "Hide password"
+msgstr "Parolni yashirish"
+
 msgid "Active prize"
 msgstr "Faol sovg‘a"
 

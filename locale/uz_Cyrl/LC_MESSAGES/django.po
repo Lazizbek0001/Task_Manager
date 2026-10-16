@@ -1629,6 +1629,12 @@ msgstr "Тартибли жараён."
 msgid "Enter username"
 msgstr "Фойдаланувчи номини киритинг"
 
+msgid "Show password"
+msgstr "Паролни кўрсатиш"
+
+msgid "Hide password"
+msgstr "Паролни яшириш"
+
 msgid "Active prize"
 msgstr "Фаол совға"
 

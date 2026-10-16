@@ -130,6 +130,30 @@
         });
     });
 
+    document.querySelectorAll('input[type="password"]').forEach(function (input) {
+        const wrap = document.createElement('span');
+        wrap.className = 'password-field';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'password-toggle';
+        toggle.innerHTML = '<i class="fa-solid fa-eye"></i>';
+        toggle.setAttribute('aria-label', t('Show password'));
+        toggle.setAttribute('aria-pressed', 'false');
+        wrap.appendChild(toggle);
+
+        toggle.addEventListener('click', function () {
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            toggle.innerHTML = show ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+            toggle.setAttribute('aria-label', show ? t('Hide password') : t('Show password'));
+            toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+            input.focus();
+        });
+    });
+
     applyStoredSidebarState();
 
     window.addEventListener('resize', function () {
