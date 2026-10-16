@@ -8,6 +8,61 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Ask the AI assistant"
+msgstr "Спросите ИИ-помощника"
+
+msgid "AI assistant"
+msgstr "ИИ-помощник"
+
+msgid "Ask anything about W-coin"
+msgstr "Спросите что угодно о W-coin"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid ""
+"Hi! I can explain how tasks, reviews, coins and prizes work in W-coin. What "
+"would you like to know?"
+msgstr ""
+"Привет! Я расскажу, как в W-coin работают задачи, проверки, монеты и призы. "
+"Что вы хотите узнать?"
+
+msgid "How does the task workflow work?"
+msgstr "Как устроен процесс работы с задачами?"
+
+msgid "How do I earn coins?"
+msgstr "Как заработать монеты?"
+
+msgid "How do I get an account?"
+msgstr "Как получить учётную запись?"
+
+msgid "Type your question…"
+msgstr "Введите вопрос…"
+
+msgid "Your question"
+msgstr "Ваш вопрос"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Thinking…"
+msgstr "Думаю…"
+
+msgid "Something went wrong. Please try again."
+msgstr "Что-то пошло не так. Попробуйте ещё раз."
+
+msgid "Too many questions. Please try again in a few minutes."
+msgstr "Слишком много вопросов. Попробуйте через несколько минут."
+
+msgid "Invalid request."
+msgstr "Некорректный запрос."
+
+msgid "Please type a question."
+msgstr "Пожалуйста, введите вопрос."
+
+msgid "The AI assistant is not available right now. Please try again later."
+msgstr "ИИ-помощник сейчас недоступен. Попробуйте позже."
+
 msgid "Navigation"
 msgstr "Навигация"
 
@@ -266,9 +321,6 @@ msgstr "Запрос на приз отклонён. Монеты возвращ
 
 msgid "You do not have permission to view prize redemptions."
 msgstr "У вас нет прав на просмотр обменов призов."
-
-msgid "Invalid request."
-msgstr "Некорректный запрос."
 
 msgid "Notification not found."
 msgstr "Уведомление не найдено."
@@ -822,9 +874,6 @@ msgstr "Создание..."
 
 msgid "Could not generate code."
 msgstr "Не удалось создать код."
-
-msgid "Close"
-msgstr "Закрыть"
 
 msgid "Compare each month with the previous month."
 msgstr "Сравнивайте каждый месяц с предыдущим."

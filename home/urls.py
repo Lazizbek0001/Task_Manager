@@ -6,6 +6,7 @@ from organizations.views import branch_list, branch_create, branch_edit, branch_
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("assistant/", views.assistant_chat, name="assistant_chat"),
     path("dashboard/", views.dashboard, name="dashboard"),
     path("login/", views.login_page, name="login"),
     path("logout/", views.logout_page, name="logout"),

@@ -1,5 +1,9 @@
 # core/views.py
-from django.utils.translation import gettext as _
+import json
+import time
+
+from django.utils.translation import gettext as _, get_language
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.utils import timezone
@@ -15,6 +19,7 @@ from organizations.models import Branch, Organization
 from profiles.models import Profile
 from django.urls import reverse
 from django.conf import settings
+from home.assistant import AssistantUnavailable, ask_assistant, clean_history
 
 
 def build_absolute_site_url(path):
@@ -127,6 +132,37 @@ def resolve_prize_scope(request, organization_id, branch_id):
 
 def home(request):
     return render(request, "home.html")
+
+
+ASSISTANT_RATE_LIMIT = 15
+ASSISTANT_RATE_WINDOW = 600  # seconds
+
+
+@require_POST
+def assistant_chat(request):
+    now = time.time()
+    recent = [ts for ts in request.session.get("assistant_calls", []) if now - ts < ASSISTANT_RATE_WINDOW]
+    if len(recent) >= ASSISTANT_RATE_LIMIT:
+        return JsonResponse({"success": False, "message": _("Too many questions. Please try again in a few minutes.")}, status=429)
+
+    try:
+        payload = json.loads(request.body or b"{}")
+    except ValueError:
+        return JsonResponse({"success": False, "message": _("Invalid request.")}, status=400)
+
+    history = clean_history(payload.get("messages") or [])
+    if not history or history[-1]["role"] != "user":
+        return JsonResponse({"success": False, "message": _("Please type a question.")}, status=400)
+
+    recent.append(now)
+    request.session["assistant_calls"] = recent
+
+    try:
+        answer = ask_assistant(history, get_language())
+    except AssistantUnavailable:
+        return JsonResponse({"success": False, "message": _("The AI assistant is not available right now. Please try again later.")}, status=503)
+
+    return JsonResponse({"success": True, "answer": answer})
 
 @login_required(login_url='login')
 def dashboard(request):

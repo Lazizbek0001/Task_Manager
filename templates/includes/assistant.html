@@ -1,0 +1,181 @@
+{% load i18n static %}
+<button type="button" class="assistant-fab" data-assistant-open aria-label="{% translate 'AI assistant' %}">
+    <i class="fa-solid fa-wand-magic-sparkles"></i>
+</button>
+
+<section class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden
+         data-url="{% url 'assistant_chat' %}">
+    <header class="assistant-head">
+        <span class="assistant-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <div class="assistant-head-text">
+            <strong id="assistantTitle">{% translate "AI assistant" %}</strong>
+            <span>{% translate "Ask anything about W-coin" %}</span>
+        </div>
+        <button type="button" class="icon-btn" data-assistant-close aria-label="{% translate 'Close' %}">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </header>
+
+    <div class="assistant-body" id="assistantMessages" aria-live="polite">
+        <div class="assistant-msg assistant-msg-bot">{% translate "Hi! I can explain how tasks, reviews, coins and prizes work in W-coin. What would you like to know?" %}</div>
+        <div class="assistant-suggestions" id="assistantSuggestions">
+            <button type="button">{% translate "How does the task workflow work?" %}</button>
+            <button type="button">{% translate "How do I earn coins?" %}</button>
+            <button type="button">{% translate "How do I get an account?" %}</button>
+        </div>
+    </div>
+
+    <form class="assistant-form" id="assistantForm">
+        <input type="text" id="assistantInput" class="input-liquid" maxlength="1000" autocomplete="off"
+               placeholder="{% translate 'Type your question…' %}" aria-label="{% translate 'Your question' %}">
+        <button type="submit" class="btn-liquid" aria-label="{% translate 'Send' %}">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </form>
+</section>
+
+<style>
+    .assistant-fab {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 80;
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: 1.05rem;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: background .15s ease, transform .15s ease;
+    }
+
+    .assistant-fab:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .assistant-fab[hidden] { display: none; }
+
+    .assistant-panel {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 81;
+        width: min(380px, calc(100vw - 2rem));
+        height: min(560px, calc(100vh - var(--topbar-h) - 2.5rem));
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--surface-strong);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .assistant-panel[hidden] { display: none; }
+
+    .assistant-head {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        padding: .75rem .75rem .75rem 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .assistant-avatar {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(109, 114, 246, .16);
+        color: var(--accent-hover);
+        font-size: .85rem;
+    }
+
+    .assistant-head-text { flex: 1; min-width: 0; line-height: 1.2; }
+    .assistant-head-text strong { display: block; font-size: .9rem; font-weight: 600; }
+    .assistant-head-text span { display: block; color: var(--muted-2); font-size: .75rem; }
+
+    .assistant-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: .6rem;
+    }
+
+    .assistant-msg {
+        max-width: 88%;
+        padding: .6rem .8rem;
+        border-radius: 12px;
+        font-size: .875rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .assistant-msg-bot {
+        align-self: flex-start;
+        background: rgba(255, 255, 255, .05);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-bottom-left-radius: 4px;
+    }
+
+    .assistant-msg-user {
+        align-self: flex-end;
+        background: var(--accent);
+        color: #fff;
+        border-bottom-right-radius: 4px;
+    }
+
+    .assistant-msg-error {
+        border-color: rgba(244, 63, 94, .35);
+        color: #fda4af;
+    }
+
+    .assistant-typing { color: var(--muted-2); }
+
+    .assistant-suggestions { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+    .assistant-suggestions button {
+        padding: .35rem .65rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font-size: .78rem;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+    }
+
+    .assistant-suggestions button:hover { background: var(--hover); color: var(--text); }
+
+    .assistant-form {
+        display: flex;
+        gap: .5rem;
+        padding: .75rem;
+        border-top: 1px solid var(--border);
+    }
+
+    .assistant-form .btn-liquid { width: 38px; padding: 0; flex: 0 0 auto; }
+    .assistant-form .btn-liquid:disabled { opacity: .5; cursor: default; }
+
+    @media (max-width: 600px) {
+        .assistant-panel {
+            right: .5rem;
+            left: .5rem;
+            bottom: .5rem;
+            width: auto;
+            height: min(560px, calc(100vh - var(--topbar-h) - 1rem));
+        }
+    }
+</style>
+
+<script src="{% static 'js/assistant.js' %}"></script>

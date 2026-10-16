@@ -8,6 +8,61 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Ask the AI assistant"
+msgstr "AI ёрдамчидан сўранг"
+
+msgid "AI assistant"
+msgstr "AI ёрдамчи"
+
+msgid "Ask anything about W-coin"
+msgstr "W-coin ҳақида исталган саволни беринг"
+
+msgid "Close"
+msgstr "Ёпиш"
+
+msgid ""
+"Hi! I can explain how tasks, reviews, coins and prizes work in W-coin. What "
+"would you like to know?"
+msgstr ""
+"Салом! W-coin’да вазифалар, текширувлар, тангалар ва совғалар қандай "
+"ишлашини тушунтириб бераман. Нимани билмоқчисиз?"
+
+msgid "How does the task workflow work?"
+msgstr "Вазифалар қандай бажарилади?"
+
+msgid "How do I earn coins?"
+msgstr "Тангаларни қандай ишлаш мумкин?"
+
+msgid "How do I get an account?"
+msgstr "Қандай қилиб ҳисоб очаман?"
+
+msgid "Type your question…"
+msgstr "Саволингизни ёзинг…"
+
+msgid "Your question"
+msgstr "Саволингиз"
+
+msgid "Send"
+msgstr "Юбориш"
+
+msgid "Thinking…"
+msgstr "Ўйланмоқда…"
+
+msgid "Something went wrong. Please try again."
+msgstr "Хатолик юз берди. Қайтадан уриниб кўринг."
+
+msgid "Too many questions. Please try again in a few minutes."
+msgstr "Саволлар жуда кўп. Бир неча дақиқадан сўнг қайта уриниб кўринг."
+
+msgid "Invalid request."
+msgstr "Нотўғри сўров."
+
+msgid "Please type a question."
+msgstr "Илтимос, савол ёзинг."
+
+msgid "The AI assistant is not available right now. Please try again later."
+msgstr "AI ёрдамчи ҳозирча ишламаяпти. Кейинроқ уриниб кўринг."
+
 msgid "Navigation"
 msgstr "Навигатсия"
 
@@ -266,9 +321,6 @@ msgstr "Совға сўрови рад этилди. Тангалар қайта
 
 msgid "You do not have permission to view prize redemptions."
 msgstr "Совға алмаштиришларини кўриш учун рухсатингиз ёъқ."
-
-msgid "Invalid request."
-msgstr "Нотўғри сўров."
 
 msgid "Notification not found."
 msgstr "Билдиришнома топилмади."
@@ -815,9 +867,6 @@ msgstr "Яратилмоқда..."
 
 msgid "Could not generate code."
 msgstr "Кодни яратиб бўлмади."
-
-msgid "Close"
-msgstr "Ёпиш"
 
 msgid "Compare each month with the previous month."
 msgstr "Ҳар бир ойни олдинги ой билан солиштиринг."

@@ -5,10 +5,11 @@
 
 {% block content %}
 <section class="home-hero">
-    <span class="badge">
+    <button type="button" class="badge assistant-badge" data-assistant-open>
         <i class="fa-solid fa-wand-magic-sparkles"></i>
-        {% translate "AI-assisted task review" %}
-    </span>
+        {% translate "Ask the AI assistant" %}
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
 
     <h1 class="home-title">
         {% translate "Tasks, reviews and rewards" %}<br>
@@ -76,7 +77,21 @@
     </div>
 </section>
 
+{% include "includes/assistant.html" %}
+
 <style>
+    .assistant-badge {
+        cursor: pointer;
+        color: var(--text);
+        border-color: rgba(109, 114, 246, .45);
+        background: rgba(109, 114, 246, .1);
+        transition: background .15s ease;
+    }
+
+    .assistant-badge i { color: var(--accent-hover); }
+    .assistant-badge .fa-arrow-right { font-size: .65rem; }
+    .assistant-badge:hover { background: rgba(109, 114, 246, .18); }
+
     .home-hero {
         max-width: 760px;
         margin: 0 auto;

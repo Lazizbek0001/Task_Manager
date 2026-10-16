@@ -8,6 +8,61 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Ask the AI assistant"
+msgstr "AI yordamchidan so‘rang"
+
+msgid "AI assistant"
+msgstr "AI yordamchi"
+
+msgid "Ask anything about W-coin"
+msgstr "W-coin haqida istalgan savolni bering"
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid ""
+"Hi! I can explain how tasks, reviews, coins and prizes work in W-coin. What "
+"would you like to know?"
+msgstr ""
+"Salom! W-coin’da vazifalar, tekshiruvlar, tangalar va sovg‘alar qanday "
+"ishlashini tushuntirib beraman. Nimani bilmoqchisiz?"
+
+msgid "How does the task workflow work?"
+msgstr "Vazifalar qanday bajariladi?"
+
+msgid "How do I earn coins?"
+msgstr "Tangalarni qanday ishlash mumkin?"
+
+msgid "How do I get an account?"
+msgstr "Qanday qilib hisob ochaman?"
+
+msgid "Type your question…"
+msgstr "Savolingizni yozing…"
+
+msgid "Your question"
+msgstr "Savolingiz"
+
+msgid "Send"
+msgstr "Yuborish"
+
+msgid "Thinking…"
+msgstr "O‘ylanmoqda…"
+
+msgid "Something went wrong. Please try again."
+msgstr "Xatolik yuz berdi. Qaytadan urinib ko‘ring."
+
+msgid "Too many questions. Please try again in a few minutes."
+msgstr "Savollar juda ko‘p. Bir necha daqiqadan so‘ng qayta urinib ko‘ring."
+
+msgid "Invalid request."
+msgstr "Noto‘g‘ri so‘rov."
+
+msgid "Please type a question."
+msgstr "Iltimos, savol yozing."
+
+msgid "The AI assistant is not available right now. Please try again later."
+msgstr "AI yordamchi hozircha ishlamayapti. Keyinroq urinib ko‘ring."
+
 msgid "Navigation"
 msgstr "Navigatsiya"
 
@@ -267,9 +322,6 @@ msgstr "Sovg‘a so‘rovi rad etildi. Tangalar qaytarildi."
 
 msgid "You do not have permission to view prize redemptions."
 msgstr "Sovg‘a almashtirishlarini ko‘rish uchun ruxsatingiz yo‘q."
-
-msgid "Invalid request."
-msgstr "Noto‘g‘ri so‘rov."
 
 msgid "Notification not found."
 msgstr "Bildirishnoma topilmadi."
@@ -817,9 +869,6 @@ msgstr "Yaratilmoqda..."
 
 msgid "Could not generate code."
 msgstr "Kodni yaratib bo‘lmadi."
-
-msgid "Close"
-msgstr "Yopish"
 
 msgid "Compare each month with the previous month."
 msgstr "Har bir oyni oldingi oy bilan solishtiring."
