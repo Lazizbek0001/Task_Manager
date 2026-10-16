@@ -70,6 +70,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 "home.context_processors.coin_balance",
                 "home.context_processors.role_flags",
+                "home.context_processors.deadline_reminder",
                 "notifications.context_processors.notification_count",
             ],
         },

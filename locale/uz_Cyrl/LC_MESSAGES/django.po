@@ -1695,6 +1695,19 @@ msgstr "Паролни кўрсатиш"
 msgid "Hide password"
 msgstr "Паролни яшириш"
 
+msgid "Reminder!"
+msgstr "Эслатма!"
+
+msgid ""
+"You have tasks whose deadline ends within the next 10 days. Don't forget to "
+"complete them on time."
+msgstr ""
+"Сизда яқин 10 кун ичида муддати тугайдиган топшириқлар мавжуд. Уларни ўз "
+"вақтида якунлашни унутманг."
+
+msgid "Open task"
+msgstr "Вазифани очиш"
+
 msgid "Active prize"
 msgstr "Фаол совға"
 

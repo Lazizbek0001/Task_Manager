@@ -1,0 +1,171 @@
+{% load i18n %}
+<div class="reminder-backdrop" id="deadlineReminder">
+    <section class="reminder" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" aria-describedby="reminderText">
+        <header class="reminder-head">
+            <div>
+                <h2 id="reminderTitle">{% translate "Reminder!" %}</h2>
+                <p id="reminderText">{% translate "You have tasks whose deadline ends within the next 10 days. Don't forget to complete them on time." %}</p>
+            </div>
+            <button type="button" class="reminder-close" data-reminder-close aria-label="{% translate 'Close' %}">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </header>
+
+        <div class="reminder-list">
+            {% for item in deadline_reminder %}
+            <div class="reminder-item">
+                <div class="reminder-item-body">
+                    <strong>#{{ item.task.id }}</strong>
+                    <span class="reminder-date">{{ item.task.created|date:"d.m.Y" }}</span>
+                    <p>{{ item.task.title }}</p>
+                    {% if item.days_left < 0 %}
+                        <span class="reminder-tag is-danger">{% translate "Overdue, days:" %} {{ item.overdue_days }}</span>
+                    {% elif item.days_left == 0 %}
+                        <span class="reminder-tag is-warning">{% translate "Due today" %}</span>
+                    {% else %}
+                        <span class="reminder-tag">{% translate "Days left:" %} {{ item.days_left }}</span>
+                    {% endif %}
+                </div>
+                <a href="{{ item.url }}" class="reminder-open" aria-label="{% translate 'Open task' %}" title="{% translate 'Open task' %}">
+                    <i class="fa-solid fa-eye"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <footer class="reminder-foot">
+            <a href="{% url 'user_tasks' %}" class="btn-liquid">{% translate "View all" %}</a>
+        </footer>
+    </section>
+</div>
+
+<style>
+    .reminder-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(0, 0, 0, .6);
+    }
+
+    .reminder-backdrop[hidden] { display: none; }
+
+    .reminder {
+        width: min(560px, 100%);
+        max-height: calc(100vh - 2rem);
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--surface-strong);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .reminder-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem 1.25rem 1.1rem;
+        background: linear-gradient(135deg, #7c3aed, var(--accent));
+        color: #fff;
+    }
+
+    .reminder-head h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .reminder-head p { margin: .4rem 0 0; font-size: .85rem; line-height: 1.5; color: rgba(255, 255, 255, .9); }
+
+    .reminder-close {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: #fff;
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+
+    .reminder-close:hover,
+    .reminder-close:focus-visible { background: rgba(255, 255, 255, .15); }
+
+    .reminder-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+    .reminder-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: .9rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .reminder-item-body { flex: 1; min-width: 0; display: grid; gap: .2rem; justify-items: start; }
+    .reminder-item-body strong { font-size: .9rem; font-weight: 600; }
+    .reminder-date { color: var(--muted-2); font-size: .74rem; }
+    .reminder-item-body p { margin: .1rem 0 .2rem; font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+    .reminder-tag {
+        padding: .1rem .55rem;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, .12);
+        color: #6ee7b7;
+        font-size: .72rem;
+        font-weight: 500;
+    }
+
+    .reminder-tag.is-warning { background: rgba(245, 158, 11, .14); color: #fcd34d; }
+    .reminder-tag.is-danger { background: rgba(244, 63, 94, .14); color: #fda4af; }
+
+    .reminder-open {
+        flex: 0 0 auto;
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        color: var(--accent-hover);
+        transition: background .15s ease;
+    }
+
+    .reminder-open:hover,
+    .reminder-open:focus-visible { background: var(--hover); }
+
+    .reminder-foot { padding: 1rem 1.25rem 1.25rem; }
+    .reminder-foot .btn-liquid { width: 100%; min-height: 42px; border-radius: 999px; }
+</style>
+
+<script>
+    (function () {
+        const backdrop = document.getElementById('deadlineReminder');
+        if (!backdrop) return;
+
+        const previous = document.activeElement;
+        document.body.classList.add('sidebar-locked');
+
+        function close() {
+            backdrop.hidden = true;
+            document.body.classList.remove('sidebar-locked');
+            document.removeEventListener('keydown', onKey);
+            if (previous && previous.focus) previous.focus();
+        }
+
+        function onKey(event) {
+            if (event.key === 'Escape') close();
+        }
+
+        backdrop.querySelector('[data-reminder-close]').addEventListener('click', close);
+        backdrop.addEventListener('click', function (event) {
+            if (event.target === backdrop) close();
+        });
+        document.addEventListener('keydown', onKey);
+        backdrop.querySelector('.reminder-foot .btn-liquid').focus();
+    })();
+</script>

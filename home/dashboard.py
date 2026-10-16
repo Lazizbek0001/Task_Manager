@@ -141,3 +141,33 @@ def build_home_dashboard(request, profile, scope):
     data["overdue_total"] = summary.get("overdue", 0)
     data["on_time"] = summary.get("on_time", 0)
     return data
+
+
+REMINDER_WINDOW_DAYS = 10
+REMINDER_LIST_SIZE = 10
+
+
+def deadline_reminders(profile):
+    """Active tasks of the profile that are overdue or due within the reminder window."""
+    today = timezone.localdate()
+    assignments = (
+        TaskAssignment.objects
+        .filter(profile=profile, task__status__in=["new", "in_progress"])
+        .exclude(status="done")
+        .annotate(end_date=Coalesce("task__extended_date", "task__due_date"))
+        .filter(end_date__lte=today + timedelta(days=REMINDER_WINDOW_DAYS))
+        .select_related("task")
+        .order_by("end_date")[:REMINDER_LIST_SIZE]
+    )
+
+    items = []
+    for assignment in assignments:
+        days_left = (assignment.end_date - today).days
+        items.append({
+            "task": assignment.task,
+            "end_date": assignment.end_date,
+            "days_left": days_left,
+            "overdue_days": -days_left,
+            "url": reverse("user_task_detail", args=[assignment.task_id]),
+        })
+    return items

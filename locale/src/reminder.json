@@ -1,0 +1,6 @@
+{
+  "Reminder!": {"uz": "Eslatma!", "ru": "Напоминание!", "js": false},
+  "You have tasks whose deadline ends within the next 10 days. Don't forget to complete them on time.": {"uz": "Sizda yaqin 10 kun ichida muddati tugaydigan topshiriqlar mavjud. Ularni o‘z vaqtida yakunlashni unutmang.", "ru": "У вас есть задачи, срок которых истекает в ближайшие 10 дней. Не забудьте выполнить их вовремя.", "js": false},
+  "Close": {"uz": "Yopish", "ru": "Закрыть", "js": false},
+  "Open task": {"uz": "Vazifani ochish", "ru": "Открыть задачу", "js": false}
+}

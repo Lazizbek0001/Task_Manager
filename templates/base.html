@@ -337,6 +337,10 @@
     </div>
 </div>
 
+{% if deadline_reminder %}
+    {% include "includes/deadline_reminder.html" %}
+{% endif %}
+
 <script src="{% static 'js/base.js' %}"></script>
 
 {% block extra_js %}{% endblock %}

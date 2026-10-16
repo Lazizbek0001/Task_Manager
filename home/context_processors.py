@@ -74,3 +74,36 @@ def role_flags(request):
         "can_see_notifications": is_authenticated,
         "can_see_telegram": is_authenticated and not is_superuser,
     }
+
+
+REMINDER_SESSION_KEY = "deadline_reminder_shown"
+
+
+def deadline_reminder(request):
+    """Shows the deadline reminder once per login session."""
+    user = getattr(request, "user", None)
+    if not user or not user.is_authenticated or user.is_superuser:
+        return {}
+
+    if request.path.startswith("/admin/"):
+        return {}
+
+    session = getattr(request, "session", None)
+    if session is None or session.get(REMINDER_SESSION_KEY):
+        return {}
+
+    profile = getattr(user, "profile", None)
+    if not profile:
+        return {}
+
+    from home.dashboard import REMINDER_WINDOW_DAYS, deadline_reminders
+
+    items = deadline_reminders(profile)
+    session[REMINDER_SESSION_KEY] = True
+    if not items:
+        return {}
+
+    return {
+        "deadline_reminder": items,
+        "deadline_reminder_days": REMINDER_WINDOW_DAYS,
+    }

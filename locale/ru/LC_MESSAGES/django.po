@@ -1701,6 +1701,19 @@ msgstr "Показать пароль"
 msgid "Hide password"
 msgstr "Скрыть пароль"
 
+msgid "Reminder!"
+msgstr "Напоминание!"
+
+msgid ""
+"You have tasks whose deadline ends within the next 10 days. Don't forget to "
+"complete them on time."
+msgstr ""
+"У вас есть задачи, срок которых истекает в ближайшие 10 дней. Не забудьте "
+"выполнить их вовремя."
+
+msgid "Open task"
+msgstr "Открыть задачу"
+
 msgid "Active prize"
 msgstr "Активный приз"
 

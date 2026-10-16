@@ -1700,6 +1700,19 @@ msgstr "Parolni ko‘rsatish"
 msgid "Hide password"
 msgstr "Parolni yashirish"
 
+msgid "Reminder!"
+msgstr "Eslatma!"
+
+msgid ""
+"You have tasks whose deadline ends within the next 10 days. Don't forget to "
+"complete them on time."
+msgstr ""
+"Sizda yaqin 10 kun ichida muddati tugaydigan topshiriqlar mavjud. Ularni o‘z"
+" vaqtida yakunlashni unutmang."
+
+msgid "Open task"
+msgstr "Vazifani ochish"
+
 msgid "Active prize"
 msgstr "Faol sovg‘a"
 
