@@ -18,11 +18,12 @@
 
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="{% if not user.is_authenticated %}is-guest{% endif %}">
 
 <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
 
 <div class="app-shell">
+    {% if user.is_authenticated %}
     <aside class="sidebar" id="sidebar" aria-label="{% translate 'Navigation' %}">
         <div class="sidebar-inner">
             <a href="{% url 'home' %}" class="brand" aria-label="Task Manager home">
@@ -138,9 +139,11 @@
             {% endif %}
         </div>
     </aside>
+    {% endif %}
 
     <div class="main-wrap" id="mainWrap">
         <header class="topbar" id="topbar">
+            {% if user.is_authenticated %}
             <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="{% translate 'Open menu' %}" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
@@ -148,6 +151,15 @@
             <button class="icon-btn collapse-btn" id="collapseBtn" type="button" aria-label="{% translate 'Collapse sidebar' %}">
                 <i class="fa-solid fa-table-columns"></i>
             </button>
+            {% else %}
+            <a href="{% url 'home' %}" class="brand brand-inline" aria-label="Task Manager home">
+                <span class="brand-icon"><i class="fa-solid fa-layer-group"></i></span>
+                <span class="brand-text">
+                    <span class="brand-title">W-coin 2.0</span>
+                    <span class="brand-subtitle">{% translate "Organization workflow" %}</span>
+                </span>
+            </a>
+            {% endif %}
 
             <div class="topbar-title">
                 <div class="topbar-kicker">{% translate "Welcome back" %}</div>

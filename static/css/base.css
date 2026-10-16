@@ -137,6 +137,12 @@ h6,
     font-size: .85rem;
 }
 
+.brand-inline {
+    min-height: auto;
+    padding: 0;
+    margin-right: .5rem;
+}
+
 .brand-text {
     display: flex;
     flex-direction: column;
@@ -275,6 +281,10 @@ h6,
 }
 
 
+body.is-guest .main-wrap {
+    margin-left: 0;
+}
+
 /* =========================
    TOPBAR
 ========================= */
@@ -297,6 +307,10 @@ h6,
     transition: left .2s ease;
 }
 
+
+body.is-guest .topbar {
+    left: 0;
+}
 
 .icon-btn {
     position: relative;
@@ -949,5 +963,12 @@ h6,
     .lang-switch button {
         min-width: 26px;
         padding: 0 .25rem;
+    }
+}
+
+@media (max-width: 760px) {
+    body.is-guest .topbar-title,
+    body.is-guest .brand-subtitle {
+        display: none;
     }
 }
