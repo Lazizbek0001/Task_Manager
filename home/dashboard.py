@@ -8,15 +8,21 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from notifications.models import Notification
+from taskapp.deadlines import ACTIVE_TASK_STATUSES, OPEN_TASK_STATUSES, due_q
 from taskapp.models import Task, TaskAssignment
 
 
-ACTIVE_TASK_STATUSES = ["new", "in_progress", "review"]
 DEADLINE_LIST_SIZE = 6
 
 
-def _card(key, label, value, url, tone=""):
-    return {"key": key, "label": label, "value": value, "url": url, "tone": tone}
+def _card(key, label, value, url, tone="", hidden=False):
+    """One counter. `hidden` cards are off until the user enables them in settings."""
+    return {"key": key, "label": label, "value": value, "url": url, "tone": tone, "hidden": hidden}
+
+
+def _with_query(url, **params):
+    query = "&".join(f"{key}={value}" for key, value in params.items() if value)
+    return f"{url}?{query}" if query else url
 
 
 def _incoming(profile, today):
@@ -27,17 +33,18 @@ def _incoming(profile, today):
         .filter(profile=profile)
         .annotate(end_date=Coalesce("task__extended_date", "task__due_date"))
     )
-    open_assignments = assignments.filter(task__status__in=["new", "in_progress"]).exclude(status="done")
+    open_assignments = assignments.filter(task__status__in=OPEN_TASK_STATUSES).exclude(status="done")
 
     counts = open_assignments.aggregate(
         assigned=Count("id", filter=Q(status="assigned")),
         accepted=Count("id", filter=Q(status="accepted")),
         in_progress=Count("id", filter=Q(status="in_progress")),
-        overdue=Count("id", filter=Q(end_date__lt=today)),
-        due_today=Count("id", filter=Q(end_date=today)),
-        due_1=Count("id", filter=Q(end_date=today + timedelta(days=1))),
-        due_2=Count("id", filter=Q(end_date=today + timedelta(days=2))),
-        due_3=Count("id", filter=Q(end_date=today + timedelta(days=3))),
+        overdue=Count("id", filter=due_q("overdue", today)),
+        due_today=Count("id", filter=due_q("today", today)),
+        due_1=Count("id", filter=due_q("1", today)),
+        due_2=Count("id", filter=due_q("2", today)),
+        due_3=Count("id", filter=due_q("3", today)),
+        due_10=Count("id", filter=due_q("10", today)),
         on_time=Count("id", filter=Q(end_date__gte=today) | Q(end_date__isnull=True)),
     )
     on_review = assignments.filter(Q(status="done") | Q(task__status="review")).exclude(
@@ -46,18 +53,19 @@ def _incoming(profile, today):
     completed = assignments.filter(task__status="completed").count()
     leading = Task.objects.filter(task_leader=profile, status__in=ACTIVE_TASK_STATUSES).count()
 
-    def url(status=""):
-        return f"{my_tasks_url}?status={status}" if status else my_tasks_url
+    def url(status="", due=""):
+        return _with_query(my_tasks_url, status=status, due=due)
 
     cards = [
         _card("new", _("New"), counts["assigned"], url("assigned")),
         _card("accepted", _("Accepted"), counts["accepted"], url("accepted")),
         _card("in-progress", _("In Progress"), counts["in_progress"], url("in_progress")),
-        _card("overdue", _("Overdue"), counts["overdue"], url(), "danger"),
-        _card("due-today", _("Due today"), counts["due_today"], url(), "warning"),
-        _card("due-in-1-day", _("Due in 1 day"), counts["due_1"], url()),
-        _card("due-in-2-days", _("Due in 2 days"), counts["due_2"], url()),
-        _card("due-in-3-days", _("Due in 3 days"), counts["due_3"], url()),
+        _card("overdue", _("Overdue"), counts["overdue"], url(due="overdue"), "danger"),
+        _card("due-today", _("Due today"), counts["due_today"], url(due="today"), "warning"),
+        _card("due-in-1-day", _("Due in 1 day"), counts["due_1"], url(due="1")),
+        _card("due-in-2-days", _("Due in 2 days"), counts["due_2"], url(due="2")),
+        _card("due-in-3-days", _("Due in 3 days"), counts["due_3"], url(due="3")),
+        _card("due-within-10-days", _("Due within 10 days"), counts["due_10"], url(due="10"), hidden=True),
         _card("on-review", _("On review"), on_review, url("done")),
         _card("completed", _("Completed"), completed, url()),
         _card("leading-tasks", _("Leading tasks"), leading, url()),
@@ -97,26 +105,28 @@ def _managed(scope_tasks, today):
         new=Count("id", filter=Q(status="new")),
         in_progress=Count("id", filter=Q(status="in_progress")),
         review=Count("id", filter=Q(status="review")),
-        overdue=Count("id", filter=Q(status__in=["new", "in_progress"], end_date__lt=today)),
+        overdue=Count("id", filter=Q(status__in=OPEN_TASK_STATUSES) & due_q("overdue", today)),
+        due_10=Count("id", filter=Q(status__in=OPEN_TASK_STATUSES) & due_q("10", today)),
         completed=Count("id", filter=Q(status="completed")),
         cancelled=Count("id", filter=Q(status="cancelled")),
-        no_deadline=Count("id", filter=Q(status__in=ACTIVE_TASK_STATUSES, end_date__isnull=True)),
-        on_time=Count("id", filter=Q(status__in=["new", "in_progress"]) & (Q(end_date__gte=today) | Q(end_date__isnull=True))),
+        no_deadline=Count("id", filter=Q(status__in=ACTIVE_TASK_STATUSES) & due_q("none", today)),
+        on_time=Count("id", filter=Q(status__in=OPEN_TASK_STATUSES) & (Q(end_date__gte=today) | Q(end_date__isnull=True))),
     )
 
-    def url(status=""):
-        return f"{task_list_url}?status={status}" if status else task_list_url
+    def url(status="", due=""):
+        return _with_query(task_list_url, status=status, due=due)
 
     return {
         "cards": [
             _card("all-tasks", _("All tasks"), counts["total"], url()),
             _card("new", _("New"), counts["new"], url("new")),
             _card("in-progress", _("In Progress"), counts["in_progress"], url("in_progress")),
-            _card("overdue", _("Overdue"), counts["overdue"], url(), "danger"),
+            _card("overdue", _("Overdue"), counts["overdue"], url(due="overdue"), "danger"),
             _card("awaiting-review", _("Awaiting review"), counts["review"], reverse("task_review_list"), "warning"),
             _card("completed", _("Completed"), counts["completed"], url("completed")),
             _card("cancelled", _("Cancelled"), counts["cancelled"], url("cancelled")),
-            _card("without-deadline", _("Without deadline"), counts["no_deadline"], url()),
+            _card("without-deadline", _("Without deadline"), counts["no_deadline"], url(due="none")),
+            _card("due-within-10-days", _("Due within 10 days"), counts["due_10"], url(due="10"), hidden=True),
         ],
         "overdue": counts["overdue"],
         "on_time": counts["on_time"],
@@ -152,7 +162,7 @@ def deadline_reminders(profile):
     today = timezone.localdate()
     assignments = (
         TaskAssignment.objects
-        .filter(profile=profile, task__status__in=["new", "in_progress"])
+        .filter(profile=profile, task__status__in=OPEN_TASK_STATUSES)
         .exclude(status="done")
         .annotate(end_date=Coalesce("task__extended_date", "task__due_date"))
         .filter(end_date__lte=today + timedelta(days=REMINDER_WINDOW_DAYS))

@@ -160,8 +160,6 @@
 
     .hd-section-title { display: flex; align-items: center; gap: .35rem; }
 
-    .hd-settings { position: relative; }
-
     .hd-gear {
         width: 30px;
         height: 30px;
@@ -182,54 +180,140 @@
     .hd-gear[aria-expanded="true"] i { transform: rotate(60deg); }
     .hd-gear i { transition: transform .3s ease; }
 
-    .hd-settings-menu {
-        position: absolute;
-        top: calc(100% + 6px);
-        left: 0;
-        z-index: 40;
-        width: 250px;
-        max-height: 360px;
-        overflow-y: auto;
-        padding: .4rem;
-        border: 1px solid var(--border-strong);
-        border-radius: var(--radius-md);
+    .hd-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: flex;
+        justify-content: flex-end;
+        background: rgba(0, 0, 0, .55);
+    }
+
+    .hd-drawer-backdrop[hidden] { display: none; }
+
+    .hd-drawer {
+        width: min(380px, 100%);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--border-strong);
         background: var(--surface-strong);
         box-shadow: var(--shadow);
+        animation: hd-drawer-in .2s ease-out;
     }
 
-    .hd-settings-menu p {
-        margin: 0;
-        padding: .4rem .5rem .5rem;
-        color: var(--muted-2);
-        font-size: .72rem;
-        text-transform: uppercase;
-        letter-spacing: .04em;
+    @keyframes hd-drawer-in {
+        from { transform: translateX(24px); opacity: 0; }
+        to { transform: none; opacity: 1; }
     }
 
-    .hd-settings-menu label {
+    .hd-drawer-head {
         display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.1rem;
+        background: linear-gradient(135deg, #7c3aed, var(--accent));
+        color: #fff;
+    }
+
+    .hd-drawer-head h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .hd-drawer-head p { margin: .15rem 0 0; font-size: .78rem; color: rgba(255, 255, 255, .85); }
+
+    .hd-drawer-close {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
         align-items: center;
-        gap: .6rem;
-        padding: .4rem .5rem;
+        justify-content: center;
+        border: 0;
         border-radius: var(--radius-sm);
-        font-size: .85rem;
+        background: transparent;
+        color: #fff;
+        font-size: 1.1rem;
         cursor: pointer;
     }
 
-    .hd-settings-menu label:hover { background: var(--hover); }
-    .hd-settings-menu input { width: 15px; height: 15px; accent-color: var(--accent); }
+    .hd-drawer-close:hover,
+    .hd-drawer-close:focus-visible { background: rgba(255, 255, 255, .15); }
 
-    .hd-settings-reset {
-        width: 100%;
-        margin-top: .3rem;
-        padding: .45rem .5rem;
-        border: 0;
-        border-top: 1px solid var(--border);
-        background: transparent;
-        color: var(--accent-hover);
-        font-size: .82rem;
-        text-align: left;
+    .hd-drawer-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        display: grid;
+        align-content: start;
+        gap: .55rem;
+        padding: 1rem 1.1rem;
+    }
+
+    .hd-drawer-label {
+        margin: 0 0 .1rem;
+        color: var(--muted-2);
+        font-size: .75rem;
+    }
+
+    .hd-toggle {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .3rem;
+        padding: .85rem 2rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--bg-2);
+        color: var(--muted-2);
+        text-align: center;
         cursor: pointer;
+        transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+
+    .hd-toggle strong {
+        font-family: "Inter Tight", Inter, sans-serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--muted);
+    }
+
+    .hd-toggle span { font-size: .8rem; }
+
+    .hd-toggle i {
+        position: absolute;
+        top: .55rem;
+        right: .6rem;
+        width: 18px;
+        height: 18px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: .6rem;
+    }
+
+    .hd-toggle:hover { border-color: var(--border-strong); }
+
+    .hd-toggle[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: rgba(109, 114, 246, .08);
+    }
+
+    .hd-toggle[aria-pressed="true"] strong { color: var(--text); }
+    .hd-toggle[aria-pressed="true"] span { color: var(--accent-hover); }
+    .hd-toggle[aria-pressed="true"] i { display: inline-flex; }
+
+    .hd-toggle.is-danger[aria-pressed="true"] strong,
+    .hd-toggle.is-danger[aria-pressed="true"] span { color: #fb7185; }
+
+    .hd-drawer-foot {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .6rem;
+        padding: .9rem 1.1rem 1.1rem;
+        border-top: 1px solid var(--border);
     }
 
     .hd-card[hidden] { display: none; }
@@ -380,20 +464,31 @@
         const PREFIX = 'hdHiddenCards:';
 
         function readHidden(id) {
-            try { return JSON.parse(localStorage.getItem(PREFIX + id)) || []; } catch (e) { return []; }
+            try {
+                const raw = localStorage.getItem(PREFIX + id);
+                return raw === null ? null : JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
         }
 
         function writeHidden(id, keys) {
-            try { localStorage.setItem(PREFIX + id, JSON.stringify(keys)); } catch (e) { /* storage unavailable */ }
+            try {
+                if (keys === null) localStorage.removeItem(PREFIX + id);
+                else localStorage.setItem(PREFIX + id, JSON.stringify(keys));
+            } catch (e) { /* storage unavailable */ }
         }
 
         document.querySelectorAll('[data-hd-section]').forEach(function (section) {
             const id = section.dataset.hdSection;
             const gear = section.querySelector('[data-hd-gear]');
-            const menu = section.querySelector('[data-hd-menu]');
-            const boxes = menu.querySelectorAll('input[type="checkbox"]');
+            const drawer = section.querySelector('[data-hd-drawer]');
+            const toggles = drawer.querySelectorAll('[data-hd-toggle]');
             const cards = section.querySelectorAll('[data-hd-card]');
             const empty = section.querySelector('.hd-grid-empty');
+            const defaults = Array.prototype.filter.call(cards, function (card) {
+                return card.hasAttribute('data-default-hidden');
+            }).map(function (card) { return card.dataset.hdCard; });
 
             function apply(hidden) {
                 let visible = 0;
@@ -401,44 +496,64 @@
                     card.hidden = hidden.indexOf(card.dataset.hdCard) !== -1;
                     if (!card.hidden) visible += 1;
                 });
-                boxes.forEach(function (box) { box.checked = hidden.indexOf(box.value) === -1; });
+                toggles.forEach(function (toggle) {
+                    toggle.setAttribute('aria-pressed', hidden.indexOf(toggle.dataset.hdToggle) === -1 ? 'true' : 'false');
+                });
                 empty.hidden = visible > 0;
             }
 
-            function setOpen(open) {
-                menu.hidden = !open;
-                gear.setAttribute('aria-expanded', open ? 'true' : 'false');
+            function currentHidden() {
+                return Array.prototype.filter.call(toggles, function (t) {
+                    return t.getAttribute('aria-pressed') !== 'true';
+                }).map(function (t) { return t.dataset.hdToggle; });
             }
 
-            apply(readHidden(id));
+            function onKey(event) {
+                if (event.key === 'Escape') close();
+            }
 
-            gear.addEventListener('click', function (event) {
-                event.stopPropagation();
-                setOpen(menu.hidden);
+            function open() {
+                drawer.hidden = false;
+                gear.setAttribute('aria-expanded', 'true');
+                document.body.classList.add('sidebar-locked');
+                document.addEventListener('keydown', onKey);
+                drawer.querySelector('[data-hd-close]').focus();
+            }
+
+            function close() {
+                drawer.hidden = true;
+                gear.setAttribute('aria-expanded', 'false');
+                document.body.classList.remove('sidebar-locked');
+                document.removeEventListener('keydown', onKey);
+                gear.focus();
+            }
+
+            const stored = readHidden(id);
+            apply(stored === null ? defaults : stored);
+
+            gear.addEventListener('click', open);
+            drawer.querySelector('[data-hd-close]').addEventListener('click', close);
+            drawer.addEventListener('click', function (event) {
+                if (event.target === drawer) close();
             });
 
-            menu.addEventListener('click', function (event) { event.stopPropagation(); });
-
-            boxes.forEach(function (box) {
-                box.addEventListener('change', function () {
-                    const hidden = Array.prototype.filter.call(boxes, function (b) { return !b.checked; })
-                        .map(function (b) { return b.value; });
+            toggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function () {
+                    toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+                    const hidden = currentHidden();
                     writeHidden(id, hidden);
                     apply(hidden);
                 });
             });
 
-            menu.querySelector('[data-hd-reset]').addEventListener('click', function () {
+            drawer.querySelector('[data-hd-all]').addEventListener('click', function () {
                 writeHidden(id, []);
                 apply([]);
             });
 
-            document.addEventListener('click', function () { setOpen(false); });
-            document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape' && !menu.hidden) {
-                    setOpen(false);
-                    gear.focus();
-                }
+            drawer.querySelector('[data-hd-reset]').addEventListener('click', function () {
+                writeHidden(id, null);
+                apply(defaults);
             });
         });
     })();

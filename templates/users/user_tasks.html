@@ -62,7 +62,7 @@
                     </div>
                 </div>
 
-                <div class="panel-filters">
+                <div class="panel-filters panel-filters-4">
                     <input
                         id="assignmentSearchInput"
                         type="text"
@@ -76,6 +76,17 @@
                         <option value="accepted">{% translate "Accepted" %}</option>
                         <option value="in_progress">{% translate "In Progress" %}</option>
                         <option value="done">{% translate "Done" %}</option>
+                    </select>
+
+                    <select id="assignmentDueFilter" class="input-liquid" aria-label="{% translate 'Deadline' %}">
+                        <option value="">{% translate "All deadlines" %}</option>
+                        <option value="overdue">{% translate "Overdue" %}</option>
+                        <option value="today">{% translate "Due today" %}</option>
+                        <option value="1">{% translate "Due in 1 day" %}</option>
+                        <option value="2">{% translate "Due in 2 days" %}</option>
+                        <option value="3">{% translate "Due in 3 days" %}</option>
+                        <option value="10">{% translate "Due within 10 days" %}</option>
+                        <option value="none">{% translate "Without deadline" %}</option>
                     </select>
 
                     <select id="assignmentPerPageSelect" class="input-liquid">

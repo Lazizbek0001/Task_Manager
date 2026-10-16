@@ -47,7 +47,7 @@
 
 .task-filter-grid {
     display: grid;
-    grid-template-columns: minmax(250px, 2fr) repeat(5, minmax(145px, 1fr));
+    grid-template-columns: minmax(230px, 2fr) repeat(6, minmax(135px, 1fr));
     gap: 1rem;
     align-items: end;
 }

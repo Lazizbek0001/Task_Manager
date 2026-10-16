@@ -94,6 +94,20 @@
             </div>
 
             <div>
+                <label class="filter-label">{% translate "Deadline" %}</label>
+                <select id="dueFilter" class="input-liquid">
+                    <option value="">{% translate "All deadlines" %}</option>
+                    <option value="overdue">{% translate "Overdue" %}</option>
+                    <option value="today">{% translate "Due today" %}</option>
+                    <option value="1">{% translate "Due in 1 day" %}</option>
+                    <option value="2">{% translate "Due in 2 days" %}</option>
+                    <option value="3">{% translate "Due in 3 days" %}</option>
+                    <option value="10">{% translate "Due within 10 days" %}</option>
+                    <option value="none">{% translate "Without deadline" %}</option>
+                </select>
+            </div>
+
+            <div>
                 <label class="filter-label">{% translate "Per page" %}</label>
                 <select id="perPageSelect" class="input-liquid">
                     <option value="5">5</option>

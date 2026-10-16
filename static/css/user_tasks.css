@@ -142,6 +142,10 @@
     margin-top: 1rem;
 }
 
+.panel-filters-4 {
+    grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(140px, .75fr));
+}
+
 .task-feed {
     display: flex;
     flex-direction: column;

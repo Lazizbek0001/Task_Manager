@@ -18,6 +18,7 @@ const organizationFilter = document.getElementById("organizationFilter");
 const branchFilter = document.getElementById("branchFilter");
 const statusFilter = document.getElementById("statusFilter");
 const priorityFilter = document.getElementById("priorityFilter");
+const dueFilter = document.getElementById("dueFilter");
 const perPageSelect = document.getElementById("perPageSelect");
 
 const refreshBtn = document.getElementById("refreshBtn");
@@ -107,6 +108,10 @@ function buildTasksUrl(page = 1) {
 
     if (statusFilter.value) {
         params.set("status", statusFilter.value);
+    }
+
+    if (dueFilter && dueFilter.value) {
+        params.set("due", dueFilter.value);
     }
 
     if (priorityFilter.value) {
@@ -652,6 +657,10 @@ if (statusFilter) {
     statusFilter.addEventListener("change", () => loadTasks(1));
 }
 
+if (dueFilter) {
+    dueFilter.addEventListener("change", () => loadTasks(1));
+}
+
 if (priorityFilter) {
     priorityFilter.addEventListener("change", () => loadTasks(1));
 }
@@ -678,8 +687,8 @@ window.addEventListener("resize", function () {
     renderPageNumbers();
 });
 
-function applyStatusFromUrl(select) {
-    const status = new URLSearchParams(window.location.search).get("status");
+function applyStatusFromUrl(select, param = "status") {
+    const status = new URLSearchParams(window.location.search).get(param);
     if (select && status && select.querySelector(`option[value="${CSS.escape(status)}"]`)) {
         select.value = status;
     }
@@ -687,5 +696,6 @@ function applyStatusFromUrl(select) {
 
 document.addEventListener("DOMContentLoaded", function () {
     applyStatusFromUrl(statusFilter);
+    applyStatusFromUrl(dueFilter, "due");
     loadTasks(1);
 });

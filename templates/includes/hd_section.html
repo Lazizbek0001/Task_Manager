@@ -3,32 +3,54 @@
     <div class="hd-section-head">
         <div class="hd-section-title">
             <h2>{{ title }}</h2>
-            <div class="hd-settings">
-                <button type="button" class="hd-gear" data-hd-gear aria-haspopup="true" aria-expanded="false"
-                        aria-label="{% translate 'Choose counters' %}" title="{% translate 'Choose counters' %}">
-                    <i class="fa-solid fa-gear"></i>
-                </button>
-                <div class="hd-settings-menu" data-hd-menu hidden>
-                    <p>{% translate "Show counters" %}</p>
-                    {% for card in cards %}
-                    <label>
-                        <input type="checkbox" value="{{ card.key }}" checked>
-                        <span>{{ card.label }}</span>
-                    </label>
-                    {% endfor %}
-                    <button type="button" class="hd-settings-reset" data-hd-reset>{% translate "Show all" %}</button>
-                </div>
-            </div>
+            <button type="button" class="hd-gear" data-hd-gear aria-haspopup="dialog" aria-expanded="false"
+                    aria-controls="hdDrawer-{{ section_id }}"
+                    aria-label="{% translate 'Choose counters' %}" title="{% translate 'Choose counters' %}">
+                <i class="fa-solid fa-gear"></i>
+            </button>
         </div>
         <a href="{{ list_url }}">{% translate "View all" %} <i class="fa-solid fa-arrow-right"></i></a>
     </div>
+
     <div class="hd-grid">
         {% for card in cards %}
-        <a href="{{ card.url }}" class="hd-card {% if card.tone and card.value %}is-{{ card.tone }}{% endif %}" data-hd-card="{{ card.key }}">
+        <a href="{{ card.url }}" class="hd-card {% if card.tone and card.value %}is-{{ card.tone }}{% endif %}"
+           data-hd-card="{{ card.key }}"{% if card.hidden %} data-default-hidden hidden{% endif %}>
             <strong>{{ card.value }}</strong>
             <span>{{ card.label }}</span>
         </a>
         {% endfor %}
         <p class="hd-grid-empty" hidden>{% translate "All counters are hidden. Use the gear to show them." %}</p>
+    </div>
+
+    <div class="hd-drawer-backdrop" data-hd-drawer hidden>
+        <aside class="hd-drawer" id="hdDrawer-{{ section_id }}" role="dialog" aria-modal="true" aria-labelledby="hdDrawerTitle-{{ section_id }}">
+            <header class="hd-drawer-head">
+                <div>
+                    <h3 id="hdDrawerTitle-{{ section_id }}">{% translate "Settings" %}</h3>
+                    <p>{{ title }}</p>
+                </div>
+                <button type="button" class="hd-drawer-close" data-hd-close aria-label="{% translate 'Close' %}">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+
+            <div class="hd-drawer-body">
+                <p class="hd-drawer-label">{% translate "Counters" %}</p>
+                {% for card in cards %}
+                <button type="button" class="hd-toggle {% if card.tone and card.value %}is-{{ card.tone }}{% endif %}"
+                        data-hd-toggle="{{ card.key }}" aria-pressed="{% if card.hidden %}false{% else %}true{% endif %}">
+                    <strong>{{ card.value }}</strong>
+                    <span>{{ card.label }}</span>
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                </button>
+                {% endfor %}
+            </div>
+
+            <footer class="hd-drawer-foot">
+                <button type="button" class="btn-soft" data-hd-reset>{% translate "Reset to default" %}</button>
+                <button type="button" class="btn-liquid" data-hd-all>{% translate "Show all" %}</button>
+            </footer>
+        </aside>
     </div>
 </section>

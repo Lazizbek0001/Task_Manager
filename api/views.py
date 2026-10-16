@@ -15,6 +15,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q, Count, Sum
 from django.utils import timezone
 from taskapp.models import Task, TaskAssignment
+from taskapp.deadlines import filter_assignments_by_due, filter_tasks_by_due
 from home.helpers import role_management
 
 from django.http import JsonResponse
@@ -202,6 +203,7 @@ def task_list_json(request):
     branch_id = request.GET.get("branch_id")
     status = request.GET.get("status", "").strip()
     priority = request.GET.get("priority", "").strip()
+    due = request.GET.get("due", "").strip()
     search = request.GET.get("search", "").strip()
 
     page_number = request.GET.get("page", 1)
@@ -258,6 +260,9 @@ def task_list_json(request):
 
     if priority:
         tasks = tasks.filter(priority=priority)
+
+    if due:
+        tasks = filter_tasks_by_due(tasks, due)
 
     if search:
         tasks = tasks.filter(
@@ -1371,6 +1376,10 @@ def user_task_assignments_json(request):
 
     if status:
         assignments = assignments.filter(status=status)
+
+    due = request.GET.get("due", "").strip()
+    if due:
+        assignments = filter_assignments_by_due(assignments, due)
 
     if search:
         assignments = assignments.filter(

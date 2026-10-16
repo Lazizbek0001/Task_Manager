@@ -992,6 +992,24 @@ msgstr "Показать задачи"
 msgid "Wed"
 msgstr "Ср"
 
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Counters"
+msgstr "Показатели"
+
+msgid "Reset to default"
+msgstr "По умолчанию"
+
+msgid "Deadline"
+msgstr "Срок"
+
+msgid "All deadlines"
+msgstr "Все сроки"
+
+msgid "Due within 10 days"
+msgstr "Срок в течение 10 дней"
+
 msgid "Choose counters"
 msgstr "Выбрать счётчики"
 

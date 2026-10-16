@@ -20,6 +20,7 @@ const assignmentNextBtn = document.getElementById("assignmentNextBtn");
 
 const assignmentSearchInput = document.getElementById("assignmentSearchInput");
 const assignmentStatusFilter = document.getElementById("assignmentStatusFilter");
+const assignmentDueFilter = document.getElementById("assignmentDueFilter");
 const assignmentPerPageSelect = document.getElementById("assignmentPerPageSelect");
 
 const leadingList = document.getElementById("leadingList");
@@ -87,6 +88,10 @@ function buildAssignmentUrl(page = 1) {
 
     if (assignmentStatusFilter.value) {
         params.set("status", assignmentStatusFilter.value);
+    }
+
+    if (assignmentDueFilter && assignmentDueFilter.value) {
+        params.set("due", assignmentDueFilter.value);
     }
 
     return `${assignmentJsonUrl}?${params.toString()}`;
@@ -466,6 +471,10 @@ if (assignmentSearchInput) {
     });
 }
 
+if (assignmentDueFilter) {
+    assignmentDueFilter.addEventListener("change", () => loadAssignments(1));
+}
+
 if (assignmentStatusFilter) {
     assignmentStatusFilter.addEventListener("change", () => loadAssignments(1));
 }
@@ -505,8 +514,8 @@ window.addEventListener("resize", function () {
     );
 });
 
-function applyStatusFromUrl(select) {
-    const status = new URLSearchParams(window.location.search).get("status");
+function applyStatusFromUrl(select, param = "status") {
+    const status = new URLSearchParams(window.location.search).get(param);
     if (select && status && select.querySelector(`option[value="${CSS.escape(status)}"]`)) {
         select.value = status;
     }
@@ -514,6 +523,7 @@ function applyStatusFromUrl(select) {
 
 document.addEventListener("DOMContentLoaded", function () {
     applyStatusFromUrl(assignmentStatusFilter);
+    applyStatusFromUrl(assignmentDueFilter, "due");
     loadAssignments(1);
     loadLeadingTasks(1);
 });

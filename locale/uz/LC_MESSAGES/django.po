@@ -990,6 +990,24 @@ msgstr "Vazifalarni ko‘rish"
 msgid "Wed"
 msgstr "Chor"
 
+msgid "Settings"
+msgstr "Sozlamalar"
+
+msgid "Counters"
+msgstr "Ko‘rsatkichlar"
+
+msgid "Reset to default"
+msgstr "Standartga qaytarish"
+
+msgid "Deadline"
+msgstr "Muddat"
+
+msgid "All deadlines"
+msgstr "Barcha muddatlar"
+
+msgid "Due within 10 days"
+msgstr "Ijro muddati 10 kun"
+
 msgid "Choose counters"
 msgstr "Hisoblagichlarni tanlash"
 

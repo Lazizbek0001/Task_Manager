@@ -1,0 +1,8 @@
+{
+  "Settings": {"uz": "Sozlamalar", "ru": "Настройки", "js": false},
+  "Counters": {"uz": "Ko‘rsatkichlar", "ru": "Показатели", "js": false},
+  "Reset to default": {"uz": "Standartga qaytarish", "ru": "По умолчанию", "js": false},
+  "Deadline": {"uz": "Muddat", "ru": "Срок", "js": false},
+  "All deadlines": {"uz": "Barcha muddatlar", "ru": "Все сроки", "js": false},
+  "Due within 10 days": {"uz": "Ijro muddati 10 kun", "ru": "Срок в течение 10 дней", "js": false}
+}
