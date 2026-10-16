@@ -18,4 +18,6 @@ def role_management(request):
         
     elif request.user.is_superuser:
         return True, True
-    
+
+    # Users without a profile (or with an unknown role) have no management access.
+    return False, False

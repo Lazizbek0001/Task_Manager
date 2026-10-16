@@ -17,6 +17,7 @@ from notifications.services import create_notification
 from organizations.models import Organization, Branch
 from profiles.models import Profile
 from taskapp.models import Task, TaskAssignment, TaskComment
+from taskapp.services.review import TaskReviewError, complete_task, reject_task_review
 # Create your views here.
 
 @login_required(login_url='login')
@@ -312,71 +313,10 @@ def task_complete(request, pk):
             "message": _("Only tasks in review can be completed."),
         }, status=400)
 
-    from home.rewards import award_coins
-
-    awarded = {
-        "leader": False,
-        "assignees": 0,
-    }
-
-    with transaction.atomic():
-        task.status = "completed"
-        task.completed_at = timezone.now()
-
-        if task.task_leader:
-            task.completed_by = task.task_leader
-
-        task.save(update_fields=[
-            "status",
-            "completed_at",
-            "completed_by",
-            "updated",
-        ])
-
-        if task.task_leader:
-            award_coins(
-                profile=task.task_leader,
-                amount=25,
-                reason="Task completed as leader",
-                task=task,
-            )
-
-            create_notification(
-                profile=task.task_leader,
-                title="Task completed as leader",
-                body=f'Task "{task.title}" passed review. You received 25 coins as the task leader.',
-                kind="task",
-            )
-
-            awarded["leader"] = True
-
-        done_assignments = (
-            task.assignments
-            .filter(status="done")
-            .select_related("profile", "profile__user")
-        )
-
-        if task.task_leader_id:
-            done_assignments = done_assignments.exclude(
-                profile_id=task.task_leader_id
-            )
-
-        for assignment in done_assignments:
-            award_coins(
-                profile=assignment.profile,
-                amount=20,
-                reason="Task completed as assignee",
-                task=task,
-            )
-
-            create_notification(
-                profile=assignment.profile,
-                title="Task completed",
-                body=f'Task "{task.title}" passed review. You received 20 coins.',
-                kind="task",
-            )
-
-            awarded["assignees"] += 1
+    try:
+        awarded = complete_task(task, actor=get_request_profile(request))
+    except TaskReviewError as error:
+        return JsonResponse({"success": False, "message": error.message}, status=error.status)
 
     return JsonResponse({
         "success": True,
@@ -442,75 +382,10 @@ def task_reject_review(request, pk):
 
     task = get_object_or_404(Task, pk=pk)
 
-    if task.status != "review":
-        return JsonResponse({
-            "success": False,
-            "message": _("Only tasks in review can be rejected."),
-        }, status=400)
-
-    comment_body = request.POST.get("comment", "").strip()
-
-    if not comment_body:
-        return JsonResponse({
-            "success": False,
-            "message": _("Reject comment is required."),
-        }, status=400)
-
-    with transaction.atomic():
-        update_data = {
-            "status": "in_progress",
-        }
-
-        task_field_names = [field.name for field in Task._meta.fields]
-
-        if "updated" in task_field_names:
-            update_data["updated"] = timezone.now()
-
-        Task.objects.filter(pk=task.pk).update(**update_data)
-
-        task.refresh_from_db()
-
-        assignment_field_names = [field.name for field in TaskAssignment._meta.fields]
-
-        if "status" in assignment_field_names:
-            TaskAssignment.objects.filter(
-                task=task,
-                status="done",
-            ).update(
-                status="in_progress",
-            )
-
-        comment_data = {
-            "task": task,
-            "body": f"Review rejected by admin:\n{comment_body}",
-        }
-
-        comment_field_names = [field.name for field in TaskComment._meta.fields]
-
-        if "by_admin" in comment_field_names:
-            comment_data["by_admin"] = True
-
-        if "author" in comment_field_names and user_profile:
-            comment_data["author"] = user_profile
-
-        if "kind" in comment_field_names:
-            comment_data["kind"] = "system"
-
-        TaskComment.objects.create(**comment_data)
-
-    assignments = (
-        TaskAssignment.objects
-        .filter(task=task)
-        .select_related("profile")
-    )
-
-    for assignment in assignments:
-        create_notification(
-            profile=assignment.profile,
-            title="Task review rejected",
-            body=f'Task "{task.title}" did not pass review and was moved back to in progress.',
-            kind="task",
-        )
+    try:
+        reject_task_review(task, actor=user_profile, comment=request.POST.get("comment", ""))
+    except TaskReviewError as error:
+        return JsonResponse({"success": False, "message": error.message}, status=error.status)
 
     return JsonResponse({
         "success": True,
