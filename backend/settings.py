@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'home', 'profiles', 'organizations','taskapp','api','notifications',
+    'home', 'profiles', 'organizations','taskapp','api','notifications', 'documents',
 ]
 
 MIDDLEWARE = [
@@ -72,6 +72,7 @@ TEMPLATES = [
                 "home.context_processors.role_flags",
                 "home.context_processors.deadline_reminder",
                 "notifications.context_processors.notification_count",
+                "documents.context_processors.edo_flags",
             ],
         },
     },
@@ -126,7 +127,7 @@ LOCALE_PATHS = [BASE_DIR / 'locale']
 
 LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Tashkent'
 
 USE_I18N = True
 
@@ -150,3 +151,16 @@ STATICFILES_DIRS = [
 TELEGRAM_BOT_TOKEN = "6134510543:AAHB4GTY-gLzDVgcOg_cLTuGtDWhfrLDjRE"
 SITE_URL = "http://127.0.0.1:9999"
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+
+# Electronic document management (documents, approvals, chat)
+EDO_PRIVATE_ROOT = BASE_DIR / "private_media"
+EDO_MAX_UPLOAD_MB = 20
+EDO_ALLOWED_EXTENSIONS = {
+    "pdf", "doc", "docx", "xls", "xlsx", "odt", "ods", "rtf", "txt", "jpg", "jpeg", "png",
+}
+EDO_SIGNATURE_BACKEND = "approvals.signing.stub.StubPasswordBackend"
+EDO_APPEAL_DUE_DAYS = 15
+ONEID_ENABLED = False
+FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = (EDO_MAX_UPLOAD_MB + 5) * 1024 * 1024

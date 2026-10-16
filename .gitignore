@@ -17,3 +17,5 @@ media/photos/
 media/prizes/
 media/task_attachments/
 taskapp/services/__pycache__/
+private_media/
+__pycache__/

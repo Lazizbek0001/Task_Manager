@@ -5,6 +5,16 @@
 
 {% block content %}
 <section class="space-y-6">
+    {% with resolution=task.resolution %}
+    {% if resolution %}
+    <a href="{% url 'edo_document_detail' resolution.document_id %}" class="task-doc-link">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>{% translate "Document" %} <strong>{{ resolution.document.reg_code }}</strong></span>
+        <span class="task-doc-link-summary">{{ resolution.document.summary|truncatechars:90 }}</span>
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+    {% endif %}
+    {% endwith %}
 
     <div class="glass-strong liquid-card p-6 sm:p-8">
         <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">

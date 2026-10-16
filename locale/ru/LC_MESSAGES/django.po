@@ -1118,6 +1118,460 @@ msgstr "Все сроки"
 msgid "Due within 10 days"
 msgstr "Срок в течение 10 дней"
 
+msgid "Please log in."
+msgstr "Пожалуйста, войдите в систему."
+
+msgid "Unknown list."
+msgstr "Неизвестный список."
+
+msgid "Document %(code)s registered."
+msgstr "Документ %(code)s зарегистрирован."
+
+msgid "You cannot change this document."
+msgstr "Вы не можете изменять этот документ."
+
+msgid "Choose a file."
+msgstr "Выберите файл."
+
+msgid "Files added."
+msgstr "Файлы добавлены."
+
+msgid "Sent to %(count)s employees."
+msgstr "Отправлено сотрудникам: %(count)s."
+
+msgid "Marked as acknowledged."
+msgstr "Отмечено как ознакомлен."
+
+msgid "Document cancelled."
+msgstr "Документ отменён."
+
+msgid "Resolution created."
+msgstr "Резолюция создана."
+
+msgid "Appeal"
+msgstr "Обращение"
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Registered"
+msgstr "Зарегистрирован"
+
+msgid "On approval"
+msgstr "На согласовании"
+
+msgid "On signing"
+msgstr "На подписании"
+
+msgid "Sent"
+msgstr "Отправлен"
+
+msgid "Archived"
+msgstr "В архиве"
+
+msgid "Not for execution"
+msgstr "Не на исполнение"
+
+msgid "Electronic"
+msgstr "Электронно"
+
+msgid "E-mail"
+msgstr "Электронная почта"
+
+msgid "Post"
+msgstr "Почта"
+
+msgid "Courier"
+msgstr "Курьер"
+
+msgid "By hand"
+msgstr "Нарочно"
+
+msgid "For control"
+msgstr "Для контроля"
+
+msgid "Main file"
+msgstr "Основной файл"
+
+msgid "Resolution scan"
+msgstr "Скан резолюции"
+
+msgid "File added"
+msgstr "Файл добавлен"
+
+msgid "Viewed"
+msgstr "Просмотрен"
+
+msgid "Resolution"
+msgstr "Резолюция"
+
+msgid "Execution accepted"
+msgstr "Исполнение принято"
+
+msgid "Re-taken under control"
+msgstr "Повторно взят на контроль"
+
+msgid "Removed from control"
+msgstr "Снят с контроля"
+
+msgid "File is too large. Maximum size: %(size)s MB."
+msgstr "Файл слишком большой. Максимальный размер: %(size)s МБ."
+
+msgid "File is empty."
+msgstr "Файл пустой."
+
+msgid "This file type is not allowed."
+msgstr "Этот тип файла не разрешён."
+
+msgid "File content does not match its extension."
+msgstr "Содержимое файла не соответствует его расширению."
+
+msgid "File not found."
+msgstr "Файл не найден."
+
+msgid "Invalid purpose."
+msgstr "Недопустимая цель."
+
+msgid "You cannot send this document."
+msgstr "Вы не можете отправить этот документ."
+
+msgid "This document cannot be sent."
+msgstr "Этот документ нельзя отправить."
+
+msgid "Choose at least one employee."
+msgstr "Выберите хотя бы одного сотрудника."
+
+msgid "New document %(code)s"
+msgstr "Новый документ %(code)s"
+
+msgid "This document was not sent to you."
+msgstr "Этот документ не был отправлен вам."
+
+msgid "You are not allowed to register documents."
+msgstr "Вам не разрешено регистрировать документы."
+
+msgid "Invalid document direction."
+msgstr "Недопустимое направление документа."
+
+msgid "Summary is required."
+msgstr "Краткое содержание обязательно."
+
+msgid "Choose a document type."
+msgstr "Выберите тип документа."
+
+msgid "Unknown sender organization."
+msgstr "Неизвестная организация-отправитель."
+
+msgid "Sender organization is required for incoming documents."
+msgstr "Для входящих документов организация-отправитель обязательна."
+
+msgid "Attach at least one file."
+msgstr "Прикрепите хотя бы один файл."
+
+msgid "You cannot cancel this document."
+msgstr "Вы не можете отменить этот документ."
+
+msgid "Some employees are not in this organization."
+msgstr "Некоторые сотрудники не принадлежат этой организации."
+
+msgid "You cannot write a resolution on this document."
+msgstr "Вы не можете написать резолюцию на этом документе."
+
+msgid "Resolution text is required."
+msgstr "Текст резолюции обязателен."
+
+msgid "Choose the responsible executor."
+msgstr "Выберите ответственного исполнителя."
+
+msgid "Deadline cannot be in the past."
+msgstr "Срок не может быть в прошлом."
+
+msgid "Resolution on document %(code)s"
+msgstr "Резолюция по документу %(code)s"
+
+msgid "You do not control this resolution."
+msgstr "Вы не контролируете эту резолюцию."
+
+msgid "This action is not available in the current status."
+msgstr "Это действие недоступно в текущем статусе."
+
+msgid "Choose a new deadline in the future."
+msgstr "Выберите новый срок в будущем."
+
+msgid "Document %(code)s re-taken under control"
+msgstr "Документ %(code)s повторно взят на контроль"
+
+msgid "No access"
+msgstr "Нет доступа"
+
+msgid "You don't have access to this page."
+msgstr "У вас нет доступа к этой странице."
+
+msgid "Ask your organization administrator to give you document-flow rights."
+msgstr ""
+"Попросите администратора организации выдать вам права на документооборот."
+
+msgid "Back to home"
+msgstr "На главную"
+
+msgid ""
+"Fill in the document card, attach files and optionally send it to employees."
+msgstr ""
+"Заполните карточку документа, прикрепите файлы и при желании отправьте "
+"сотрудникам."
+
+msgid "Document"
+msgstr "Документ"
+
+msgid "Direction"
+msgstr "Направление"
+
+msgid "Content"
+msgstr "Содержание"
+
+msgid "Sender"
+msgstr "Отправитель"
+
+msgid "Sender organization"
+msgstr "Организация-отправитель"
+
+msgid "or type a new organization"
+msgstr "или введите новую организацию"
+
+msgid "New organization name"
+msgstr "Название новой организации"
+
+msgid "Outgoing date"
+msgstr "Исходящая дата"
+
+msgid "Signed by"
+msgstr "Подписал"
+
+msgid "Pages"
+msgstr "Количество листов"
+
+msgid "Delivery method"
+msgstr "Способ доставки"
+
+msgid "Control deadline"
+msgstr "Контрольный срок"
+
+msgid "Hashtags"
+msgstr "Хештеги"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Drop files here or click to choose"
+msgstr "Перетащите файлы сюда или нажмите для выбора"
+
+msgid "The first file becomes the main file. Up to 20 MB each."
+msgstr "Первый файл станет основным. До 20 МБ каждый."
+
+msgid "Distribution"
+msgstr "Рассылка"
+
+msgid "Optional"
+msgstr "Необязательно"
+
+msgid "Employees"
+msgstr "Сотрудники"
+
+msgid "Purpose"
+msgstr "Цель"
+
+msgid "Register"
+msgstr "Зарегистрировать"
+
+msgid "Search organization..."
+msgstr "Поиск организации..."
+
+msgid "Choose files"
+msgstr "Выбрать файлы"
+
+msgid "Search employee..."
+msgstr "Поиск сотрудника..."
+
+msgid "This document is cancelled."
+msgstr "Этот документ отменён."
+
+msgid "Reason:"
+msgstr "Причина:"
+
+msgid "Acknowledge"
+msgstr "Ознакомлен"
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Add files"
+msgstr "Добавить файлы"
+
+msgid "Cancel document"
+msgstr "Отменить документ"
+
+msgid "Information"
+msgstr "Информация"
+
+msgid "Registered by"
+msgstr "Зарегистрировал"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "No files."
+msgstr "Файлов нет."
+
+msgid "Recipients"
+msgstr "Получатели"
+
+msgid "Seen"
+msgstr "Просмотрено"
+
+msgid "Not seen yet"
+msgstr "Ещё не просмотрено"
+
+msgid "Not sent to anyone yet."
+msgstr "Пока никому не отправлено."
+
+msgid "History"
+msgstr "История"
+
+msgid "recipients"
+msgstr "получателей"
+
+msgid "No events yet."
+msgstr "Событий пока нет."
+
+msgid "Send document"
+msgstr "Отправить документ"
+
+msgid "Up to 20 MB each."
+msgstr "До 20 МБ каждый."
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid ""
+"A cancelled document stays in the registry but cannot be changed or sent."
+msgstr ""
+"Отменённый документ остаётся в реестре, но его нельзя изменить или "
+"отправить."
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Document flow"
+msgstr "Документооборот"
+
+msgid "Incoming documents"
+msgstr "Входящие документы"
+
+msgid "My documents"
+msgstr "Мои документы"
+
+msgid "Document registry"
+msgstr "Реестр документов"
+
+msgid "Choose..."
+msgstr "Выберите..."
+
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+msgid "Selected:"
+msgstr "Выбрано:"
+
+msgid "File is too large. Maximum size: 20 MB."
+msgstr "Файл слишком большой. Максимальный размер: 20 МБ."
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Something went wrong."
+msgstr "Что-то пошло не так."
+
+msgid "All"
+msgstr "Все"
+
+msgid "Register document"
+msgstr "Зарегистрировать документ"
+
+msgid "Documents"
+msgstr "Документы"
+
+msgid "Registration number"
+msgstr "Регистрационный номер"
+
+msgid "Outgoing number"
+msgstr "Исходящий номер"
+
+msgid "Keyword"
+msgstr "Ключевое слово"
+
+msgid "Summary, correspondent..."
+msgstr "Содержание, корреспондент..."
+
+msgid "Document type"
+msgstr "Вид документа"
+
+msgid "Correspondent"
+msgstr "Корреспондент"
+
+msgid "Hashtag"
+msgstr "Хэштег"
+
+msgid "Registered from"
+msgstr "Зарегистрирован с"
+
+msgid "Registered to"
+msgstr "Зарегистрирован по"
+
+msgid "Clear"
+msgstr "Сбросить"
+
+msgid "Unseen"
+msgstr "Непросмотренные"
+
+msgid "For execution"
+msgstr "На исполнение"
+
+msgid "For information"
+msgstr "Для сведения"
+
+msgid "Acknowledged"
+msgstr "Ознакомлены"
+
+msgid "Incoming"
+msgstr "Входящие"
+
+msgid "Outgoing"
+msgstr "Исходящие"
+
+msgid "Internal"
+msgstr "Внутренние"
+
+msgid "Awaiting resolution"
+msgstr "Ожидают резолюции"
+
+msgid "No documents found."
+msgstr "Документы не найдены."
+
+msgid "Failed to load documents."
+msgstr "Не удалось загрузить документы."
+
+msgid "On review"
+msgstr "На проверке"
+
+msgid "Completed late"
+msgstr "Выполнено с опозданием"
+
+msgid "Sent for rework"
+msgstr "Возвращено на доработку"
+
+msgid "Co-execution"
+msgstr "Соисполнение"
+
 msgid "Choose counters"
 msgstr "Выбрать счётчики"
 
@@ -1216,9 +1670,6 @@ msgstr "Срок через 2 дня"
 
 msgid "Due in 3 days"
 msgstr "Срок через 3 дня"
-
-msgid "On review"
-msgstr "На проверке"
 
 msgid "All tasks"
 msgstr "Все задачи"
@@ -1852,6 +2303,96 @@ msgstr ""
 msgid "Open task"
 msgstr "Открыть задачу"
 
+msgid "Under my control"
+msgstr "На моём контроле"
+
+msgid "Write resolution"
+msgstr "Написать резолюцию"
+
+msgid "Resolutions"
+msgstr "Резолюции"
+
+msgid "Delegated"
+msgstr "Делегировано"
+
+msgid "Co-executors"
+msgstr "Соисполнители"
+
+msgid "Not under control"
+msgstr "Не на контроле"
+
+msgid "Controller"
+msgstr "Контролёр"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Return for rework"
+msgstr "Вернуть на доработку"
+
+msgid "Re-take under control"
+msgstr "Повторно поставить на контроль"
+
+msgid "Remove from control"
+msgstr "Снять с контроля"
+
+msgid "Delegate"
+msgstr "Делегировать"
+
+msgid "No resolutions yet."
+msgstr "Резолюций пока нет."
+
+msgid "Resolution text"
+msgstr "Текст резолюции"
+
+msgid "Responsible executor"
+msgstr "Ответственный исполнитель"
+
+msgid "Save resolution"
+msgstr "Сохранить резолюцию"
+
+msgid "What needs to be fixed?"
+msgstr "Что нужно исправить?"
+
+msgid "New deadline"
+msgstr "Новый срок"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Accept the execution?"
+msgstr "Принять исполнение?"
+
+msgid "Remove this resolution from control?"
+msgstr "Снять эту резолюцию с контроля?"
+
+msgid "Cancel this resolution? Its task will be cancelled."
+msgstr "Отменить резолюцию? Её задача тоже будет отменена."
+
+msgid "Unseen documents"
+msgstr "Непросмотренные документы"
+
+msgid "Overdue documents"
+msgstr "Просроченные документы"
+
+msgid "Awaiting my acceptance"
+msgstr "Ждут моего принятия"
+
+msgid "Overdue under my control"
+msgstr "Просрочено на моём контроле"
+
+msgid "Approval"
+msgstr "Согласование"
+
+msgid "Chat"
+msgstr "Чат"
+
+msgid "Choose the responsible executor"
+msgstr "Выберите ответственного исполнителя"
+
+msgid "Me (by default)"
+msgstr "Я (по умолчанию)"
+
 msgid "Active prize"
 msgstr "Активный приз"
 
@@ -1864,9 +2405,6 @@ msgstr ""
 
 msgid "Admin prize requests"
 msgstr "Запросы призов для администратора"
-
-msgid "All"
-msgstr "Все"
 
 msgid "All statuses"
 msgstr "Все статусы"
@@ -2182,9 +2720,6 @@ msgstr "Имя или логин"
 
 msgid "Employee"
 msgstr "Сотрудник"
-
-msgid "Completed late"
-msgstr "Выполнено с опозданием"
 
 msgid "Not accepted"
 msgstr "Не принято"

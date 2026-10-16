@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ document.reg_code|default:_("Document") }} | Task Manager{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/edo_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ed-page" id="edoDetail"
+     data-lookups-url="{% url 'edo_api_lookups' %}"
+     data-files-url="{% url 'edo_api_document_files' document.pk %}"
+     data-send-url="{% url 'edo_api_document_send' document.pk %}"
+     data-ack-url="{% url 'edo_api_document_acknowledge' document.pk %}"
+     data-cancel-url="{% url 'edo_api_document_cancel' document.pk %}"
+     data-resolution-create-url="{% url 'edo_api_resolution_create' document.pk %}"
+     data-resolution-action-url="{% url 'edo_api_resolution_accept' 0 %}">
+
+    <div class="ed-toast" id="edToast" role="alert"></div>
+
+    {% if document.status == "cancelled" %}
+    <div class="ed-banner" role="status">
+        <i class="fa-solid fa-ban"></i>
+        <div>
+            <b>{% translate "This document is cancelled." %}</b>
+            {% for ev in events %}{% if ev.kind == "cancelled" and ev.payload.reason %}<span>{% translate "Reason:" %} {{ ev.payload.reason }}</span>{% endif %}{% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <section class="ed-card">
+        <div class="ed-head">
+            <div class="ed-head-main">
+                <h1 class="ed-reg">{{ document.reg_code|default:_("Draft") }}{% if document.reg_date %}<small>{{ document.reg_date|date:"d.m.Y" }}</small>{% endif %}</h1>
+                <div class="ed-badges">
+                    <span class="badge {% if document.status == 'cancelled' %}is-bad{% elif document.status == 'draft' %}{% else %}is-accent{% endif %}"><i class="fa-solid fa-circle" style="font-size:.45rem"></i>{{ document.get_status_display }}</span>
+                    {% if document.execution_status != "none" %}
+                    <span class="badge {% if document.execution_status == 'completed' %}is-ok{% elif document.execution_status == 'completed_late' or document.execution_status == 'rework' %}is-bad{% else %}is-warn{% endif %}">{{ document.get_execution_status_display }}</span>
+                    {% endif %}
+                    <span class="badge">{{ document.doc_type.name }}</span>
+                    <span class="badge">{{ document.get_direction_display }}</span>
+                </div>
+            </div>
+
+            {% if document.status != "cancelled" %}
+            <div class="ed-buttons">
+                {% if can_acknowledge %}
+                <button type="button" class="btn-liquid" id="edAckBtn"><i class="fa-solid fa-check-double"></i>{% translate "Acknowledge" %}</button>
+                {% endif %}
+                {% if can_write_resolution %}
+                <button type="button" class="btn-liquid" data-resolution-new><i class="fa-solid fa-pen-nib"></i>{% translate "Write resolution" %}</button>
+                {% endif %}
+                {% if can_manage %}
+                <button type="button" class="btn-soft" data-open-modal="edSendModal"><i class="fa-solid fa-paper-plane"></i>{% translate "Send" %}</button>
+                <button type="button" class="btn-soft" data-open-modal="edFilesModal"><i class="fa-solid fa-paperclip"></i>{% translate "Add files" %}</button>
+                <button type="button" class="btn-danger" data-open-modal="edCancelModal"><i class="fa-solid fa-ban"></i>{% translate "Cancel document" %}</button>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="ed-cols">
+        <div class="ed-col">
+            <section class="ed-card">
+                <h2 class="ed-card-title"><i class="fa-solid fa-file-lines"></i>{% translate "Information" %}</h2>
+                <p class="ed-summary">{{ document.summary }}</p>
+                {% if document.body %}<p class="ed-body">{{ document.body }}</p>{% endif %}
+                <dl class="ed-dl">
+                    {% if document.correspondent %}
+                    <dt>{% translate "Sender organization" %}</dt><dd>{{ document.correspondent.name }}</dd>
+                    {% endif %}
+                    {% if document.outgoing_number or document.outgoing_date %}
+                    <dt>{% translate "Outgoing number" %}</dt>
+                    <dd>{{ document.outgoing_number|default:"—" }}{% if document.outgoing_date %} · {{ document.outgoing_date|date:"d.m.Y" }}{% endif %}</dd>
+                    {% endif %}
+                    {% if document.signed_by_text %}
+                    <dt>{% translate "Signed by" %}</dt><dd>{{ document.signed_by_text }}</dd>
+                    {% endif %}
+                    {% if document.pages %}
+                    <dt>{% translate "Pages" %}</dt><dd>{{ document.pages }}</dd>
+                    {% endif %}
+                    <dt>{% translate "Delivery method" %}</dt><dd>{{ document.get_delivery_method_display }}</dd>
+                    {% if document.control_due_date %}
+                    <dt>{% translate "Control deadline" %}</dt><dd>{{ document.control_due_date|date:"d.m.Y" }}</dd>
+                    {% endif %}
+                    {% if hashtags %}
+                    <dt>{% translate "Hashtags" %}</dt>
+                    <dd><div class="ed-chips">{% for h in hashtags %}<span class="ed-chip" style="--chip: {{ h.color }}">#{{ h.name }}</span>{% endfor %}</div></dd>
+                    {% endif %}
+                    <dt>{% translate "Registered by" %}</dt>
+                    <dd>{{ document.registered_by.full_name|default:"—" }}{% if document.created %} · {{ document.created|date:"d.m.Y H:i" }}{% endif %}</dd>
+                </dl>
+            </section>
+
+            {% if resolutions or can_write_resolution %}
+            <section class="ed-card" id="edResolutions">
+                <h2 class="ed-card-title"><i class="fa-solid fa-pen-nib"></i>{% translate "Resolutions" %}<span class="ed-count">{{ resolutions|length }}</span></h2>
+                {% for r in resolutions %}
+                <article class="ed-res{% if r.parent_id %} is-child{% endif %} is-{{ r.status }}">
+                    <header class="ed-res-head">
+                        <div>
+                            <strong>{{ r.author.full_name|default:"—" }}</strong>
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <strong>{{ r.responsible.full_name }}</strong>
+                            {% if r.parent_id %}<span class="ed-res-note">{% translate "Delegated" %}</span>{% endif %}
+                        </div>
+                        <span class="badge {% if r.status == 'completed' %}is-ok{% elif r.status == 'rework' or r.status == 'cancelled' %}is-bad{% elif r.status == 'on_review' %}is-warn{% else %}is-accent{% endif %}">{{ r.get_status_display }}</span>
+                    </header>
+                    <p class="ed-res-text">{{ r.text }}</p>
+                    <dl class="ed-dl ed-res-meta">
+                        {% if r.co_executors.all %}
+                        <dt>{% translate "Co-executors" %}</dt>
+                        <dd>{% for p in r.co_executors.all %}{{ p.full_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+                        {% endif %}
+                        <dt>{% translate "Deadline" %}</dt>
+                        <dd>{% if r.end_date %}<span{% if r.is_overdue %} class="ed-overdue"{% endif %}>{{ r.end_date|date:"d.m.Y" }}{% if r.is_overdue %} · {% translate "Overdue" %}{% endif %}</span>{% else %}—{% endif %}{% if not r.is_controlled %} · {% translate "Not under control" %}{% endif %}</dd>
+                        <dt>{% translate "Controller" %}</dt><dd>{{ r.controller.full_name|default:"—" }}</dd>
+                        {% if r.rework_count or r.retaken_count %}
+                        <dt>{% translate "History" %}</dt>
+                        <dd>{% if r.rework_count %}{% translate "Sent for rework" %}: {{ r.rework_count }}{% endif %}{% if r.rework_count and r.retaken_count %} · {% endif %}{% if r.retaken_count %}{% translate "Re-taken under control" %}: {{ r.retaken_count }}{% endif %}</dd>
+                        {% endif %}
+                    </dl>
+                    {% if document.status != "cancelled" %}
+                    <div class="ed-res-actions" data-resolution-id="{{ r.pk }}">
+                        {% if r.task_id and r.responsible.user_id == request.user.id %}
+                        <a class="btn-soft" href="{% url 'user_task_detail' r.task_id %}"><i class="fa-solid fa-list-check"></i>{% translate "Open task" %}</a>
+                        {% endif %}
+                        {% if r.user_can_control %}
+                            {% if r.status == "on_review" %}
+                            <button type="button" class="btn-liquid" data-resolution-action="accept" data-confirm="{% translate 'Accept the execution?' %}"><i class="fa-solid fa-check"></i>{% translate "Accept" %}</button>
+                            <button type="button" class="btn-soft" data-resolution-return><i class="fa-solid fa-rotate-left"></i>{% translate "Return for rework" %}</button>
+                            {% endif %}
+                            {% if r.status == "completed" %}
+                            <button type="button" class="btn-soft" data-resolution-retake><i class="fa-solid fa-arrows-rotate"></i>{% translate "Re-take under control" %}</button>
+                            {% endif %}
+                            {% if r.is_controlled and r.status != "cancelled" %}
+                            <button type="button" class="btn-soft" data-resolution-action="uncontrol" data-confirm="{% translate 'Remove this resolution from control?' %}"><i class="fa-solid fa-eye-slash"></i>{% translate "Remove from control" %}</button>
+                            {% endif %}
+                            {% if r.status == "active" or r.status == "rework" or r.status == "on_review" %}
+                            <button type="button" class="btn-danger" data-resolution-action="cancel" data-confirm="{% translate 'Cancel this resolution? Its task will be cancelled.' %}"><i class="fa-solid fa-ban"></i>{% translate "Cancel" %}</button>
+                            {% endif %}
+                        {% endif %}
+                        {% if r.user_can_delegate %}
+                        <button type="button" class="btn-soft" data-resolution-new data-parent="{{ r.pk }}"><i class="fa-solid fa-share"></i>{% translate "Delegate" %}</button>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </article>
+                {% empty %}
+                <p class="ed-empty">{% translate "No resolutions yet." %}</p>
+                {% endfor %}
+            </section>
+            {% endif %}
+
+            <section class="ed-card">
+                <h2 class="ed-card-title"><i class="fa-solid fa-paperclip"></i>{% translate "Files" %}<span class="ed-count">{{ files|length }}</span></h2>
+                {% if files %}
+                <ul class="ed-filelist" style="margin-top:0">
+                    {% for f in files %}
+                    <li class="ed-file">
+                        <span class="ed-file-icon"><i class="fa-solid fa-file{% if f.role == 'main' %}-lines ed-main-mark{% endif %}"></i></span>
+                        <div class="ed-file-body">
+                            <span class="ed-file-name">{{ f.original_name }}</span>
+                            <span class="ed-file-meta">
+                                {% if f.role == "main" %}{% translate "Main file" %} · {% endif %}v{{ f.version }} · {{ f.size|filesizeformat }}
+                                {% if f.uploaded_by %} · {{ f.uploaded_by.full_name }}{% endif %}{% if f.uploaded_at %} · {{ f.uploaded_at|date:"d.m.Y H:i" }}{% endif %}
+                            </span>
+                        </div>
+                        <div class="ed-file-actions">
+                            {% with n=f.original_name|lower %}
+                            {% if n|slice:"-4:" == ".pdf" or n|slice:"-4:" == ".png" or n|slice:"-4:" == ".jpg" or n|slice:"-5:" == ".jpeg" %}
+                            <a class="btn-soft" href="{% url 'edo_file_download' document.pk f.pk %}?inline=1" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i>{% translate "View" %}</a>
+                            {% endif %}
+                            {% endwith %}
+                            <a class="btn-soft" href="{% url 'edo_file_download' document.pk f.pk %}"><i class="fa-solid fa-download"></i>{% translate "Download" %}</a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="ed-empty">{% translate "No files." %}</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <div class="ed-col">
+            <section class="ed-card">
+                <h2 class="ed-card-title"><i class="fa-solid fa-users"></i>{% translate "Recipients" %}<span class="ed-count">{{ recipients|length }}</span></h2>
+                {% if recipients %}
+                <ul class="ed-list">
+                    {% for r in recipients %}
+                    <li class="ed-rcpt">
+                        <div class="ed-rcpt-top">
+                            <span class="ed-rcpt-name">{{ r.profile.full_name }}</span>
+                            <span class="badge">{{ r.get_purpose_display }}</span>
+                        </div>
+                        <div class="ed-rcpt-meta">
+                            <span><i class="fa-solid fa-paper-plane"></i>{% if r.sent_by %}{{ r.sent_by.full_name }} · {% endif %}{{ r.sent_at|date:"d.m.Y H:i" }}</span>
+                            {% if r.first_seen_at %}
+                            <span class="is-yes"><i class="fa-solid fa-eye"></i>{% translate "Seen" %} {{ r.first_seen_at|date:"d.m.Y H:i" }}</span>
+                            {% else %}
+                            <span><i class="fa-regular fa-eye-slash"></i>{% translate "Not seen yet" %}</span>
+                            {% endif %}
+                            {% if r.acknowledged_at %}
+                            <span class="is-yes"><i class="fa-solid fa-check-double"></i>{% translate "Acknowledged" %} {{ r.acknowledged_at|date:"d.m.Y H:i" }}</span>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="ed-empty">{% translate "Not sent to anyone yet." %}</p>
+                {% endif %}
+            </section>
+
+            <section class="ed-card">
+                <h2 class="ed-card-title"><i class="fa-solid fa-clock-rotate-left"></i>{% translate "History" %}</h2>
+                <ol class="ed-timeline">
+                    {% for ev in events %}
+                    <li class="ed-tl">
+                        <span class="ed-tl-icon k-{{ ev.kind }}"><i class="fa-solid {% if ev.kind == 'registered' %}fa-file-circle-plus{% elif ev.kind == 'updated' %}fa-pen{% elif ev.kind == 'file_added' %}fa-paperclip{% elif ev.kind == 'sent' %}fa-paper-plane{% elif ev.kind == 'seen' %}fa-eye{% elif ev.kind == 'acknowledged' %}fa-check-double{% elif ev.kind == 'cancelled' %}fa-ban{% else %}fa-circle{% endif %}"></i></span>
+                        <div class="ed-tl-body">
+                            <div><span class="ed-tl-title">{{ ev.get_kind_display }}</span>{% if ev.actor %} · {{ ev.actor.full_name }}{% endif %}</div>
+                            {% if ev.kind == "registered" and ev.payload.reg_code %}
+                            <div class="ed-tl-text">{{ ev.payload.reg_code }}</div>
+                            {% elif ev.kind == "sent" %}
+                            <div class="ed-tl-text">{{ ev.payload.profiles|length }} {% translate "recipients" %} · {% if ev.payload.purpose == "execution" %}{% translate "For execution" %}{% elif ev.payload.purpose == "co_execution" %}{% translate "Co-execution" %}{% elif ev.payload.purpose == "control" %}{% translate "For control" %}{% else %}{% translate "For information" %}{% endif %}</div>
+                            {% elif ev.kind == "file_added" and ev.payload.name %}
+                            <div class="ed-tl-text">{{ ev.payload.name }}{% if ev.payload.version %} (v{{ ev.payload.version }}){% endif %}</div>
+                            {% elif ev.kind == "cancelled" and ev.payload.reason %}
+                            <div class="ed-tl-text">{{ ev.payload.reason }}</div>
+                            {% endif %}
+                            <div class="ed-tl-time">{{ ev.created|date:"d.m.Y H:i" }}</div>
+                        </div>
+                    </li>
+                    {% empty %}
+                    <li class="ed-empty">{% translate "No events yet." %}</li>
+                    {% endfor %}
+                </ol>
+            </section>
+        </div>
+    </div>
+</div>
+
+{% if can_manage and document.status != "cancelled" %}
+<div class="ed-modal" id="edSendModal" role="dialog" aria-modal="true" aria-labelledby="edSendTitle" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edSendTitle"><i class="fa-solid fa-paper-plane"></i>{% translate "Send document" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <div class="ed-field">
+            <label class="ed-label" for="edSendSearch">{% translate "Employees" %}</label>
+            <div class="ed-picker">
+                <input class="input-liquid ed-picker-search" type="search" id="edSendSearch" placeholder="{% translate 'Search employee...' %}" autocomplete="off">
+                <div class="ed-picker-list" id="edSendList" role="group" aria-label="{% translate 'Employees' %}"></div>
+            </div>
+            <div class="ed-picked" id="edSendPicked" aria-live="polite"></div>
+        </div>
+        <div class="ed-field">
+            <label class="ed-label" for="edSendPurpose">{% translate "Purpose" %}</label>
+            <select class="input-liquid" id="edSendPurpose">
+                <option value="info">{% translate "For information" %}</option>
+                <option value="execution">{% translate "For execution" %}</option>
+            </select>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Cancel" %}</button>
+            <button type="submit" class="btn-liquid" id="edSendSubmit">{% translate "Send" %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="ed-modal" id="edFilesModal" role="dialog" aria-modal="true" aria-labelledby="edFilesTitle" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edFilesTitle"><i class="fa-solid fa-paperclip"></i>{% translate "Add files" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <div class="ed-field">
+            <label class="ed-label" for="edAddFiles">{% translate "Files" %}</label>
+            <input class="input-liquid" type="file" id="edAddFiles" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.odt,.ods,.rtf,.txt,.jpg,.jpeg,.png">
+            <span class="ed-hint">{% translate "Up to 20 MB each." %}</span>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Cancel" %}</button>
+            <button type="submit" class="btn-liquid" id="edFilesSubmit">{% translate "Upload" %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="ed-modal" id="edCancelModal" role="dialog" aria-modal="true" aria-labelledby="edCancelTitle" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edCancelTitle"><i class="fa-solid fa-ban"></i>{% translate "Cancel document" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <p class="ed-page-sub" style="margin-bottom:.9rem">{% translate "A cancelled document stays in the registry but cannot be changed or sent." %}</p>
+        <div class="ed-field">
+            <label class="ed-label" for="edCancelReason">{% translate "Reason" %}</label>
+            <textarea class="input-liquid" id="edCancelReason" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Back" %}</button>
+            <button type="submit" class="btn-danger" id="edCancelSubmit">{% translate "Cancel document" %}</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% if document.status != "cancelled" %}
+<div class="ed-modal" id="edResolutionModal" role="dialog" aria-modal="true" aria-labelledby="edResolutionTitle" hidden>
+    <form class="ed-dialog ed-dialog-wide" data-modal-form>
+        <h2 id="edResolutionTitle"><i class="fa-solid fa-pen-nib"></i><span data-title-new>{% translate "Write resolution" %}</span><span data-title-delegate hidden>{% translate "Delegate" %}</span><button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <input type="hidden" id="edResParent">
+        <div class="ed-field">
+            <label for="edResText">{% translate "Resolution text" %}</label>
+            <textarea class="input-liquid" id="edResText" rows="3" maxlength="4000" required></textarea>
+        </div>
+        <div class="ed-grid">
+            <div class="ed-field">
+                <label for="edResResponsible">{% translate "Responsible executor" %}</label>
+                <select class="input-liquid" id="edResResponsible" required></select>
+            </div>
+            <div class="ed-field">
+                <label for="edResDue">{% translate "Deadline" %}</label>
+                <input class="input-liquid" type="date" id="edResDue">
+            </div>
+            <div class="ed-field">
+                <label for="edResController">{% translate "Controller" %}</label>
+                <select class="input-liquid" id="edResController"></select>
+            </div>
+        </div>
+        <div class="ed-field">
+            <label>{% translate "Co-executors" %}</label>
+            <input class="input-liquid ed-picker-search" type="search" data-picker-search="co" placeholder="{% translate 'Search employee...' %}" autocomplete="off">
+            <div class="ed-picker-list" data-picker="co" role="group" aria-label="{% translate 'Co-executors' %}"></div>
+        </div>
+        <div class="ed-field">
+            <label>{% translate "For information" %}</label>
+            <input class="input-liquid ed-picker-search" type="search" data-picker-search="info" placeholder="{% translate 'Search employee...' %}" autocomplete="off">
+            <div class="ed-picker-list" data-picker="info" role="group" aria-label="{% translate 'For information' %}"></div>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Close" %}</button>
+            <button type="submit" class="btn-liquid" id="edResSubmit">{% translate "Save resolution" %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="ed-modal" id="edReturnModal" role="dialog" aria-modal="true" aria-labelledby="edReturnTitle" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edReturnTitle"><i class="fa-solid fa-rotate-left"></i>{% translate "Return for rework" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <div class="ed-field">
+            <label for="edReturnComment">{% translate "What needs to be fixed?" %}</label>
+            <textarea class="input-liquid" id="edReturnComment" rows="3" maxlength="2000" required></textarea>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Close" %}</button>
+            <button type="submit" class="btn-danger" id="edReturnSubmit">{% translate "Return for rework" %}</button>
+        </div>
+    </form>
+</div>
+
+<div class="ed-modal" id="edRetakeModal" role="dialog" aria-modal="true" aria-labelledby="edRetakeTitle" hidden>
+    <form class="ed-dialog" data-modal-form>
+        <h2 id="edRetakeTitle"><i class="fa-solid fa-arrows-rotate"></i>{% translate "Re-take under control" %}<button type="button" class="icon-btn" data-close-modal aria-label="{% translate 'Close' %}"><i class="fa-solid fa-xmark"></i></button></h2>
+        <div class="ed-field">
+            <label for="edRetakeDue">{% translate "New deadline" %}</label>
+            <input class="input-liquid" type="date" id="edRetakeDue" required>
+        </div>
+        <div class="ed-field">
+            <label for="edRetakeComment">{% translate "Comment" %}</label>
+            <textarea class="input-liquid" id="edRetakeComment" rows="2" maxlength="500"></textarea>
+        </div>
+        <div class="ed-error" data-modal-error role="alert"></div>
+        <div class="ed-actions">
+            <button type="button" class="btn-soft" data-close-modal>{% translate "Close" %}</button>
+            <button type="submit" class="btn-liquid" id="edRetakeSubmit">{% translate "Re-take under control" %}</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/edo_document_detail.js' %}"></script>
+<script src="{% static 'js/edo_resolutions.js' %}"></script>
+{% endblock %}

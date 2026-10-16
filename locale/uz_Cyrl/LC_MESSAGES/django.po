@@ -1113,6 +1113,460 @@ msgstr "Барча муддатлар"
 msgid "Due within 10 days"
 msgstr "Ижро муддати 10 кун"
 
+msgid "Please log in."
+msgstr "Илтимос, тизимга киринг."
+
+msgid "Unknown list."
+msgstr "Номаълум рўйхат."
+
+msgid "Document %(code)s registered."
+msgstr "%(code)s ҳужжат рўйхатга олинди."
+
+msgid "You cannot change this document."
+msgstr "Сиз бу ҳужжатни ўзгартира олмайсиз."
+
+msgid "Choose a file."
+msgstr "Файл танланг."
+
+msgid "Files added."
+msgstr "Файллар қўшилди."
+
+msgid "Sent to %(count)s employees."
+msgstr "%(count)s та ходимга юборилди."
+
+msgid "Marked as acknowledged."
+msgstr "Танишиб чиқилган деб белгиланди."
+
+msgid "Document cancelled."
+msgstr "Ҳужжат бекор қилинди."
+
+msgid "Resolution created."
+msgstr "Резолютсия яратилди."
+
+msgid "Appeal"
+msgstr "Мурожаат"
+
+msgid "Draft"
+msgstr "Қоралама"
+
+msgid "Registered"
+msgstr "Рўйхатга олинган"
+
+msgid "On approval"
+msgstr "Келишувда"
+
+msgid "On signing"
+msgstr "Имзолашда"
+
+msgid "Sent"
+msgstr "Юборилган"
+
+msgid "Archived"
+msgstr "Архивланган"
+
+msgid "Not for execution"
+msgstr "Ижро учун эмас"
+
+msgid "Electronic"
+msgstr "Электрон"
+
+msgid "E-mail"
+msgstr "Электрон почта"
+
+msgid "Post"
+msgstr "Почта"
+
+msgid "Courier"
+msgstr "Курйер"
+
+msgid "By hand"
+msgstr "Қўлда топширилди"
+
+msgid "For control"
+msgstr "Назорат учун"
+
+msgid "Main file"
+msgstr "Асосий файл"
+
+msgid "Resolution scan"
+msgstr "Резолютсия сканери"
+
+msgid "File added"
+msgstr "Файл қўшилди"
+
+msgid "Viewed"
+msgstr "Кўрилди"
+
+msgid "Resolution"
+msgstr "Резолютсия"
+
+msgid "Execution accepted"
+msgstr "Ижро қабул қилинди"
+
+msgid "Re-taken under control"
+msgstr "Қайта назоратга олинди"
+
+msgid "Removed from control"
+msgstr "Назоратдан олинди"
+
+msgid "File is too large. Maximum size: %(size)s MB."
+msgstr "Файл жуда катта. Максимал ҳажм: %(size)s MB."
+
+msgid "File is empty."
+msgstr "Файл бўш."
+
+msgid "This file type is not allowed."
+msgstr "Бу турдаги файлга рухсат берилмаган."
+
+msgid "File content does not match its extension."
+msgstr "Файл мазмуни унинг кенгайтмасига мос келмайди."
+
+msgid "File not found."
+msgstr "Файл топилмади."
+
+msgid "Invalid purpose."
+msgstr "Мақсад нотўғри."
+
+msgid "You cannot send this document."
+msgstr "Сиз бу ҳужжатни юбора олмайсиз."
+
+msgid "This document cannot be sent."
+msgstr "Бу ҳужжатни юбориб бўлмайди."
+
+msgid "Choose at least one employee."
+msgstr "Камида битта ходимни танланг."
+
+msgid "New document %(code)s"
+msgstr "Янги ҳужжат %(code)s"
+
+msgid "This document was not sent to you."
+msgstr "Бу ҳужжат сизга юборилмаган."
+
+msgid "You are not allowed to register documents."
+msgstr "Сизга ҳужжатларни рўйхатга олишга рухсат берилмаган."
+
+msgid "Invalid document direction."
+msgstr "Ҳужжат ёъналиши нотўғри."
+
+msgid "Summary is required."
+msgstr "Қисқача мазмун мажбурий."
+
+msgid "Choose a document type."
+msgstr "Ҳужжат турини танланг."
+
+msgid "Unknown sender organization."
+msgstr "Номаълум юборувчи ташкилот."
+
+msgid "Sender organization is required for incoming documents."
+msgstr "Кирувчи ҳужжатлар учун юборувчи ташкилот мажбурий."
+
+msgid "Attach at least one file."
+msgstr "Камида битта файл бириктиринг."
+
+msgid "You cannot cancel this document."
+msgstr "Сиз бу ҳужжатни бекор қила олмайсиз."
+
+msgid "Some employees are not in this organization."
+msgstr "Баъзи ходимлар бу ташкилотга тегишли эмас."
+
+msgid "You cannot write a resolution on this document."
+msgstr "Сиз бу ҳужжатга резолютсия ёза олмайсиз."
+
+msgid "Resolution text is required."
+msgstr "Резолютсия матни мажбурий."
+
+msgid "Choose the responsible executor."
+msgstr "Масъул ижрочини танланг."
+
+msgid "Deadline cannot be in the past."
+msgstr "Муддат ўтмишда бўлиши мумкин эмас."
+
+msgid "Resolution on document %(code)s"
+msgstr "%(code)s ҳужжат бўйича резолютсия"
+
+msgid "You do not control this resolution."
+msgstr "Сиз бу резолютсияни назорат қилмайсиз."
+
+msgid "This action is not available in the current status."
+msgstr "Бу амал жорий ҳолатда мавжуд эмас."
+
+msgid "Choose a new deadline in the future."
+msgstr "Келажакдаги янги муддатни танланг."
+
+msgid "Document %(code)s re-taken under control"
+msgstr "%(code)s ҳужжат қайта назоратга олинди"
+
+msgid "No access"
+msgstr "Рухсат ёъқ"
+
+msgid "You don't have access to this page."
+msgstr "Сизда бу саҳифага кириш ҳуқуқи ёъқ."
+
+msgid "Ask your organization administrator to give you document-flow rights."
+msgstr ""
+"Ташкилот администраторидан ҳужжат айланиши бўйича ҳуқуқ беришни сўранг."
+
+msgid "Back to home"
+msgstr "Бош саҳифага қайтиш"
+
+msgid ""
+"Fill in the document card, attach files and optionally send it to employees."
+msgstr ""
+"Ҳужжат карточкасини тўлдиринг, файлларни бириктиринг ва хоҳласангиз "
+"ходимларга юборинг."
+
+msgid "Document"
+msgstr "Ҳужжат"
+
+msgid "Direction"
+msgstr "Ёъналиш"
+
+msgid "Content"
+msgstr "Мазмуни"
+
+msgid "Sender"
+msgstr "Юборувчи"
+
+msgid "Sender organization"
+msgstr "Юборувчи ташкилот"
+
+msgid "or type a new organization"
+msgstr "ёки янги ташкилот номини киритинг"
+
+msgid "New organization name"
+msgstr "Янги ташкилот номи"
+
+msgid "Outgoing date"
+msgstr "Чиқувчи сана"
+
+msgid "Signed by"
+msgstr "Имзолаган шахс"
+
+msgid "Pages"
+msgstr "Варақлар сони"
+
+msgid "Delivery method"
+msgstr "Етказиб бериш усули"
+
+msgid "Control deadline"
+msgstr "Назорат муддати"
+
+msgid "Hashtags"
+msgstr "Ҳештеглар"
+
+msgid "Files"
+msgstr "Файллар"
+
+msgid "Drop files here or click to choose"
+msgstr "Файлларни шу ерга ташланг ёки танлаш учун босинг"
+
+msgid "The first file becomes the main file. Up to 20 MB each."
+msgstr "Биринчи файл асосий файл бўлади. Ҳар бири 20 MB гача."
+
+msgid "Distribution"
+msgstr "Тарқатиш"
+
+msgid "Optional"
+msgstr "Ихтиёрий"
+
+msgid "Employees"
+msgstr "Ходимлар"
+
+msgid "Purpose"
+msgstr "Мақсад"
+
+msgid "Register"
+msgstr "Рўйхатга олиш"
+
+msgid "Search organization..."
+msgstr "Ташкилотни қидириш..."
+
+msgid "Choose files"
+msgstr "Файлларни танлаш"
+
+msgid "Search employee..."
+msgstr "Ходимни қидириш..."
+
+msgid "This document is cancelled."
+msgstr "Бу ҳужжат бекор қилинган."
+
+msgid "Reason:"
+msgstr "Сабаб:"
+
+msgid "Acknowledge"
+msgstr "Танишдим"
+
+msgid "Send"
+msgstr "Юбориш"
+
+msgid "Add files"
+msgstr "Файл қўшиш"
+
+msgid "Cancel document"
+msgstr "Ҳужжатни бекор қилиш"
+
+msgid "Information"
+msgstr "Маълумот"
+
+msgid "Registered by"
+msgstr "Рўйхатга олган"
+
+msgid "Download"
+msgstr "Юклаб олиш"
+
+msgid "No files."
+msgstr "Файллар ёъқ."
+
+msgid "Recipients"
+msgstr "Қабул қилувчилар"
+
+msgid "Seen"
+msgstr "Кўрилган"
+
+msgid "Not seen yet"
+msgstr "Ҳали кўрилмаган"
+
+msgid "Not sent to anyone yet."
+msgstr "Ҳали ҳеч кимга юборилмаган."
+
+msgid "History"
+msgstr "Тарих"
+
+msgid "recipients"
+msgstr "қабул қилувчи"
+
+msgid "No events yet."
+msgstr "Ҳодисалар ҳали ёъқ."
+
+msgid "Send document"
+msgstr "Ҳужжатни юбориш"
+
+msgid "Up to 20 MB each."
+msgstr "Ҳар бири 20 MB гача."
+
+msgid "Upload"
+msgstr "Юклаш"
+
+msgid ""
+"A cancelled document stays in the registry but cannot be changed or sent."
+msgstr ""
+"Бекор қилинган ҳужжат рейестрда қолади, лекин уни ўзгартириб ёки юбориб "
+"бўлмайди."
+
+msgid "Reason"
+msgstr "Сабаб"
+
+msgid "Document flow"
+msgstr "Ҳужжат айланиши"
+
+msgid "Incoming documents"
+msgstr "Кирувчи ҳужжатлар"
+
+msgid "My documents"
+msgstr "Менинг ҳужжатларим"
+
+msgid "Document registry"
+msgstr "Ҳужжатлар рейестри"
+
+msgid "Choose..."
+msgstr "Танланг..."
+
+msgid "Nothing found."
+msgstr "Ҳеч нарса топилмади."
+
+msgid "Selected:"
+msgstr "Танланди:"
+
+msgid "File is too large. Maximum size: 20 MB."
+msgstr "Файл жуда катта. Максимал ҳажм: 20 MB."
+
+msgid "Remove"
+msgstr "Олиб ташлаш"
+
+msgid "Something went wrong."
+msgstr "Хатолик юз берди."
+
+msgid "All"
+msgstr "Барчаси"
+
+msgid "Register document"
+msgstr "Ҳужжатни рўйхатга олиш"
+
+msgid "Documents"
+msgstr "Ҳужжатлар"
+
+msgid "Registration number"
+msgstr "Рўйхат рақами"
+
+msgid "Outgoing number"
+msgstr "Чиқувчи рақам"
+
+msgid "Keyword"
+msgstr "Калит сўз"
+
+msgid "Summary, correspondent..."
+msgstr "Мазмуни, корреспондент..."
+
+msgid "Document type"
+msgstr "Ҳужжат тури"
+
+msgid "Correspondent"
+msgstr "Корреспондент"
+
+msgid "Hashtag"
+msgstr "Ҳештег"
+
+msgid "Registered from"
+msgstr "Рўйхатга олинган (дан)"
+
+msgid "Registered to"
+msgstr "Рўйхатга олинган (гача)"
+
+msgid "Clear"
+msgstr "Тозалаш"
+
+msgid "Unseen"
+msgstr "Кўрилмаган"
+
+msgid "For execution"
+msgstr "Ижро учун"
+
+msgid "For information"
+msgstr "Маълумот учун"
+
+msgid "Acknowledged"
+msgstr "Танишилган"
+
+msgid "Incoming"
+msgstr "Кирувчи"
+
+msgid "Outgoing"
+msgstr "Чиқувчи"
+
+msgid "Internal"
+msgstr "Ички"
+
+msgid "Awaiting resolution"
+msgstr "Резолютсия кутилмоқда"
+
+msgid "No documents found."
+msgstr "Ҳужжатлар топилмади."
+
+msgid "Failed to load documents."
+msgstr "Ҳужжатларни юклаб бўлмади."
+
+msgid "On review"
+msgstr "Текширувда"
+
+msgid "Completed late"
+msgstr "Кечикиб бажарилган"
+
+msgid "Sent for rework"
+msgstr "Қайта ишлашга қайтарилган"
+
+msgid "Co-execution"
+msgstr "Ҳамижро"
+
 msgid "Choose counters"
 msgstr "Ҳисоблагичларни танлаш"
 
@@ -1212,9 +1666,6 @@ msgstr "Муддатига 2 кун"
 
 msgid "Due in 3 days"
 msgstr "Муддатига 3 кун"
-
-msgid "On review"
-msgstr "Текширувда"
 
 msgid "All tasks"
 msgstr "Барча вазифалар"
@@ -1847,6 +2298,96 @@ msgstr ""
 msgid "Open task"
 msgstr "Вазифани очиш"
 
+msgid "Under my control"
+msgstr "Менинг назоратимда"
+
+msgid "Write resolution"
+msgstr "Резолютсия ёзиш"
+
+msgid "Resolutions"
+msgstr "Резолютсиялар"
+
+msgid "Delegated"
+msgstr "Топширилган"
+
+msgid "Co-executors"
+msgstr "Ҳамижрочилар"
+
+msgid "Not under control"
+msgstr "Назоратда эмас"
+
+msgid "Controller"
+msgstr "Назоратчи"
+
+msgid "Accept"
+msgstr "Қабул қилиш"
+
+msgid "Return for rework"
+msgstr "Қайта ишлашга қайтариш"
+
+msgid "Re-take under control"
+msgstr "Қайта назоратга олиш"
+
+msgid "Remove from control"
+msgstr "Назоратдан олиш"
+
+msgid "Delegate"
+msgstr "Қуйига топшириш"
+
+msgid "No resolutions yet."
+msgstr "Ҳали резолютсия ёъқ."
+
+msgid "Resolution text"
+msgstr "Резолютсия матни"
+
+msgid "Responsible executor"
+msgstr "Масъул ижрочи"
+
+msgid "Save resolution"
+msgstr "Резолютсияни сақлаш"
+
+msgid "What needs to be fixed?"
+msgstr "Нимани тузатиш керак?"
+
+msgid "New deadline"
+msgstr "Янги муддат"
+
+msgid "Comment"
+msgstr "Изоҳ"
+
+msgid "Accept the execution?"
+msgstr "Ижрони қабул қиласизми?"
+
+msgid "Remove this resolution from control?"
+msgstr "Бу резолютсияни назоратдан оласизми?"
+
+msgid "Cancel this resolution? Its task will be cancelled."
+msgstr "Резолютсия бекор қилинсинми? Унинг топшириғи ҳам бекор қилинади."
+
+msgid "Unseen documents"
+msgstr "Кўрилмаган ҳужжатлар"
+
+msgid "Overdue documents"
+msgstr "Муддати ўтган ҳужжатлар"
+
+msgid "Awaiting my acceptance"
+msgstr "Менинг қабулимни кутмоқда"
+
+msgid "Overdue under my control"
+msgstr "Назоратимдаги муддати ўтганлар"
+
+msgid "Approval"
+msgstr "Келишув"
+
+msgid "Chat"
+msgstr "Мулоқот"
+
+msgid "Choose the responsible executor"
+msgstr "Масъул ижрочини танланг"
+
+msgid "Me (by default)"
+msgstr "Мен (стандарт)"
+
 msgid "Active prize"
 msgstr "Фаол совға"
 
@@ -1859,9 +2400,6 @@ msgstr ""
 
 msgid "Admin prize requests"
 msgstr "Администратор совға сўровлари"
-
-msgid "All"
-msgstr "Барчаси"
 
 msgid "All statuses"
 msgstr "Барча ҳолатлар"
@@ -2175,9 +2713,6 @@ msgstr "Исм ёки фойдаланувчи номи"
 
 msgid "Employee"
 msgstr "Ходим"
-
-msgid "Completed late"
-msgstr "Кечикиб бажарилган"
 
 msgid "Not accepted"
 msgstr "Қабул қилинмаган"

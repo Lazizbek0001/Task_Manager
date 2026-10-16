@@ -17,6 +17,9 @@ class Notification(models.Model):
         ("prize", _("Prize")),
         ("coin", _("Coin")),
         ("system", _("System")),
+        ("document", _("Document")),
+        ("approval", _("Approval")),
+        ("chat", _("Chat")),
     )
 
     profile = models.ForeignKey(

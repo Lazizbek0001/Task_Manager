@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ box_title }} | Task Manager{% endblock %}
+
+{% block extra_css %}{% load static %}<link rel="stylesheet" href="{% static 'css/edo_list.css' %}">{% endblock %}
+
+{% block content %}
+<section class="edo-list" id="edoList"
+         data-box="{{ box }}"
+         data-api-url="{% url 'edo_api_documents' %}"
+         data-lookups-url="{% url 'edo_api_lookups' %}">
+    <div class="edo-head">
+        <h1 class="edo-title">{{ box_title }}</h1>
+        <div class="edo-head-actions">
+            <button type="button" class="btn-soft edo-search-toggle" id="edoSearchToggle" aria-expanded="false" aria-controls="edoSearchPanel">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                {% translate "Search" %}
+            </button>
+            {% if can_register %}
+            <a href="{% url 'edo_document_new' %}" class="btn-liquid">
+                <i class="fa-solid fa-plus"></i>
+                {% translate "Register document" %}
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="status-tabs" id="edoTabs" role="tablist" aria-label="{% translate 'Documents' %}"></div>
+
+    <div class="edo-layout">
+        <div class="edo-main">
+            <div id="edoMessage" class="edo-message" hidden></div>
+            <div id="edoItems" class="edo-items" aria-live="polite"></div>
+
+            <div class="edo-pager" id="edoPager" hidden>
+                <span class="edo-pager-info" id="edoPagerInfo"></span>
+                <div class="edo-pager-controls">
+                    <label class="edo-per-page">
+                        <span>{% translate "Per page" %}</span>
+                        <select id="edoPerPage" class="input-liquid">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </label>
+                    <button type="button" class="btn-soft" id="edoPrev"><i class="fa-solid fa-chevron-left"></i> {% translate "Prev" %}</button>
+                    <button type="button" class="btn-soft" id="edoNext">{% translate "Next" %} <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <aside class="edo-search" id="edoSearchPanel">
+            <form id="edoSearchForm" class="edo-search-form" autocomplete="off">
+                <label class="edo-field">
+                    <span>{% translate "Registration number" %}</span>
+                    <input type="text" name="reg" class="input-liquid">
+                </label>
+                <label class="edo-field">
+                    <span>{% translate "Outgoing number" %}</span>
+                    <input type="text" name="out" class="input-liquid">
+                </label>
+                <label class="edo-field">
+                    <span>{% translate "Keyword" %}</span>
+                    <input type="text" name="q" class="input-liquid" placeholder="{% translate 'Summary, correspondent...' %}">
+                </label>
+                <label class="edo-field">
+                    <span>{% translate "Document type" %}</span>
+                    <select name="doc_type" class="input-liquid"><option value="">{% translate "All" %}</option></select>
+                </label>
+                <label class="edo-field">
+                    <span>{% translate "Correspondent" %}</span>
+                    <select name="correspondent" class="input-liquid"><option value="">{% translate "All" %}</option></select>
+                </label>
+                <label class="edo-field">
+                    <span>{% translate "Hashtag" %}</span>
+                    <select name="hashtag" class="input-liquid"><option value="">{% translate "All" %}</option></select>
+                </label>
+                <div class="edo-field-row">
+                    <label class="edo-field">
+                        <span>{% translate "Registered from" %}</span>
+                        <input type="date" name="date_from" class="input-liquid">
+                    </label>
+                    <label class="edo-field">
+                        <span>{% translate "Registered to" %}</span>
+                        <input type="date" name="date_to" class="input-liquid">
+                    </label>
+                </div>
+                <div class="edo-search-actions">
+                    <button type="submit" class="btn-liquid"><i class="fa-solid fa-magnifying-glass"></i> {% translate "Search" %}</button>
+                    <button type="button" class="btn-soft" id="edoClear">{% translate "Clear" %}</button>
+                </div>
+            </form>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/edo_document_list.js' %}"></script>
+{% endblock %}

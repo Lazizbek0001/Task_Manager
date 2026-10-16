@@ -55,6 +55,12 @@
             {% endif %}
         </section>
 
+        {% if board.documents %}
+        {% translate "Documents" as documents_title %}
+        {% url 'edo_incoming' as documents_url %}
+        {% include "includes/hd_section.html" with section_id="documents" title=documents_title list_url=documents_url cards=board.documents.cards %}
+        {% endif %}
+
         {% if board.incoming %}
         {% translate "Incoming tasks" as incoming_title %}
         {% url 'user_tasks' as incoming_url %}

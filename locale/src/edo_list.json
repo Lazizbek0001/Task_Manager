@@ -1,0 +1,157 @@
+{
+  "All": {
+    "uz": "Barchasi",
+    "ru": "Все",
+    "js": true
+  },
+  "Deadline": {
+    "uz": "Muddat",
+    "ru": "Срок",
+    "js": true
+  },
+  "Register document": {
+    "uz": "Hujjatni ro‘yxatga olish",
+    "ru": "Зарегистрировать документ",
+    "js": false
+  },
+  "Documents": {
+    "uz": "Hujjatlar",
+    "ru": "Документы",
+    "js": false
+  },
+  "Registration number": {
+    "uz": "Ro‘yxat raqami",
+    "ru": "Регистрационный номер",
+    "js": false
+  },
+  "Outgoing number": {
+    "uz": "Chiquvchi raqam",
+    "ru": "Исходящий номер",
+    "js": false
+  },
+  "Keyword": {
+    "uz": "Kalit so‘z",
+    "ru": "Ключевое слово",
+    "js": false
+  },
+  "Summary, correspondent...": {
+    "uz": "Mazmuni, korrespondent...",
+    "ru": "Содержание, корреспондент...",
+    "js": false
+  },
+  "Document type": {
+    "uz": "Hujjat turi",
+    "ru": "Вид документа",
+    "js": false
+  },
+  "Correspondent": {
+    "uz": "Korrespondent",
+    "ru": "Корреспондент",
+    "js": false
+  },
+  "Hashtag": {
+    "uz": "Heshteg",
+    "ru": "Хэштег",
+    "js": false
+  },
+  "Registered from": {
+    "uz": "Ro‘yxatga olingan (dan)",
+    "ru": "Зарегистрирован с",
+    "js": false
+  },
+  "Registered to": {
+    "uz": "Ro‘yxatga olingan (gacha)",
+    "ru": "Зарегистрирован по",
+    "js": false
+  },
+  "Clear": {
+    "uz": "Tozalash",
+    "ru": "Сбросить",
+    "js": false
+  },
+  "Unseen": {
+    "uz": "Ko‘rilmagan",
+    "ru": "Непросмотренные",
+    "js": true
+  },
+  "For execution": {
+    "uz": "Ijro uchun",
+    "ru": "На исполнение",
+    "js": true
+  },
+  "For information": {
+    "uz": "Ma’lumot uchun",
+    "ru": "Для сведения",
+    "js": true
+  },
+  "Acknowledged": {
+    "uz": "Tanishilgan",
+    "ru": "Ознакомлены",
+    "js": true
+  },
+  "Incoming": {
+    "uz": "Kiruvchi",
+    "ru": "Входящие",
+    "js": true
+  },
+  "Outgoing": {
+    "uz": "Chiquvchi",
+    "ru": "Исходящие",
+    "js": true
+  },
+  "Internal": {
+    "uz": "Ichki",
+    "ru": "Внутренние",
+    "js": true
+  },
+  "Awaiting resolution": {
+    "uz": "Rezolyutsiya kutilmoqda",
+    "ru": "Ожидают резолюции",
+    "js": true
+  },
+  "No documents found.": {
+    "uz": "Hujjatlar topilmadi.",
+    "ru": "Документы не найдены.",
+    "js": true
+  },
+  "Failed to load documents.": {
+    "uz": "Hujjatlarni yuklab bo‘lmadi.",
+    "ru": "Не удалось загрузить документы.",
+    "js": true
+  },
+  "In progress": {
+    "uz": "Jarayonda",
+    "ru": "В работе",
+    "js": true
+  },
+  "Overdue": {
+    "uz": "Muddati o‘tgan",
+    "ru": "Просрочено",
+    "js": true
+  },
+  "Completed": {
+    "uz": "Bajarilgan",
+    "ru": "Завершено",
+    "js": true
+  },
+  "On review": {
+    "uz": "Tekshiruvda",
+    "ru": "На проверке",
+    "js": true
+  },
+  "Completed late": {
+    "uz": "Kechikib bajarilgan",
+    "ru": "Выполнено с опозданием",
+    "js": true
+  },
+  "Sent for rework": {
+    "uz": "Qayta ishlashga qaytarilgan",
+    "ru": "Возвращено на доработку",
+    "js": true
+  },
+  "Co-execution": {
+    "uz": "Hamijro",
+    "ru": "Соисполнение",
+    "js": true
+  }
+}

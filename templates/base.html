@@ -63,6 +63,44 @@
                     {% endif %}
                 </nav>
 
+                {% if can_see_edo %}
+                <nav class="nav-section" aria-label="{% translate 'Document flow' %}">
+                    <div class="nav-label">{% translate "Document flow" %}</div>
+
+                    {% if can_register_documents %}
+                    <a href="{% url 'edo_document_new' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-file-circle-plus"></i></span>
+                        <span>{% translate "Register document" %}</span>
+                    </a>
+                    {% endif %}
+
+                    <a href="{% url 'edo_incoming' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-inbox"></i></span>
+                        <span>{% translate "Incoming documents" %}</span>
+                        {% if edo_unseen_count %}<span class="nav-count">{{ edo_unseen_count }}</span>{% endif %}
+                    </a>
+
+                    <a href="{% url 'edo_my' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-folder-open"></i></span>
+                        <span>{% translate "My documents" %}</span>
+                    </a>
+
+                    {% if can_see_edo_control %}
+                    <a href="{% url 'edo_control' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-user-check"></i></span>
+                        <span>{% translate "Under my control" %}</span>
+                    </a>
+                    {% endif %}
+
+                    {% if can_see_document_registry %}
+                    <a href="{% url 'edo_registry' %}" class="sidebar-link">
+                        <span class="nav-icon"><i class="fa-solid fa-book"></i></span>
+                        <span>{% translate "Document registry" %}</span>
+                    </a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+
                 {% if user.is_authenticated %}
                 {% if can_see_task_list or can_see_profiles or can_see_organizations or can_see_branches %}
                 <nav class="nav-section" aria-label="{% translate 'Management' %}">

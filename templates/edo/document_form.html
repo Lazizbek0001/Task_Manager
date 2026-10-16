@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Register document" %} | Task Manager{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/edo_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ed-page" id="edoForm"
+     data-lookups-url="{% url 'edo_api_lookups' %}"
+     data-create-url="{% url 'edo_api_document_create' %}"
+     data-max-mb="20">
+
+    <div>
+        <h1 class="ed-page-title">{% translate "Register document" %}</h1>
+        <p class="ed-page-sub">{% translate "Fill in the document card, attach files and optionally send it to employees." %}</p>
+    </div>
+
+    <form class="ed-form" id="edoDocForm" novalidate>
+        <div class="ed-error" id="edoFormError" role="alert"><i class="fa-solid fa-circle-exclamation"></i><span id="edoFormErrorText"></span></div>
+
+        <section class="ed-card" aria-labelledby="edSecDoc">
+            <h2 class="ed-card-title" id="edSecDoc"><i class="fa-solid fa-file-lines"></i>{% translate "Document" %}</h2>
+            <div class="ed-grid">
+                <div class="ed-field">
+                    <label class="ed-label" for="edDirection">{% translate "Direction" %}<span class="ed-req">*</span></label>
+                    <select class="input-liquid" id="edDirection" name="direction" required>
+                        {% for value, label in directions %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="edDocType">{% translate "Document type" %}<span class="ed-req">*</span></label>
+                    <select class="input-liquid" id="edDocType" name="doc_type" required>
+                        <option value="">{% translate "Loading..." %}</option>
+                    </select>
+                </div>
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="edSummary">{% translate "Summary" %}<span class="ed-req">*</span></label>
+                    <textarea class="input-liquid" id="edSummary" name="summary" maxlength="1000" rows="3" required></textarea>
+                </div>
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="edBody">{% translate "Content" %}</label>
+                    <textarea class="input-liquid" id="edBody" name="body" rows="4"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section class="ed-card" aria-labelledby="edSecSender" id="edSenderSection">
+            <h2 class="ed-card-title" id="edSecSender"><i class="fa-solid fa-building"></i>{% translate "Sender" %}</h2>
+            <div class="ed-grid">
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="edCorrSearch">{% translate "Sender organization" %}<span class="ed-req ed-sender-req">*</span></label>
+                    <input class="input-liquid" type="search" id="edCorrSearch" placeholder="{% translate 'Search organization...' %}" autocomplete="off">
+                    <select class="input-liquid" id="edCorrespondent" name="correspondent" aria-label="{% translate 'Sender organization' %}"></select>
+                </div>
+                <div class="ed-field is-wide">
+                    <div class="ed-or">{% translate "or type a new organization" %}</div>
+                    <label class="ed-label" for="edCorrName">{% translate "New organization name" %}</label>
+                    <input class="input-liquid" type="text" id="edCorrName" name="correspondent_name" maxlength="255" autocomplete="off">
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="edOutNumber">{% translate "Outgoing number" %}</label>
+                    <input class="input-liquid" type="text" id="edOutNumber" name="outgoing_number" maxlength="60">
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="edOutDate">{% translate "Outgoing date" %}</label>
+                    <input class="input-liquid" type="date" id="edOutDate" name="outgoing_date">
+                </div>
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="edSigned">{% translate "Signed by" %}</label>
+                    <input class="input-liquid" type="text" id="edSigned" name="signed_by_text" maxlength="255">
+                </div>
+            </div>
+        </section>
+
+        <section class="ed-card" aria-labelledby="edSecDetails">
+            <h2 class="ed-card-title" id="edSecDetails"><i class="fa-solid fa-sliders"></i>{% translate "Details" %}</h2>
+            <div class="ed-grid">
+                <div class="ed-field">
+                    <label class="ed-label" for="edPages">{% translate "Pages" %}</label>
+                    <input class="input-liquid" type="number" id="edPages" name="pages" min="1" max="32000" inputmode="numeric">
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="edDelivery">{% translate "Delivery method" %}</label>
+                    <select class="input-liquid" id="edDelivery" name="delivery_method">
+                        {% for value, label in delivery_methods %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="edControl">{% translate "Control deadline" %}</label>
+                    <input class="input-liquid" type="date" id="edControl" name="control_due_date">
+                </div>
+                <div class="ed-field is-wide" id="edTagsField">
+                    <span class="ed-label" id="edTagsLabel">{% translate "Hashtags" %}</span>
+                    <div class="ed-chips" id="edTags" role="group" aria-labelledby="edTagsLabel"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ed-card" aria-labelledby="edSecFiles">
+            <h2 class="ed-card-title" id="edSecFiles"><i class="fa-solid fa-paperclip"></i>{% translate "Files" %}<span class="ed-req" style="color:var(--danger)">*</span></h2>
+            <div class="ed-drop" id="edDrop" role="button" tabindex="0" aria-label="{% translate 'Choose files' %}">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <strong>{% translate "Drop files here or click to choose" %}</strong>
+                <span>{% translate "The first file becomes the main file. Up to 20 MB each." %}</span>
+            </div>
+            <input type="file" id="edFiles" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.odt,.ods,.rtf,.txt,.jpg,.jpeg,.png">
+            <ul class="ed-filelist" id="edFileList"></ul>
+        </section>
+
+        <section class="ed-card" aria-labelledby="edSecSend">
+            <h2 class="ed-card-title" id="edSecSend"><i class="fa-solid fa-paper-plane"></i>{% translate "Distribution" %}<span class="ed-count" style="margin-left:auto">{% translate "Optional" %}</span></h2>
+            <div class="ed-grid">
+                <div class="ed-field is-wide">
+                    <label class="ed-label" for="edEmpSearch">{% translate "Employees" %}</label>
+                    <div class="ed-picker">
+                        <input class="input-liquid ed-picker-search" type="search" id="edEmpSearch" placeholder="{% translate 'Search employee...' %}" autocomplete="off">
+                        <div class="ed-picker-list" id="edEmpList" role="group" aria-label="{% translate 'Employees' %}"></div>
+                    </div>
+                    <div class="ed-picked" id="edEmpPicked" aria-live="polite"></div>
+                </div>
+                <div class="ed-field">
+                    <label class="ed-label" for="edPurpose">{% translate "Purpose" %}</label>
+                    <select class="input-liquid" id="edPurpose" name="purpose">
+                        <option value="info">{% translate "For information" %}</option>
+                        <option value="execution">{% translate "For execution" %}</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div class="ed-actions">
+            <a class="btn-soft" href="{% url 'edo_my' %}">{% translate "Cancel" %}</a>
+            <button type="submit" class="btn-liquid" id="edSubmit"><i class="fa-solid fa-check"></i><span>{% translate "Register" %}</span></button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/edo_document_form.js' %}"></script>
+{% endblock %}

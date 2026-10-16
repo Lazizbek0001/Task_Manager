@@ -189,6 +189,29 @@ def _status_groups(request, profile, scope_tasks, today):
     }
 
 
+def _documents(request):
+    """Document-flow counters; numbers match the tabs of the linked lists."""
+    from documents import selectors
+
+    incoming = selectors.box_queryset(request.user, "incoming")
+    incoming_counts = selectors.tab_counts(incoming, "incoming")
+    control = selectors.box_queryset(request.user, "control")
+    control_counts = selectors.tab_counts(control, "control")
+
+    inbox_url = reverse("edo_incoming")
+    control_url = reverse("edo_control")
+    return {
+        "cards": [
+            _card("doc-unseen", _("Unseen documents"), incoming_counts["unseen"], f"{inbox_url}?tab=unseen", "warning"),
+            _card("doc-execution", _("For execution"), incoming_counts["execution"], f"{inbox_url}?tab=execution"),
+            _card("doc-overdue", _("Overdue documents"), incoming_counts["overdue"], f"{inbox_url}?tab=overdue", "danger"),
+            _card("doc-info", _("For information"), incoming_counts["info"], f"{inbox_url}?tab=info", hidden=True),
+            _card("doc-review", _("Awaiting my acceptance"), control_counts["on_review"], f"{control_url}?tab=on_review", "warning"),
+            _card("doc-control-overdue", _("Overdue under my control"), control_counts["overdue"], f"{control_url}?tab=overdue", "danger"),
+        ],
+    }
+
+
 def build_home_dashboard(request, profile, scope):
     today = timezone.localdate()
     data = {"incoming": None, "managed": None, "notifications": []}
@@ -204,6 +227,8 @@ def build_home_dashboard(request, profile, scope):
         data["scope_title"] = scope["scope_title"]
 
     data["groups"] = _status_groups(request, profile, scope["tasks"], today)
+    if profile:
+        data["documents"] = _documents(request)
 
     summary = data["managed"] or data["incoming"] or {}
     data["overdue_total"] = summary.get("overdue", 0)
