@@ -992,6 +992,18 @@ msgstr "Показать задачи"
 msgid "Wed"
 msgstr "Ср"
 
+msgid "Choose counters"
+msgstr "Выбрать счётчики"
+
+msgid "Show counters"
+msgstr "Показывать счётчики"
+
+msgid "Show all"
+msgstr "Показать все"
+
+msgid "All counters are hidden. Use the gear to show them."
+msgstr "Все счётчики скрыты. Включите их через шестерёнку."
+
 msgid "Task Statistics"
 msgstr "Статистика задач"
 

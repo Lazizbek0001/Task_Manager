@@ -1,0 +1,34 @@
+{% load i18n %}
+<section class="hd-section" data-hd-section="{{ section_id }}">
+    <div class="hd-section-head">
+        <div class="hd-section-title">
+            <h2>{{ title }}</h2>
+            <div class="hd-settings">
+                <button type="button" class="hd-gear" data-hd-gear aria-haspopup="true" aria-expanded="false"
+                        aria-label="{% translate 'Choose counters' %}" title="{% translate 'Choose counters' %}">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+                <div class="hd-settings-menu" data-hd-menu hidden>
+                    <p>{% translate "Show counters" %}</p>
+                    {% for card in cards %}
+                    <label>
+                        <input type="checkbox" value="{{ card.key }}" checked>
+                        <span>{{ card.label }}</span>
+                    </label>
+                    {% endfor %}
+                    <button type="button" class="hd-settings-reset" data-hd-reset>{% translate "Show all" %}</button>
+                </div>
+            </div>
+        </div>
+        <a href="{{ list_url }}">{% translate "View all" %} <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="hd-grid">
+        {% for card in cards %}
+        <a href="{{ card.url }}" class="hd-card {% if card.tone and card.value %}is-{{ card.tone }}{% endif %}" data-hd-card="{{ card.key }}">
+            <strong>{{ card.value }}</strong>
+            <span>{{ card.label }}</span>
+        </a>
+        {% endfor %}
+        <p class="hd-grid-empty" hidden>{% translate "All counters are hidden. Use the gear to show them." %}</p>
+    </div>
+</section>

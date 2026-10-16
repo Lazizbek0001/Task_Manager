@@ -987,6 +987,19 @@ msgstr "Вазифаларни кўриш"
 msgid "Wed"
 msgstr "Чор"
 
+msgid "Choose counters"
+msgstr "Ҳисоблагичларни танлаш"
+
+msgid "Show counters"
+msgstr "Кўрсатиладиган ҳисоблагичлар"
+
+msgid "Show all"
+msgstr "Барчасини кўрсатиш"
+
+msgid "All counters are hidden. Use the gear to show them."
+msgstr ""
+"Барча ҳисоблагичлар яширилган. Уларни кўрсатиш учун тишли ғилдиракни босинг."
+
 msgid "Task Statistics"
 msgstr "Вазифалар статистикаси"
 

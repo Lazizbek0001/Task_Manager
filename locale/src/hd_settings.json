@@ -1,0 +1,6 @@
+{
+  "Choose counters": {"uz": "Hisoblagichlarni tanlash", "ru": "Выбрать счётчики", "js": false},
+  "Show counters": {"uz": "Ko‘rsatiladigan hisoblagichlar", "ru": "Показывать счётчики", "js": false},
+  "Show all": {"uz": "Barchasini ko‘rsatish", "ru": "Показать все", "js": false},
+  "All counters are hidden. Use the gear to show them.": {"uz": "Barcha hisoblagichlar yashirilgan. Ularni ko‘rsatish uchun tishli g‘ildirakni bosing.", "ru": "Все счётчики скрыты. Включите их через шестерёнку.", "js": false}
+}

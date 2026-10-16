@@ -15,8 +15,8 @@ ACTIVE_TASK_STATUSES = ["new", "in_progress", "review"]
 DEADLINE_LIST_SIZE = 6
 
 
-def _card(label, value, url, tone=""):
-    return {"label": label, "value": value, "url": url, "tone": tone}
+def _card(key, label, value, url, tone=""):
+    return {"key": key, "label": label, "value": value, "url": url, "tone": tone}
 
 
 def _incoming(profile, today):
@@ -50,17 +50,17 @@ def _incoming(profile, today):
         return f"{my_tasks_url}?status={status}" if status else my_tasks_url
 
     cards = [
-        _card(_("New"), counts["assigned"], url("assigned")),
-        _card(_("Accepted"), counts["accepted"], url("accepted")),
-        _card(_("In Progress"), counts["in_progress"], url("in_progress")),
-        _card(_("Overdue"), counts["overdue"], url(), "danger"),
-        _card(_("Due today"), counts["due_today"], url(), "warning"),
-        _card(_("Due in 1 day"), counts["due_1"], url()),
-        _card(_("Due in 2 days"), counts["due_2"], url()),
-        _card(_("Due in 3 days"), counts["due_3"], url()),
-        _card(_("On review"), on_review, url("done")),
-        _card(_("Completed"), completed, url()),
-        _card(_("Leading tasks"), leading, url()),
+        _card("new", _("New"), counts["assigned"], url("assigned")),
+        _card("accepted", _("Accepted"), counts["accepted"], url("accepted")),
+        _card("in-progress", _("In Progress"), counts["in_progress"], url("in_progress")),
+        _card("overdue", _("Overdue"), counts["overdue"], url(), "danger"),
+        _card("due-today", _("Due today"), counts["due_today"], url(), "warning"),
+        _card("due-in-1-day", _("Due in 1 day"), counts["due_1"], url()),
+        _card("due-in-2-days", _("Due in 2 days"), counts["due_2"], url()),
+        _card("due-in-3-days", _("Due in 3 days"), counts["due_3"], url()),
+        _card("on-review", _("On review"), on_review, url("done")),
+        _card("completed", _("Completed"), completed, url()),
+        _card("leading-tasks", _("Leading tasks"), leading, url()),
     ]
 
     deadlines = []
@@ -109,14 +109,14 @@ def _managed(scope_tasks, today):
 
     return {
         "cards": [
-            _card(_("All tasks"), counts["total"], url()),
-            _card(_("New"), counts["new"], url("new")),
-            _card(_("In Progress"), counts["in_progress"], url("in_progress")),
-            _card(_("Overdue"), counts["overdue"], url(), "danger"),
-            _card(_("Awaiting review"), counts["review"], reverse("task_review_list"), "warning"),
-            _card(_("Completed"), counts["completed"], url("completed")),
-            _card(_("Cancelled"), counts["cancelled"], url("cancelled")),
-            _card(_("Without deadline"), counts["no_deadline"], url()),
+            _card("all-tasks", _("All tasks"), counts["total"], url()),
+            _card("new", _("New"), counts["new"], url("new")),
+            _card("in-progress", _("In Progress"), counts["in_progress"], url("in_progress")),
+            _card("overdue", _("Overdue"), counts["overdue"], url(), "danger"),
+            _card("awaiting-review", _("Awaiting review"), counts["review"], reverse("task_review_list"), "warning"),
+            _card("completed", _("Completed"), counts["completed"], url("completed")),
+            _card("cancelled", _("Cancelled"), counts["cancelled"], url("cancelled")),
+            _card("without-deadline", _("Without deadline"), counts["no_deadline"], url()),
         ],
         "overdue": counts["overdue"],
         "on_time": counts["on_time"],

@@ -990,6 +990,20 @@ msgstr "Vazifalarni ko‘rish"
 msgid "Wed"
 msgstr "Chor"
 
+msgid "Choose counters"
+msgstr "Hisoblagichlarni tanlash"
+
+msgid "Show counters"
+msgstr "Ko‘rsatiladigan hisoblagichlar"
+
+msgid "Show all"
+msgstr "Barchasini ko‘rsatish"
+
+msgid "All counters are hidden. Use the gear to show them."
+msgstr ""
+"Barcha hisoblagichlar yashirilgan. Ularni ko‘rsatish uchun tishli "
+"g‘ildirakni bosing."
+
 msgid "Task Statistics"
 msgstr "Vazifalar statistikasi"
 

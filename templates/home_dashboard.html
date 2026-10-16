@@ -25,37 +25,15 @@
         </section>
 
         {% if board.incoming %}
-        <section class="hd-section">
-            <div class="hd-section-head">
-                <h2>{% translate "Incoming tasks" %}</h2>
-                <a href="{% url 'user_tasks' %}">{% translate "View all" %} <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="hd-grid">
-                {% for card in board.incoming.cards %}
-                <a href="{{ card.url }}" class="hd-card {% if card.tone and card.value %}is-{{ card.tone }}{% endif %}">
-                    <strong>{{ card.value }}</strong>
-                    <span>{{ card.label }}</span>
-                </a>
-                {% endfor %}
-            </div>
-        </section>
+        {% translate "Incoming tasks" as incoming_title %}
+        {% url 'user_tasks' as incoming_url %}
+        {% include "includes/hd_section.html" with section_id="incoming" title=incoming_title list_url=incoming_url cards=board.incoming.cards %}
         {% endif %}
 
         {% if board.managed %}
-        <section class="hd-section">
-            <div class="hd-section-head">
-                <h2>{% translate "Tasks in my scope" %}</h2>
-                <a href="{% url 'task_list' %}">{% translate "View all" %} <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="hd-grid">
-                {% for card in board.managed.cards %}
-                <a href="{{ card.url }}" class="hd-card {% if card.tone and card.value %}is-{{ card.tone }}{% endif %}">
-                    <strong>{{ card.value }}</strong>
-                    <span>{{ card.label }}</span>
-                </a>
-                {% endfor %}
-            </div>
-        </section>
+        {% translate "Tasks in my scope" as managed_title %}
+        {% url 'task_list' as managed_url %}
+        {% include "includes/hd_section.html" with section_id="managed" title=managed_title list_url=managed_url cards=board.managed.cards %}
         {% endif %}
 
         {% if not board.incoming and not board.managed %}
@@ -179,6 +157,93 @@
     }
 
     .hd-section-head h2 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--muted); }
+
+    .hd-section-title { display: flex; align-items: center; gap: .35rem; }
+
+    .hd-settings { position: relative; }
+
+    .hd-gear {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted-2);
+        cursor: pointer;
+        transition: color .15s ease, background .15s ease, transform .3s ease;
+    }
+
+    .hd-gear:hover,
+    .hd-gear:focus-visible,
+    .hd-gear[aria-expanded="true"] { color: var(--text); background: var(--hover); }
+    .hd-gear[aria-expanded="true"] i { transform: rotate(60deg); }
+    .hd-gear i { transition: transform .3s ease; }
+
+    .hd-settings-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        z-index: 40;
+        width: 250px;
+        max-height: 360px;
+        overflow-y: auto;
+        padding: .4rem;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--surface-strong);
+        box-shadow: var(--shadow);
+    }
+
+    .hd-settings-menu p {
+        margin: 0;
+        padding: .4rem .5rem .5rem;
+        color: var(--muted-2);
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    .hd-settings-menu label {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        padding: .4rem .5rem;
+        border-radius: var(--radius-sm);
+        font-size: .85rem;
+        cursor: pointer;
+    }
+
+    .hd-settings-menu label:hover { background: var(--hover); }
+    .hd-settings-menu input { width: 15px; height: 15px; accent-color: var(--accent); }
+
+    .hd-settings-reset {
+        width: 100%;
+        margin-top: .3rem;
+        padding: .45rem .5rem;
+        border: 0;
+        border-top: 1px solid var(--border);
+        background: transparent;
+        color: var(--accent-hover);
+        font-size: .82rem;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .hd-card[hidden] { display: none; }
+
+    .hd-grid-empty {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 1.25rem;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-lg);
+        color: var(--muted-2);
+        font-size: .85rem;
+        text-align: center;
+    }
 
     .hd-section-head a,
     .hd-panel-head a {
@@ -309,4 +374,73 @@
         .hd-card strong { font-size: 1.6rem; }
     }
 </style>
+
+<script>
+    (function () {
+        const PREFIX = 'hdHiddenCards:';
+
+        function readHidden(id) {
+            try { return JSON.parse(localStorage.getItem(PREFIX + id)) || []; } catch (e) { return []; }
+        }
+
+        function writeHidden(id, keys) {
+            try { localStorage.setItem(PREFIX + id, JSON.stringify(keys)); } catch (e) { /* storage unavailable */ }
+        }
+
+        document.querySelectorAll('[data-hd-section]').forEach(function (section) {
+            const id = section.dataset.hdSection;
+            const gear = section.querySelector('[data-hd-gear]');
+            const menu = section.querySelector('[data-hd-menu]');
+            const boxes = menu.querySelectorAll('input[type="checkbox"]');
+            const cards = section.querySelectorAll('[data-hd-card]');
+            const empty = section.querySelector('.hd-grid-empty');
+
+            function apply(hidden) {
+                let visible = 0;
+                cards.forEach(function (card) {
+                    card.hidden = hidden.indexOf(card.dataset.hdCard) !== -1;
+                    if (!card.hidden) visible += 1;
+                });
+                boxes.forEach(function (box) { box.checked = hidden.indexOf(box.value) === -1; });
+                empty.hidden = visible > 0;
+            }
+
+            function setOpen(open) {
+                menu.hidden = !open;
+                gear.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            apply(readHidden(id));
+
+            gear.addEventListener('click', function (event) {
+                event.stopPropagation();
+                setOpen(menu.hidden);
+            });
+
+            menu.addEventListener('click', function (event) { event.stopPropagation(); });
+
+            boxes.forEach(function (box) {
+                box.addEventListener('change', function () {
+                    const hidden = Array.prototype.filter.call(boxes, function (b) { return !b.checked; })
+                        .map(function (b) { return b.value; });
+                    writeHidden(id, hidden);
+                    apply(hidden);
+                });
+            });
+
+            menu.querySelector('[data-hd-reset]').addEventListener('click', function () {
+                writeHidden(id, []);
+                apply([]);
+            });
+
+            document.addEventListener('click', function () { setOpen(false); });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !menu.hidden) {
+                    setOpen(false);
+                    gear.focus();
+                }
+            });
+        });
+    })();
+</script>
 {% endblock %}
