@@ -1031,6 +1031,66 @@ msgstr "Мои уведомления"
 msgid "Link Telegram"
 msgstr "Подключить Telegram"
 
+msgid "Task execution status"
+msgstr "Статус выполнения задач"
+
+msgid "Overdue tasks"
+msgstr "Просроченные задачи"
+
+msgid "on schedule"
+msgstr "без просрочки"
+
+msgid "Incoming tasks"
+msgstr "Поступившие задачи"
+
+msgid "View all"
+msgstr "Посмотреть все"
+
+msgid "Tasks in my scope"
+msgstr "Задачи в моей зоне"
+
+msgid "Deadline approaching"
+msgstr "Срок приближается"
+
+msgid "My active tasks"
+msgstr "Мои активные задачи"
+
+msgid "Overdue, days:"
+msgstr "Просрочено, дней:"
+
+msgid "Due today"
+msgstr "Срок сегодня"
+
+msgid "Days left:"
+msgstr "Осталось дней:"
+
+msgid "No tasks with a deadline."
+msgstr "Нет задач со сроком."
+
+msgid "No unread notifications."
+msgstr "Нет непрочитанных уведомлений."
+
+msgid "Due in 1 day"
+msgstr "Срок через 1 день"
+
+msgid "Due in 2 days"
+msgstr "Срок через 2 дня"
+
+msgid "Due in 3 days"
+msgstr "Срок через 3 дня"
+
+msgid "On review"
+msgstr "На проверке"
+
+msgid "All tasks"
+msgstr "Все задачи"
+
+msgid "Awaiting review"
+msgstr "Ожидают проверки"
+
+msgid "Without deadline"
+msgstr "Без срока"
+
 msgid "Access"
 msgstr "Доступ"
 

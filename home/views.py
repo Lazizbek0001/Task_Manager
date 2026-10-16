@@ -126,7 +126,16 @@ def resolve_prize_scope(request, organization_id, branch_id):
 
 
 def home(request):
-    return render(request, "home.html")
+    if not request.user.is_authenticated:
+        return render(request, "home.html")
+
+    from api.views import get_dashboard_scope
+    from home.dashboard import build_home_dashboard
+
+    scope = get_dashboard_scope(request)
+    return render(request, "home_dashboard.html", {
+        "board": build_home_dashboard(request, scope["profile"], scope),
+    })
 
 @login_required(login_url='login')
 def dashboard(request):

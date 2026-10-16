@@ -505,7 +505,15 @@ window.addEventListener("resize", function () {
     );
 });
 
+function applyStatusFromUrl(select) {
+    const status = new URLSearchParams(window.location.search).get("status");
+    if (select && status && select.querySelector(`option[value="${CSS.escape(status)}"]`)) {
+        select.value = status;
+    }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+    applyStatusFromUrl(assignmentStatusFilter);
     loadAssignments(1);
     loadLeadingTasks(1);
 });

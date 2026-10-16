@@ -1029,6 +1029,66 @@ msgstr "Mening bildirishnomalarim"
 msgid "Link Telegram"
 msgstr "Telegramni ulash"
 
+msgid "Task execution status"
+msgstr "Vazifalar ijrosi holati"
+
+msgid "Overdue tasks"
+msgstr "Muddati o‘tgan vazifalar"
+
+msgid "on schedule"
+msgstr "muddatida"
+
+msgid "Incoming tasks"
+msgstr "Kelib tushgan vazifalar"
+
+msgid "View all"
+msgstr "Barchasini ko‘rish"
+
+msgid "Tasks in my scope"
+msgstr "Mening doiramdagi vazifalar"
+
+msgid "Deadline approaching"
+msgstr "Muddati yaqinlashmoqda"
+
+msgid "My active tasks"
+msgstr "Mening faol vazifalarim"
+
+msgid "Overdue, days:"
+msgstr "Muddati o‘tgan, kun:"
+
+msgid "Due today"
+msgstr "Bugun muddati tugaydi"
+
+msgid "Days left:"
+msgstr "Qolgan kun:"
+
+msgid "No tasks with a deadline."
+msgstr "Muddatli vazifalar yo‘q."
+
+msgid "No unread notifications."
+msgstr "O‘qilmagan bildirishnomalar yo‘q."
+
+msgid "Due in 1 day"
+msgstr "Muddatiga 1 kun"
+
+msgid "Due in 2 days"
+msgstr "Muddatiga 2 kun"
+
+msgid "Due in 3 days"
+msgstr "Muddatiga 3 kun"
+
+msgid "On review"
+msgstr "Tekshiruvda"
+
+msgid "All tasks"
+msgstr "Barcha vazifalar"
+
+msgid "Awaiting review"
+msgstr "Tekshiruvni kutmoqda"
+
+msgid "Without deadline"
+msgstr "Muddatsiz"
+
 msgid "Access"
 msgstr "Kirish huquqi"
 

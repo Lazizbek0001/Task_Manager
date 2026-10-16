@@ -1,0 +1,22 @@
+{
+  "Task execution status": {"uz": "Vazifalar ijrosi holati", "ru": "Статус выполнения задач", "js": false},
+  "Overdue tasks": {"uz": "Muddati o‘tgan vazifalar", "ru": "Просроченные задачи", "js": false},
+  "on schedule": {"uz": "muddatida", "ru": "без просрочки", "js": false},
+  "Incoming tasks": {"uz": "Kelib tushgan vazifalar", "ru": "Поступившие задачи", "js": false},
+  "View all": {"uz": "Barchasini ko‘rish", "ru": "Посмотреть все", "js": false},
+  "Tasks in my scope": {"uz": "Mening doiramdagi vazifalar", "ru": "Задачи в моей зоне", "js": false},
+  "Deadline approaching": {"uz": "Muddati yaqinlashmoqda", "ru": "Срок приближается", "js": false},
+  "My active tasks": {"uz": "Mening faol vazifalarim", "ru": "Мои активные задачи", "js": false},
+  "Overdue, days:": {"uz": "Muddati o‘tgan, kun:", "ru": "Просрочено, дней:", "js": false},
+  "Due today": {"uz": "Bugun muddati tugaydi", "ru": "Срок сегодня", "js": false},
+  "Days left:": {"uz": "Qolgan kun:", "ru": "Осталось дней:", "js": false},
+  "No tasks with a deadline.": {"uz": "Muddatli vazifalar yo‘q.", "ru": "Нет задач со сроком.", "js": false},
+  "No unread notifications.": {"uz": "O‘qilmagan bildirishnomalar yo‘q.", "ru": "Нет непрочитанных уведомлений.", "js": false},
+  "Due in 1 day": {"uz": "Muddatiga 1 kun", "ru": "Срок через 1 день", "js": false},
+  "Due in 2 days": {"uz": "Muddatiga 2 kun", "ru": "Срок через 2 дня", "js": false},
+  "Due in 3 days": {"uz": "Muddatiga 3 kun", "ru": "Срок через 3 дня", "js": false},
+  "On review": {"uz": "Tekshiruvda", "ru": "На проверке", "js": false},
+  "All tasks": {"uz": "Barcha vazifalar", "ru": "Все задачи", "js": false},
+  "Awaiting review": {"uz": "Tekshiruvni kutmoqda", "ru": "Ожидают проверки", "js": false},
+  "Without deadline": {"uz": "Muddatsiz", "ru": "Без срока", "js": false}
+}

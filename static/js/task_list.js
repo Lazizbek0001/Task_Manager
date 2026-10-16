@@ -678,6 +678,14 @@ window.addEventListener("resize", function () {
     renderPageNumbers();
 });
 
+function applyStatusFromUrl(select) {
+    const status = new URLSearchParams(window.location.search).get("status");
+    if (select && status && select.querySelector(`option[value="${CSS.escape(status)}"]`)) {
+        select.value = status;
+    }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+    applyStatusFromUrl(statusFilter);
     loadTasks(1);
 });
