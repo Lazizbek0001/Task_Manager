@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Choose account | Task Manager{% endblock %}
+
+{% block content %}
+<section class="min-h-[72vh] grid place-items-center">
+    <div class="glass-strong liquid-card p-6 sm:p-8 max-w-md w-full">
+        <h2 class="text-3xl font-black tracking-tight">Choose an account</h2>
+        <p class="text-slate-400 mt-2 mb-6">Your one-face account is connected to several Task Manager accounts.</p>
+        <form method="post" class="space-y-3">
+            {% csrf_token %}
+            {% for link in links %}
+                <button type="submit" name="user_id" value="{{ link.user_id }}" class="btn-soft w-full justify-center">
+                    <i class="fa-solid fa-user"></i>
+                    {{ link.user.get_full_name|default:link.user.username }} <span class="text-slate-400">({{ link.user.username }})</span>
+                </button>
+            {% endfor %}
+        </form>
+    </div>
+</section>
+{% endblock %}

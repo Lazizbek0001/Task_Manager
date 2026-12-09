@@ -15,6 +15,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from taskapp.models import Task, TaskAssignment, TaskAttachment, TaskComment
 from django.utils import timezone
+from django.db import transaction
+from oneface import client as oneface
+from oneface.links import link_user
+from oneface.models import provisioned_link
 
 @login_required(login_url='login')
 def profile_add(request):
@@ -72,12 +76,25 @@ def profile_add(request):
             messages.error(request, "Selected branch does not belong to selected organization.")
             return redirect("profile_add")
 
-        user = User.objects.create(
-            username=username,
-            password=make_password(password),
-            first_name=name,
-            last_name=surname,
-        )
+        try:
+            sub = oneface.create_user(
+                username=username,
+                password=password,
+                first_name=name,
+                last_name=surname,
+            )
+        except oneface.OneFaceError as e:
+            messages.error(request, str(e))
+            return redirect("profile_add")
+
+        with transaction.atomic():
+            user = User.objects.create(
+                username=username,
+                password=make_password(password),  # same password works here and on one-face
+                first_name=name,
+                last_name=surname,
+            )
+            link_user(user, sub, provisioned=True)
 
         Profile.objects.create(
             user=user,
@@ -172,6 +189,13 @@ def user_password_change(request):
         form = PasswordChangeForm(request.user, request.POST)
 
         if form.is_valid():
+            link = provisioned_link(request.user)
+            if link:
+                try:
+                    oneface.update_user(link.sub, password=form.cleaned_data["new_password1"])
+                except oneface.OneFaceError as e:
+                    messages.error(request, f"Password not changed: {e}")
+                    return redirect("user_password_change")
             user = form.save()
             update_session_auth_hash(request, user)
 
@@ -649,6 +673,20 @@ def profile_edit(request, pk):
                 return redirect("profile_edit", pk=profile.pk)
 
         user = profile.user
+        link = provisioned_link(user)
+        if link:
+            try:
+                oneface.update_user(
+                    link.sub,
+                    username=username,
+                    first_name=first_name,
+                    last_name=last_name,
+                    email=email,
+                )
+            except oneface.OneFaceError as e:
+                messages.error(request, str(e))
+                return redirect("profile_edit", pk=profile.pk)
+
         user.username = username
         user.first_name = first_name
         user.last_name = last_name
@@ -739,6 +777,13 @@ def profile_reset_password(request, pk):
         }, status=403)
 
     default_password = "12345678"
+
+    link = provisioned_link(profile.user)
+    if link:
+        try:
+            oneface.update_user(link.sub, password=default_password)
+        except oneface.OneFaceError as e:
+            return JsonResponse({"success": False, "message": str(e)}, status=502)
 
     profile.user.set_password(default_password)
     profile.user.save(update_fields=["password"])

@@ -5,6 +5,7 @@ from django.utils import timezone
 
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
+from oneface.auth import authenticate_username
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render, redirect
 from notifications.services import create_notification
@@ -140,7 +141,7 @@ def login_page(request):
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
 
-        user = authenticate(request, username=username, password=password)
+        user = authenticate_username(request, username, password)
 
         if user is None:
             messages.error(request, "Invalid username or password.")

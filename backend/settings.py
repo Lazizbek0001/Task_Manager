@@ -15,6 +15,14 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load KEY=VALUE lines from .env (one-face credentials etc.) without overriding real env vars.
+_env_file = BASE_DIR / ".env"
+if _env_file.exists():
+    for _line in _env_file.read_text().splitlines():
+        if "=" in _line and not _line.lstrip().startswith("#"):
+            _key, _value = _line.split("=", 1)
+            os.environ.setdefault(_key.strip(), _value.strip())
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
@@ -42,6 +50,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'home', 'profiles', 'organizations','taskapp','api','notifications',
+    'oneface',
 ]
 
 MIDDLEWARE = [
@@ -136,3 +145,9 @@ STATICFILES_DIRS = [
 TELEGRAM_BOT_TOKEN = "6134510543:AAHB4GTY-gLzDVgcOg_cLTuGtDWhfrLDjRE"
 SITE_URL = "http://127.0.0.1:8000"
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+# one-face single sign-on: users log in at ONEFACE_URL, passwords live there.
+ONEFACE_URL = os.environ.get("ONEFACE_URL", "http://localhost:9000").rstrip("/")
+ONEFACE_CLIENT_ID = os.environ.get("ONEFACE_CLIENT_ID", "")
+ONEFACE_CLIENT_SECRET = os.environ.get("ONEFACE_CLIENT_SECRET", "")
+LOGIN_URL = "login"

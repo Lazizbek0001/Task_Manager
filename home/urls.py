@@ -1,6 +1,7 @@
 from django.urls import path, include
 
 from . import views
+from oneface import views as oneface_views
 
 from organizations.views import branch_list, branch_create, branch_edit, branch_delete, organization_create, organization_delete, organization_edit, organization_list
 
@@ -8,7 +9,8 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("dashboard/", views.dashboard, name="dashboard"),
     path("login/", views.login_page, name="login"),
-    path("logout/", views.logout_page, name="logout"),
+    path("login/one-face/", oneface_views.oneface_login, name="oneface_login"),
+    path("logout/", oneface_views.oneface_logout, name="logout"),
 
     path("branches/", branch_list, name="branch_list"),
     path("branches/add/", branch_create, name="branch_create"),

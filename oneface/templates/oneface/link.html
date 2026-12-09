@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Connect to one-face | Task Manager{% endblock %}
+
+{% block content %}
+<section class="min-h-[72vh] grid place-items-center">
+    <div class="glass-strong liquid-card p-6 sm:p-8 max-w-md w-full">
+        <div class="mb-8">
+            <div class="w-14 h-14 rounded-3xl bg-white/10 border border-white/15 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-link text-sky-300 text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-black tracking-tight">Connect your account</h2>
+            <p class="text-slate-400 mt-2">
+                Sign in with your <b>Task Manager</b> username and password. This account will then
+                appear on your one-face home page.
+            </p>
+        </div>
+
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">Task Manager username</label>
+                <input type="text" name="username" class="input-liquid" placeholder="Enter username" required autofocus>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-slate-300 mb-2">Task Manager password</label>
+                <input type="password" name="password" class="input-liquid" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn-liquid w-full">
+                <i class="fa-solid fa-link"></i>
+                Connect to one-face
+            </button>
+        </form>
+
+        <a href="{{ oneface_url }}/" class="btn-soft w-full justify-center mt-4">Cancel</a>
+    </div>
+</section>
+{% endblock %}

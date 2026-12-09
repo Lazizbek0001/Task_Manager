@@ -18,9 +18,12 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from oneface.views import oneface_manifest
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('oidc/', include('oneface.urls')),
+    path('.well-known/one-face.json', oneface_manifest),
     path('', include('home.urls')),
     path('', include('notifications.urls')),
     path('profile/', include('profiles.urls')),

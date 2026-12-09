@@ -16,3 +16,7 @@ notifications/migrations/__pycache__/
 media/photos/
 media/prizes/
 media/task_attachments/
+.env
+*.bak-*
+__pycache__/
+*.pyc
