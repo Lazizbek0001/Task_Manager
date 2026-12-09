@@ -28,12 +28,12 @@ if _env_file.exists():
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-tem)2@r_+jfw(sqz-m&e%y+&*zu5abn1^iju)yfgilmrakp+64'
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", 'django-insecure-tem)2@r_+jfw(sqz-m&e%y+&*zu5abn1^iju)yfgilmrakp+64')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
 CSRF_TRUSTED_ORIGINS = [
     "https://task.wcoin.uz",
@@ -142,8 +142,9 @@ STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 
-TELEGRAM_BOT_TOKEN = "6134510543:AAHB4GTY-gLzDVgcOg_cLTuGtDWhfrLDjRE"
-SITE_URL = "http://127.0.0.1:8000"
+# Telegram notifications; empty = notifications off. Keep the token in .env, never in code.
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 # one-face single sign-on: users log in at ONEFACE_URL, passwords live there.
