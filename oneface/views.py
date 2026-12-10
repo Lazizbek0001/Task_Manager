@@ -10,7 +10,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 
 from .auth import authenticate_username
 from .client import oauth
-from .links import link_user
+from .links import link_user, sync_links
 from .models import OneFaceLink
 
 BACKEND = "django.contrib.auth.backends.ModelBackend"
@@ -70,7 +70,9 @@ def oneface_callback(request):
             return redirect("login")
         return redirect(f"{settings.ONEFACE_URL}/")  # back to the one-face home page, now listing this account
 
-    # 2) Signing in
+    # 2) Signing in. one-face says which accounts here belong to this person.
+    if isinstance(claims.get("accounts"), list):
+        sync_links(sub, claims["accounts"])
     links = OneFaceLink.objects.select_related("user").filter(sub=sub, user__is_active=True)
     account = request.session.pop("oneface_account", "")
     if account:
