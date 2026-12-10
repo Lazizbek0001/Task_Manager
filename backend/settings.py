@@ -40,6 +40,10 @@ CSRF_TRUSTED_ORIGINS = [
     "https://test3.mtutoshkent.uz"
 ]
 
+# Behind Nginx Proxy Manager (which handles HTTPS): trust its X-Forwarded-Proto, so
+# Django builds https:// links, e.g. the one-face addresses in /.well-known/one-face.json.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 # Application definition
 
 INSTALLED_APPS = [
